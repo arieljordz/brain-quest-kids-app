@@ -1,0 +1,40 @@
+'use strict';
+/**
+ * Builds the Express app without starting it, so tests can use it directly with supertest.
+ */
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const requestContext = require('./middleware/requestContext');
+const { createRateLimiter } = require('./middleware/rateLimit');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+const { getHealth } = require('./controllers/healthController');
+const { createApiRouter } = require('./routes');
+
+function createApp(config) {
+  const app = express();
+
+  app.set('trust proxy', config.trustProxy);
+  app.set('query parser', 'simple'); // no nested objects from ?a[b]=c
+
+  app.use(requestContext);
+  app.use(helmet());
+  app.use(
+    cors({
+      // The phone app sends no Origin header, so CORS only matters for browsers (e.g. the web preview).
+      origin: config.corsOrigins.length ? config.corsOrigins : false,
+    }),
+  );
+  app.use(express.json({ limit: '100kb' }));
+
+  app.get('/health', getHealth);
+
+  app.use('/api/v1', createRateLimiter({ max: config.rateLimitMax }), createApiRouter());
+
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}
+
+module.exports = { createApp };

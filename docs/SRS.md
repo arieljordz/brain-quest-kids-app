@@ -306,7 +306,8 @@ On logout, everything except sound settings is wiped from the device.
   ```json
   { "error": { "code": "VALIDATION_FAILED", "message": "Human-readable text", "details": [{ "field": "email", "issue": "invalid" }] } }
   ```
-  Common codes: `VALIDATION_FAILED` (400), `UNAUTHENTICATED` (401), `TOKEN_EXPIRED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `INSUFFICIENT_COINS` (409), `LIMIT_REACHED` (409), `RATE_LIMITED` (429), `INTERNAL` (500).
+  Common codes: `VALIDATION_FAILED` (400), `UNAUTHENTICATED` (401), `TOKEN_EXPIRED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `INSUFFICIENT_COINS` (409), `LIMIT_REACHED` (409), `PAYLOAD_TOO_LARGE` (413, body over 100 kB), `RATE_LIMITED` (429), `INTERNAL` (500).
+- Every response carries an `X-Request-Id` header, which is also in the server log line for that request.
 - A child that doesn't belong to the caller returns **404**, not 403, so IDs can't be probed.
 - Dates are ISO 8601 strings in UTC.
 - Request bodies are validated (zod); unknown fields are rejected.
