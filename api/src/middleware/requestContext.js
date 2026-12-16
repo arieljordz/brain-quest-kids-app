@@ -17,7 +17,8 @@ function requestContext(req, res, next) {
     logger.info('http.request', {
       requestId: req.id,
       method: req.method,
-      path: req.path, // req.path excludes the query string
+      // Full path without the query string (req.path loses the /api/v1 prefix inside routers).
+      path: req.originalUrl.split('?')[0],
       status: res.statusCode,
       durationMs: Math.round(ms),
     });

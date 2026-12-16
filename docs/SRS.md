@@ -348,6 +348,8 @@ On logout, everything except sound settings is wiped from the device.
   "accessToken": "…", "refreshToken": "…" }
 ```
 
+Errors: `409 CONFLICT` (details field `email`) if the email is already registered; `400 VALIDATION_FAILED` if `isAdultConfirmed` isn't `true` or `consentVersion` isn't the current version (`2026-12`). `POST /auth/login` and `POST /auth/refresh` return the same shape with `200`. `POST /auth/logout` takes `{ "refreshToken": "…" }` and returns `204`.
+
 **`GET /children/:id/progress`**
 ```json
 { "stats": { "xp": 450, "level": 4, "coins": 120, "totalStars": 11, "daysPlayed": 3 },
@@ -397,9 +399,9 @@ Server rules:
 |---|---|
 | Password | 8–128 chars; checked against a short list of very common passwords; bcrypt cost 12 |
 | Access token | JWT (HS256), 15 minutes, contains `sub` (parentId) only |
-| Refresh token | Random 256-bit string, 30 days, stored hashed, **rotated on every refresh**; reusing an old one revokes all the parent's sessions |
-| Login errors | Same message for unknown email and wrong password |
-| Rate limits | Auth endpoints: 10 requests / 15 min per IP + per email; everything else: 300 / 15 min per token |
+| Refresh token | Random 256-bit string, 30 days, stored hashed, **rotated on every refresh**; reusing one that was already rotated revokes all the parent's sessions. A logged-out or expired token is simply rejected. The app refreshes one request at a time so it never trips this itself |
+| Login errors | Same message for unknown email and wrong password; an unknown email still runs a bcrypt comparison so both take the same time |
+| Rate limits | Register and login: 10 requests / 15 min per IP + per email; everything else under `/api/v1`: 300 / 15 min per parent (valid token) or per IP (no valid token). Counts are kept in server memory (one instance) |
 | Password change | Revokes all other refresh tokens |
 | Email verification / password reset | Not in the beta. Both added in Phase 5.2 via a transactional email service (decision Q1) |
 

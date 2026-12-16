@@ -1,6 +1,10 @@
 import { Redirect } from 'expo-router';
+import { useAuthStore } from '../stores/authStore';
 
-// Entry route. Phase 1.3 sends logged-in parents straight to /profiles instead.
+// Entry route: logged-in parents go to the profile chooser, everyone else to the welcome screen.
+// Renders nothing while the saved session is being read (the splash screen is still showing).
 export default function Index() {
-  return <Redirect href="/welcome" />;
+  const status = useAuthStore((s) => s.status);
+  if (status === 'loading') return null;
+  return <Redirect href={status === 'signedIn' ? '/profiles' : '/welcome'} />;
 }

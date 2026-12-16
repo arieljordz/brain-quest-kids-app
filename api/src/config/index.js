@@ -42,6 +42,15 @@ const buildSchema = (isTest) =>
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
     // Requests per 15 minutes per client, for the general rate limit.
     RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(300),
+    // Requests per 15 minutes on sign-up and login, per IP and per email (SRS §8.1).
+    AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
+    // bcrypt work factor (SRS §8.1: 12). Tests use 4 so they run fast.
+    BCRYPT_COST: z.coerce
+      .number()
+      .int()
+      .min(4)
+      .max(15)
+      .default(isTest ? 4 : 12),
   });
 
 function loadConfig(env = process.env) {
@@ -69,6 +78,8 @@ function loadConfig(env = process.env) {
       .filter(Boolean),
     trustProxy: c.TRUST_PROXY,
     rateLimitMax: c.RATE_LIMIT_MAX,
+    authRateLimitMax: c.AUTH_RATE_LIMIT_MAX,
+    bcryptCost: c.BCRYPT_COST,
   };
 }
 

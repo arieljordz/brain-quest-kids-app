@@ -1,13 +1,33 @@
-import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { queryClient } from '../api/queryClient';
+import { restoreSession } from '../auth/session';
+import { useAuthStore } from '../stores/authStore';
 import { colors } from '../theme';
 
-// Root of the app: global providers and the top-level navigator.
-// Phase 1.3 adds the auth redirect here (logged out → welcome, logged in → profiles).
+// Keep the splash screen up until we know whether a parent is logged in.
+SplashScreen.preventAutoHideAsync();
+
+// Root of the app: global providers, session restore and route guards (SRS §3.3).
+// Logged out: only the auth screens. Logged in: profiles, the child area and the parent area.
+// When the session starts or ends, `redirectTo` swaps the screen that is no longer allowed for
+// the other side: auth screens → profiles after logging in, everything else → welcome after
+// logging out (or when the session expires).
 export default function RootLayout() {
+  const status = useAuthStore((s) => s.status);
+  const signedIn = status === 'signedIn';
+
+  useEffect(() => {
+    restoreSession().catch(() => useAuthStore.getState().setSignedOut());
+  }, []);
+
+  useEffect(() => {
+    if (status !== 'loading') SplashScreen.hide();
+  }, [status]);
+
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
@@ -17,7 +37,18 @@ export default function RootLayout() {
             headerShown: false,
             contentStyle: { backgroundColor: colors.background },
           }}
-        />
+        >
+          <Stack.Screen name="index" />
+          <Stack.Protected guard={!signedIn} redirectTo="profiles">
+            <Stack.Screen name="(auth)" />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn} redirectTo="(auth)">
+            <Stack.Screen name="profiles" />
+            <Stack.Screen name="(child)" />
+            <Stack.Screen name="parent" />
+          </Stack.Protected>
+          <Stack.Screen name="dev/playground" />
+        </Stack>
       </QueryClientProvider>
     </SafeAreaProvider>
   );

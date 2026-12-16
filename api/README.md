@@ -49,6 +49,15 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 |---|---|---|
 | GET | `/health` | `200 {"status":"ok","db":"connected"}`, or `503` with `"degraded"` when the database is unreachable |
 | GET | `/api/v1` | API name and version |
+| POST | `/api/v1/auth/register` | Create a parent account → `201 { parent, accessToken, refreshToken }`; `409 CONFLICT` if the email is taken |
+| POST | `/api/v1/auth/login` | → `{ parent, accessToken, refreshToken }`; the same `401` for an unknown email and a wrong password |
+| POST | `/api/v1/auth/refresh` | `{ refreshToken }` → a new pair (the old refresh token stops working) |
+| POST | `/api/v1/auth/logout` | 🔒 `{ refreshToken }` → `204`, ends that session |
+| GET | `/api/v1/me` | 🔒 → `{ parent }` |
+
+🔒 = needs `Authorization: Bearer <accessToken>`. An expired access token gives `401 TOKEN_EXPIRED` (refresh and retry); anything else gives `401 UNAUTHENTICATED` (log in again).
+
+**Sessions:** access tokens last 15 minutes; refresh tokens last 30 days, are stored only as SHA-256 hashes and are replaced on every refresh. Reusing a refresh token that was already replaced ends *all* of that parent's sessions, because it may have been stolen. **Sign-up and login** are limited to 10 requests per 15 minutes per IP and per email.
 
 All other endpoints come in later phases (see [docs/SRS.md §7](../docs/SRS.md)).
 
@@ -70,9 +79,10 @@ api/
     config/           Environment config (zod-checked) and MongoDB connection
     routes/           URL → controller wiring, under /api/v1
     controllers/      Request handlers
-    services/         Business logic (from Phase 1.3)
-    models/           Mongoose models (from Phase 1.3)
-    middleware/       Errors, 404, validation, rate limiting, request IDs/logging
-    utils/            ApiError, logger
+    services/         Business logic (auth, tokens)
+    models/           Mongoose models (Parent, RefreshToken)
+    validators/       zod request schemas
+    middleware/       Errors, 404, validation, auth, rate limiting, request IDs/logging
+    utils/            ApiError, logger, common-password list
   tests/              Jest + Supertest tests, helpers for the in-memory database
 ```

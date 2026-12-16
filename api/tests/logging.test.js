@@ -46,4 +46,12 @@ describe('request logging', () => {
       expect(all).not.toContain(secret);
     }
   });
+
+  it('logs the full path for routes inside /api/v1', async () => {
+    await request(app).post('/api/v1/auth/login').send({ email: 'a@example.com' }); // fails validation at once (no database here)
+    const lines = logSpy.mock.calls.map((args) => JSON.parse(args[0]));
+    const entry = lines.find((l) => l.event === 'http.request');
+    expect(entry.path).toBe('/api/v1/auth/login');
+    expect(JSON.stringify(lines)).not.toContain('a@example.com');
+  });
 });
