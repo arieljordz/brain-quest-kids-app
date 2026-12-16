@@ -54,8 +54,14 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 | POST | `/api/v1/auth/refresh` | `{ refreshToken }` → a new pair (the old refresh token stops working) |
 | POST | `/api/v1/auth/logout` | 🔒 `{ refreshToken }` → `204`, ends that session |
 | GET | `/api/v1/me` | 🔒 → `{ parent }` |
+| GET | `/api/v1/children` | 🔒 → `{ children: [{ id, displayName, avatarId, grade, createdAt, stats }] }`, oldest first |
+| POST | `/api/v1/children` | 🔒 `{ displayName, avatarId, grade }` → `201 { child }` (with fresh stats and an empty inventory); `409 LIMIT_REACHED` at 5 children |
+| PATCH | `/api/v1/children/:id` | 🔒 any of `{ displayName, avatarId, grade }` → `{ child }` |
+| DELETE | `/api/v1/children/:id` | 🔒 → `204`; deletes the child and all their data for good |
 
 🔒 = needs `Authorization: Bearer <accessToken>`. An expired access token gives `401 TOKEN_EXPIRED` (refresh and retry); anything else gives `401 UNAUTHENTICATED` (log in again).
+
+**Children** are always limited to the logged-in parent: another parent's child, a missing child and a malformed ID all give the same `404 NOT_FOUND`. `displayName` is 1–20 letters (any language, plus spaces, hyphens, apostrophes and dots; no digits or @), `avatarId` one of the IDs in `content/global/avatars.json`, `grade` a whole number 1–6.
 
 **Sessions:** access tokens last 15 minutes; refresh tokens last 30 days, are stored only as SHA-256 hashes and are replaced on every refresh. Reusing a refresh token that was already replaced ends *all* of that parent's sessions, because it may have been stolen. **Sign-up and login** are limited to 10 requests per 15 minutes per IP and per email.
 
@@ -76,11 +82,11 @@ api/
   src/
     server.js         Starts everything: config → database → listen
     app.js            Builds the Express app (used directly by tests)
-    config/           Environment config (zod-checked) and MongoDB connection
+    config/           Environment config (zod-checked), MongoDB connection, constants, content IDs
     routes/           URL → controller wiring, under /api/v1
     controllers/      Request handlers
-    services/         Business logic (auth, tokens)
-    models/           Mongoose models (Parent, RefreshToken)
+    services/         Business logic (auth, tokens, children)
+    models/           Mongoose models (Parent, RefreshToken, ChildProfile, PlayerStats, Inventory)
     validators/       zod request schemas
     middleware/       Errors, 404, validation, auth, rate limiting, request IDs/logging
     utils/            ApiError, logger, common-password list

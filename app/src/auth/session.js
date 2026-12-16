@@ -21,7 +21,7 @@ async function startSession({ parent, accessToken, refreshToken }) {
 /** Forget everything about the parent on this device (SRS §6). */
 async function endSession() {
   await clearSession();
-  useSessionStore.getState().clearActiveChild();
+  useSessionStore.getState().reset();
   queryClient.clear();
   useAuthStore.getState().setSignedOut();
 }

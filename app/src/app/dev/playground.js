@@ -70,7 +70,9 @@ export default function Playground() {
           title="Pick sample child Mia first"
           size="compact"
           variant="accent"
-          onPress={() => setActiveChild({ id: 'sample-1', displayName: 'Mia', emoji: '🦊' })}
+          onPress={() =>
+            setActiveChild({ id: 'sample-1', displayName: 'Mia', avatarId: 'avatar.fox' })
+          }
         />
       ) : null}
       {SCREENS.map(([group, links]) => (

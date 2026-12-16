@@ -45,9 +45,53 @@ const strings = {
   profiles: {
     whoIsPlaying: "Who's playing?",
     addChild: 'Add child',
+    addFirstChild: 'Add your first child',
+    emptyIntro: "Add a profile for each child. They'll pick theirs here to start playing.",
     parents: 'Parents',
     editChild: 'Edit child',
     newChild: 'New child',
+    lastPlayed: 'Last played',
+    playAs: (name) => `Play as ${name}`,
+    loading: 'Loading profiles…',
+    loadFailed: "Couldn't load the profiles.",
+    retry: 'Try again',
+    limitReached: 'You have 5 children, the most one account can have.',
+    // C2 form
+    name: 'Name',
+    nameHint: 'A first name or nickname. Up to 20 letters.',
+    avatar: 'Avatar',
+    grade: 'School grade',
+    gradeHint: 'Lessons for grades 1 and 2 are ready now; more grades are on the way.',
+    gradeLabel: (g) => `Grade ${g}`,
+    save: 'Save',
+    saving: 'Saving…',
+    create: 'Add child',
+    deleteChild: (name) => `Delete ${name}`,
+    deleteConfirm: (name) =>
+      `Delete ${name} and all of their progress, coins and items? This can't be undone.`,
+    deleteYes: 'Yes, delete',
+    deleting: 'Deleting…',
+    cancel: 'Cancel',
+    notFound: "This profile doesn't exist any more.",
+    errors: {
+      nameRequired: 'Enter a name.',
+      nameLetters: 'Use letters only: a first name or a nickname.',
+      avatarRequired: 'Pick an avatar.',
+      gradeRequired: 'Pick a grade.',
+    },
+  },
+
+  gate: {
+    title: 'Grown-ups only',
+    intro: 'Ask a grown-up to answer this question.',
+    prompt: (q) => `Type the answer to ${q}`,
+    answerLabel: 'Your answer',
+    empty: 'empty',
+    wrong: (left) => (left === 1 ? 'Not quite. 1 try left.' : `Not quite. ${left} tries left.`),
+    check: 'Check',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    clear: 'Clear',
   },
 
   child: {
@@ -69,6 +113,8 @@ const strings = {
     logOut: 'Log out',
     loggingOut: 'Logging out…',
     loggedInAs: 'Logged in as',
+    children: 'Children',
+    edit: 'Edit',
   },
 };
 

@@ -188,12 +188,11 @@ All collections have `_id` (ObjectId), `createdAt` and `updatedAt` (Date) unless
 | Field | Type | Notes |
 |---|---|---|
 | parentId | ObjectId | → parents |
-| displayName | String | 1–20 chars, first name or nickname |
+| displayName | String | 1–20 chars, first name or nickname: letters (any language), spaces, hyphens, apostrophes and dots; no digits or @ so emails and phone numbers can't be entered |
 | avatarId | String | e.g. `avatar.fox` |
 | grade | Number | 1–6 (MVP content covers 1–2) |
-| deletedAt | Date \| null | |
 
-**Indexes:** `parentId`. Max **5** children per parent (checked in the service).
+**Indexes:** `parentId`. Max **5** children per parent (checked in the service). Deleting a child removes the profile and all their data at once (no soft delete).
 
 ### 5.4 `playerStats` (one per child)
 
@@ -285,7 +284,7 @@ Unlocks are **not stored**: node N is unlocked if node N−1 has `bestStars ≥ 
 | Data | Where | Phase |
 |---|---|---|
 | Access and refresh tokens | SecureStore | 1.3 |
-| Active child ID on this device | AsyncStorage | 1.4 |
+| Last active child ID on this device (preselected on "Who's playing?") | AsyncStorage | 1.4 |
 | Cached progress per child (stats, learningProgress, quests, achievements, inventory) | AsyncStorage → SQLite in 5.1 | 2.4 / 3.4 |
 | Pending lesson results queue | AsyncStorage → SQLite in 5.1 | 3.4 |
 | Music / sound settings | AsyncStorage | 4.5 |
@@ -410,7 +409,8 @@ Server rules:
 - Shown before: add/edit/delete child, the parent area, any external link (privacy policy, terms, store pages).
 - Challenge: a multiplication written in words with a numeric answer, e.g. *"Type the answer to seven times eight"*, using a number pad. Numbers are random (6–9 × 6–9) each time.
 - Three wrong answers close the gate; a new challenge is needed.
-- A passed gate lasts **5 minutes** while the user stays in the parent area; leaving to the child area ends it.
+- A passed gate lasts **5 minutes** while the user stays in the parent area; leaving to the child area ends it. It is kept in memory only, so restarting the app also closes it.
+- In the app the gate is a modal route, `/gate?next=<path>`; gated screens redirect to it, and it only continues to `/parent…` or `/profiles/<id>`.
 - The gate is a UI barrier, not a security control: the API never relies on it.
 
 ---

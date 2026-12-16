@@ -5,6 +5,8 @@ const validate = require('../middleware/validate');
 const { createAuthRateLimiters } = require('../middleware/rateLimit');
 const { createAuthController } = require('../controllers/authController');
 const { registerBody, loginBody, refreshBody, logoutBody } = require('../validators/auth');
+const childController = require('../controllers/childController');
+const { createChildBody, updateChildBody } = require('../validators/children');
 
 /**
  * Everything under /api/v1 (SRS §7.2).
@@ -30,6 +32,22 @@ function createApiRouter({ config, auth, requireAuth }) {
   router.post('/auth/refresh', validate({ body: refreshBody }), authController.refresh);
   router.post('/auth/logout', requireAuth, validate({ body: logoutBody }), authController.logout);
   router.get('/me', requireAuth, authController.me);
+
+  // Child profiles (Phase 1.4). Every route is limited to the parent's own children.
+  router.get('/children', requireAuth, childController.list);
+  router.post(
+    '/children',
+    requireAuth,
+    validate({ body: createChildBody }),
+    childController.create,
+  );
+  router.patch(
+    '/children/:id',
+    requireAuth,
+    validate({ body: updateChildBody }),
+    childController.update,
+  );
+  router.delete('/children/:id', requireAuth, childController.remove);
 
   return router;
 }

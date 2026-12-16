@@ -36,7 +36,7 @@ describe('request logging', () => {
 
     const lines = logSpy.mock.calls.map((args) => JSON.parse(args[0]));
     const entry = lines.find((l) => l.event === 'http.request');
-    expect(entry).toMatchObject({ method: 'POST', path: '/api/v1/children', status: 404 });
+    expect(entry).toMatchObject({ method: 'POST', path: '/api/v1/children', status: 401 });
     expect(Object.keys(entry).sort()).toEqual(
       ['durationMs', 'event', 'level', 'method', 'path', 'requestId', 'status', 'time'].sort(),
     );

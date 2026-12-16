@@ -46,6 +46,7 @@ export default function RootLayout() {
             <Stack.Screen name="profiles" />
             <Stack.Screen name="(child)" />
             <Stack.Screen name="parent" />
+            <Stack.Screen name="gate" options={{ presentation: 'modal', gestureEnabled: false }} />
           </Stack.Protected>
           <Stack.Screen name="dev/playground" />
         </Stack>

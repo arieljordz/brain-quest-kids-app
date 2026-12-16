@@ -25,7 +25,7 @@ Tick a box when the phase meets all its acceptance criteria.
 - [x] ✅ [1.1 Expo app skeleton](phases/1.1-app-skeleton.md)
 - [x] ✅ [1.2 API skeleton](phases/1.2-api-skeleton.md)
 - [x] ✅ [1.3 Parent sign-up and login](phases/1.3-parent-auth.md)
-- [ ] ⬜ [1.4 Child profiles](phases/1.4-child-profiles.md)
+- [x] ✅ [1.4 Child profiles](phases/1.4-child-profiles.md)
 
 ## Stage 2: Core game loop (weeks 4–5)
 

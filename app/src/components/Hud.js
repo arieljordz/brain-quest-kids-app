@@ -1,32 +1,37 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Avatar from './Avatar';
 import Text from './Text';
+import { useChildren } from '../api/children';
 import { useSessionStore } from '../stores/sessionStore';
 import { colors, radius, spacing } from '../theme';
 
 /**
  * Top bar in the child area: who's playing, level, XP and coins.
- * Numbers are placeholders until Phase 2.4 (rewards) connects real player stats.
+ * Stats come from GET /children; they start changing when rewards arrive in Phase 2.4.
  */
 export default function Hud() {
   const insets = useSafeAreaInsets();
   const child = useSessionStore((s) => s.activeChild);
+  const { data: children } = useChildren();
+  const stats = children?.find((c) => c.id === child?.id)?.stats;
+  const level = stats?.level ?? 1;
+  const xp = stats?.xp ?? 0;
+  const coins = stats?.coins ?? 0;
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
       <View style={styles.player}>
-        <View style={styles.avatar}>
-          <Text variant="heading">{child?.emoji ?? '🙂'}</Text>
-        </View>
+        <Avatar avatarId={child?.avatarId} size={44} style={styles.avatar} />
         <View>
           <Text variant="bodyStrong">{child?.displayName ?? 'Quester'}</Text>
           <Text variant="caption" color="textMuted">
-            Level 1 · 0 XP
+            Level {level} · {xp} XP
           </Text>
         </View>
       </View>
-      <View style={styles.coins} accessibilityLabel="0 coins">
-        <Text variant="bodyStrong">🪙 0</Text>
+      <View style={styles.coins} accessibilityLabel={`${coins} coins`}>
+        <Text variant="bodyStrong">🪙 {coins}</Text>
       </View>
     </View>
   );
@@ -49,12 +54,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderWidth: 2,
   },
   coins: {
     backgroundColor: colors.accentSoft,

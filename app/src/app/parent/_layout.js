@@ -1,9 +1,14 @@
-import { Stack } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
+import { useGateRedirect } from '../../gate/useGate';
 import strings from '../../strings';
 import { colors } from '../../theme';
 
-// Parent area. Phase 1.4 puts the parental gate in front of it.
+// Parent area: behind the parental gate (SRS §8.2). The gate stays open for 5 minutes;
+// once it expires the parent is asked again.
 export default function ParentLayout() {
+  const gateHref = useGateRedirect();
+  if (gateHref) return <Redirect href={gateHref} />;
+
   return (
     <Stack
       screenOptions={{

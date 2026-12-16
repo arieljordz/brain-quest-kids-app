@@ -1,75 +1,129 @@
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Button, Card, Placeholder, Screen, Text } from '../../components';
+import { Avatar, Button, Card, FormError, Screen, Text } from '../../components';
+import { MAX_CHILDREN, useChildren } from '../../api/children';
+import { useGateStore } from '../../stores/gateStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
-import { colors, radius, spacing } from '../../theme';
+import { colors, spacing } from '../../theme';
 
-// Sample profiles so the flow can be tried. Phase 1.4 loads real ones from GET /children.
-const SAMPLE_CHILDREN = [
-  { id: 'sample-1', displayName: 'Mia', avatarId: 'avatar.fox', emoji: '🦊' },
-  { id: 'sample-2', displayName: 'Leo', avatarId: 'avatar.panda', emoji: '🐼' },
-];
+const t = strings.profiles;
 
-// C1 Who's playing?
+// C1 Who's playing? Big avatar cards; the last player is preselected. Adding a child and the
+// parent area sit behind the parental gate (their screens redirect to it).
 export default function WhoIsPlaying() {
   const router = useRouter();
+  const { data: children, isPending, isError, refetch, isRefetching } = useChildren();
+  const lastChildId = useSessionStore((s) => s.lastChildId);
   const setActiveChild = useSessionStore((s) => s.setActiveChild);
 
-  const pick = (child) => {
-    setActiveChild(child);
+  const play = (child) => {
+    useGateStore.getState().close(); // entering the child area ends the parental gate
+    setActiveChild({ id: child.id, displayName: child.displayName, avatarId: child.avatarId });
     router.push('/worlds');
   };
+
+  const last = children?.find((c) => c.id === lastChildId);
+  const canAdd = children && children.length < MAX_CHILDREN;
+
+  let body;
+  if (isPending) {
+    body = (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text color="textMuted">{t.loading}</Text>
+      </View>
+    );
+  } else if (isError) {
+    body = (
+      <View style={styles.center}>
+        <FormError message={t.loadFailed} />
+        <Button
+          title={isRefetching ? t.loading : t.retry}
+          onPress={() => refetch()}
+          disabled={isRefetching}
+          size="compact"
+        />
+      </View>
+    );
+  } else if (children.length === 0) {
+    body = (
+      <Card style={styles.empty}>
+        <Text variant="title" align="center">
+          👋
+        </Text>
+        <Text align="center" color="textMuted">
+          {t.emptyIntro}
+        </Text>
+        <Button title={t.addFirstChild} icon="➕" href="/profiles/new" />
+      </Card>
+    );
+  } else {
+    body = (
+      <>
+        <View style={styles.grid}>
+          {children.map((child) => {
+            const isLast = child.id === lastChildId;
+            return (
+              <Card
+                key={child.id}
+                onPress={() => play(child)}
+                style={[styles.profile, isLast && styles.profileLast]}
+                accessibilityLabel={
+                  isLast
+                    ? `${t.playAs(child.displayName)}, ${t.lastPlayed}`
+                    : t.playAs(child.displayName)
+                }
+              >
+                <Avatar avatarId={child.avatarId} size={88} selected={isLast} />
+                <Text variant="heading" numberOfLines={1}>
+                  {child.displayName}
+                </Text>
+                {isLast ? (
+                  <Text variant="caption" color="primary">
+                    ⭐ {t.lastPlayed}
+                  </Text>
+                ) : null}
+              </Card>
+            );
+          })}
+        </View>
+
+        {last ? (
+          <Button title={t.playAs(last.displayName)} icon="▶️" onPress={() => play(last)} />
+        ) : null}
+
+        {canAdd ? (
+          <Button title={t.addChild} icon="➕" href="/profiles/new" variant="secondary" />
+        ) : (
+          <Text variant="caption" color="textMuted" align="center">
+            {t.limitReached}
+          </Text>
+        )}
+      </>
+    );
+  }
 
   return (
     <Screen scroll>
       <Text variant="title" align="center">
-        {strings.profiles.whoIsPlaying}
+        {t.whoIsPlaying}
       </Text>
-
-      <View style={styles.grid}>
-        {SAMPLE_CHILDREN.map((child) => (
-          <Card
-            key={child.id}
-            onPress={() => pick(child)}
-            style={styles.profile}
-            accessibilityLabel={`Play as ${child.displayName}`}
-          >
-            <View style={styles.avatar}>
-              <Text style={styles.avatarEmoji}>{child.emoji}</Text>
-            </View>
-            <Text variant="heading">{child.displayName}</Text>
-          </Card>
-        ))}
-      </View>
-
-      <Placeholder
-        id="C1"
-        title="Who's playing?"
-        phase="1.4"
-        note={
-          'These are sample profiles. Adding a child and opening the parent area will sit behind the parental gate.'
-        }
-      />
-
-      <Button
-        title={strings.profiles.addChild}
-        icon="➕"
-        href="/profiles/new"
-        variant="secondary"
-      />
-      <Button
-        title={strings.profiles.parents}
-        icon="🔒"
-        href="/parent"
-        variant="ghost"
-        size="compact"
-      />
+      {body}
+      <Button title={t.parents} icon="🔒" href="/parent" variant="ghost" size="compact" />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  center: {
+    alignItems: 'stretch',
+    gap: spacing.md,
+    paddingVertical: spacing.xl,
+  },
+  empty: {
+    gap: spacing.md,
+  },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -77,20 +131,13 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   profile: {
-    width: 140,
+    width: 148,
     alignItems: 'center',
     gap: spacing.sm,
+    borderWidth: 3,
+    borderColor: colors.border,
   },
-  avatar: {
-    width: 88,
-    height: 88,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarEmoji: {
-    fontSize: 48,
-    lineHeight: 56,
+  profileLast: {
+    borderColor: colors.primary,
   },
 });
