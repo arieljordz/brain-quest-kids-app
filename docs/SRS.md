@@ -111,9 +111,12 @@ flowchart TD
 
 ### 3.3 Expo Router layout
 
+Routes live in `app/src/app/` (Expo Router's `src/` layout); other app code sits next to it in `app/src/`. The parent area is a plain `parent/` folder, not a `(parent)` group, because a group's `index.js` would clash with the root `/` route.
+
 ```
-app/app/
+app/src/app/
   _layout.js              root: providers, auth redirect
+  index.js                redirects to /welcome (or /profiles when logged in)
   (auth)/welcome.js  sign-up.js  log-in.js
   profiles/index.js       C1
   profiles/[id].js        C2 (id = "new" for add)
@@ -124,8 +127,8 @@ app/app/
   (child)/lesson/[lessonId]/play.js         G4
   (child)/lesson/[lessonId]/results.js      G5 + G6
   (child)/quests.js  shop.js  wardrobe.js  trophies.js  settings.js
-  (parent)/_layout.js     requires recent gate pass
-  (parent)/index.js  child/[id].js  account.js
+  parent/_layout.js       requires recent gate pass
+  parent/index.js  child/[id].js  account.js        P1, P2, P3 (/parent, /parent/child/:id, /parent/account)
   dev/playground.js       D1 (only in development builds)
 ```
 

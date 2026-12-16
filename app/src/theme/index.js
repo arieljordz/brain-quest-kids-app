@@ -1,0 +1,72 @@
+// Design tokens for BrainQuest Kids. See docs/GDD.md §12 (look and feel).
+// Use these instead of hard-coded values so the look can be tuned in one place.
+
+export const colors = {
+  background: '#FFF9F0', // warm paper
+  surface: '#FFFFFF',
+  primary: '#6C4CE0', // Lumina violet: main buttons, links
+  primaryDark: '#4B32B5',
+  primarySoft: '#ECE6FF',
+  accent: '#FFB703', // crystal gold: coins, stars, highlights
+  accentSoft: '#FFF1C7',
+  success: '#2BB673',
+  error: '#E5484D', // always paired with an icon or text, never color alone
+  text: '#23203A',
+  textMuted: '#6B6880',
+  textOnPrimary: '#FFFFFF',
+  border: '#ECE6DA',
+  overlay: 'rgba(35, 32, 58, 0.5)',
+};
+
+// Per-world colors; must match theme.primaryColor/secondaryColor in content/packs/<world>/world.json.
+export const worldColors = {
+  numeria: { primary: '#2BB3A3', secondary: '#7B4FD6' },
+  letterwood: { primary: '#3F9B4A', secondary: '#E8B04B' },
+};
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
+};
+
+export const radius = {
+  sm: 12,
+  md: 20,
+  lg: 28,
+  pill: 999,
+};
+
+// Minimum touch target sizes (SRS §10): 48 dp everywhere, 64 dp in the child area.
+export const touch = {
+  min: 48,
+  child: 64,
+};
+
+// System font for now; a rounded display font is chosen in Phase 4.5 (polish).
+export const typography = {
+  display: { fontSize: 34, lineHeight: 40, fontWeight: '800' },
+  title: { fontSize: 26, lineHeight: 32, fontWeight: '800' },
+  heading: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
+  body: { fontSize: 17, lineHeight: 24, fontWeight: '400' },
+  bodyStrong: { fontSize: 17, lineHeight: 24, fontWeight: '700' },
+  caption: { fontSize: 14, lineHeight: 20, fontWeight: '500' },
+  button: { fontSize: 19, lineHeight: 24, fontWeight: '800' },
+};
+
+export const shadow = {
+  card: {
+    shadowColor: '#23203A',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+};
+
+export const theme = { colors, worldColors, spacing, radius, touch, typography, shadow };
+export default theme;

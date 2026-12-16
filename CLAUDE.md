@@ -25,7 +25,7 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 ## Repository layout
 
 ```
-app/        Expo mobile app
+app/        Expo mobile app (routes in app/src/app/, see app/README.md)
 api/        Express backend
 shared/     Pure JS game rules (stars, rewards, levels, unlocks, quests, achievements) used by app and api
 content/    JSON content packs (worlds, lessons, activities, quests) + schema
@@ -38,3 +38,4 @@ docs/       Roadmap, phase specs, GDD, SRS
 - Plain JavaScript (no TypeScript) unless the user decides otherwise.
 - Content is data, not code: lessons and activities live in `content/` and must validate against `content/schema/`.
 - Keep secrets in `.env` files, which are git-ignored. Commit `.env.example` instead.
+- In `app/`, add packages with `npx expo install <package>` so versions match the Expo SDK (SDK 58). Expo changes between SDKs: check the versioned docs at docs.expo.dev rather than relying on memory.
