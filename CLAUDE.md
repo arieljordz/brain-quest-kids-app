@@ -27,6 +27,7 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 ```
 app/        Expo mobile app
 api/        Express backend
+shared/     Pure JS game rules (stars, rewards, levels, unlocks, quests, achievements) used by app and api
 content/    JSON content packs (worlds, lessons, activities, quests) + schema
 docs/       Roadmap, phase specs, GDD, SRS
 ```
