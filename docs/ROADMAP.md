@@ -1,0 +1,98 @@
+# BrainQuest Kids: Development Roadmap
+
+Each phase is small (about 2–5 days) and ends with something you can run and test on a phone.
+Tick a box when the phase meets all its acceptance criteria.
+
+**Status key:** ⬜ not started · 🟨 in progress · ✅ done
+
+## How to run a phase
+
+1. Open the phase doc and confirm its scope ("Let's start Phase X.Y").
+2. Claude builds it.
+3. You test it on your phone using the phase's *How to test* steps.
+4. Fix what comes up, tick the box here, commit, and move on.
+
+---
+
+## Stage 0: Planning (week 1)
+
+- [x] ✅ [0.1 Game Design Document (GDD)](phases/0.1-gdd.md)
+- [ ] ⬜ [0.2 Software Requirements Specification (SRS)](phases/0.2-srs.md)
+- [ ] ⬜ [0.3 Content schema](phases/0.3-content-schema.md)
+
+## Stage 1: Foundation (weeks 2–3)
+
+- [ ] ⬜ [1.1 Expo app skeleton](phases/1.1-app-skeleton.md)
+- [ ] ⬜ [1.2 API skeleton](phases/1.2-api-skeleton.md)
+- [ ] ⬜ [1.3 Parent sign-up and login](phases/1.3-parent-auth.md)
+- [ ] ⬜ [1.4 Child profiles](phases/1.4-child-profiles.md)
+
+## Stage 2: Core game loop (weeks 4–5)
+
+- [ ] ⬜ [2.1 Activity engine: multiple choice](phases/2.1-activity-multiple-choice.md)
+- [ ] ⬜ [2.2 More activity types](phases/2.2-activity-types.md)
+- [ ] ⬜ [2.3 Lesson flow](phases/2.3-lesson-flow.md)
+- [ ] ⬜ [2.4 Rewards: XP, coins, stars, levels](phases/2.4-rewards.md)
+
+## Stage 3: First world (weeks 6–7)
+
+- [ ] ⬜ [3.1 World map](phases/3.1-world-map.md)
+- [ ] ⬜ [3.2 Quests](phases/3.2-quests.md)
+- [ ] ⬜ [3.3 Math World content (grades 1–2)](phases/3.3-math-content.md)
+- [ ] ⬜ [3.4 Progress saved to the backend](phases/3.4-progress-sync.md)
+
+> 🎯 **Milestone: playable demo.** Test with a real child before going on.
+
+## Stage 4: MVP completion (weeks 8–10)
+
+- [ ] ⬜ [4.1 English World (grades 1–2)](phases/4.1-english-world.md)
+- [ ] ⬜ [4.2 Character and inventory](phases/4.2-character-inventory.md)
+- [ ] ⬜ [4.3 Achievements](phases/4.3-achievements.md)
+- [ ] ⬜ [4.4 Parent progress view](phases/4.4-parent-progress.md)
+- [ ] ⬜ [4.5 Sound, animation and polish](phases/4.5-polish.md)
+
+> 🎯 **Milestone: MVP.** Closed beta on TestFlight and Google Play internal testing.
+
+## Stage 5: Launch readiness (weeks 11–12)
+
+- [ ] ⬜ [5.1 Offline play (local-first)](phases/5.1-offline.md)
+- [ ] ⬜ [5.2 Child privacy and compliance](phases/5.2-privacy-compliance.md)
+- [ ] ⬜ [5.3 Beta feedback fixes](phases/5.3-beta-fixes.md)
+- [ ] ⬜ [5.4 Store submission](phases/5.4-store-submission.md)
+
+> 🚀 **Milestone: v1.0 in the App Store and Google Play.**
+
+## Stage 6: After launch (about 1–2 weeks each)
+
+See [phases/6-post-launch.md](phases/6-post-launch.md).
+
+- [ ] ⬜ 6.1 Science World
+- [ ] ⬜ 6.2 Geography & History World
+- [ ] ⬜ 6.3 Grades 3–4 content for existing worlds
+- [ ] ⬜ 6.4 Admin portal: content editor
+- [ ] ⬜ 6.5 Full parent dashboard
+- [ ] ⬜ 6.6 Coding World
+- [ ] ⬜ 6.7 Life Skills World
+- [ ] ⬜ 6.8 Grades 5–6 content
+- [ ] ⬜ 6.9 Full offline sync with conflict handling
+
+---
+
+## Phases that can run in parallel
+
+| Together | Why it's safe |
+|---|---|
+| 1.1 and 1.2 | App and API are separate folders |
+| 3.3 with 3.1/3.2 | Content is JSON only |
+| 4.1 with 4.2/4.3 | Content is JSON only |
+
+## Outside-the-code checklist
+
+Start these early, since they take calendar time:
+
+- [ ] Apple Developer account ($99/year) and Google Play Console account ($25 one-time)
+- [ ] Art direction and asset source (asset packs, AI art or a designer)
+- [ ] Sound effects and music source (royalty-free)
+- [ ] A child or two (and their parents) for playtesting after Stage 3
+- [ ] Privacy policy hosting (needed by Phase 5.2)
+- [ ] MongoDB Atlas project and API hosting (e.g. Render, Railway or Fly.io)

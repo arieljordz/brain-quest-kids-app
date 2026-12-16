@@ -1,0 +1,39 @@
+# BrainQuest Kids
+
+An educational adventure RPG for children aged 6–12 (grades 1–6) on Android and iOS. Kids learn by completing quests, solving activities and exploring learning worlds.
+
+## How we work
+
+- Development follows **[docs/ROADMAP.md](docs/ROADMAP.md)**, one small phase at a time.
+- Each phase has its own spec in `docs/phases/`. Before starting a phase, read its doc and the docs it lists under *Depends on*.
+- Work only on what the current phase covers. Anything else goes in the phase doc's *Notes / follow-ups*, not into the code.
+- A phase is done only when every acceptance criterion is met and the user has tested it on a phone.
+- When a phase is done: tick it in `docs/ROADMAP.md`, set its status in the phase doc, and commit.
+- If a decision changes the design, update `docs/GDD.md` or `docs/SRS.md` (created in Phase 0) in the same change.
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, TanStack Query, Reanimated, Lottie |
+| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose |
+| Auth | JWT (access + refresh), tokens kept in Expo SecureStore |
+| Local storage | expo-sqlite for offline progress (Phase 5.1+) |
+| Content | Versioned JSON content packs in `content/`, bundled with the app for the MVP |
+| Admin portal | Web app, post-launch (Phase 6.4) |
+
+## Repository layout
+
+```
+app/        Expo mobile app
+api/        Express backend
+content/    JSON content packs (worlds, lessons, activities, quests) + schema
+docs/       Roadmap, phase specs, GDD, SRS
+```
+
+## Rules
+
+- **Child safety first:** no third-party ads, analytics or tracking SDKs. Collect no personal data from children beyond a display name and avatar. Parent-only areas sit behind a parental gate.
+- Plain JavaScript (no TypeScript) unless the user decides otherwise.
+- Content is data, not code: lessons and activities live in `content/` and must validate against `content/schema/`.
+- Keep secrets in `.env` files, which are git-ignored. Commit `.env.example` instead.
