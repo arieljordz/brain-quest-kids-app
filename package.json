@@ -1,0 +1,15 @@
+{
+  "name": "brain-quest-kids",
+  "private": true,
+  "description": "BrainQuest Kids monorepo: app, api, shared game rules and content packs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate-content": "node content/scripts/validate.js",
+    "test:content": "node --test content/scripts/validate.test.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

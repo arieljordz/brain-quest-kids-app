@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/manifest.schema.json",
+  "title": "Content manifest",
+  "description": "Lists the world packs to load, in the order shown on the world select screen.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "description": "Version of the global files (achievements, items, avatars).",
+      "$ref": "common.schema.json#/$defs/semver"
+    },
+    "worlds": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/worldId" },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": ["version", "worlds"],
+  "additionalProperties": false
+}

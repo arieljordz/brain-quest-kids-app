@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "worldId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "e.g. numeria"
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.l[0-9]{2}$",
+      "description": "<world>.l<nn>, e.g. numeria.l04"
+    },
+    "activityId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.l[0-9]{2}\\.a[0-9]{2}$",
+      "description": "<lesson>.a<nn>, e.g. numeria.l04.a07"
+    },
+    "questId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.q[0-9]+$",
+      "description": "<world>.q<n>, e.g. letterwood.q2"
+    },
+    "achievementId": {
+      "type": "string",
+      "pattern": "^ach\\.[a-z0-9-]+$",
+      "description": "ach.<slug>, e.g. ach.first-light"
+    },
+    "itemId": {
+      "type": "string",
+      "pattern": "^item\\.(hat|outfit|accessory|pet)\\.[a-z0-9-]+$",
+      "description": "item.<slot>.<slug>, e.g. item.hat.wizard"
+    },
+    "avatarId": {
+      "type": "string",
+      "pattern": "^avatar\\.[a-z0-9-]+$",
+      "description": "avatar.<slug>, e.g. avatar.fox"
+    },
+    "skillTag": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z0-9-]+$",
+      "description": "<subject>.<skill>, e.g. math.addition-10"
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "An ID that only needs to be unique inside one activity, e.g. a choice ID"
+    },
+    "assetPath": {
+      "type": "string",
+      "pattern": "^assets/[A-Za-z0-9_/-]+\\.(png|jpg|jpeg|webp|svg|mp3|m4a|wav|json)$",
+      "description": "Path relative to the pack folder (or content/global/), e.g. assets/apple.png"
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "tile": {
+      "description": "Something shown to the child: text, an image, or both. 'speech' overrides what is read aloud.",
+      "type": "object",
+      "properties": {
+        "text": { "$ref": "#/$defs/shortText" },
+        "image": { "$ref": "#/$defs/assetPath" },
+        "speech": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "anyOf": [{ "required": ["text"] }, { "required": ["image"] }],
+      "additionalProperties": false
+    },
+    "idTile": {
+      "description": "A tile with a local ID, used for choices and draggable items.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "text": { "$ref": "#/$defs/shortText" },
+        "image": { "$ref": "#/$defs/assetPath" },
+        "speech": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "required": ["id"],
+      "anyOf": [{ "required": ["text"] }, { "required": ["image"] }],
+      "additionalProperties": false
+    },
+    "prompt": {
+      "description": "The instruction. 'text' is shown and read aloud unless 'speech' gives different words to read.",
+      "type": "object",
+      "properties": {
+        "text": { "$ref": "#/$defs/shortText" },
+        "speech": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    },
+    "rewards": {
+      "type": "object",
+      "properties": {
+        "xp": { "type": "integer", "minimum": 0 },
+        "coins": { "type": "integer", "minimum": 0 },
+        "itemId": { "$ref": "#/$defs/itemId" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

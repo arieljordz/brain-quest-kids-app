@@ -18,7 +18,7 @@ Tick a box when the phase meets all its acceptance criteria.
 
 - [x] ✅ [0.1 Game Design Document (GDD)](phases/0.1-gdd.md)
 - [x] ✅ [0.2 Software Requirements Specification (SRS)](phases/0.2-srs.md)
-- [ ] ⬜ [0.3 Content schema](phases/0.3-content-schema.md)
+- [x] ✅ [0.3 Content schema](phases/0.3-content-schema.md)
 
 ## Stage 1: Foundation (weeks 2–3)
 

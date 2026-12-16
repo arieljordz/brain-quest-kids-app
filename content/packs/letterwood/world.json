@@ -1,0 +1,20 @@
+{
+  "id": "letterwood",
+  "version": "0.1.0",
+  "name": "Letterwood",
+  "subject": "english",
+  "description": "A storybook forest with talking books, letter-shaped trees and rhyming rivers.",
+  "grades": [1, 2],
+  "guide": {
+    "id": "scribble",
+    "name": "Scribble",
+    "description": "A cheerful fox who carries a quill everywhere."
+  },
+  "theme": {
+    "primaryColor": "#3F9B4A",
+    "secondaryColor": "#E8B04B"
+  },
+  "lessons": [
+    { "id": "letterwood.l01", "x": 0.8, "y": 0.9 }
+  ]
+}

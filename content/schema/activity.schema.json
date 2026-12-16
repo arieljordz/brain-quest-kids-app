@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/activity.schema.json",
+  "title": "Activity",
+  "description": "One question or task inside a lesson. The 'type' field picks which format applies.",
+  "type": "object",
+  "required": ["type"],
+  "discriminator": { "propertyName": "type" },
+  "oneOf": [
+    { "$ref": "#/$defs/multipleChoice" },
+    { "$ref": "#/$defs/dragDrop" },
+    { "$ref": "#/$defs/matching" },
+    { "$ref": "#/$defs/typing" }
+  ],
+  "$defs": {
+    "base": {
+      "description": "Fields every activity has.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/activityId" },
+        "type": { "type": "string" },
+        "prompt": { "$ref": "common.schema.json#/$defs/prompt" },
+        "stimulus": {
+          "description": "Optional thing to look at, e.g. a row of apples to count.",
+          "$ref": "common.schema.json#/$defs/tile"
+        },
+        "hint": {
+          "description": "Shown by Pip after the 2nd wrong try.",
+          "$ref": "common.schema.json#/$defs/shortText"
+        },
+        "explanation": {
+          "description": "Shown with the answer after the 3rd wrong try.",
+          "$ref": "common.schema.json#/$defs/shortText"
+        },
+        "skillTags": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/skillTag" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "difficulty": {
+          "description": "1 = easy, 2 = medium, 3 = hard, within the lesson's grade.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      },
+      "required": ["id", "type", "prompt", "hint", "skillTags", "difficulty"]
+    },
+
+    "multipleChoice": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "properties": {
+        "type": { "const": "multiple_choice" },
+        "choices": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/idTile" },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "answer": {
+          "description": "The id of the correct choice.",
+          "$ref": "common.schema.json#/$defs/localId"
+        }
+      },
+      "required": ["choices", "answer"],
+      "unevaluatedProperties": false
+    },
+
+    "dragDrop": {
+      "properties": {
+        "type": { "const": "drag_drop" },
+        "mode": { "enum": ["sort", "order", "count"] }
+      },
+      "required": ["mode"],
+      "$comment": "if/then (not a nested discriminator) so unevaluatedProperties can see the mode's fields",
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        { "if": { "properties": { "mode": { "const": "sort" } } }, "then": { "$ref": "#/$defs/dragSort" } },
+        { "if": { "properties": { "mode": { "const": "order" } } }, "then": { "$ref": "#/$defs/dragOrder" } },
+        { "if": { "properties": { "mode": { "const": "count" } } }, "then": { "$ref": "#/$defs/dragCount" } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "dragSort": {
+      "description": "Drag each item into the target (basket) it belongs to.",
+      "properties": {
+        "mode": { "const": "sort" },
+        "targets": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/idTile" },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/localId" },
+              "text": { "$ref": "common.schema.json#/$defs/shortText" },
+              "image": { "$ref": "common.schema.json#/$defs/assetPath" },
+              "speech": { "type": "string", "minLength": 1, "maxLength": 300 },
+              "target": {
+                "description": "The id of the target this item belongs in.",
+                "$ref": "common.schema.json#/$defs/localId"
+              }
+            },
+            "required": ["id", "target"],
+            "anyOf": [{ "required": ["text"] }, { "required": ["image"] }],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 8
+        }
+      },
+      "required": ["targets", "items"]
+    },
+    "dragOrder": {
+      "description": "Drag the items into the right order. List them here in the CORRECT order; the app shuffles them.",
+      "properties": {
+        "mode": { "const": "order" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/idTile" },
+          "minItems": 2,
+          "maxItems": 6
+        }
+      },
+      "required": ["items"]
+    },
+    "dragCount": {
+      "description": "Drag a number of copies of one item into a target, e.g. 7 stars into a basket.",
+      "properties": {
+        "mode": { "const": "count" },
+        "item": { "$ref": "common.schema.json#/$defs/tile" },
+        "target": { "$ref": "common.schema.json#/$defs/tile" },
+        "answer": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "max": {
+          "description": "How many copies are available to drag.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": ["item", "target", "answer", "max"]
+    },
+
+    "matching": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "properties": {
+        "type": { "const": "matching" },
+        "pairs": {
+          "description": "Each pair is shown as two halves the child has to connect. The app shuffles the right-hand side.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/localId" },
+              "left": { "$ref": "common.schema.json#/$defs/tile" },
+              "right": { "$ref": "common.schema.json#/$defs/tile" }
+            },
+            "required": ["id", "left", "right"],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      },
+      "required": ["pairs"],
+      "unevaluatedProperties": false
+    },
+
+    "typing": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "properties": {
+        "type": { "const": "typing" },
+        "input": {
+          "description": "'number' shows a kid-friendly number pad; 'text' shows the keyboard.",
+          "enum": ["number", "text"]
+        },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "accept": {
+          "description": "Other answers that also count as correct.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 30 },
+          "uniqueItems": true
+        },
+        "caseSensitive": {
+          "description": "Default false: 'Cat' and 'cat' both count.",
+          "type": "boolean"
+        },
+        "maxLength": { "type": "integer", "minimum": 1, "maximum": 30 }
+      },
+      "required": ["input", "answer"],
+      "unevaluatedProperties": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "item.hat.cap-red", "name": "Red Cap", "slot": "hat", "source": "shop", "price": 30, "levelRequired": 1 },
+  { "id": "item.outfit.cape-blue", "name": "Blue Cape", "slot": "outfit", "source": "shop", "price": 40, "levelRequired": 1 },
+  { "id": "item.accessory.star-badge", "name": "Star Badge", "slot": "accessory", "source": "shop", "price": 50, "levelRequired": 1 },
+  { "id": "item.hat.wizard", "name": "Wizard Hat", "slot": "hat", "source": "shop", "price": 75, "levelRequired": 3 },
+  { "id": "item.pet.baby-dragon", "name": "Baby Dragon", "slot": "pet", "source": "shop", "price": 150, "levelRequired": 10 },
+  { "id": "item.accessory.hoots-spectacles", "name": "Hoot's Spectacles", "slot": "accessory", "source": "quest", "levelRequired": 1 },
+  { "id": "item.accessory.scribbles-quill", "name": "Scribble's Quill", "slot": "accessory", "source": "quest", "levelRequired": 1 }
+]

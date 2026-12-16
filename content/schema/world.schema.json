@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/world.schema.json",
+  "title": "World",
+  "description": "A learning world: its look, its guide, and the lessons on its map in order.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/worldId" },
+    "version": {
+      "description": "Bump when anything in this pack changes. Stored with every lesson result.",
+      "$ref": "common.schema.json#/$defs/semver"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "subject": {
+      "enum": ["math", "english", "science", "geography-history", "coding", "life-skills"]
+    },
+    "description": { "$ref": "common.schema.json#/$defs/shortText" },
+    "grades": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/grade" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "guide": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "description": { "$ref": "common.schema.json#/$defs/shortText" },
+        "image": { "$ref": "common.schema.json#/$defs/assetPath" }
+      },
+      "required": ["id", "name", "description"],
+      "additionalProperties": false
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "primaryColor": { "$ref": "common.schema.json#/$defs/color" },
+        "secondaryColor": { "$ref": "common.schema.json#/$defs/color" },
+        "mapBackground": { "$ref": "common.schema.json#/$defs/assetPath" },
+        "music": { "$ref": "common.schema.json#/$defs/assetPath" }
+      },
+      "required": ["primaryColor", "secondaryColor"],
+      "additionalProperties": false
+    },
+    "lessons": {
+      "description": "Lessons in map order. x and y place the node on the map, from 0 (left/top) to 1 (right/bottom).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/lessonId" },
+          "x": { "type": "number", "minimum": 0, "maximum": 1 },
+          "y": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "required": ["id", "x", "y"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["id", "version", "name", "subject", "description", "grades", "guide", "theme", "lessons"],
+  "additionalProperties": false
+}

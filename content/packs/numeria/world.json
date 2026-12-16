@@ -1,0 +1,20 @@
+{
+  "id": "numeria",
+  "version": "0.1.0",
+  "name": "Numeria",
+  "subject": "math",
+  "description": "Glowing crystal caves and a number forest where the trees grow in counted rows.",
+  "grades": [1, 2],
+  "guide": {
+    "id": "professor-hoot",
+    "name": "Professor Hoot",
+    "description": "A clever owl who loves patterns and puzzles."
+  },
+  "theme": {
+    "primaryColor": "#2BB3A3",
+    "secondaryColor": "#7B4FD6"
+  },
+  "lessons": [
+    { "id": "numeria.l01", "x": 0.2, "y": 0.9 }
+  ]
+}

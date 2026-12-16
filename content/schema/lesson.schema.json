@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/lesson.schema.json",
+  "title": "Lesson",
+  "description": "One crystal node on a world map: an intro and 8-12 activities.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/lessonId" },
+    "worldId": { "$ref": "common.schema.json#/$defs/worldId" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "goal": {
+      "description": "One sentence the guide says in the lesson intro, read aloud.",
+      "$ref": "common.schema.json#/$defs/shortText"
+    },
+    "grade": { "$ref": "common.schema.json#/$defs/grade" },
+    "skillTags": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/skillTag" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "estimatedMinutes": { "type": "integer", "minimum": 3, "maximum": 15 },
+    "activities": {
+      "type": "array",
+      "items": { "$ref": "activity.schema.json" },
+      "minItems": 1,
+      "maxItems": 15
+    }
+  },
+  "required": ["id", "worldId", "title", "goal", "grade", "skillTags", "estimatedMinutes", "activities"],
+  "additionalProperties": false
+}

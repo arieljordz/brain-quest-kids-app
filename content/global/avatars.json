@@ -1,0 +1,10 @@
+[
+  { "id": "avatar.kid-1", "name": "Explorer 1", "kind": "kid" },
+  { "id": "avatar.kid-2", "name": "Explorer 2", "kind": "kid" },
+  { "id": "avatar.kid-3", "name": "Explorer 3", "kind": "kid" },
+  { "id": "avatar.kid-4", "name": "Explorer 4", "kind": "kid" },
+  { "id": "avatar.fox", "name": "Fox", "kind": "animal" },
+  { "id": "avatar.bear", "name": "Bear", "kind": "animal" },
+  { "id": "avatar.cat", "name": "Cat", "kind": "animal" },
+  { "id": "avatar.panda", "name": "Panda", "kind": "animal" }
+]

@@ -1,0 +1,419 @@
+#!/usr/bin/env node
+/**
+ * Validates every content file in content/ against the JSON Schemas in content/schema/,
+ * then runs cross-file checks the schemas can't express (IDs match files, answers exist,
+ * lessons are listed on their world map, quest reward items exist, asset files exist...).
+ *
+ * Usage:  npm run validate-content            (validates ./content)
+ *         node content/scripts/validate.js <contentDir>
+ *
+ * Exit code 0 = no errors (warnings allowed), 1 = errors found.
+ */
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const Ajv2020 = require('ajv/dist/2020');
+
+const SCHEMA_FILES = [
+  'common.schema.json',
+  'activity.schema.json',
+  'lesson.schema.json',
+  'world.schema.json',
+  'quests.schema.json',
+  'achievements.schema.json',
+  'items.schema.json',
+  'avatars.schema.json',
+  'manifest.schema.json',
+];
+const SCHEMA_BASE = 'https://example.com/brainquest/schema/';
+// Maps activity.schema.json $defs names to the "type" values authors write.
+const ACTIVITY_TYPE_NAMES = {
+  multipleChoice: 'multiple_choice',
+  dragDrop: 'drag_drop',
+  matching: 'matching',
+  typing: 'typing',
+};
+const MIN_ACTIVITIES = 8;
+const MAX_ACTIVITIES = 12;
+
+function validateContent(contentDir) {
+  const root = path.resolve(contentDir);
+  const errors = [];
+  const warnings = [];
+  const stats = { worlds: 0, lessons: 0, activities: 0, quests: 0, achievements: 0, items: 0, avatars: 0 };
+  const displayRoot = path.dirname(root);
+  const rel = (file) => path.relative(displayRoot, file).split(path.sep).join('/');
+  const error = (file, where, message) => errors.push({ file: rel(file), where, message });
+  const warn = (file, where, message) => warnings.push({ file: rel(file), where, message });
+
+  // ---------- schemas ----------
+  // strictRequired/strictTypes are off because fields are declared inside oneOf/allOf branches,
+  // which those two checks don't follow. Other strict checks (unknown keywords etc.) stay on.
+  const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, strict: true, strictRequired: false, strictTypes: false });
+  for (const name of SCHEMA_FILES) {
+    ajv.addSchema(JSON.parse(fs.readFileSync(path.join(root, 'schema', name), 'utf8')));
+  }
+  const validators = {};
+  for (const name of SCHEMA_FILES) validators[name.replace('.schema.json', '')] = ajv.getSchema(SCHEMA_BASE + name);
+
+  function readJson(file) {
+    if (!fs.existsSync(file)) {
+      error(file, '', 'file is missing');
+      return undefined;
+    }
+    try {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (e) {
+      error(file, '', `is not valid JSON: ${e.message}`);
+      return undefined;
+    }
+  }
+
+  function check(kind, file, data, describe) {
+    const validate = validators[kind];
+    if (validate(data)) return true;
+    for (const e of formatAjvErrors(validate.errors)) {
+      error(file, describe ? describe(e.path) : e.path, e.message);
+    }
+    return false;
+  }
+
+  // Every ID in the content must be unique, across all files.
+  const seenIds = new Map();
+  function claimId(id, file, where) {
+    if (typeof id !== 'string') return;
+    if (seenIds.has(id)) error(file, where, `duplicate ID "${id}" (also used in ${seenIds.get(id)})`);
+    else seenIds.set(id, rel(file));
+  }
+
+  function checkAsset(baseDir, assetPath, file, where) {
+    if (assetPath && !fs.existsSync(path.join(baseDir, assetPath))) {
+      error(file, where, `asset "${assetPath}" not found in ${rel(baseDir)}/`);
+    }
+  }
+
+  // ---------- global files ----------
+  const manifestFile = path.join(root, 'manifest.json');
+  const manifest = readJson(manifestFile);
+  const manifestOk = manifest !== undefined && check('manifest', manifestFile, manifest);
+  const worldIds = manifestOk ? manifest.worlds : [];
+
+  const globalDir = path.join(root, 'global');
+  const itemsFile = path.join(globalDir, 'items.json');
+  const items = readJson(itemsFile);
+  const itemsById = new Map();
+  if (items !== undefined && check('items', itemsFile, items, (p) => describeIndex(items, p))) {
+    items.forEach((item, i) => {
+      const where = `[${i}] ${item.id}`;
+      claimId(item.id, itemsFile, where);
+      itemsById.set(item.id, item);
+      const slotInId = item.id.split('.')[1];
+      if (slotInId !== item.slot) error(itemsFile, where, `ID says slot "${slotInId}" but slot is "${item.slot}"`);
+      checkAsset(globalDir, item.image, itemsFile, `${where} image`);
+    });
+    stats.items = items.length;
+  }
+
+  const avatarsFile = path.join(globalDir, 'avatars.json');
+  const avatars = readJson(avatarsFile);
+  if (avatars !== undefined && check('avatars', avatarsFile, avatars, (p) => describeIndex(avatars, p))) {
+    avatars.forEach((a, i) => {
+      claimId(a.id, avatarsFile, `[${i}] ${a.id}`);
+      checkAsset(globalDir, a.image, avatarsFile, `[${i}] ${a.id} image`);
+    });
+    stats.avatars = avatars.length;
+  }
+
+  const achievementsFile = path.join(globalDir, 'achievements.json');
+  const achievements = readJson(achievementsFile);
+  if (achievements !== undefined && check('achievements', achievementsFile, achievements, (p) => describeIndex(achievements, p))) {
+    achievements.forEach((a, i) => {
+      const where = `[${i}] ${a.id}`;
+      claimId(a.id, achievementsFile, where);
+      if (a.rule.worldId && !worldIds.includes(a.rule.worldId)) {
+        error(achievementsFile, `${where} rule.worldId`, `world "${a.rule.worldId}" is not in manifest.json`);
+      }
+      checkRewardItem(a.rewards, achievementsFile, `${where} rewards.itemId`);
+      checkAsset(globalDir, a.icon, achievementsFile, `${where} icon`);
+    });
+    stats.achievements = achievements.length;
+  }
+
+  function checkRewardItem(rewards, file, where) {
+    if (!rewards || !rewards.itemId) return;
+    const item = itemsById.get(rewards.itemId);
+    if (!item) error(file, where, `item "${rewards.itemId}" is not in global/items.json`);
+    else if (item.source !== 'quest') error(file, where, `item "${rewards.itemId}" must have source "quest" to be given as a reward`);
+  }
+
+  // ---------- world packs ----------
+  const packsDir = path.join(root, 'packs');
+  if (fs.existsSync(packsDir)) {
+    for (const dir of fs.readdirSync(packsDir)) {
+      if (fs.statSync(path.join(packsDir, dir)).isDirectory() && !worldIds.includes(dir)) {
+        warn(path.join(packsDir, dir), '', 'pack folder is not listed in manifest.json, so it will not be loaded');
+      }
+    }
+  }
+
+  for (const worldId of worldIds) {
+    const packDir = path.join(packsDir, worldId);
+    const worldFile = path.join(packDir, 'world.json');
+    const world = readJson(worldFile);
+    if (world === undefined || !check('world', worldFile, world)) continue;
+    stats.worlds++;
+
+    claimId(world.id, worldFile, 'id');
+    if (world.id !== worldId) error(worldFile, 'id', `"${world.id}" must match its folder name "${worldId}"`);
+    checkAsset(packDir, world.guide.image, worldFile, 'guide.image');
+    checkAsset(packDir, world.theme.mapBackground, worldFile, 'theme.mapBackground');
+    checkAsset(packDir, world.theme.music, worldFile, 'theme.music');
+
+    // Lessons: every listed lesson has a file, every file is listed.
+    const lessonsDir = path.join(packDir, 'lessons');
+    const listed = world.lessons.map((l) => l.id);
+    const lessonFiles = fs.existsSync(lessonsDir)
+      ? fs.readdirSync(lessonsDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+      : [];
+    for (const file of lessonFiles) {
+      if (!listed.includes(file)) {
+        error(path.join(lessonsDir, `${file}.json`), '', `lesson file is not listed in ${worldId}/world.json "lessons"`);
+      }
+    }
+
+    world.lessons.forEach((entry, i) => {
+      const where = `lessons[${i}]`;
+      if (!entry.id.startsWith(`${worldId}.`)) error(worldFile, where, `lesson "${entry.id}" must start with "${worldId}."`);
+      if (listed.indexOf(entry.id) !== i) error(worldFile, where, `lesson "${entry.id}" is listed twice`);
+    });
+
+    for (const lessonId of new Set(listed)) {
+      const lessonFile = path.join(lessonsDir, `${lessonId}.json`);
+      if (!fs.existsSync(lessonFile)) {
+        error(worldFile, `lessons ${lessonId}`, `no file lessons/${lessonId}.json`);
+        continue;
+      }
+      const lesson = readJson(lessonFile);
+      if (lesson === undefined) continue;
+      if (!check('lesson', lessonFile, lesson, (p) => describeActivity(lesson, p))) continue;
+      stats.lessons++;
+      checkLesson(lesson, lessonFile, packDir, worldId);
+    }
+
+    // Quests
+    const questsFile = path.join(packDir, 'quests.json');
+    if (fs.existsSync(questsFile)) {
+      const quests = readJson(questsFile);
+      if (quests !== undefined && check('quests', questsFile, quests, (p) => describeIndex(quests, p))) {
+        quests.forEach((q, i) => {
+          const where = `[${i}] ${q.id}`;
+          claimId(q.id, questsFile, where);
+          if (q.worldId !== worldId) error(questsFile, `${where} worldId`, `must be "${worldId}"`);
+          if (!q.id.startsWith(`${worldId}.`)) error(questsFile, `${where} id`, `must start with "${worldId}."`);
+          checkRewardItem(q.rewards, questsFile, `${where} rewards.itemId`);
+          const n = world.lessons.length;
+          const { type, count } = q.goal;
+          if ((type === 'complete_lessons' || type === 'perfect_lessons') && count > n) {
+            warn(questsFile, where, `needs ${count} lessons but ${worldId} has only ${n}, so it can't be completed yet`);
+          }
+          if (type === 'earn_stars' && count > n * 3) {
+            warn(questsFile, where, `needs ${count} stars but ${worldId} has only ${n * 3} available, so it can't be completed yet`);
+          }
+        });
+        stats.quests += quests.length;
+      }
+    } else {
+      warn(packDir, '', 'no quests.json');
+    }
+  }
+
+  function checkLesson(lesson, file, packDir, worldId) {
+    claimId(lesson.id, file, 'id');
+    if (path.basename(file, '.json') !== lesson.id) error(file, 'id', `"${lesson.id}" must match the file name`);
+    if (lesson.worldId !== worldId) error(file, 'worldId', `must be "${worldId}"`);
+    const n = lesson.activities.length;
+    if (n < MIN_ACTIVITIES || n > MAX_ACTIVITIES) {
+      warn(file, 'activities', `has ${n} activities; the GDD asks for ${MIN_ACTIVITIES}-${MAX_ACTIVITIES}`);
+    }
+
+    lesson.activities.forEach((a, i) => {
+      stats.activities++;
+      const where = `activity ${a.id}`;
+      claimId(a.id, file, where);
+      if (!a.id.startsWith(`${lesson.id}.`)) error(file, `${where} id`, `must start with "${lesson.id}."`);
+      for (const tag of a.skillTags) {
+        if (!lesson.skillTags.includes(tag)) {
+          warn(file, `${where} skillTags`, `"${tag}" is not in the lesson's skillTags, so parent reports won't group it with this lesson`);
+        }
+      }
+
+      for (const asset of collectAssets(a)) checkAsset(packDir, asset.value, file, `${where} ${asset.path}`);
+
+      const dupes = (list, label) => {
+        const ids = list.map((x) => x.id);
+        ids.forEach((id, j) => {
+          if (ids.indexOf(id) !== j) error(file, where, `${label} id "${id}" is used twice`);
+        });
+        return ids;
+      };
+
+      switch (a.type) {
+        case 'multiple_choice': {
+          const ids = dupes(a.choices, 'choice');
+          if (!ids.includes(a.answer)) error(file, `${where} answer`, `"${a.answer}" is not one of the choice ids (${ids.join(', ')})`);
+          break;
+        }
+        case 'drag_drop': {
+          if (a.mode === 'sort') {
+            const targetIds = dupes(a.targets, 'target');
+            dupes(a.items, 'item');
+            for (const item of a.items) {
+              if (!targetIds.includes(item.target)) {
+                error(file, `${where} items`, `item "${item.id}" has target "${item.target}", which is not one of the targets (${targetIds.join(', ')})`);
+              }
+            }
+            for (const t of targetIds) {
+              if (!a.items.some((item) => item.target === t)) warn(file, where, `target "${t}" has no items`);
+            }
+          } else if (a.mode === 'order') {
+            dupes(a.items, 'item');
+          } else if (a.mode === 'count' && a.answer > a.max) {
+            error(file, `${where} answer`, `answer ${a.answer} is more than max ${a.max}`);
+          }
+          break;
+        }
+        case 'matching':
+          dupes(a.pairs, 'pair');
+          break;
+        case 'typing': {
+          const answers = [a.answer, ...(a.accept || [])];
+          if (a.input === 'number') {
+            for (const ans of answers) {
+              if (!/^[0-9]+$/.test(ans)) error(file, `${where} answer`, `"${ans}" must be digits only when input is "number"`);
+            }
+          }
+          if (a.maxLength) {
+            for (const ans of answers) {
+              if (ans.length > a.maxLength) error(file, `${where} maxLength`, `answer "${ans}" is longer than maxLength ${a.maxLength}`);
+            }
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    });
+  }
+
+  return { errors, warnings, stats };
+}
+
+// ---------- helpers ----------
+
+/** Turns Ajv errors into short messages, merging "needs text or image" style anyOf noise. */
+function formatAjvErrors(ajvErrors) {
+  const out = [];
+  const anyOfPaths = new Set(ajvErrors.filter((e) => e.keyword === 'anyOf').map((e) => e.instancePath));
+  for (const e of ajvErrors) {
+    const p = e.instancePath || '(top level)';
+    if (e.keyword === 'required' && anyOfPaths.has(e.instancePath) && e.schemaPath.includes('anyOf')) continue;
+    if (e.keyword === 'anyOf') {
+      out.push({ path: p, message: 'needs at least one of "text" or "image"' });
+    } else if (e.keyword === 'required') {
+      out.push({ path: p, message: `is missing required field "${e.params.missingProperty}"` });
+    } else if (e.keyword === 'additionalProperties' || e.keyword === 'unevaluatedProperties') {
+      const extra = e.params.additionalProperty || e.params.unevaluatedProperty;
+      out.push({ path: p, message: `has unknown field "${extra}" (check the spelling)` });
+    } else if (e.keyword === 'discriminator') {
+      const allowed = (e.parentSchema.oneOf || [])
+        .map((s) => (s.$ref ? s.$ref.split('/').pop() : s.properties && s.properties[e.params.tag] && s.properties[e.params.tag].const))
+        .filter(Boolean)
+        .map((name) => ACTIVITY_TYPE_NAMES[name] || name);
+      out.push({
+        path: p,
+        message:
+          e.params.error === 'mapping'
+            ? `has an unknown "${e.params.tag}" value "${e.params.tagValue}"${allowed.length ? ` (use one of: ${allowed.join(', ')})` : ''}`
+            : e.message,
+      });
+    } else if (e.keyword === 'enum') {
+      out.push({ path: p, message: `must be one of: ${e.params.allowedValues.join(', ')}` });
+    } else if (e.keyword === 'pattern') {
+      out.push({ path: p, message: `has the wrong format (${e.parentSchema.description || e.params.pattern})` });
+    } else if (e.keyword === 'if' || e.keyword === 'oneOf') {
+      continue; // the specific errors inside are reported instead
+    } else {
+      out.push({ path: p, message: e.message });
+    }
+  }
+  return dedupe(out);
+}
+
+function dedupe(list) {
+  const seen = new Set();
+  return list.filter((x) => {
+    const key = `${x.path}|${x.message}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** "/activities/3/prompt" -> "activity numeria.l01.a04 /prompt" */
+function describeActivity(lesson, p) {
+  const m = /^\/activities\/(\d+)(.*)$/.exec(p);
+  if (!m) return p;
+  const a = Array.isArray(lesson.activities) ? lesson.activities[Number(m[1])] : undefined;
+  const name = a && a.id ? a.id : `#${Number(m[1]) + 1}`;
+  return `activity ${name}${m[2] ? ' ' + m[2] : ''}`;
+}
+
+/** "/2/rule" -> "[2] ach.star-hoarder /rule" */
+function describeIndex(list, p) {
+  const m = /^\/(\d+)(.*)$/.exec(p);
+  if (!m || !Array.isArray(list)) return p;
+  const x = list[Number(m[1])];
+  return `[${m[1]}]${x && x.id ? ' ' + x.id : ''}${m[2] ? ' ' + m[2] : ''}`;
+}
+
+/** Finds every "image" asset path anywhere inside an activity. */
+function collectAssets(obj, prefix = '') {
+  const found = [];
+  if (Array.isArray(obj)) {
+    obj.forEach((v, i) => found.push(...collectAssets(v, `${prefix}[${i}]`)));
+  } else if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      const p = prefix ? `${prefix}.${k}` : k;
+      if (k === 'image' && typeof v === 'string') found.push({ path: p, value: v });
+      else found.push(...collectAssets(v, p));
+    }
+  }
+  return found;
+}
+
+function printReport({ errors, warnings, stats }) {
+  const line = (x) => `  ${x.file}${x.where ? `  ${x.where}` : ''}\n    ${x.message}`;
+  if (errors.length) {
+    console.log(`\n✖ ${errors.length} error(s):`);
+    errors.forEach((e) => console.log(line(e)));
+  }
+  if (warnings.length) {
+    console.log(`\n⚠ ${warnings.length} warning(s):`);
+    warnings.forEach((w) => console.log(line(w)));
+  }
+  console.log(
+    `\nChecked ${stats.worlds} worlds, ${stats.lessons} lessons, ${stats.activities} activities, ` +
+      `${stats.quests} quests, ${stats.achievements} achievements, ${stats.items} items, ${stats.avatars} avatars.`,
+  );
+  console.log(errors.length ? '✖ Content is NOT valid.' : '✔ Content is valid.');
+}
+
+module.exports = { validateContent };
+
+if (require.main === module) {
+  const dir = process.argv[2] || path.join(__dirname, '..');
+  const result = validateContent(dir);
+  printReport(result);
+  process.exitCode = result.errors.length ? 1 : 0;
+}

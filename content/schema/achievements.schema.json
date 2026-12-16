@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/achievements.schema.json",
+  "title": "Achievements",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/achievementId" },
+      "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+      "description": {
+        "description": "Shown once unlocked.",
+        "$ref": "common.schema.json#/$defs/shortText"
+      },
+      "hint": {
+        "description": "Shown on the locked silhouette.",
+        "$ref": "common.schema.json#/$defs/shortText"
+      },
+      "icon": { "$ref": "common.schema.json#/$defs/assetPath" },
+      "rule": {
+        "type": "object",
+        "oneOf": [
+          {
+            "description": "Reach a count. lessons_completed: different lessons finished. stars_total: total best stars. perfect_lessons: lessons with 3 stars. days_played: different days played. level_reached: level. worlds_played: different worlds with a finished lesson. items_purchased: items bought. retry_success: activities answered correctly on the 3rd try.",
+            "properties": {
+              "type": {
+                "enum": [
+                  "lessons_completed",
+                  "stars_total",
+                  "perfect_lessons",
+                  "days_played",
+                  "level_reached",
+                  "worlds_played",
+                  "items_purchased",
+                  "retry_success"
+                ]
+              },
+              "count": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["type", "count"],
+            "additionalProperties": false
+          },
+          {
+            "description": "Finish every lesson in one world.",
+            "properties": {
+              "type": { "const": "world_completed" },
+              "worldId": { "$ref": "common.schema.json#/$defs/worldId" }
+            },
+            "required": ["type", "worldId"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "rewards": { "$ref": "common.schema.json#/$defs/rewards" }
+    },
+    "required": ["id", "name", "description", "hint", "rule", "rewards"],
+    "additionalProperties": false
+  }
+}

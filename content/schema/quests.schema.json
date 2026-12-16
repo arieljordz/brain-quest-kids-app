@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/quests.schema.json",
+  "title": "Quests",
+  "description": "The quests of one world. Goals count only lessons in that world.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/questId" },
+      "worldId": { "$ref": "common.schema.json#/$defs/worldId" },
+      "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "story": {
+        "description": "What the guide says when giving the quest.",
+        "$ref": "common.schema.json#/$defs/shortText"
+      },
+      "completeText": {
+        "description": "What the guide says when the quest is done.",
+        "$ref": "common.schema.json#/$defs/shortText"
+      },
+      "goal": {
+        "type": "object",
+        "required": ["type"],
+        "discriminator": { "propertyName": "type" },
+        "oneOf": [
+          {
+            "description": "Finish N different lessons in the world.",
+            "properties": {
+              "type": { "const": "complete_lessons" },
+              "count": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["count"],
+            "additionalProperties": false
+          },
+          {
+            "description": "Have N stars in total across the world's lessons (best stars per lesson).",
+            "properties": {
+              "type": { "const": "earn_stars" },
+              "count": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["count"],
+            "additionalProperties": false
+          },
+          {
+            "description": "Get 3 stars on N lessons in the world.",
+            "properties": {
+              "type": { "const": "perfect_lessons" },
+              "count": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["count"],
+            "additionalProperties": false
+          },
+          {
+            "description": "Finish every lesson in the world.",
+            "properties": {
+              "type": { "const": "complete_world" }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "rewards": { "$ref": "common.schema.json#/$defs/rewards" }
+    },
+    "required": ["id", "worldId", "title", "story", "completeText", "goal", "rewards"],
+    "additionalProperties": false
+  }
+}

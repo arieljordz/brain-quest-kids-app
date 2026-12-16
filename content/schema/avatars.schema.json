@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/avatars.schema.json",
+  "title": "Starter avatars",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/avatarId" },
+      "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+      "kind": { "enum": ["kid", "animal"] },
+      "image": { "$ref": "common.schema.json#/$defs/assetPath" }
+    },
+    "required": ["id", "name", "kind"],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}
