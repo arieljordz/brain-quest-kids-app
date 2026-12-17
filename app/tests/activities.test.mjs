@@ -8,10 +8,16 @@ import {
   answer,
   feedbackFor,
   initialAttempt,
+  CORRECT,
+  PROGRESS,
+  WRONG,
+  isSupported,
   isSupportedType,
+  isTypedAnswerRight,
   joinChoices,
   resultOf,
   shuffle,
+  shuffleAway,
   speechOf,
 } from '../src/activities/logic.js';
 
@@ -43,8 +49,8 @@ test('multiple choice is shuffled once and checked by choice ID', () => {
   const view = mc.prepare(apples, () => 0);
   assert.equal(view.choices.length, 3);
   assert.deepEqual(new Set(view.choices.map((c) => c.id)), new Set(['c4', 'c5', 'c6']));
-  assert.equal(mc.check(apples, 'c5'), true);
-  assert.equal(mc.check(apples, 'c4'), false);
+  assert.equal(mc.evaluate(apples, 'c5'), CORRECT);
+  assert.equal(mc.evaluate(apples, 'c4'), WRONG);
   assert.equal(mc.answerTile(apples).text, '5');
 });
 
@@ -83,7 +89,7 @@ test('read-aloud skips choices that all sound the same, so the answer is not giv
 });
 
 test('right first time', () => {
-  const s = answer(initialAttempt, 'c5', true);
+  const s = answer(initialAttempt, 'c5', CORRECT);
   assert.equal(feedbackFor(s), 'correct');
   assert.deepEqual(resultOf(apples, s), {
     activityId: 'numeria.l01.a01',
@@ -95,13 +101,13 @@ test('right first time', () => {
 });
 
 test('1st wrong: try again; 2nd wrong: hint; then right on the 3rd try', () => {
-  let s = answer(initialAttempt, 'c4', false);
+  let s = answer(initialAttempt, 'c4', WRONG);
   assert.equal(feedbackFor(s), 'tryAgain');
   assert.equal(s.status, 'answering');
-  s = answer(s, 'c6', false);
+  s = answer(s, 'c6', WRONG);
   assert.equal(feedbackFor(s), 'hint');
   assert.deepEqual(s.wrongResponses, ['c4', 'c6']);
-  s = answer(s, 'c5', true);
+  s = answer(s, 'c5', CORRECT);
   assert.equal(feedbackFor(s), 'correct');
   assert.deepEqual(resultOf(apples, s), {
     activityId: 'numeria.l01.a01',
@@ -114,9 +120,9 @@ test('1st wrong: try again; 2nd wrong: hint; then right on the 3rd try', () => {
 
 test('3rd wrong reveals the answer and ignores later answers', () => {
   let s = initialAttempt;
-  for (const r of ['c4', 'c6', 'c4']) s = answer(s, r, false);
+  for (const r of ['c4', 'c6', 'c4']) s = answer(s, r, WRONG);
   assert.equal(feedbackFor(s), 'revealed');
-  assert.equal(answer(s, 'c5', true), s);
+  assert.equal(answer(s, 'c5', CORRECT), s);
   assert.deepEqual(resultOf(apples, s), {
     activityId: 'numeria.l01.a01',
     correct: false,
@@ -128,7 +134,95 @@ test('3rd wrong reveals the answer and ignores later answers', () => {
 
 test('unknown types are not supported (the player shows its fallback)', () => {
   assert.equal(isSupportedType('multiple_choice'), true);
-  assert.equal(isSupportedType('drag_drop'), false);
+  assert.equal(isSupportedType('drag_drop'), true);
   assert.equal(isSupportedType('constructor'), false);
   assert.equal(isSupportedType(undefined), false);
+});
+
+// ── Phase 2.2 types ───────────────────────────────────────────────────────────────────────
+
+const byId = (id) => [...numeria.activities, ...letterwood.activities].find((a) => a.id === id);
+
+test('every sample activity is playable', () => {
+  for (const a of [...numeria.activities, ...letterwood.activities])
+    assert.ok(isSupported(a), a.id);
+  assert.equal(isSupported({ type: 'drag_drop', mode: 'juggle' }), false);
+  assert.equal(isSupported({ type: 'drag_drop', mode: 'constructor' }), false);
+  assert.equal(isSupported(null), false);
+});
+
+test('typing ignores case and spaces around the answer', () => {
+  const afterA = byId('letterwood.l01.a06'); // answer "B"
+  assert.equal(isTypedAnswerRight(afterA, 'B'), true);
+  assert.equal(isTypedAnswerRight(afterA, ' b '), true);
+  assert.equal(isTypedAnswerRight(afterA, 'C'), false);
+  assert.equal(isTypedAnswerRight(afterA, '   '), false);
+  const ducks = byId('numeria.l01.a06'); // answer "12"
+  assert.equal(TYPES.typing.evaluate(ducks, '12'), CORRECT);
+  assert.equal(TYPES.typing.evaluate(ducks, '21'), WRONG);
+  assert.deepEqual(TYPES.typing.answerTile(ducks), { text: '12' });
+});
+
+test('typing accepts listed variants and respects caseSensitive', () => {
+  const colour = { answer: 'color', accept: ['colour'] };
+  assert.equal(isTypedAnswerRight(colour, 'Colour'), true);
+  assert.equal(isTypedAnswerRight(colour, 'colr'), false);
+  const cat = { answer: 'Cat', caseSensitive: true };
+  assert.equal(isTypedAnswerRight(cat, 'Cat '), true);
+  assert.equal(isTypedAnswerRight(cat, 'cat'), false);
+  assert.equal(isTypedAnswerRight({ answer: 'ice cream' }, ' ice   cream '), true);
+});
+
+test('matching: wrong pair, right pairs, and the last pair finishes it', () => {
+  const fish = byId('numeria.l01.a05');
+  const m = TYPES.matching;
+  assert.equal(m.evaluate(fish, { leftId: 'p2', rightId: 'p4', matched: 0 }), WRONG);
+  assert.equal(m.evaluate(fish, { leftId: 'p2', rightId: 'p2', matched: 0 }), PROGRESS);
+  assert.equal(m.evaluate(fish, { leftId: 'p6', rightId: 'p6', matched: 2 }), CORRECT);
+  const rights = m.prepare(fish).rights.map((p) => p.id);
+  assert.deepEqual([...rights].sort(), ['p2', 'p4', 'p6']);
+  assert.notDeepEqual(rights, ['p2', 'p4', 'p6']); // never lined up already
+});
+
+test('drag sort: right basket is progress until the last item', () => {
+  const letters = byId('letterwood.l01.a04');
+  const d = TYPES.drag_drop;
+  assert.equal(d.evaluate(letters, { itemId: 'big-a', targetId: 'lower', placed: 0 }), WRONG);
+  assert.equal(d.evaluate(letters, { itemId: 'big-a', targetId: 'upper', placed: 0 }), PROGRESS);
+  assert.equal(d.evaluate(letters, { itemId: 'small-s', targetId: 'lower', placed: 5 }), CORRECT);
+  assert.equal(d.prepare(letters).items.length, 6);
+});
+
+test('drag order: only the content order is right, and it never starts solved', () => {
+  const nums = byId('numeria.l01.a04');
+  const d = TYPES.drag_drop;
+  assert.equal(d.evaluate(nums, ['n1', 'n2', 'n3', 'n4']), CORRECT);
+  assert.equal(d.evaluate(nums, ['n2', 'n1', 'n3', 'n4']), WRONG);
+  for (let i = 0; i < 50; i += 1) {
+    assert.notDeepEqual(
+      d.prepare(nums).items.map((x) => x.id),
+      ['n1', 'n2', 'n3', 'n4'],
+    );
+  }
+  assert.deepEqual(
+    shuffleAway([1], () => 0),
+    [1],
+  );
+});
+
+test('drag count: the number in the basket must match', () => {
+  const stars = byId('numeria.l01.a02');
+  assert.equal(TYPES.drag_drop.evaluate(stars, 7), CORRECT);
+  assert.equal(TYPES.drag_drop.evaluate(stars, 6), WRONG);
+  assert.deepEqual(TYPES.drag_drop.answerTile(stars), { text: '7' });
+});
+
+test('progress steps never count as tries', () => {
+  let s = answer(initialAttempt, { leftId: 'a', rightId: 'a' }, PROGRESS);
+  assert.equal(s, initialAttempt);
+  s = answer(s, { leftId: 'a', rightId: 'm' }, WRONG);
+  s = answer(s, { leftId: 'm', rightId: 'm' }, PROGRESS);
+  s = answer(s, { leftId: 't', rightId: 't' }, CORRECT);
+  assert.equal(s.status, 'correct');
+  assert.equal(s.wrongTries, 1);
 });

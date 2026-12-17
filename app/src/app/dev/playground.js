@@ -130,7 +130,7 @@ function ActivityPicker() {
       {lessons.map((lessonId) => (
         <View key={lessonId} style={styles.group}>
           <Text variant="caption" color="textMuted">
-            {lessonId}: only multiple choice plays until Phase 2.2; the others show the fallback
+            {lessonId}
           </Text>
           {activities
             .filter((a) => lessonIdOf(a.id) === lessonId)

@@ -1,18 +1,25 @@
-// Activity type → screen component. Rules for each type (shuffle, check, read-aloud) are in
-// logic.js. Phase 2.2 adds drag_drop, matching and typing here and in logic.js.
+// Activity type → screen component. Rules for each type (shuffle, evaluate, read-aloud) are in
+// logic.js; a new type needs both.
 //
-// A component gets: { activity, view, status, wrongResponses, onAnswer(response) }.
-import { TYPES, isSupportedType } from './logic';
+// A screen gets { activity, view, status, wrongResponses, onAnswer }.
+// onAnswer(response) returns CORRECT, WRONG or PROGRESS (see logic.js).
+import { TYPES, isSupported } from './logic';
+import DragDrop from './types/DragDrop';
+import Matching from './types/Matching';
 import MultipleChoice from './types/MultipleChoice';
+import Typing from './types/Typing';
 
 const COMPONENTS = {
   multiple_choice: MultipleChoice,
+  drag_drop: DragDrop,
+  matching: Matching,
+  typing: Typing,
 };
 
-/** { Component, ...rules } for a type, or null if the app can't play it yet. */
-export function getActivityType(type) {
-  // Own keys only, so content can't pick e.g. "constructor" off the object prototype.
-  if (!isSupportedType(type) || !Object.prototype.hasOwnProperty.call(COMPONENTS, type))
+/** { Component, ...rules } for an activity, or null if the app can't play it. */
+export function getActivityType(activity) {
+  // isSupported checks own keys only, so content can't pick e.g. "constructor" off a prototype.
+  if (!isSupported(activity) || !Object.prototype.hasOwnProperty.call(COMPONENTS, activity.type))
     return null;
-  return { Component: COMPONENTS[type], ...TYPES[type] };
+  return { Component: COMPONENTS[activity.type], ...TYPES[activity.type] };
 }

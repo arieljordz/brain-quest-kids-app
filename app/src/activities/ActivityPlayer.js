@@ -5,7 +5,15 @@ import { Button, Card, Text } from '../components';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
 import Celebration from './Celebration';
-import { activitySpeech, answer, feedbackFor, initialAttempt, resultOf, speechOf } from './logic';
+import {
+  CORRECT,
+  activitySpeech,
+  answer,
+  feedbackFor,
+  initialAttempt,
+  resultOf,
+  speechOf,
+} from './logic';
 import ReadAloud from './ReadAloud';
 import { getActivityType } from './registry';
 import Tile from './Tile';
@@ -20,7 +28,7 @@ const PRAISE = strings.activity.praise;
  * Give it `key={activity.id}` so each activity starts fresh.
  */
 export default function ActivityPlayer({ activity, onComplete }) {
-  const type = activity ? getActivityType(activity.type) : null;
+  const type = getActivityType(activity);
   if (!type) return <Fallback activity={activity} onComplete={onComplete} />;
   return (
     <RendererBoundary fallback={<Fallback activity={activity} onComplete={onComplete} />}>
@@ -37,11 +45,14 @@ function Player({ activity, type, onComplete }) {
   const done = attempt.status !== 'answering';
   const [praise, setPraise] = useState(null);
 
+  // Screens call this with the child's answer and get back CORRECT, WRONG or PROGRESS, so
+  // multi-step screens know whether to lock a piece in place or bounce it back.
   const onAnswer = (response) => {
-    const isCorrect = type.check(activity, response);
+    const result = type.evaluate(activity, response);
     // A different word of praise each time.
-    if (isCorrect) setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
-    setAttempt((s) => answer(s, response, isCorrect));
+    if (result === CORRECT) setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+    setAttempt((s) => answer(s, response, result));
+    return result;
   };
 
   return (
@@ -108,12 +119,14 @@ function Player({ activity, type, onComplete }) {
 
 function RevealedAnswer({ activity, tile }) {
   const said = speechOf(tile);
+  // Screens that show the solution themselves (matching, drag and drop) have no answer tile.
+  const title = tile ? strings.activity.theAnswerIs : strings.activity.hereItIs;
   return (
     <Message
       icon="💡"
-      title={strings.activity.theAnswerIs}
+      title={title}
       tone="reveal"
-      speech={[strings.activity.theAnswerIs, said, activity.explanation].filter(Boolean).join(' ')}
+      speech={[title, said, activity.explanation].filter(Boolean).join(' ')}
     >
       {tile ? (
         <Tile tile={tile} contentId={activity.id} textVariant="title" imageSize={56} />

@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Button, Screen, Text } from '../components';
+import { Button, NumberPad, Screen, Text } from '../components';
+import { applyKey } from '../components/NumberPad';
 import { MAX_TRIES, newChallenge, safeNext } from '../gate/challenge';
 import { useGateStore } from '../stores/gateStore';
 import strings from '../strings';
-import { colors, radius, spacing, touch } from '../theme';
+import { colors, radius, spacing } from '../theme';
 
 const t = strings.gate;
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
 
 // Parental gate (SRS §8.2). Shown before the parent area and adding, editing or deleting a child.
 // Passing it opens the gate for 5 minutes and continues to `next`; 3 wrong answers close it.
@@ -25,9 +25,7 @@ export default function ParentalGate() {
 
   const press = (key) => {
     setWrong(false);
-    if (key === 'back') setInput((v) => v.slice(0, -1));
-    else if (key === 'clear') setInput('');
-    else setInput((v) => (v.length < 3 ? v + key : v));
+    setInput((v) => applyKey(v, key, 3));
   };
 
   const submit = () => {
@@ -77,21 +75,7 @@ export default function ParentalGate() {
         </Text>
       </View>
 
-      <View style={styles.pad}>
-        {KEYS.map((key) => (
-          <Pressable
-            key={key}
-            onPress={() => press(key)}
-            accessibilityRole="button"
-            accessibilityLabel={key === 'back' ? t.delete : key === 'clear' ? t.clear : key}
-            style={({ pressed }) => [styles.key, pressed && styles.keyPressed]}
-          >
-            <Text variant="title" color={key.length > 1 ? 'textMuted' : 'text'}>
-              {key === 'back' ? '⌫' : key === 'clear' ? 'C' : key}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <NumberPad onKey={press} />
 
       <View style={styles.actions}>
         <Button title={t.check} onPress={submit} disabled={!input} size="compact" />
@@ -125,25 +109,6 @@ const styles = StyleSheet.create({
   },
   answerWrong: {
     borderColor: colors.error,
-  },
-  pad: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: spacing.sm,
-  },
-  key: {
-    width: '30%',
-    minHeight: touch.child,
-    borderRadius: radius.sm,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  keyPressed: {
-    backgroundColor: colors.primarySoft,
   },
   actions: {
     gap: spacing.sm,

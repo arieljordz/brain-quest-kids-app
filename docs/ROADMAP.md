@@ -30,7 +30,7 @@ Tick a box when the phase meets all its acceptance criteria.
 ## Stage 2: Core game loop (weeks 4–5)
 
 - [x] ✅ [2.1 Activity engine: multiple choice](phases/2.1-activity-multiple-choice.md)
-- [ ] ⬜ [2.2 More activity types](phases/2.2-activity-types.md)
+- [x] ✅ [2.2 More activity types](phases/2.2-activity-types.md)
 - [ ] ⬜ [2.3 Lesson flow](phases/2.3-lesson-flow.md)
 - [ ] ⬜ [2.4 Rewards: XP, coins, stars, levels](phases/2.4-rewards.md)
 

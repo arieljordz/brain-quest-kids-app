@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { queryClient } from '../api/queryClient';
 import { restoreSession } from '../auth/session';
@@ -29,29 +30,35 @@ export default function RootLayout() {
   }, [status]);
 
   return (
-    <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        <StatusBar style="dark" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        >
-          <Stack.Screen name="index" />
-          <Stack.Protected guard={!signedIn} redirectTo="profiles">
-            <Stack.Screen name="(auth)" />
-          </Stack.Protected>
-          <Stack.Protected guard={signedIn} redirectTo="(auth)">
-            <Stack.Screen name="profiles" />
-            <Stack.Screen name="(child)" />
-            <Stack.Screen name="parent" />
-            <Stack.Screen name="gate" options={{ presentation: 'modal', gestureEnabled: false }} />
-          </Stack.Protected>
-          <Stack.Screen name="dev/playground" />
-          <Stack.Screen name="dev/activity/[id]" />
-        </Stack>
-      </QueryClientProvider>
-    </SafeAreaProvider>
+    // Gesture Handler must wrap the app for drag-and-drop activities (Phase 2.2).
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <QueryClientProvider client={queryClient}>
+          <StatusBar style="dark" />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          >
+            <Stack.Screen name="index" />
+            <Stack.Protected guard={!signedIn} redirectTo="profiles">
+              <Stack.Screen name="(auth)" />
+            </Stack.Protected>
+            <Stack.Protected guard={signedIn} redirectTo="(auth)">
+              <Stack.Screen name="profiles" />
+              <Stack.Screen name="(child)" />
+              <Stack.Screen name="parent" />
+              <Stack.Screen
+                name="gate"
+                options={{ presentation: 'modal', gestureEnabled: false }}
+              />
+            </Stack.Protected>
+            <Stack.Screen name="dev/playground" />
+            <Stack.Screen name="dev/activity/[id]" />
+          </Stack>
+        </QueryClientProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -33,7 +33,7 @@ The app bundles the JSON packs from `../content/` (Metro watches that folder, se
 |---|---|
 | `npx expo start` | Start the dev server (QR code for Expo Go) |
 | `npm run web` | Run in a browser |
-| `npm test` | Unit tests for the pure game rules in `src/activities/logic.js` (Node test runner) |
+| `npm test` | Unit tests for the activity rules in `src/activities/logic.js` (Node test runner) |
 | `npm run lint` | ESLint (Expo rules + React hooks rules) |
 | `npm run format` | Format all code with Prettier |
 | `npm run format:check` | Check formatting without changing files |

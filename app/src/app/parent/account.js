@@ -46,6 +46,14 @@ export default function Account() {
         variant="secondary"
         size="compact"
       />
+      {__DEV__ ? (
+        <Button
+          title="🛠 Dev tools: all screens"
+          href="/dev/playground"
+          variant="ghost"
+          size="compact"
+        />
+      ) : null}
     </Screen>
   );
 }

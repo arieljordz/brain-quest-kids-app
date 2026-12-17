@@ -90,8 +90,6 @@ const strings = {
     wrong: (left) => (left === 1 ? 'Not quite. 1 try left.' : `Not quite. ${left} tries left.`),
     check: 'Check',
     cancel: 'Cancel',
-    delete: 'Delete',
-    clear: 'Clear',
   },
 
   child: {
@@ -116,12 +114,17 @@ const strings = {
     children: 'Children',
     edit: 'Edit',
   },
+  keypad: {
+    delete: 'Delete',
+    clear: 'Clear',
+  },
   activity: {
     readAloud: 'Read it to me',
     tryAgain: 'Not quite. Try again!',
     pipSays: 'Psst! Pip has a hint:',
     praise: ['Great job!', 'You got it!', 'Brilliant!', 'Super star!', 'Well done!', 'Awesome!'],
     theAnswerIs: 'The answer is',
+    hereItIs: "Here's the right answer:",
     keepGoing: "Good try! Let's keep going.",
     next: 'Next',
     choiceWrong: 'not this one',
@@ -129,6 +132,21 @@ const strings = {
     notReadyTitle: "This one isn't ready yet",
     notReadyBody: "Let's skip to the next one!",
     skip: 'Skip',
+    check: 'Check',
+    yourAnswer: 'Your answer',
+    empty: 'empty',
+    selected: 'picked',
+    matchedPair: (n) => `matched, pair ${n}`,
+    dropHere: 'Puts the picked card here',
+    tapBasket: 'Now tap the basket it goes in.',
+    dragOrTap: 'Drag each card into a basket, or tap a card and then a basket.',
+    dragOrTapOrder: 'Drag the cards into the boxes, or tap them in order.',
+    dragOrTapCount: 'Drag them in, or tap to add one. Tap one in the basket to take it out.',
+    place: (n) => `Box ${n}`,
+    tapToTakeBack: 'Tap to take it back out',
+    howManyIn: (n) => `${n} in it`,
+    putOneIn: (name) => `Put a ${name} in`,
+    takeOneOut: (name) => `Take a ${name} out`,
   },
 };
 
