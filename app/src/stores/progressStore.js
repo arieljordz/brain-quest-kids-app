@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -47,4 +48,14 @@ export const useProgressStore = create(
 /** The active child's progress (empty until they finish a lesson). */
 export function useChildProgress(childId) {
   return useProgressStore((s) => (childId ? s.byChild[childId] : undefined)) ?? EMPTY_PROGRESS;
+}
+
+/** Lesson id → best stars for a child, for the map and world select (unlocks come from these). */
+export function useBestStars(childId) {
+  const lessons = useProgressStore((s) => (childId ? s.byChild[childId]?.lessons : undefined));
+  return useMemo(
+    () =>
+      Object.fromEntries(Object.entries(lessons ?? {}).map(([id, l]) => [id, l.bestStars ?? 0])),
+    [lessons],
+  );
 }

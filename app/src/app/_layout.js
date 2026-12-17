@@ -56,6 +56,7 @@ export default function RootLayout() {
             </Stack.Protected>
             <Stack.Screen name="dev/playground" />
             <Stack.Screen name="dev/activity/[id]" />
+            <Stack.Screen name="dev/map" />
           </Stack>
         </QueryClientProvider>
       </SafeAreaProvider>

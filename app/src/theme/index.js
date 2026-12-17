@@ -31,6 +31,13 @@ export const guideArt = {
   scribble: '🦊',
 };
 
+// Stand-in world art until the illustrated maps come in Phase 4.5: the world card's emoji and
+// the scenery scattered over its map.
+export const worldArt = {
+  numeria: { emoji: '🔢', decor: ['🌲', '💠', '🍄', '✨', '🌿', '🌲'] },
+  letterwood: { emoji: '📚', decor: ['🌳', '📖', '🌼', '🍃', '🦋', '🌳'] },
+};
+
 export const spacing = {
   xs: 4,
   sm: 8,
@@ -75,5 +82,15 @@ export const shadow = {
   },
 };
 
-export const theme = { colors, worldColors, guideArt, spacing, radius, touch, typography, shadow };
+export const theme = {
+  colors,
+  worldColors,
+  guideArt,
+  worldArt,
+  spacing,
+  radius,
+  touch,
+  typography,
+  shadow,
+};
 export default theme;

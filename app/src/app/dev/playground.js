@@ -31,7 +31,8 @@ const SCREENS = [
       ['G2 Map: Letterwood', '/map/letterwood'],
       ['G3 Lesson intro', '/lesson/numeria.l01'],
       ['G4 Activity player', '/lesson/numeria.l01/play'],
-      ['G5/G6 Results', '/lesson/numeria.l01/results'],
+      ['G5 Results', '/lesson/numeria.l01/results'],
+      ['G6 Rewards', '/lesson/numeria.l01/rewards'],
       ['G7 Quests', '/quests'],
       ['G8 Shop', '/shop'],
       ['G9 Wardrobe', '/wardrobe'],
@@ -60,6 +61,7 @@ export default function Playground() {
     <Screen scroll edges={['bottom']}>
       <Stack.Screen options={{ headerShown: true, title: 'Dev tools' }} />
       <ActivityPicker />
+      <Button title="🗺️ Map test: 24 crystals" href="/dev/map" variant="secondary" size="compact" />
 
       <Text variant="heading">All screens</Text>
       {!activeChild ? (

@@ -153,6 +153,18 @@ const strings = {
     levelUpButton: 'Yay!',
     totalStars: (n) => `${n} stars`,
   },
+  map: {
+    crystal: (n, title) => `Crystal ${n}, ${title}`,
+    stars: (n) => (n === 1 ? '1 star' : `${n} stars`),
+    readyToPlay: 'ready to play',
+    locked: 'locked',
+    lightFirst: (n) => `Light up crystal ${n} first!`,
+    worldCard: (name, subject) => `Go to ${name}, the ${subject} world`,
+    worldStars: (stars, max) => `⭐ ${stars} / ${max}`,
+    worldLit: (lit, total) => `${lit} of ${total} crystals lit`,
+    subjects: { math: 'Math', english: 'English' },
+    comingSoon: 'Coming soon',
+  },
   keypad: {
     delete: 'Delete',
     clear: 'Clear',

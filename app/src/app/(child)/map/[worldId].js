@@ -1,48 +1,64 @@
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-import { Button, Placeholder, Screen, Text } from '../../../components';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
+import WorldMap from '../../../map/WorldMap';
+import { useBestStars } from '../../../stores/progressStore';
+import { useSessionStore } from '../../../stores/sessionStore';
 import strings from '../../../strings';
-import { spacing, worldColors } from '../../../theme';
+import { colors, spacing, worldArt, worldColors } from '../../../theme';
 
-// G2 World map
-export default function WorldMap() {
+// G2 World map: the world's crystal path, read from its JSON, lit from this child's progress.
+export default function WorldMapScreen() {
   const { worldId } = useLocalSearchParams();
-  const color = worldColors[worldId]?.primary;
+  const router = useRouter();
+  const child = useSessionStore((s) => s.activeChild);
+  const bestStars = useBestStars(child?.id);
   const world = getWorld(worldId);
-  // The real map with crystal nodes comes in 3.1; until then, a button per lesson.
-  const lessons = (world?.lessons ?? []).map(({ id }) => getLesson(id)).filter(Boolean);
+
+  const nodes = useMemo(
+    () =>
+      (world?.lessons ?? []).map(({ id, x, y }) => ({
+        id,
+        x,
+        y,
+        title: getLesson(id)?.title ?? id,
+      })),
+    [world],
+  );
+
+  if (!world) return <Redirect href="/worlds" />;
+  const theme = worldColors[world.id] ?? { primary: colors.primary, secondary: colors.primary };
 
   return (
-    <Screen scroll edges={['bottom']}>
-      <Text variant="title" color={color}>
-        {world?.name ?? worldId}
-      </Text>
+    <SafeAreaView
+      edges={['bottom']}
+      style={[styles.screen, { backgroundColor: tint(theme.primary) }]}
+    >
+      <View style={styles.header}>
+        <Text variant="title" color={theme.primary}>
+          {world.name}
+        </Text>
+      </View>
 
-      <Placeholder
-        id="G2"
-        title="World map"
-        phase="3.1"
-        note={
-          "A scrollable map of crystal nodes along a path, with the child's avatar on the current node and the quest giver."
-        }
+      <WorldMap
+        nodes={nodes}
+        bestStars={bestStars}
+        color={theme.primary}
+        decor={worldArt[world.id]?.decor}
+        avatarId={child?.avatarId}
+        onOpen={(lessonId) => router.push(`/lesson/${lessonId}`)}
       />
 
-      {lessons.map((lesson, i) => (
-        <Button
-          key={lesson.id}
-          title={`💎 ${i + 1} · ${lesson.title}`}
-          href={`/lesson/${lesson.id}`}
-          style={{ backgroundColor: color, borderColor: color }}
-        />
-      ))}
-
-      <View style={styles.row}>
+      <View style={styles.bar}>
         <Button
           title={strings.child.quests}
           icon="📜"
           href="/quests"
           variant="secondary"
+          size="compact"
           style={styles.flex}
         />
         <Button
@@ -50,27 +66,39 @@ export default function WorldMap() {
           icon="🛍️"
           href="/shop"
           variant="accent"
+          size="compact"
           style={styles.flex}
         />
       </View>
-      <Button
-        title={strings.child.trophies}
-        icon="🏆"
-        href="/trophies"
-        variant="ghost"
-        size="compact"
-      />
-    </Screen>
+    </SafeAreaView>
   );
 }
 
+/** A pale wash of the world's colour for the map background. */
+function tint(hex) {
+  return `${hex}1F`;
+}
+
 const styles = StyleSheet.create({
-  row: {
+  screen: {
+    flex: 1,
+  },
+  header: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.md,
+  },
+  bar: {
     flexDirection: 'row',
-    gap: spacing.md,
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.sm,
+    backgroundColor: colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
   },
   flex: {
     flex: 1,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
   },
 });

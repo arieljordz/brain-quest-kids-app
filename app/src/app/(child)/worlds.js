@@ -1,51 +1,75 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Button, Card, Placeholder, Screen, Text } from '../../components';
+import { Button, Card, Screen, Text } from '../../components';
+import { listWorlds } from '../../content';
+import { nodeStates, worldSummary } from '../../map/rules';
+import { useBestStars } from '../../stores/progressStore';
+import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
-import { colors, spacing, worldColors } from '../../theme';
+import { colors, guideArt, spacing, worldArt, worldColors } from '../../theme';
 
-// Temporary world list. Phase 2.1 reads worlds from the content packs instead.
-const WORLDS = [
-  { id: 'numeria', name: 'Numeria', subject: 'Math', emoji: '🔢', guide: 'Professor Hoot 🦉' },
-  { id: 'letterwood', name: 'Letterwood', subject: 'English', emoji: '📚', guide: 'Scribble 🦊' },
-];
+const t = strings.map;
 
-// G1 World select
+// Worlds whose lessons aren't written yet. Letterwood opens in 4.1.
+const COMING_SOON = new Set(['letterwood']);
+
+// G1 World select: every world in the content, with this child's stars and lit crystals.
+// Both MVP worlds are open from the start (GDD §7), once their lessons exist.
 export default function Worlds() {
   const router = useRouter();
+  const child = useSessionStore((s) => s.activeChild);
+  const bestStars = useBestStars(child?.id);
 
   return (
     <Screen scroll edges={['bottom']}>
       <Text variant="title">{strings.child.worlds}</Text>
 
-      {WORLDS.map((w) => (
-        <Card
-          key={w.id}
-          onPress={() => router.push(`/map/${w.id}`)}
-          style={[styles.world, { backgroundColor: worldColors[w.id].primary }]}
-          accessibilityLabel={`Go to ${w.name}, the ${w.subject} world`}
-        >
-          <Text style={styles.worldEmoji}>{w.emoji}</Text>
-          <View style={styles.worldText}>
-            <Text variant="title" color={colors.textOnPrimary}>
-              {w.name}
-            </Text>
-            <Text variant="bodyStrong" color={colors.textOnPrimary}>
-              {w.subject} · {w.guide}
-            </Text>
-            <Text variant="caption" color={colors.textOnPrimary}>
-              ⭐ 0 / 30 · 0 of 10 crystals lit
-            </Text>
-          </View>
-        </Card>
-      ))}
-
-      <Placeholder
-        id="G1"
-        title="World select"
-        phase="3.1"
-        note={"World cards will show the child's real stars and lit crystals."}
-      />
+      {listWorlds().map((w) => {
+        const summary = worldSummary(
+          nodeStates(
+            w.lessons.map((l) => l.id),
+            bestStars,
+          ),
+        );
+        const subject = t.subjects[w.subject] ?? w.subject;
+        const soon = COMING_SOON.has(w.id);
+        return (
+          <Card
+            key={w.id}
+            onPress={soon ? undefined : () => router.push(`/map/${w.id}`)}
+            style={[
+              styles.world,
+              { backgroundColor: worldColors[w.id]?.primary ?? colors.primary },
+              soon && styles.soon,
+            ]}
+            accessibilityLabel={
+              soon
+                ? `${w.name}, ${subject}: ${t.comingSoon}`
+                : `${t.worldCard(w.name, subject)}. ${t.worldLit(summary.lit, summary.total)}, ${t.stars(summary.stars)}`
+            }
+          >
+            <Text style={styles.worldEmoji}>{worldArt[w.id]?.emoji ?? '🗺️'}</Text>
+            <View style={styles.worldText}>
+              <Text variant="title" color="textOnPrimary">
+                {w.name}
+              </Text>
+              <Text variant="bodyStrong" color="textOnPrimary">
+                {subject} · {w.guide.name} {guideArt[w.guide.id] ?? ''}
+              </Text>
+              {soon ? (
+                <View style={styles.badge}>
+                  <Text variant="caption">🚧 {t.comingSoon}</Text>
+                </View>
+              ) : (
+                <Text variant="caption" color="textOnPrimary">
+                  {t.worldStars(summary.stars, summary.maxStars)} ·{' '}
+                  {t.worldLit(summary.lit, summary.total)}
+                </Text>
+              )}
+            </View>
+          </Card>
+        );
+      })}
 
       <View style={styles.row}>
         <Button
@@ -89,6 +113,16 @@ const styles = StyleSheet.create({
   worldText: {
     flex: 1,
     gap: spacing.xs,
+  },
+  soon: {
+    opacity: 0.6,
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: 999,
+    backgroundColor: colors.surface,
   },
   row: {
     flexDirection: 'row',
