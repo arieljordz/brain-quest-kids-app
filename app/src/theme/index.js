@@ -24,6 +24,13 @@ export const worldColors = {
   letterwood: { primary: '#3F9B4A', secondary: '#E8B04B' },
 };
 
+// Stand-in art for each world's guide (content world.json guide.id) until the mascots are drawn
+// in Phase 4.5.
+export const guideArt = {
+  'professor-hoot': '🦉',
+  scribble: '🦊',
+};
+
 export const spacing = {
   xs: 4,
   sm: 8,
@@ -68,5 +75,5 @@ export const shadow = {
   },
 };
 
-export const theme = { colors, worldColors, spacing, radius, touch, typography, shadow };
+export const theme = { colors, worldColors, guideArt, spacing, radius, touch, typography, shadow };
 export default theme;

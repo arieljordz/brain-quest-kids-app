@@ -1,25 +1,22 @@
 import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Button, Placeholder, Screen, Text } from '../../../components';
+import { getLesson, getWorld } from '../../../content';
 import strings from '../../../strings';
 import { spacing, worldColors } from '../../../theme';
-
-const NAMES = { numeria: 'Numeria', letterwood: 'Letterwood' };
-const FIRST_LESSON = {
-  numeria: { id: 'numeria.l01', title: 'Counting to 20' },
-  letterwood: { id: 'letterwood.l01', title: 'Letter Friends' },
-};
 
 // G2 World map
 export default function WorldMap() {
   const { worldId } = useLocalSearchParams();
   const color = worldColors[worldId]?.primary;
-  const first = FIRST_LESSON[worldId];
+  const world = getWorld(worldId);
+  // The real map with crystal nodes comes in 3.1; until then, a button per lesson.
+  const lessons = (world?.lessons ?? []).map(({ id }) => getLesson(id)).filter(Boolean);
 
   return (
     <Screen scroll edges={['bottom']}>
       <Text variant="title" color={color}>
-        {NAMES[worldId] ?? worldId}
+        {world?.name ?? worldId}
       </Text>
 
       <Placeholder
@@ -31,13 +28,14 @@ export default function WorldMap() {
         }
       />
 
-      {first ? (
+      {lessons.map((lesson, i) => (
         <Button
-          title={`💎 1 · ${first.title}`}
-          href={`/lesson/${first.id}`}
+          key={lesson.id}
+          title={`💎 ${i + 1} · ${lesson.title}`}
+          href={`/lesson/${lesson.id}`}
           style={{ backgroundColor: color, borderColor: color }}
         />
-      ) : null}
+      ))}
 
       <View style={styles.row}>
         <Button

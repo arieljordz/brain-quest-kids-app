@@ -1,34 +1,114 @@
+import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Button, Placeholder, Screen, Text } from '../../../../components';
+import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import ReadAloud from '../../../../activities/ReadAloud';
+import { Button, Card, Screen, Text } from '../../../../components';
+import { getLesson, getWorld, worldIdOf } from '../../../../content';
+import LessonNotFound from '../../../../lesson/LessonNotFound';
+import { useLessonStore } from '../../../../stores/lessonStore';
 import strings from '../../../../strings';
+import { colors, guideArt, spacing, worldColors } from '../../../../theme';
 
-// G3 Lesson intro
+const t = strings.lesson;
+
+// G3 Lesson intro: the world's guide says the goal (GDD §6), then the child taps Start.
 export default function LessonIntro() {
   const { lessonId } = useLocalSearchParams();
   const router = useRouter();
+  const start = useLessonStore((s) => s.start);
+
+  const lesson = getLesson(lessonId);
+  if (!lesson) return <LessonNotFound />;
+
+  const world = getWorld(lesson.worldId ?? worldIdOf(lessonId));
+  const guide = world?.guide;
+  const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
+
+  const onStart = () => {
+    start(lesson.id);
+    router.replace(`/lesson/${lesson.id}/play`);
+  };
 
   return (
-    <Screen scroll>
-      <Text variant="caption" color="textMuted">
-        {lessonId}
+    <Screen scroll contentStyle={styles.content}>
+      <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.hero}>
+        <View style={[styles.guide, { backgroundColor: color }]}>
+          <Text style={styles.guideArt} accessibilityElementsHidden importantForAccessibility="no">
+            {guideArt[guide?.id] ?? '🧭'}
+          </Text>
+        </View>
+        <Text variant="title" align="center">
+          {lesson.title}
+        </Text>
+      </Animated.View>
+
+      <Animated.View entering={FadeInDown.delay(200)}>
+        <Card style={styles.goal}>
+          <View style={styles.goalText}>
+            {guide ? (
+              <Text variant="caption" color="textMuted">
+                {t.guideSays(guide.name)}
+              </Text>
+            ) : null}
+            <Text variant="heading">{lesson.goal}</Text>
+          </View>
+          <ReadAloud parts={[lesson.goal]} />
+        </Card>
+      </Animated.View>
+
+      <Text variant="caption" color="textMuted" align="center">
+        {t.about(lesson.activities.length, lesson.estimatedMinutes)}
       </Text>
-      <Placeholder
-        id="G3"
-        title="Lesson intro"
-        phase="2.3"
-        note={"The world's guide says the lesson goal (read aloud), then the child taps Start."}
-      />
-      <Button
-        title={strings.child.start}
-        icon="▶️"
-        onPress={() => router.replace(`/lesson/${lessonId}/play`)}
-      />
-      <Button
-        title={strings.child.back}
-        variant="ghost"
-        size="compact"
-        onPress={() => router.back()}
-      />
+
+      <View style={styles.actions}>
+        <Button
+          title={strings.child.start}
+          icon="▶️"
+          onPress={onStart}
+          style={{ backgroundColor: color, borderColor: color }}
+        />
+        <Button
+          title={strings.child.back}
+          variant="ghost"
+          size="compact"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/worlds'))}
+        />
+      </View>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    gap: spacing.xl,
+  },
+  hero: {
+    alignItems: 'center',
+    gap: spacing.lg,
+  },
+  guide: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guideArt: {
+    fontSize: 80,
+    lineHeight: 96,
+  },
+  goal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  goalText: {
+    flex: 1,
+    gap: spacing.xs,
+  },
+  actions: {
+    gap: spacing.md,
+  },
+});

@@ -45,7 +45,7 @@ export default function PlayActivity() {
       {lastResult ? (
         <Card style={styles.result}>
           <Text variant="caption" color="textMuted">
-            Last result (handed to the lesson flow in 2.3)
+            Last result (what the lesson records)
           </Text>
           <Text variant="caption" selectable>
             {JSON.stringify(lastResult)}

@@ -1,0 +1,9 @@
+{
+  "name": "@brainquest/shared",
+  "private": true,
+  "description": "Game rules shared by the app and the API (plain JavaScript, no dependencies)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}
