@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authedRequest } from '../auth/session';
 import { useSessionStore } from '../stores/sessionStore';
+import { useProgressStore } from '../stores/progressStore';
 
 /** The logged-in parent's children (GET /children), shared by every screen that needs them. */
 export const CHILDREN_KEY = ['children'];
@@ -46,6 +47,7 @@ export function useDeleteChild() {
     mutationFn: (id) => authedRequest(`/children/${id}`, { method: 'DELETE' }),
     onSuccess: (_data, id) => {
       useSessionStore.getState().forgetChild(id);
+      useProgressStore.getState().forgetChild(id);
       return queryClient.invalidateQueries({ queryKey: CHILDREN_KEY });
     },
   });

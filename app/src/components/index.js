@@ -9,3 +9,4 @@ export { default as Placeholder } from './Placeholder';
 export { default as Screen } from './Screen';
 export { default as Text } from './Text';
 export { default as TextField } from './TextField';
+export { default as XpBar } from './XpBar';

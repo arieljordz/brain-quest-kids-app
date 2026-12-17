@@ -1,12 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 import { Avatar, Button, Card, Placeholder, Screen, Text } from '../../components';
 import { MAX_CHILDREN, useChildren } from '../../api/children';
+import { statsOf } from '../../lesson/progress';
+import { useProgressStore } from '../../stores/progressStore';
 import strings from '../../strings';
 import { spacing } from '../../theme';
 
 // P1 Parent home. The children list with edit links is real; reports come in Phase 4.4.
 export default function ParentHome() {
   const { data: children } = useChildren();
+  // Levels come from this device until progress syncs with the server (3.4).
+  const progress = useProgressStore((s) => s.byChild);
 
   return (
     <Screen scroll edges={['bottom']}>
@@ -17,7 +21,8 @@ export default function ParentHome() {
           <View style={styles.rowText}>
             <Text variant="bodyStrong">{child.displayName}</Text>
             <Text variant="caption" color="textMuted">
-              {strings.profiles.gradeLabel(child.grade)} · Level {child.stats?.level ?? 1}
+              {strings.profiles.gradeLabel(child.grade)} ·{' '}
+              {strings.rewards.level(statsOf(progress[child.id]).level)}
             </Text>
           </View>
           <Button

@@ -25,6 +25,10 @@ export default function ChildLayout() {
         name="lesson/[lessonId]/results"
         options={{ headerShown: false, gestureEnabled: false }}
       />
+      <Stack.Screen
+        name="lesson/[lessonId]/rewards"
+        options={{ headerShown: false, gestureEnabled: false }}
+      />
     </Stack>
   );
 }

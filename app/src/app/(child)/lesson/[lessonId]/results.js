@@ -14,11 +14,10 @@ import { colors, guideArt, spacing, worldColors } from '../../../../theme';
 
 const t = strings.lesson;
 
-// G5 Lesson results: stars and a message from the guide (GDD §6). Rewards follow in 2.4 (G6).
+// G5 Lesson results: stars and a message from the guide (GDD §6). Rewards come next (G6).
 export default function LessonResults() {
   const { lessonId } = useLocalSearchParams();
   const router = useRouter();
-  const start = useLessonStore((s) => s.start);
   // What was played, kept as it was when this screen opened: "Play again" resets the store.
   const [{ lessonId: playedId, finished, attempts }] = useState(() => useLessonStore.getState());
 
@@ -31,11 +30,6 @@ export default function LessonResults() {
   const guide = getWorld(lesson.worldId)?.guide;
   const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
   const message = t.starMessages[stars];
-
-  const playAgain = () => {
-    start(lesson.id);
-    router.replace(`/lesson/${lesson.id}/play`);
-  };
 
   return (
     <Screen scroll contentStyle={styles.content}>
@@ -87,12 +81,11 @@ export default function LessonResults() {
 
       <Animated.View entering={FadeInDown.delay(2100)} style={styles.actions}>
         <Button
-          title={t.backToMap}
-          icon="🗺️"
-          onPress={() => router.dismissTo(`/map/${lesson.worldId}`)}
+          title={t.continue}
+          icon="➜"
+          onPress={() => router.replace(`/lesson/${lesson.id}/rewards`)}
           style={{ backgroundColor: color, borderColor: color }}
         />
-        <Button title={t.playAgain} icon="🔁" variant="secondary" onPress={playAgain} />
       </Animated.View>
 
       {stars === 3 ? <Celebration /> : null}
