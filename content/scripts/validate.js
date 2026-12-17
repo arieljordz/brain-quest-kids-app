@@ -414,6 +414,16 @@ module.exports = { validateContent };
 if (require.main === module) {
   const dir = process.argv[2] || path.join(__dirname, '..');
   const result = validateContent(dir);
+  // The app bundles the packs through a generated index; make sure it matches the files.
+  if (!process.argv[2] && !result.errors.length) {
+    const { isIndexCurrent } = require('./build-index');
+    if (!isIndexCurrent()) {
+      result.errors.push({
+        file: 'app/src/content/packs.generated.js',
+        message: 'is out of date with content/. Run `npm run content:index` and commit the result.',
+      });
+    }
+  }
   printReport(result);
   process.exitCode = result.errors.length ? 1 : 0;
 }

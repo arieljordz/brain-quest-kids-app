@@ -49,6 +49,7 @@ export default function RootLayout() {
             <Stack.Screen name="gate" options={{ presentation: 'modal', gestureEnabled: false }} />
           </Stack.Protected>
           <Stack.Screen name="dev/playground" />
+          <Stack.Screen name="dev/activity/[id]" />
         </Stack>
       </QueryClientProvider>
     </SafeAreaProvider>

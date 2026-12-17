@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Redirect, Stack } from 'expo-router';
-import { Button, Placeholder, Screen, Text } from '../../components';
+import { Redirect, Stack, useRouter } from 'expo-router';
+import { Button, Screen, Text, TextField } from '../../components';
+import { getActivity, lessonIdOf, listActivities } from '../../content';
 import { useSessionStore } from '../../stores/sessionStore';
 import { spacing } from '../../theme';
 
@@ -57,12 +59,7 @@ export default function Playground() {
   return (
     <Screen scroll edges={['bottom']}>
       <Stack.Screen options={{ headerShown: true, title: 'Dev tools' }} />
-      <Placeholder
-        id="D1"
-        title="Activity playground"
-        phase="2.1"
-        note={'Play any activity or lesson by ID.'}
-      />
+      <ActivityPicker />
 
       <Text variant="heading">All screens</Text>
       {!activeChild ? (
@@ -86,6 +83,70 @@ export default function Playground() {
         </View>
       ))}
     </Screen>
+  );
+}
+
+const TYPE_ICONS = {
+  multiple_choice: '🔘',
+  drag_drop: '✋',
+  matching: '🔗',
+  typing: '⌨️',
+};
+
+// D1 Activity playground: every activity in the bundled packs, or one by ID.
+function ActivityPicker() {
+  const router = useRouter();
+  const [id, setId] = useState('');
+  const [error, setError] = useState(null);
+  const activities = listActivities();
+  const lessons = [...new Set(activities.map((a) => lessonIdOf(a.id)))];
+
+  const play = (activityId) =>
+    router.push({ pathname: '/dev/activity/[id]', params: { id: activityId } });
+  const playTyped = () => {
+    const trimmed = id.trim();
+    if (!getActivity(trimmed)) {
+      setError('No activity with that ID.');
+      return;
+    }
+    setError(null);
+    play(trimmed);
+  };
+
+  return (
+    <View style={styles.group}>
+      <Text variant="heading">Activity playground</Text>
+      <TextField
+        label="Play by ID"
+        placeholder="numeria.l01.a01"
+        autoCapitalize="none"
+        autoCorrect={false}
+        value={id}
+        onChangeText={setId}
+        onSubmitEditing={playTyped}
+        error={error}
+      />
+      <Button title="Play" size="compact" onPress={playTyped} />
+      {lessons.map((lessonId) => (
+        <View key={lessonId} style={styles.group}>
+          <Text variant="caption" color="textMuted">
+            {lessonId}: only multiple choice plays until Phase 2.2; the others show the fallback
+          </Text>
+          {activities
+            .filter((a) => lessonIdOf(a.id) === lessonId)
+            .map((a) => (
+              <Button
+                key={a.id}
+                title={`${a.id.split('.').pop()} ${a.prompt.text}`}
+                icon={TYPE_ICONS[a.type] ?? '❓'}
+                variant="secondary"
+                size="compact"
+                onPress={() => play(a.id)}
+              />
+            ))}
+        </View>
+      ))}
+    </View>
   );
 }
 

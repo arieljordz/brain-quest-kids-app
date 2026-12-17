@@ -116,6 +116,20 @@ const strings = {
     children: 'Children',
     edit: 'Edit',
   },
+  activity: {
+    readAloud: 'Read it to me',
+    tryAgain: 'Not quite. Try again!',
+    pipSays: 'Psst! Pip has a hint:',
+    praise: ['Great job!', 'You got it!', 'Brilliant!', 'Super star!', 'Well done!', 'Awesome!'],
+    theAnswerIs: 'The answer is',
+    keepGoing: "Good try! Let's keep going.",
+    next: 'Next',
+    choiceWrong: 'not this one',
+    choiceRight: 'the right answer',
+    notReadyTitle: "This one isn't ready yet",
+    notReadyBody: "Let's skip to the next one!",
+    skip: 'Skip',
+  },
 };
 
 export default strings;

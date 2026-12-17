@@ -21,12 +21,19 @@ You can also run it in a browser for quick checks: `npm run web`. The phone is w
 
 In development builds, the Welcome screen has a **🛠 Dev tools: all screens** button with a link to every screen. It doesn't appear in release builds.
 
+The same page is the **activity playground**: it lists every activity in the content packs, or plays one by ID (`/dev/activity/<id>`).
+
+### Content
+
+The app bundles the JSON packs from `../content/` (Metro watches that folder, see `metro.config.js`). `src/content/packs.generated.js` lists the files; regenerate it from the repository root with `npm run content:index`. After changing `metro.config.js`, restart with `npx expo start -c`.
+
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npx expo start` | Start the dev server (QR code for Expo Go) |
 | `npm run web` | Run in a browser |
+| `npm test` | Unit tests for the pure game rules in `src/activities/logic.js` (Node test runner) |
 | `npm run lint` | ESLint (Expo rules + React hooks rules) |
 | `npm run format` | Format all code with Prettier |
 | `npm run format:check` | Check formatting without changing files |

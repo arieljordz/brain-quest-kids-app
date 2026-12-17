@@ -7,7 +7,8 @@
   },
   "scripts": {
     "validate-content": "node content/scripts/validate.js",
-    "test:content": "node --test content/scripts/validate.test.js"
+    "test:content": "node --test content/scripts/validate.test.js",
+    "content:index": "node content/scripts/build-index.js"
   },
   "devDependencies": {
     "ajv": "^8.20.0"

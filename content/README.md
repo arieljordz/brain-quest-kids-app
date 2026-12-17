@@ -6,7 +6,15 @@ Everything a child plays (worlds, lessons, activities, quests, badges, shop item
 npm run validate-content
 ```
 
-It lists every problem with the file, the activity and what's wrong, for example:
+After **adding, renaming or removing** a lesson file, a world or an asset, also run this, so the app bundles the new file list (`app/src/content/packs.generated.js`):
+
+```powershell
+npm run content:index
+```
+
+The checker reports an error if you forget. Editing the inside of an existing file needs only the checker.
+
+The checker lists every problem with the file, the activity and what's wrong, for example:
 
 ```
 ✖ 1 error(s):
@@ -93,6 +101,8 @@ Use lowercase letters, numbers and dashes only. IDs *inside* one activity (choic
 **Tiles.** Anything shown to the child (choices, cards, items) is a *tile*: `{ "text": "..." }`, `{ "image": "assets/..." }`, or both. Add `"speech"` when the read-aloud should differ from the text, e.g. so it doesn't give away the answer, or to read 🍎 🍎 as "two apples".
 
 **Read-aloud tip.** Everything is read aloud for children who can't read yet. Check that reading a choice out loud doesn't reveal the answer. In *"Which one is fifteen?"*, the choices use `"speech": "one five"` instead of saying "fifteen".
+
+The 🔊 button reads the prompt, then the stimulus, then the multiple-choice choices in the order shown ("4, 5, or 6"). If every choice would sound the same (like `"speech": "this letter"` on each letter), the choices are skipped, because reading them adds nothing.
 
 ### `multiple_choice`
 
@@ -294,7 +304,7 @@ Put files in the `assets/` folder next to the file that uses them (`packs/<world
 
 ## Before you finish
 
-- [ ] `npm run validate-content` shows no errors
+- [ ] `npm run validate-content` shows no errors (run `npm run content:index` first if you added or removed files)
 - [ ] Every answer has been checked by a person
 - [ ] Reading each activity aloud doesn't give away the answer
 - [ ] Hints help without giving the answer
