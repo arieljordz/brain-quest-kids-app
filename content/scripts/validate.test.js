@@ -189,3 +189,11 @@ test('invalid JSON names the file', () => {
   const result = validateBroken(({ writeText }) => writeText(NUMERIA_L01, '{ "id": "numeria.l01", }'));
   assertError(result, { file: 'numeria.l01.json', message: 'not valid JSON' });
 });
+
+test('a skill tag without a name in skills.json is reported', () => {
+  const result = validateBroken(({ readJson, writeJson }) => {
+    const skills = readJson('global/skills.json').filter((s) => s.tag !== 'math.counting-20');
+    writeJson('global/skills.json', skills);
+  });
+  assertError(result, { file: 'numeria.l01.json', message: '"math.counting-20" has no name in global/skills.json' });
+});

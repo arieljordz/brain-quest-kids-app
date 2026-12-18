@@ -1,5 +1,6 @@
 'use strict';
 const { z } = require('zod');
+const { isTimeZone } = require('../services/reportService');
 
 /** A lesson has at most 12 activities (content schema); a little headroom for older packs. */
 const MAX_ACTIVITIES = 20;
@@ -49,4 +50,14 @@ const lessonResultBody = z
   })
   .strict();
 
-module.exports = { lessonResultBody };
+/** GET /children/:id/report?tz=Asia/Manila (the parent's time zone; UTC if left out). */
+const reportQuery = z
+  .object({
+    tz: z.string().max(64).refine(isTimeZone, 'Use a time zone name like Asia/Manila.').optional(),
+  })
+  .strict();
+
+module.exports = {
+  reportQuery,
+  lessonResultBody,
+};

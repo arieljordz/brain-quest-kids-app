@@ -17,22 +17,27 @@ const email = z
 
 const refreshToken = z.string().min(1).max(200);
 
+const name = z
+  .string({ error: 'Enter your name.' })
+  .trim()
+  .min(1, 'Enter your name.')
+  .max(NAME_MAX, `Use at most ${NAME_MAX} characters.`);
+
+/** A new password: the same rules at sign-up and when changing it. */
+const newPassword = z
+  .string({ error: 'Enter a password.' })
+  .min(PASSWORD_MIN, `Use at least ${PASSWORD_MIN} characters.`)
+  .max(PASSWORD_MAX, `Use at most ${PASSWORD_MAX} characters.`)
+  .refine(
+    (p) => !isCommonPassword(p),
+    'That password is too common. Pick something harder to guess.',
+  );
+
 const registerBody = z
   .object({
-    name: z
-      .string({ error: 'Enter your name.' })
-      .trim()
-      .min(1, 'Enter your name.')
-      .max(NAME_MAX, `Use at most ${NAME_MAX} characters.`),
+    name,
     email,
-    password: z
-      .string({ error: 'Enter a password.' })
-      .min(PASSWORD_MIN, `Use at least ${PASSWORD_MIN} characters.`)
-      .max(PASSWORD_MAX, `Use at most ${PASSWORD_MAX} characters.`)
-      .refine(
-        (p) => !isCommonPassword(p),
-        'That password is too common. Pick something harder to guess.',
-      ),
+    password: newPassword,
     isAdultConfirmed: z.literal(true, { error: 'Please confirm you are an adult (18 or over).' }),
     consentVersion: z.literal(CURRENT_CONSENT_VERSION, {
       error: 'Please accept the current privacy policy and terms.',
@@ -54,4 +59,25 @@ const loginBody = z
 const refreshBody = z.object({ refreshToken }).strict();
 const logoutBody = z.object({ refreshToken: refreshToken.optional() }).strict();
 
-module.exports = { registerBody, loginBody, refreshBody, logoutBody };
+/** PATCH /me: the parent's name (the email can't be changed in the MVP). */
+const updateMeBody = z.object({ name }).strict();
+
+/** POST /me/password */
+const changePasswordBody = z
+  .object({
+    currentPassword: z
+      .string({ error: 'Enter your current password.' })
+      .min(1, 'Enter your current password.')
+      .max(PASSWORD_MAX),
+    newPassword,
+  })
+  .strict();
+
+module.exports = {
+  registerBody,
+  loginBody,
+  refreshBody,
+  logoutBody,
+  updateMeBody,
+  changePasswordBody,
+};

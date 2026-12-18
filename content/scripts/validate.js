@@ -24,6 +24,7 @@ const SCHEMA_FILES = [
   'achievements.schema.json',
   'items.schema.json',
   'avatars.schema.json',
+  'skills.schema.json',
   'manifest.schema.json',
 ];
 const SCHEMA_BASE = 'https://example.com/brainquest/schema/';
@@ -41,7 +42,7 @@ function validateContent(contentDir) {
   const root = path.resolve(contentDir);
   const errors = [];
   const warnings = [];
-  const stats = { worlds: 0, lessons: 0, activities: 0, quests: 0, achievements: 0, items: 0, avatars: 0 };
+  const stats = { worlds: 0, lessons: 0, activities: 0, quests: 0, achievements: 0, items: 0, avatars: 0, skills: 0 };
   const displayRoot = path.dirname(root);
   const rel = (file) => path.relative(displayRoot, file).split(path.sep).join('/');
   const error = (file, where, message) => errors.push({ file: rel(file), where, message });
@@ -124,6 +125,19 @@ function validateContent(contentDir) {
     });
     stats.avatars = avatars.length;
   }
+
+  // Skill names for the parent report: every tag a lesson uses needs one (checked per activity).
+  const skillsFile = path.join(globalDir, 'skills.json');
+  const skills = readJson(skillsFile);
+  const skillNames = new Map();
+  if (skills !== undefined && check('skills', skillsFile, skills, (p) => describeIndex(skills, p))) {
+    skills.forEach((sk, i) => {
+      if (skillNames.has(sk.tag)) error(skillsFile, `[${i}] ${sk.tag}`, 'this tag is listed twice');
+      skillNames.set(sk.tag, sk.name);
+    });
+    stats.skills = skills.length;
+  }
+  const usedTags = new Set();
 
   const achievementsFile = path.join(globalDir, 'achievements.json');
   const achievements = readJson(achievementsFile);
@@ -243,6 +257,10 @@ function validateContent(contentDir) {
       claimId(a.id, file, where);
       if (!a.id.startsWith(`${lesson.id}.`)) error(file, `${where} id`, `must start with "${lesson.id}."`);
       for (const tag of a.skillTags) {
+        usedTags.add(tag);
+        if (skills !== undefined && !skillNames.has(tag)) {
+          error(file, `${where} skillTags`, `"${tag}" has no name in global/skills.json, so parents would see the raw tag`);
+        }
         if (!lesson.skillTags.includes(tag)) {
           warn(file, `${where} skillTags`, `"${tag}" is not in the lesson's skillTags, so parent reports won't group it with this lesson`);
         }
@@ -304,6 +322,10 @@ function validateContent(contentDir) {
           break;
       }
     });
+  }
+
+  for (const tag of skillNames.keys()) {
+    if (!usedTags.has(tag)) warn(skillsFile, tag, 'no activity uses this skill');
   }
 
   return { errors, warnings, stats };
@@ -404,7 +426,7 @@ function printReport({ errors, warnings, stats }) {
   }
   console.log(
     `\nChecked ${stats.worlds} worlds, ${stats.lessons} lessons, ${stats.activities} activities, ` +
-      `${stats.quests} quests, ${stats.achievements} achievements, ${stats.items} items, ${stats.avatars} avatars.`,
+      `${stats.quests} quests, ${stats.achievements} achievements, ${stats.items} items, ${stats.avatars} avatars, ${stats.skills} skills.`,
   );
   console.log(errors.length ? '✖ Content is NOT valid.' : '✔ Content is valid.');
 }

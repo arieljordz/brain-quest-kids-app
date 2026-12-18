@@ -324,8 +324,8 @@ On logout, everything except sound settings is wiped from the device. *(Not yet 
 | POST | `/auth/refresh` | public (refresh token in body) | Rotate tokens | API client | 1.3 |
 | POST | `/auth/logout` | ✓ | Revoke the refresh token | P3, G11 | 1.3 |
 | GET | `/me` | ✓ | Current parent | Root layout | 1.3 |
-| PATCH | `/me` | ✓ | Change name | P3 | 4.4 |
-| POST | `/me/password` | ✓ | Change password (needs current password); revokes other sessions | P3 | 4.4 |
+| PATCH | `/me` | ✓ | Change name (`{ name }`; the email can't be changed) | P3 | 4.4 |
+| POST | `/me/password` | ✓ | Change password (`{ currentPassword, newPassword }`); revokes every session and returns new tokens for this device | P3 | 4.4 |
 | GET | `/me/export` | ✓ | All data for the parent and their children as JSON | P3 | 5.2 |
 | DELETE | `/me` | ✓ | Delete account and all children (needs password) | P3 | 5.2 |
 | GET | `/children` | ✓ | List children with stats summary | C1, P1 | 1.4 |
@@ -385,13 +385,18 @@ Server rules:
 
 **`PUT /children/:id/equipped`** takes all four slots (each an item id or `null`). Every item must be owned and fit its slot (400 with the slot as `field` otherwise). Returns **200** with the updated `progress`. The app saves a new look on the device first and sends it when it can, so the wardrobe works offline.
 
-**`GET /children/:id/report`** (all times in the parent's device time zone, passed as `?tz=`)
+**`GET /children/:id/report`** (all times in the parent's device time zone, passed as `?tz=`, an IANA name like `Asia/Manila`; UTC if left out, 400 if unknown)
 ```json
-{ "summary": { "level": 4, "lessonsCompleted": 7, "totalStars": 16, "minutesThisWeek": 42, "firstTryAccuracy": 0.82 },
-  "worlds": [{ "worldId": "numeria", "lessonsCompleted": 5, "lessonsTotal": 10, "stars": 12 }],
-  "skills": { "strongest": [{ "tag": "math.counting-20", "accuracy": 0.96 }], "needsPractice": [{ "tag": "math.subtraction-10", "accuracy": 0.58 }] },
-  "recent": [{ "lessonId": "numeria.l05", "stars": 2, "finishedAt": "…" }] }
+{ "summary": { "level": 4, "lessonsCompleted": 7, "totalStars": 16, "minutesThisWeek": 42, "lessonsThisWeek": 3, "firstTryAccuracy": 0.82, "answered": 70 },
+  "week": { "from": "2026-12-12", "to": "2026-12-18", "timeZone": "Asia/Manila" },
+  "worlds": [{ "worldId": "numeria", "lessonsCompleted": 5, "lessonsTotal": 10, "stars": 12, "starsTotal": 30, "firstTryAccuracy": 0.9 }],
+  "skills": { "strongest": [{ "tag": "math.counting-20", "name": "Counting to 20", "accuracy": 0.96, "answered": 25 }],
+              "needsPractice": [{ "tag": "math.subtraction-10", "name": "Taking away within 10", "accuracy": 0.58, "answered": 12 }] },
+  "recent": [{ "lessonId": "numeria.l05", "stars": 2, "finishedAt": "…", "minutes": 8, "firstTryAccuracy": 0.7 }] }
 ```
+- **This week** is today and the 6 days before, in that time zone. `minutesThisWeek` adds up the lessons' play time (each activity capped at 5 minutes, §5.5).
+- **Accuracy** is right on the first try, out of every answered activity; skipped ones don't count.
+- **Skills** come from each activity's `skillTags`, named from `content/global/skills.json`. A skill is judged after 5 answered questions: *strongest* is the top 3 at 80% or more, *needs practice* up to 3 under 70%, lowest first. `recent` is the last 10 lessons, newest first.
 
 ---
 

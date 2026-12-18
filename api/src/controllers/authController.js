@@ -17,6 +17,12 @@ function createAuthController(auth) {
       await auth.logout(req.parentId, req.body.refreshToken);
       res.status(204).end();
     },
+    async updateMe(req, res) {
+      res.json(await auth.updateName(req.parentId, req.body.name));
+    },
+    async changePassword(req, res) {
+      res.json(await auth.changePassword(req.parentId, req.body));
+    },
     async me(req, res) {
       const parent = await Parent.findOne({ _id: req.parentId, deletedAt: null });
       if (!parent) throw ApiError.unauthenticated();

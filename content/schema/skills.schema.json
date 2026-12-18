@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/brainquest/schema/skills.schema.json",
+  "title": "Skill names",
+  "description": "The name parents see for each skill tag used in the lessons (parent report).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "tag": { "$ref": "common.schema.json#/$defs/skillTag" },
+      "name": { "type": "string", "minLength": 1, "maxLength": 40 }
+    },
+    "required": ["tag", "name"],
+    "additionalProperties": false
+  }
+}

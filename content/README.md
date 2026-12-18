@@ -35,6 +35,7 @@ content/
     achievements.json        All badges
     items.json               Shop and quest-reward items
     avatars.json             Starter avatars
+    skills.json              The name parents see for each skill tag
     assets/                  Images for the files above
   packs/
     numeria/                 One folder per world (folder name = world ID)
@@ -300,6 +301,14 @@ Extra spaces before and after are always ignored.
 - `emoji`: how the item looks on the character until drawn art arrives (Phase 4.5). Outfits also have a `color`: the ring around the avatar.
 - `source`: `"shop"` items need a `price`; `"quest"` items have no price and are only given by quests.
 - Price bands from the GDD: 30–50 coins (level 1), 60–90 (levels 3–5), 100–150 (levels 8–10).
+
+## Skill names (`global/skills.json`)
+
+```json
+{ "tag": "math.counting-20", "name": "Counting to 20" }
+```
+
+Every skill tag a lesson or activity uses needs a name here: it is what parents see in the progress report ("Doing great at Counting to 20"). The checker fails if one is missing and warns about names no activity uses. Write names a parent understands without knowing the curriculum.
 
 ## Images and sounds
 

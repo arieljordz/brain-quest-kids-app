@@ -64,7 +64,41 @@ function createAuthService(config, tokens) {
     if (refreshToken) await tokens.revoke(refreshToken, parentId);
   }
 
-  return { register, login, refresh, logout };
+  /** PATCH /me */
+  async function updateName(parentId, name) {
+    const parent = await Parent.findOneAndUpdate(
+      { _id: parentId, deletedAt: null },
+      { $set: { name } },
+      { new: true },
+    );
+    if (!parent) throw ApiError.unauthenticated();
+    return { parent: parent.toPublic() };
+  }
+
+  /**
+   * POST /me/password: needs the current password. Every session is ended, then this device gets
+   * new tokens, so other phones are logged out and this one stays in.
+   */
+  async function changePassword(parentId, { currentPassword, newPassword }) {
+    const parent = await Parent.findOne({ _id: parentId, deletedAt: null });
+    if (!parent) throw ApiError.unauthenticated();
+    if (!(await bcrypt.compare(currentPassword, parent.passwordHash))) {
+      throw ApiError.badRequest('Your current password is not right.', [
+        { field: 'currentPassword', issue: 'does not match' },
+      ]);
+    }
+    if (await bcrypt.compare(newPassword, parent.passwordHash)) {
+      throw ApiError.badRequest('Pick a password different from your current one.', [
+        { field: 'newPassword', issue: 'same as the current password' },
+      ]);
+    }
+    parent.passwordHash = await bcrypt.hash(newPassword, config.bcryptCost);
+    await parent.save();
+    await tokens.revokeAllForParent(parent._id);
+    return { parent: parent.toPublic(), ...(await tokens.issueTokens(parent._id)) };
+  }
+
+  return { register, login, refresh, logout, updateName, changePassword };
 }
 
 module.exports = { createAuthService, LOGIN_FAILED };

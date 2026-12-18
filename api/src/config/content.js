@@ -22,6 +22,12 @@ const getItem = (id) => items.get(id);
 /** Badges in content order (content/global/achievements.json, GDD §11). */
 const ACHIEVEMENTS = readJson(CONTENT_DIR, 'global', 'achievements.json');
 
+/** Skill tag → the name parents see (content/global/skills.json). */
+const skillNames = new Map(
+  readJson(CONTENT_DIR, 'global', 'skills.json').map((sk) => [sk.tag, sk.name]),
+);
+const skillName = (tag) => skillNames.get(tag) ?? tag;
+
 /** Valid avatar IDs, e.g. "avatar.fox" (content/global/avatars.json). */
 const AVATAR_IDS = avatars.map((a) => a.id);
 
@@ -36,6 +42,7 @@ const WORLDS_NOT_OPEN = new Set();
 function loadPacks(packsDir = PACKS_DIR) {
   const worlds = new Map();
   const lessons = new Map();
+  const activityTags = new Map();
   for (const dir of fs.readdirSync(packsDir, { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;
     const world = readJson(packsDir, dir.name, 'world.json');
@@ -57,9 +64,10 @@ function loadPacks(packsDir = PACKS_DIR) {
         worldId: world.id,
         activityIds: lesson.activities.map((a) => a.id),
       });
+      for (const a of lesson.activities) activityTags.set(a.id, a.skillTags ?? []);
     }
   }
-  return { worlds, lessons };
+  return { worlds, lessons, activityTags };
 }
 
 const packs = loadPacks();
@@ -69,6 +77,9 @@ const getLesson = (id) => packs.lessons.get(id);
 
 /** `{ id, version, lessonIds, quests, open }` or undefined. */
 const getWorld = (id) => packs.worlds.get(id);
+
+/** An activity's skill tags, for the parent report (empty if it's no longer in the content). */
+const skillTagsOf = (activityId) => packs.activityTags.get(activityId) ?? [];
 
 /** Every world as `{ id, lessonIds }`, for the world badges. */
 const listWorlds = () => [...packs.worlds.values()].map(({ id, lessonIds }) => ({ id, lessonIds }));
@@ -82,5 +93,7 @@ module.exports = {
   getLesson,
   getWorld,
   listWorlds,
+  skillTagsOf,
+  skillName,
   getItem,
 };

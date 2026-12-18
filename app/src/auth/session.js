@@ -50,6 +50,26 @@ export async function logOut() {
   await endSession();
 }
 
+/** Changes the parent's name (PATCH /me). */
+export async function updateName(name) {
+  const { parent } = await authedRequest('/me', { method: 'PATCH', body: { name } });
+  useAuthStore.getState().setParent(parent);
+  await saveSession({ ...useAuthStore.getState(), parent });
+  return parent;
+}
+
+/**
+ * Changes the password (POST /me/password). The server ends every session and sends this device
+ * new tokens, so other phones are logged out and this one stays in.
+ */
+export async function changePassword({ currentPassword, newPassword }) {
+  const result = await authedRequest('/me/password', {
+    method: 'POST',
+    body: { currentPassword, newPassword },
+  });
+  await startSession(result);
+}
+
 // One refresh at a time: the server treats a reused refresh token as stolen.
 let refreshing = null;
 
