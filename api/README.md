@@ -30,7 +30,9 @@ Node.js · Express 5 · MongoDB Atlas via Mongoose 9 · Zod validation · Jest +
 The staging API runs on [Render](https://render.com)'s free tier, so the phone can reach it from anywhere. It is set up by [`render.yaml`](../render.yaml) and redeploys on every push to `main` that changes `api/`, `shared/` or `content/`.
 
 1. **Atlas → Network Access → Add IP Address → Allow access from anywhere** (`0.0.0.0/0`). Render has no fixed IP; the database user's password protects the data.
-2. **Render → New → Blueprint**, connect your GitHub account and pick this repo. Render reads `render.yaml` and asks for `MONGODB_URI`: paste your Atlas connection string with the database name `brainquest-staging` before the `?` (so staging data stays apart from `brainquest-dev`). `JWT_SECRET` is made by Render.
+2. **Render → New → Blueprint**, connect your GitHub account and pick this repo. Render reads `render.yaml` and asks for `MONGODB_URI`: paste the same Atlas connection string as in `api/.env`. Staging shares the dev database, so the same parent accounts work locally and on staging. `JWT_SECRET` is made by Render.
+
+   A plain **Web Service** (not a Blueprint) doesn't read `render.yaml`: set Root Directory `api`, Build Command `npm ci --omit=dev`, Start Command `node src/server.js`, Health Check Path `/health`, and the environment variables `NODE_VERSION=22.18.0`, `NODE_ENV=production`, `TRUST_PROXY=1`, `MONGODB_URI` and a new random `JWT_SECRET` yourself. Otherwise Render runs `yarn build` (which doesn't exist) on the newest Node.
 3. Wait for the deploy, then open `https://<service>.onrender.com/health`: `"db":"connected"`.
 4. In `app/.env`, set `EXPO_PUBLIC_API_URL=https://<service>.onrender.com/api/v1` and restart Expo with `npx expo start -c`.
 

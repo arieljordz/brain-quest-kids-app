@@ -27,7 +27,7 @@ services:
       # Render puts one proxy in front of the app; needed for per-client rate limits.
       - key: TRUST_PROXY
         value: "1"
-      # Your Atlas connection string, with the database name brainquest-staging before the "?".
+      # Your Atlas connection string. Staging shares the dev database (decision of 2026-12-18).
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
