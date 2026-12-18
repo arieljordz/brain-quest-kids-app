@@ -269,6 +269,7 @@ Extra spaces before and after are always ignored.
   "name": "Star Collector",
   "description": "You have 25 stars!",
   "hint": "Earn 25 stars in total.",
+  "emoji": "⭐",
   "rule": { "type": "stars_total", "count": 25 },
   "rewards": { "coins": 25 }
 }
@@ -286,7 +287,7 @@ Extra spaces before and after are always ignored.
 | `retry_success` | Activities answered right on the 3rd try |
 | `world_completed` + `worldId` | Every lesson in that world finished (no `count`) |
 
-`hint` is what the locked badge shows, so make it say how to earn it.
+`hint` is what the locked badge shows, so make it say how to earn it. `emoji` is how the badge looks until drawn art arrives (Phase 4.5).
 
 ## Shop items (`global/items.json`)
 

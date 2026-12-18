@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLesson, getQuests, getWorld } from '../content';
+import { ACHIEVEMENTS } from '../achievements';
+import { getLesson, getQuests, getWorld, listWorlds } from '../content';
+import { getItem } from '../items';
 import { EMPTY_PROGRESS, applyLessonRun, bestStarsOf } from '../lesson/progress';
 import { questsInPlay } from '../quests/logic';
 import { progressFromServer } from '../sync/logic';
@@ -25,6 +27,8 @@ export const useProgressStore = create(
           lessonId,
           attempts,
           worldOf(lessonId),
+          Date.now(),
+          badgeRules(),
         );
         set((s) => ({ byChild: { ...s.byChild, [childId]: progress } }));
         return outcome;
@@ -84,6 +88,15 @@ function worldOf(lessonId) {
   return {
     lessonIds: world.lessons.map((l) => l.id),
     quests: questsInPlay(world.id, getQuests(world.id)),
+  };
+}
+
+/** What the badges are checked against on this device (lesson/progress.js applyLessonRun). */
+function badgeRules() {
+  return {
+    achievements: ACHIEVEMENTS,
+    worlds: listWorlds().map((w) => ({ id: w.id, lessonIds: w.lessons.map((l) => l.id) })),
+    isShopItem: (id) => getItem(id)?.source === 'shop',
   };
 }
 

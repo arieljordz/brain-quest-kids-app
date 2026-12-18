@@ -63,14 +63,21 @@ describe('POST /children/:id/purchases', () => {
   it('takes the coins and adds the item', async () => {
     const p = await newParentWithChild({ coins: 50 });
     const res = await p.buy(CAP).expect(201);
-    expect(res.body.progress.stats.coins).toBe(20);
+    // 50 - 30, then 25 for the First Treasure badge.
+    expect(res.body.achievementsUnlocked).toEqual(['ach.first-treasure']);
+    expect(res.body.progress.stats.coins).toBe(20 + 25);
     expect(res.body.progress.inventory.owned).toEqual([CAP]);
-    expect(res.body.achievementsUnlocked).toEqual([]);
 
     // Saved, so it comes back after a reinstall.
     const restored = await p.progress().expect(200);
     expect(restored.body.inventory.owned).toEqual([CAP]);
-    expect(restored.body.stats.coins).toBe(20);
+    expect(restored.body.stats.coins).toBe(45);
+    expect(restored.body.achievements.map((a) => a.achievementId)).toEqual(['ach.first-treasure']);
+
+    // The second purchase doesn't unlock First Treasure again.
+    const again = await p.buy(SUN_HAT).expect(201);
+    expect(again.body.achievementsUnlocked).toEqual([]);
+    expect(again.body.progress.stats.coins).toBe(45 - 35);
     const inv = await Inventory.findOne({ childId: p.childId });
     expect(inv.owned[0]).toMatchObject({ itemId: CAP, source: 'shop' });
   });
@@ -99,14 +106,15 @@ describe('POST /children/:id/purchases', () => {
     const both = await Promise.all([p.buy(CAP), p.buy(CAP)]);
     expect(both.map((r) => r.status).sort()).toEqual([201, 409]);
     const after = await p.progress();
-    expect(after.body.stats.coins).toBe(70);
+    expect(after.body.stats.coins).toBe(70 + 25);
     expect(after.body.inventory.owned).toEqual([CAP]);
     expect((await p.buy(CAP).expect(409)).body.error.code).toBe('CONFLICT');
   });
 
   it("two different items at once can't spend more coins than the child has", async () => {
-    const p = await newParentWithChild({ coins: 40 }); // enough for one of them
-    const both = await Promise.all([p.buy(CAP), p.buy(SUN_HAT)]);
+    // 40 coins buys one of them; even with First Treasure's 25 coins, not the other as well.
+    const p = await newParentWithChild({ coins: 40 });
+    const both = await Promise.all([p.buy('item.outfit.coat-blue'), p.buy(SUN_HAT)]);
     expect(both.map((r) => r.status).sort()).toEqual([201, 409]);
     const after = await p.progress();
     expect(after.body.inventory.owned).toHaveLength(1);

@@ -66,7 +66,15 @@ test('retries slow down, up to 10 minutes', () => {
 });
 
 const server = {
-  stats: { xp: 450, level: 4, coins: 120, totalStars: 11, daysPlayed: 3 },
+  stats: {
+    xp: 450,
+    level: 4,
+    coins: 120,
+    totalStars: 11,
+    daysPlayed: 3,
+    lastDayPlayed: '2027-01-05',
+    retrySuccesses: 2,
+  },
   lessons: [
     { lessonId: 'numeria.l01', bestStars: 3, completions: 2 },
     { lessonId: 'numeria.l02', bestStars: 2, completions: 1 },
@@ -75,7 +83,7 @@ const server = {
     { questId: 'numeria.q1', progress: 3, target: 3, completedAt: '2027-01-05T10:06:00.000Z' },
     { questId: 'numeria.q2', progress: 5, target: 15, completedAt: null },
   ],
-  achievements: [],
+  achievements: [{ achievementId: 'ach.first-light', unlockedAt: '2027-01-04T09:00:00.000Z' }],
   inventory: { owned: ['item.accessory.hoots-spectacles'], equipped: {} },
 };
 
@@ -94,6 +102,10 @@ test('a reinstalled phone gets everything back from the server', () => {
     quests: { 'numeria.q1': { completedAt: Date.parse('2027-01-05T10:06:00.000Z') } },
     questsGiven: { 'numeria.q1': true },
     items: ['item.accessory.hoots-spectacles'],
+    achievements: { 'ach.first-light': { unlockedAt: Date.parse('2027-01-04T09:00:00.000Z') } },
+    daysPlayed: 3,
+    lastDayPlayed: '2027-01-05',
+    retrySuccesses: 2,
   });
 });
 

@@ -12,6 +12,7 @@ const Inventory = require('../models/Inventory');
 const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
 const { getItem } = require('../config/content');
+const { unlockAchievements } = require('./achievementService');
 const { findOwnChild } = require('./childService');
 const { progressOf } = require('./progressService');
 
@@ -37,6 +38,7 @@ async function buyItem(parentId, childId, itemId, now = new Date()) {
   const child = await findOwnChild(parentId, childId);
   const item = getItem(itemId);
   const session = await mongoose.startSession();
+  let achievementsUnlocked = [];
   try {
     await session.withTransaction(async () => {
       // One at a time: a transaction can't run two reads at once.
@@ -63,13 +65,15 @@ async function buyItem(parentId, childId, itemId, now = new Date()) {
         { session, upsert: !inventory },
       );
       if (added.modifiedCount + added.upsertedCount !== 1) throw purchaseError('owned', item);
+
+      // First Treasure, and anything else now met (a retried transaction starts again from []).
+      achievementsUnlocked = await unlockAchievements(child._id, session, now);
     });
   } finally {
     await session.endSession();
   }
   logger.info('shop.purchase', { childId: String(child._id), itemId: item.id });
-  // Achievements (First Treasure) arrive in 4.3.
-  return { progress: await progressOf(child._id), achievementsUnlocked: [] };
+  return { progress: await progressOf(child._id), achievementsUnlocked };
 }
 
 /** PUT /children/:id/equipped: what the child wears; each item must be owned and in its slot. */

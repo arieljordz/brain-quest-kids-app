@@ -7,6 +7,7 @@ import { Button, Card, Screen, Text, XpBar } from '../../../../components';
 import { getLesson, getWorld } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import QuestComplete from '../../../../quests/QuestComplete';
+import BadgeUnlocked from '../../../../trophies/BadgeUnlocked';
 import { levelProgress, shouldCelebrate } from '../../../../lesson/progress';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
@@ -18,8 +19,8 @@ const t = strings.rewards;
 const START_DELAY = 500;
 const COUNT_MS = 1200;
 
-// G6 Rewards: XP bar filling, coins counting up, then any quest-complete and level-up
-// celebrations, one after another (GDD §5, §8, §10).
+// G6 Rewards: XP bar filling, coins counting up, then any quest-complete, badge and level-up
+// celebrations, one after another (GDD §5, §8, §10, §11).
 export default function LessonRewards() {
   const { lessonId } = useLocalSearchParams();
   const router = useRouter();
@@ -32,9 +33,11 @@ export default function LessonRewards() {
   const [celebrate] = useState(() =>
     shouldCelebrate(outcome, useProgressStore.getState().byChild[childId]?.celebratedLevel),
   );
-  // The celebrations to play after the counting: each quest completed, then a new level.
+  // The celebrations to play after the counting: each quest completed, each badge, then a new
+  // level.
   const [overlays] = useState(() => [
     ...(outcome?.quests ?? []).map((quest) => ({ type: 'quest', quest })),
+    ...(outcome?.achievements ?? []).map((badge) => ({ type: 'badge', badge })),
     ...(celebrate ? [{ type: 'level' }] : []),
   ]);
   const [step, setStep] = useState(-1);
@@ -135,6 +138,14 @@ export default function LessonRewards() {
               coins={q.rewards?.coins}
             />
           ))}
+          {(outcome.achievements ?? []).map((a) => (
+            <Line
+              key={a.id}
+              label={`🏅 ${t.badgeDone(a.name)}`}
+              xp={a.rewards?.xp}
+              coins={a.rewards?.coins}
+            />
+          ))}
         </Card>
       </Animated.View>
 
@@ -157,6 +168,10 @@ export default function LessonRewards() {
         quest={overlay?.type === 'quest' ? overlay.quest : null}
         guideIcon={guideArt[guide?.id] ?? '🧭'}
         guideName={guide?.name}
+        onClose={() => setStep((n) => n + 1)}
+      />
+      <BadgeUnlocked
+        badge={overlay?.type === 'badge' ? overlay.badge : null}
         onClose={() => setStep((n) => n + 1)}
       />
       <LevelUp

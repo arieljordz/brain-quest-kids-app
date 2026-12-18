@@ -9,6 +9,8 @@ const mongoose = require('mongoose');
 const { lessonRewards, levelChange } = require('../../../shared/rewards');
 const { levelForXp } = require('../../../shared/levels');
 const { newlyCompletedQuests, questProgress, questRewards } = require('../../../shared/quests');
+const { retrySuccessesIn } = require('../../../shared/achievements');
+const Achievement = require('../models/Achievement');
 const Attempt = require('../models/Attempt');
 const LearningProgress = require('../models/LearningProgress');
 const QuestProgress = require('../models/QuestProgress');
@@ -18,6 +20,7 @@ const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
 const { getLesson, getWorld } = require('../config/content');
 const { findOwnChild } = require('./childService');
+const { retrySuccessesOf, unlockAchievements } = require('./achievementService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Results from offline play are taken up to this old (SRS §7.3 rule 5). */
@@ -35,12 +38,14 @@ const invalid = (field, issue) =>
 
 /** Everything the app needs to restore a child (SRS §7.3 GET /progress). */
 async function progressOf(childId, session = null) {
-  const [stats, lessons, quests, inventory] = await Promise.all([
+  const [stats, lessons, quests, inventory, achievements] = await Promise.all([
     PlayerStats.findOne({ childId }).session(session),
     LearningProgress.find({ childId }).sort({ lessonId: 1 }).session(session),
     QuestProgress.find({ childId }).sort({ questId: 1 }).session(session),
     Inventory.findOne({ childId }).session(session),
+    Achievement.find({ childId }).sort({ unlockedAt: 1, achievementId: 1 }).session(session),
   ]);
+  const retrySuccesses = await retrySuccessesOf(stats, childId, session);
   return {
     stats: {
       xp: stats?.xp ?? 0,
@@ -48,6 +53,11 @@ async function progressOf(childId, session = null) {
       coins: stats?.coins ?? 0,
       totalStars: stats?.totalStars ?? 0,
       daysPlayed: stats?.daysPlayed?.length ?? 0,
+      // The latest day played (YYYY-MM-DD, the phone's own date), so the app counts a new day.
+      lastDayPlayed: stats?.daysPlayed?.length
+        ? stats.daysPlayed[stats.daysPlayed.length - 1]
+        : null,
+      retrySuccesses,
     },
     lessons: lessons.map((l) => ({
       lessonId: l.lessonId,
@@ -60,8 +70,10 @@ async function progressOf(childId, session = null) {
       target: q.target,
       completedAt: q.completedAt,
     })),
-    // Achievements arrive in 4.3.
-    achievements: [],
+    achievements: achievements.map((a) => ({
+      achievementId: a.achievementId,
+      unlockedAt: a.unlockedAt,
+    })),
     inventory: {
       owned: (inventory?.owned ?? []).map((o) => o.itemId),
       equipped: {
@@ -249,7 +261,12 @@ async function applyResult(childId, body, { lesson, world, startedAt, finishedAt
     stats.daysPlayed = [...stats.daysPlayed, body.localDate].sort().slice(-MAX_DAYS_PLAYED);
   }
   if (!stats.lastPlayedAt || finishedAt > stats.lastPlayedAt) stats.lastPlayedAt = finishedAt;
+  stats.retrySuccesses =
+    (await retrySuccessesOf(stats, childId, session)) + retrySuccessesIn(activities);
   await stats.save({ session });
+
+  // Badges, against everything so far (their coins go on top of the stats above).
+  const achievementsUnlocked = await unlockAchievements(childId, session, finishedAt);
 
   const outcome = {
     result: {
@@ -263,8 +280,7 @@ async function applyResult(childId, body, { lesson, world, startedAt, finishedAt
       rewards: { xp: q.rewards?.xp ?? 0, coins: q.rewards?.coins ?? 0 },
       ...(q.rewards?.itemId && { itemId: q.rewards.itemId }),
     })),
-    // Achievements arrive in 4.3.
-    achievementsUnlocked: [],
+    achievementsUnlocked,
   };
 
   // Last, so a repeated result (unique index) undoes the whole transaction.

@@ -4,103 +4,181 @@
     "name": "First Light",
     "description": "You finished your very first lesson!",
     "hint": "Finish any lesson.",
-    "rule": { "type": "lessons_completed", "count": 1 },
-    "rewards": { "coins": 25 }
+    "emoji": "🕯️",
+    "rule": {
+      "type": "lessons_completed",
+      "count": 1
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.shining-star",
     "name": "Shining Star",
     "description": "You got 3 stars on a lesson!",
     "hint": "Get 3 stars on any lesson.",
-    "rule": { "type": "perfect_lessons", "count": 1 },
-    "rewards": { "coins": 25 }
+    "emoji": "🌟",
+    "rule": {
+      "type": "perfect_lessons",
+      "count": 1
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.star-collector",
     "name": "Star Collector",
     "description": "You have 25 stars!",
     "hint": "Earn 25 stars in total.",
-    "rule": { "type": "stars_total", "count": 25 },
-    "rewards": { "coins": 25 }
+    "emoji": "⭐",
+    "rule": {
+      "type": "stars_total",
+      "count": 25
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.star-hoarder",
     "name": "Star Hoarder",
     "description": "You have 50 stars!",
     "hint": "Earn 50 stars in total.",
-    "rule": { "type": "stars_total", "count": 50 },
-    "rewards": { "coins": 25 }
+    "emoji": "💫",
+    "rule": {
+      "type": "stars_total",
+      "count": 50
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.never-give-up",
     "name": "Never Give Up",
     "description": "You kept trying and got it right!",
     "hint": "Get a question right after two wrong tries.",
-    "rule": { "type": "retry_success", "count": 1 },
-    "rewards": { "coins": 25 }
+    "emoji": "💪",
+    "rule": {
+      "type": "retry_success",
+      "count": 1
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.explorer",
     "name": "Explorer",
     "description": "You visited both worlds!",
     "hint": "Finish a lesson in two different worlds.",
-    "rule": { "type": "worlds_played", "count": 2 },
-    "rewards": { "coins": 25 }
+    "emoji": "🧭",
+    "rule": {
+      "type": "worlds_played",
+      "count": 2
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.level-5",
     "name": "Level 5",
     "description": "You reached level 5!",
     "hint": "Reach level 5.",
-    "rule": { "type": "level_reached", "count": 5 },
-    "rewards": { "coins": 25 }
+    "emoji": "🎖️",
+    "rule": {
+      "type": "level_reached",
+      "count": 5
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.level-10",
     "name": "Level 10",
     "description": "You reached level 10!",
     "hint": "Reach level 10.",
-    "rule": { "type": "level_reached", "count": 10 },
-    "rewards": { "coins": 25 }
+    "emoji": "🏆",
+    "rule": {
+      "type": "level_reached",
+      "count": 10
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.perfect-five",
     "name": "Perfect Five",
     "description": "You got 3 stars on five lessons!",
     "hint": "Get 3 stars on 5 lessons.",
-    "rule": { "type": "perfect_lessons", "count": 5 },
-    "rewards": { "coins": 25 }
+    "emoji": "🖐️",
+    "rule": {
+      "type": "perfect_lessons",
+      "count": 5
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.three-day-quester",
     "name": "Three-Day Quester",
     "description": "You went questing on three different days!",
     "hint": "Play on 3 different days.",
-    "rule": { "type": "days_played", "count": 3 },
-    "rewards": { "coins": 25 }
+    "emoji": "📅",
+    "rule": {
+      "type": "days_played",
+      "count": 3
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.numeria-hero",
     "name": "Numeria Hero",
     "description": "You lit every crystal in Numeria!",
     "hint": "Finish every lesson in Numeria.",
-    "rule": { "type": "world_completed", "worldId": "numeria" },
-    "rewards": { "coins": 25 }
+    "emoji": "🔢",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "numeria"
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.letterwood-hero",
     "name": "Letterwood Hero",
     "description": "You lit every crystal in Letterwood!",
     "hint": "Finish every lesson in Letterwood.",
-    "rule": { "type": "world_completed", "worldId": "letterwood" },
-    "rewards": { "coins": 25 }
+    "emoji": "📚",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "letterwood"
+    },
+    "rewards": {
+      "coins": 25
+    }
   },
   {
     "id": "ach.first-treasure",
     "name": "First Treasure",
     "description": "You bought your first item!",
     "hint": "Buy something in the shop.",
-    "rule": { "type": "items_purchased", "count": 1 },
-    "rewards": { "coins": 25 }
+    "emoji": "💰",
+    "rule": {
+      "type": "items_purchased",
+      "count": 1
+    },
+    "rewards": {
+      "coins": 25
+    }
   }
 ]

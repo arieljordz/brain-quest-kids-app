@@ -136,6 +136,18 @@ const strings = {
     failed: 'Something went wrong. Please try again.',
     earnMore: 'Play lessons to earn more coins!',
   },
+  trophies: {
+    title: 'Trophies',
+    count: (n, total) => `${n} of ${total} badges`,
+    unlocked: 'Unlocked',
+    locked: 'Still to earn',
+    progress: (n, target) => `${n} / ${target}`,
+    progressLabel: (n, target) => `${n} of ${target}`,
+    lockedLabel: (name, hint) => `${name}, locked. ${hint}`,
+    unlockedLabel: (name, description) => `${name}, unlocked. ${description}`,
+    unlockedTitle: 'Badge unlocked!',
+    unlockedButton: 'Awesome!',
+  },
   wardrobe: {
     title: 'Wardrobe',
     intro: 'Tap an item to wear it. Tap it again to take it off.',
@@ -210,6 +222,7 @@ const strings = {
     levelUpBody: (n) => `You're now level ${n}!`,
     levelUpButton: 'Yay!',
     questDone: (title) => `Quest: ${title}`,
+    badgeDone: (name) => `Badge: ${name}`,
     totalStars: (n) => `${n} stars`,
   },
   map: {

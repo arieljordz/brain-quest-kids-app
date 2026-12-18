@@ -1,7 +1,9 @@
 // Pure rules for saving progress to the server (SRS §7.3): no React Native imports, so they run in
 // plain Node tests. The queue and the requests live in sync/index.js.
 
-import { EMPTY_PROGRESS } from '../lesson/progress.js';
+import { EMPTY_PROGRESS, localDateOf } from '../lesson/progress.js';
+
+export { localDateOf };
 
 /**
  * A random ID for one finished lesson run: the server's idempotency key, so a result sent twice is
@@ -11,13 +13,6 @@ export function newResultId(random = Math.random) {
   const hex = (n) =>
     Array.from({ length: n }, () => Math.floor(random() * 16).toString(16)).join('');
   return `${hex(8)}-${hex(4)}-4${hex(3)}-${hex(4)}-${hex(12)}`;
-}
-
-/** "YYYY-MM-DD" in the phone's own time zone, for the days-played count. */
-export function localDateOf(date) {
-  const d = new Date(date);
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 /**
@@ -102,6 +97,15 @@ export function progressFromServer(server, local) {
     quests,
     questsGiven,
     items: [...(server?.inventory?.owned ?? [])],
+    achievements: Object.fromEntries(
+      (server?.achievements ?? []).map((a) => [
+        a.achievementId,
+        { unlockedAt: Date.parse(a.unlockedAt) || 0 },
+      ]),
+    ),
+    daysPlayed: server?.stats?.daysPlayed ?? 0,
+    lastDayPlayed: server?.stats?.lastDayPlayed ?? null,
+    retrySuccesses: server?.stats?.retrySuccesses ?? 0,
     equipped: {
       hat: server?.inventory?.equipped?.hat ?? null,
       outfit: server?.inventory?.equipped?.outfit ?? null,

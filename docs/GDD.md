@@ -268,7 +268,7 @@ Each quest gives 50 XP and 30 coins, and the final quest of each world also give
 | 12 | Letterwood Hero | Complete all Letterwood lessons |
 | 13 | First Treasure | Buy your first item |
 
-Locked badges show as silhouettes with a hint about how to earn them. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
+Locked badges show as silhouettes with a hint about how to earn them, and a progress bar where there is a count ("12 / 25"). Each badge gives 25 coins once. A new badge pops up full screen with confetti (after quests, before a level-up). Until the drawn art in 4.5, each badge is an emoji on a gold medal. Badges are checked against everything done so far, so one earned before badges existed unlocks on the next lesson. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
 
 ## 12. Look and feel
 

@@ -10,6 +10,7 @@ const Inventory = require('../models/Inventory');
 const Attempt = require('../models/Attempt');
 const LearningProgress = require('../models/LearningProgress');
 const QuestProgress = require('../models/QuestProgress');
+const Achievement = require('../models/Achievement');
 const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
 const { MAX_CHILDREN } = require('../validators/children');
@@ -71,7 +72,7 @@ async function removeChildData(childId) {
     Attempt.deleteMany({ childId }),
     LearningProgress.deleteMany({ childId }),
     QuestProgress.deleteMany({ childId }),
-    // Achievements are added in 4.3.
+    Achievement.deleteMany({ childId }),
   ]);
   await ChildProfile.deleteOne({ _id: childId });
 }

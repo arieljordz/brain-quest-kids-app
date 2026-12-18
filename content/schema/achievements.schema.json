@@ -17,6 +17,12 @@
         "$ref": "common.schema.json#/$defs/shortText"
       },
       "icon": { "$ref": "common.schema.json#/$defs/assetPath" },
+      "emoji": {
+        "description": "How the badge looks until drawn art arrives (Phase 4.5).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16
+      },
       "rule": {
         "type": "object",
         "oneOf": [

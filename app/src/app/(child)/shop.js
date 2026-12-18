@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar, Button, Card, FormError, Screen, Text } from '../../components';
+import { getAchievement } from '../../achievements';
 import { SHOP_ITEMS, SLOTS, purchaseBlock, toggleItem } from '../../items';
 import { statsOf } from '../../lesson/progress';
 import ItemCard from '../../shop/ItemCard';
@@ -8,6 +9,7 @@ import { useChildProgress } from '../../stores/progressStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import { OFFLINE, buyItem, wearItem } from '../../sync';
 import strings from '../../strings';
+import BadgeUnlocked from '../../trophies/BadgeUnlocked';
 import { colors, spacing } from '../../theme';
 
 const t = strings.shop;
@@ -21,6 +23,7 @@ export default function Shop() {
   const [pickedId, setPickedId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null); // { text, tone: 'error' | 'success' }
+  const [badges, setBadges] = useState([]); // badges a purchase unlocked, shown one at a time
 
   const picked = SHOP_ITEMS.find((i) => i.id === pickedId) ?? null;
   const facts = { coins: stats.coins, level: stats.level, owned: progress.items };
@@ -39,7 +42,8 @@ export default function Shop() {
     setBusy(true);
     setMessage(null);
     try {
-      await buyItem(child.id, picked.id);
+      const res = await buyItem(child.id, picked.id);
+      setBadges((res?.achievementsUnlocked ?? []).map(getAchievement).filter(Boolean));
       setMessage({ text: `🎉 ${t.bought(picked.name)}`, tone: 'success' });
     } catch (err) {
       const text =
@@ -149,6 +153,7 @@ export default function Shop() {
       ))}
 
       <Button title={strings.child.wardrobe} icon="👕" href="/wardrobe" variant="secondary" />
+      <BadgeUnlocked badge={badges[0] ?? null} onClose={() => setBadges((b) => b.slice(1))} />
     </Screen>
   );
 }

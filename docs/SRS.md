@@ -204,6 +204,7 @@ All collections have `_id` (ObjectId), `createdAt` and `updatedAt` (Date) unless
 | coins | Number | Current balance, ≥ 0 |
 | totalStars | Number | Sum of best stars over all lessons |
 | daysPlayed | [String] | Distinct local dates `YYYY-MM-DD` (for "played on N days"); capped at 366 entries |
+| retrySuccesses | Number | Answers right on the 3rd try, for *Never Give Up* (4.3). Missing for a child from before 4.3: then counted once from their attempts |
 | lastPlayedAt | Date | |
 
 **Indexes:** `childId` unique.
@@ -353,7 +354,7 @@ Errors: `409 CONFLICT` (details field `email`) if the email is already registere
 
 **`GET /children/:id/progress`**
 ```json
-{ "stats": { "xp": 450, "level": 4, "coins": 120, "totalStars": 11, "daysPlayed": 3 },
+{ "stats": { "xp": 450, "level": 4, "coins": 120, "totalStars": 11, "daysPlayed": 3, "lastDayPlayed": "2027-01-05", "retrySuccesses": 1 },
   "lessons": [{ "lessonId": "numeria.l01", "bestStars": 3, "completions": 2 }],
   "quests": [{ "questId": "numeria.q1", "progress": 2, "target": 3, "completedAt": null }],
   "achievements": [{ "achievementId": "ach.first-light", "unlockedAt": "…" }],
@@ -377,7 +378,7 @@ Server rules:
 1. If `clientResultId` already exists for this child, return the stored outcome (`result`, `levelUp`, `questsCompleted`, `achievementsUnlocked`) unchanged, with the child's current `progress`, and change nothing (**idempotent**). Two copies arriving at once are caught by the unique index: one is saved, the other gets its outcome.
 2. Reject (`400 VALIDATION_FAILED`) unknown lessons, lessons of worlds not open yet (`WORLDS_NOT_OPEN`; none since Letterwood opened in 4.1), and activity lists that don't match the lesson's activities in order. The server checks against the content it was deployed with; `contentVersion` is stored with the attempt. A correct activity needs `tries` (1–3); an activity the app couldn't show is sent as `{ activityId, skipped: true }` and counts neither way.
 3. Compute `firstTryCorrect`, stars and rewards with the shared reward functions (GDD §6–8). Never trust rewards sent by the app.
-4. In one transaction: insert the attempt, update `learningProgress`, `playerStats`, quest progress, achievements, and grant quest/achievement rewards.
+4. In one transaction: insert the attempt, update `learningProgress`, `playerStats`, quest progress, achievements, and grant quest/achievement rewards. Badges are checked against everything the child has done so far (`shared/achievements.js`), so one earned before badges existed unlocks on the next lesson; each is stored once (unique `{ childId, achievementId }`) with its reward, and `achievementsUnlocked` lists the new ones in content order.
 5. Accept results up to 30 days old (for offline play); reject `finishedAt` in the future.
 
 **`POST /children/:id/purchases`** checks the item exists and is sold in the shop (quest prizes aren't: 400), the child's level meets the item's level requirement (403 `FORBIDDEN`), the child doesn't already own it (409 `CONFLICT`), and coins are enough (409 `INSUFFICIENT_COINS`). It deducts coins and adds the item in one transaction, guarded so two purchases at once can't spend the same coins, then runs the achievement checks (for *First Treasure*, from 4.3), returning **201** with the updated `progress` and any `achievementsUnlocked`. Buying needs a connection; the app sends unsent lesson results first.

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, Stack } from 'expo-router';
 import { Button, Card, Screen, Text } from '../../components';
+import { ACHIEVEMENTS } from '../../achievements';
 import { applyLessonRun } from '../../lesson/progress';
 import QuestCard from '../../quests/QuestCard';
 import QuestComplete from '../../quests/QuestComplete';
 import { questStatus } from '../../quests/logic';
+import BadgeUnlocked from '../../trophies/BadgeUnlocked';
 import { colors, guideArt, spacing, worldColors } from '../../theme';
 
 // A pretend world of 4 lessons with one quest of each kind. Nothing here is saved.
@@ -46,8 +48,8 @@ const ONE_STAR = [
   ...Array(4).fill({ correct: false, tries: 3 }),
 ];
 
-// D3 Quest test (development builds only): finish pretend lessons and watch quests complete,
-// with the real reward rules.
+// D3 Quest test (development builds only): finish pretend lessons and watch quests complete and
+// badges unlock, with the real reward rules.
 export default function DevQuests() {
   const [progress, setProgress] = useState(undefined);
   const [queue, setQueue] = useState([]);
@@ -64,9 +66,16 @@ export default function DevQuests() {
 
   const finish = (lessonId, attempts) => {
     const world = { lessonIds: WORLD.lessons.map((l) => l.id), quests: QUESTS };
-    const result = applyLessonRun(progress, lessonId, attempts, world);
+    const result = applyLessonRun(progress, lessonId, attempts, world, Date.now(), {
+      achievements: ACHIEVEMENTS,
+      worlds: [{ id: WORLD.id, lessonIds: world.lessonIds }],
+      isShopItem: () => false,
+    });
     setProgress(result.progress);
-    setQueue(result.outcome.quests);
+    setQueue([
+      ...result.outcome.quests.map((quest) => ({ quest })),
+      ...result.outcome.achievements.map((badge) => ({ badge })),
+    ]);
     setLastLine(
       `${lessonId}: ${result.outcome.stars}⭐, +${result.outcome.xp} XP, +${result.outcome.coins} coins` +
         (result.outcome.quests.length
@@ -81,7 +90,8 @@ export default function DevQuests() {
       <Card style={styles.card}>
         <Text variant="bodyStrong">
           XP {progress?.xp ?? 0} · Coins {progress?.coins ?? 0} · Items{' '}
-          {(progress?.items ?? []).length}
+          {(progress?.items ?? []).length} · Badges{' '}
+          {Object.keys(progress?.achievements ?? {}).length}
         </Text>
         <Text variant="caption" color="textMuted">
           Lessons:{' '}
@@ -136,11 +146,12 @@ export default function DevQuests() {
       ))}
 
       <QuestComplete
-        quest={queue[0] ?? null}
+        quest={queue[0]?.quest ?? null}
         guideIcon={guideArt['professor-hoot']}
         guideName={WORLD.guide.name}
         onClose={() => setQueue((q) => q.slice(1))}
       />
+      <BadgeUnlocked badge={queue[0]?.badge ?? null} onClose={() => setQueue((q) => q.slice(1))} />
     </Screen>
   );
 }

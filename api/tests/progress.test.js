@@ -10,6 +10,7 @@ const Inventory = require('../src/models/Inventory');
 const Attempt = require('../src/models/Attempt');
 const LearningProgress = require('../src/models/LearningProgress');
 const QuestProgress = require('../src/models/QuestProgress');
+const Achievement = require('../src/models/Achievement');
 const { CURRENT_CONSENT_VERSION } = require('../src/config/constants');
 const { getLesson, getWorld, WORLDS_NOT_OPEN } = require('../src/config/content');
 const { startTestDb, stopTestDb } = require('./helpers/testDb');
@@ -90,7 +91,15 @@ describe('GET /children/:id/progress', () => {
     const p = await newParentWithChild();
     const res = await p.progress().expect(200);
     expect(res.body).toEqual({
-      stats: { xp: 0, level: 1, coins: 0, totalStars: 0, daysPlayed: 0 },
+      stats: {
+        xp: 0,
+        level: 1,
+        coins: 0,
+        totalStars: 0,
+        daysPlayed: 0,
+        lastDayPlayed: null,
+        retrySuccesses: 0,
+      },
       lessons: [],
       quests: [],
       achievements: [],
@@ -129,14 +138,21 @@ describe('POST /children/:id/lesson-results', () => {
     });
     expect(res.body.levelUp).toEqual({ from: 1, to: 2 });
     expect(res.body.questsCompleted).toEqual([]);
-    expect(res.body.achievementsUnlocked).toEqual([]);
+    // A first lesson with 3 stars: First Light and Shining Star, 25 coins each.
+    expect(res.body.achievementsUnlocked).toEqual(['ach.first-light', 'ach.shining-star']);
     expect(res.body.progress.stats).toEqual({
       xp: 120,
       level: 2,
-      coins: 35,
+      coins: 35 + 50,
       totalStars: 3,
       daysPlayed: 1,
+      lastDayPlayed: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+      retrySuccesses: 0,
     });
+    expect(res.body.progress.achievements).toEqual([
+      { achievementId: 'ach.first-light', unlockedAt: expect.any(String) },
+      { achievementId: 'ach.shining-star', unlockedAt: expect.any(String) },
+    ]);
     expect(res.body.progress.lessons).toEqual([
       { lessonId: 'numeria.l01', bestStars: 3, completions: 1 },
     ]);
@@ -166,7 +182,8 @@ describe('POST /children/:id/lesson-results', () => {
     expect(res.body.progress.lessons).toEqual([
       { lessonId: 'numeria.l01', bestStars: 3, completions: 2 },
     ]);
-    expect(res.body.progress.stats).toMatchObject({ xp: 190, coins: 42, totalStars: 3 });
+    expect(res.body.achievementsUnlocked).toEqual([]);
+    expect(res.body.progress.stats).toMatchObject({ xp: 190, coins: 42 + 50, totalStars: 3 });
   });
 
   it('sending the same result twice gives its rewards once', async () => {
@@ -176,7 +193,8 @@ describe('POST /children/:id/lesson-results', () => {
     const second = await p.send(result).expect(200);
 
     expect(second.body).toEqual(first.body);
-    expect(second.body.progress.stats).toMatchObject({ xp: 120, coins: 35 });
+    expect(second.body.progress.stats).toMatchObject({ xp: 120, coins: 35 + 50 });
+    expect(await Achievement.countDocuments({ childId: p.childId })).toBe(2);
     expect(await Attempt.countDocuments({ childId: p.childId })).toBe(1);
     expect((await LearningProgress.findOne({ childId: p.childId })).completions).toBe(1);
   });
@@ -188,7 +206,8 @@ describe('POST /children/:id/lesson-results', () => {
 
     expect([a.status, b.status]).toEqual([200, 200]);
     expect(await Attempt.countDocuments({ childId: p.childId })).toBe(1);
-    expect((await p.progress()).body.stats).toMatchObject({ xp: 120, coins: 35 });
+    expect((await p.progress()).body.stats).toMatchObject({ xp: 120, coins: 35 + 50 });
+    expect(await Achievement.countDocuments({ childId: p.childId })).toBe(2);
   });
 
   it('never takes rewards or stars from the app', async () => {
@@ -332,10 +351,22 @@ describe('POST /children/:id/lesson-results', () => {
     expect(last.body.progress.inventory.owned).toEqual(['item.accessory.hoots-spectacles']);
     expect(last.body.progress.quests.every((q) => q.completedAt)).toBe(true);
 
-    // 10 perfect lessons (120 XP, 35 coins each) and three quests (50 XP, 30 coins each).
+    // 10 perfect lessons (120 XP, 35 coins each), three quests (50 XP, 30 coins each) and the
+    // badges on the way (25 coins each), Numeria Hero last.
+    const badges = last.body.progress.achievements.map((a) => a.achievementId);
+    expect(badges).toEqual(
+      expect.arrayContaining([
+        'ach.first-light',
+        'ach.shining-star',
+        'ach.perfect-five',
+        'ach.star-collector',
+        'ach.numeria-hero',
+      ]),
+    );
+    expect(last.body.achievementsUnlocked).toContain('ach.numeria-hero');
     expect(last.body.progress.stats).toMatchObject({
       xp: 10 * 120 + 3 * 50,
-      coins: 10 * 35 + 3 * 30,
+      coins: 10 * 35 + 3 * 30 + 25 * badges.length,
       totalStars: 30,
     });
 
@@ -357,7 +388,14 @@ describe('POST /children/:id/lesson-results', () => {
     const p = await newParentWithChild();
     await p.send(resultFor('numeria.l01')).expect(200);
     await p.as('delete', `/children/${p.childId}`).expect(204);
-    for (const Model of [Attempt, LearningProgress, QuestProgress, PlayerStats, Inventory]) {
+    for (const Model of [
+      Attempt,
+      LearningProgress,
+      QuestProgress,
+      PlayerStats,
+      Inventory,
+      Achievement,
+    ]) {
       expect(await Model.countDocuments({ childId: p.childId })).toBe(0);
     }
   });

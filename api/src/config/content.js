@@ -19,6 +19,9 @@ const items = new Map(readJson(CONTENT_DIR, 'global', 'items.json').map((i) => [
 /** `{ id, name, slot, source, price?, levelRequired }` or undefined. */
 const getItem = (id) => items.get(id);
 
+/** Badges in content order (content/global/achievements.json, GDD §11). */
+const ACHIEVEMENTS = readJson(CONTENT_DIR, 'global', 'achievements.json');
+
 /** Valid avatar IDs, e.g. "avatar.fox" (content/global/avatars.json). */
 const AVATAR_IDS = avatars.map((a) => a.id);
 
@@ -67,12 +70,17 @@ const getLesson = (id) => packs.lessons.get(id);
 /** `{ id, version, lessonIds, quests, open }` or undefined. */
 const getWorld = (id) => packs.worlds.get(id);
 
+/** Every world as `{ id, lessonIds }`, for the world badges. */
+const listWorlds = () => [...packs.worlds.values()].map(({ id, lessonIds }) => ({ id, lessonIds }));
+
 module.exports = {
   CONTENT_DIR,
   AVATAR_IDS,
+  ACHIEVEMENTS,
   WORLDS_NOT_OPEN,
   loadPacks,
   getLesson,
   getWorld,
+  listWorlds,
   getItem,
 };
