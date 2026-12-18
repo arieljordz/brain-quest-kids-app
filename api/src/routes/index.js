@@ -7,6 +7,8 @@ const { createAuthController } = require('../controllers/authController');
 const { registerBody, loginBody, refreshBody, logoutBody } = require('../validators/auth');
 const childController = require('../controllers/childController');
 const { createChildBody, updateChildBody } = require('../validators/children');
+const progressController = require('../controllers/progressController');
+const { lessonResultBody } = require('../validators/progress');
 
 /**
  * Everything under /api/v1 (SRS §7.2).
@@ -48,6 +50,15 @@ function createApiRouter({ config, auth, requireAuth }) {
     childController.update,
   );
   router.delete('/children/:id', requireAuth, childController.remove);
+
+  // Progress (Phase 3.4): restore a child, and add a finished lesson.
+  router.get('/children/:id/progress', requireAuth, progressController.get);
+  router.post(
+    '/children/:id/lesson-results',
+    requireAuth,
+    validate({ body: lessonResultBody }),
+    progressController.addLessonResult,
+  );
 
   return router;
 }

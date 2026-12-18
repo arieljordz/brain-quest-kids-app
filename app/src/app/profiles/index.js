@@ -4,6 +4,7 @@ import { Avatar, Button, Card, FormError, Screen, Text } from '../../components'
 import { MAX_CHILDREN, useChildren } from '../../api/children';
 import { useGateStore } from '../../stores/gateStore';
 import { useSessionStore } from '../../stores/sessionStore';
+import { syncChild } from '../../sync';
 import strings from '../../strings';
 import { colors, spacing } from '../../theme';
 
@@ -20,6 +21,8 @@ export default function WhoIsPlaying() {
   const play = (child) => {
     useGateStore.getState().close(); // entering the child area ends the parental gate
     setActiveChild({ id: child.id, displayName: child.displayName, avatarId: child.avatarId });
+    // Brings back progress saved on the server (another phone, a reinstall) in the background.
+    syncChild(child.id);
     router.push('/worlds');
   };
 

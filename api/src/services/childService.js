@@ -7,6 +7,9 @@ const mongoose = require('mongoose');
 const ChildProfile = require('../models/ChildProfile');
 const PlayerStats = require('../models/PlayerStats');
 const Inventory = require('../models/Inventory');
+const Attempt = require('../models/Attempt');
+const LearningProgress = require('../models/LearningProgress');
+const QuestProgress = require('../models/QuestProgress');
 const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
 const { MAX_CHILDREN } = require('../validators/children');
@@ -65,7 +68,10 @@ async function removeChildData(childId) {
   await Promise.all([
     PlayerStats.deleteMany({ childId }),
     Inventory.deleteMany({ childId }),
-    // Later phases add: attempts, learningProgress, questProgress, achievements.
+    Attempt.deleteMany({ childId }),
+    LearningProgress.deleteMany({ childId }),
+    QuestProgress.deleteMany({ childId }),
+    // Achievements are added in 4.3.
   ]);
   await ChildProfile.deleteOne({ _id: childId });
 }

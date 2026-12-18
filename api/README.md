@@ -25,6 +25,17 @@ Node.js · Express 5 · MongoDB Atlas via Mongoose 9 · Zod validation · Jest +
 
 **Never commit `api/.env`** or paste the connection string anywhere public: it contains your database password.
 
+### Staging on Render
+
+The staging API runs on [Render](https://render.com)'s free tier, so the phone can reach it from anywhere. It is set up by [`render.yaml`](../render.yaml) and redeploys on every push to `main` that changes `api/`, `shared/` or `content/`.
+
+1. **Atlas → Network Access → Add IP Address → Allow access from anywhere** (`0.0.0.0/0`). Render has no fixed IP; the database user's password protects the data.
+2. **Render → New → Blueprint**, connect your GitHub account and pick this repo. Render reads `render.yaml` and asks for `MONGODB_URI`: paste your Atlas connection string with the database name `brainquest-staging` before the `?` (so staging data stays apart from `brainquest-dev`). `JWT_SECRET` is made by Render.
+3. Wait for the deploy, then open `https://<service>.onrender.com/health`: `"db":"connected"`.
+4. In `app/.env`, set `EXPO_PUBLIC_API_URL=https://<service>.onrender.com/api/v1` and restart Expo with `npx expo start -c`.
+
+The free tier sleeps after 15 minutes without requests; the first request after that takes about a minute while it wakes. The app waits up to 15 seconds per request and tries unsent lessons again later, so nothing is lost.
+
 ### Reaching the API from your phone
 
 The API listens on all network interfaces, so a phone on the same Wi-Fi can reach it at `http://<your PC's IP>:4000`. Find the IP with `ipconfig` (the "IPv4 Address" of your Wi-Fi adapter), then set `EXPO_PUBLIC_API_URL=http://<that IP>:4000/api/v1` in `app/.env`. Windows may ask to allow Node.js through the firewall the first time; allow it on **private** networks only.
@@ -58,6 +69,8 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 | POST | `/api/v1/children` | 🔒 `{ displayName, avatarId, grade }` → `201 { child }` (with fresh stats and an empty inventory); `409 LIMIT_REACHED` at 5 children |
 | PATCH | `/api/v1/children/:id` | 🔒 any of `{ displayName, avatarId, grade }` → `{ child }` |
 | DELETE | `/api/v1/children/:id` | 🔒 → `204`; deletes the child and all their data for good |
+| GET | `/api/v1/children/:id/progress` | 🔒 → `{ stats, lessons, quests, achievements, inventory }`: everything the app needs to restore a child |
+| POST | `/api/v1/children/:id/lesson-results` | 🔒 a finished lesson `{ clientResultId, lessonId, contentVersion, startedAt, finishedAt, localDate, activities }` → `{ result, levelUp, questsCompleted, achievementsUnlocked, progress }`. The server works out stars and rewards itself; the same `clientResultId` sent again changes nothing and gets the first answer back. `400` if the activities don't match the lesson, or `finishedAt` is in the future or over 30 days ago |
 
 🔒 = needs `Authorization: Bearer <accessToken>`. An expired access token gives `401 TOKEN_EXPIRED` (refresh and retry); anything else gives `401 UNAUTHENTICATED` (log in again).
 

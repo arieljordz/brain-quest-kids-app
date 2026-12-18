@@ -10,6 +10,7 @@ import { progressOf } from '../../../../lesson/logic';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
 import { useSessionStore } from '../../../../stores/sessionStore';
+import { saveLessonResult } from '../../../../sync';
 import strings from '../../../../strings';
 import { colors, spacing, touch, worldColors } from '../../../../theme';
 
@@ -38,6 +39,7 @@ export default function LessonPlay() {
       const run = useLessonStore.getState();
       if (!run.outcome && childId) {
         run.setOutcome(useProgressStore.getState().applyLesson(childId, lesson.id, run.attempts));
+        saveLessonResult(childId, lesson, run);
       }
       router.replace(`/lesson/${lesson.id}/results`);
     } else if (leaving) {

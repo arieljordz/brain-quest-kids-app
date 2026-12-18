@@ -4,6 +4,7 @@ import { recordAttempt } from '../lesson/logic';
 
 const EMPTY = {
   lessonId: null,
+  startedAt: 0, // when the run began, for the saved result
   index: 0, // the activity being played
   attempts: [], // one per finished activity, see lesson/logic.js attemptOf
   activityStartedAt: 0,
@@ -13,12 +14,16 @@ const EMPTY = {
 
 /**
  * The lesson being played (memory only). A finished run gives its rewards once (progressStore)
- * and is saved to the server in 3.4; leaving mid-lesson throws the attempt away.
+ * and is queued to be saved on the server (sync/index.js); leaving mid-lesson throws the attempt
+ * away.
  */
 export const useLessonStore = create((set) => ({
   ...EMPTY,
 
-  start: (lessonId) => set({ ...EMPTY, lessonId, activityStartedAt: Date.now() }),
+  start: (lessonId) => {
+    const now = Date.now();
+    set({ ...EMPTY, lessonId, startedAt: now, activityStartedAt: now });
+  },
 
   // The activity player's result for the current activity.
   record: (result) =>

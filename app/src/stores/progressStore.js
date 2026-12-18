@@ -5,11 +5,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLesson, getQuests, getWorld } from '../content';
 import { EMPTY_PROGRESS, applyLessonRun, bestStarsOf } from '../lesson/progress';
 import { questsInPlay } from '../quests/logic';
+import { progressFromServer } from '../sync/logic';
 
 /**
  * Each child's XP, coins, best stars per lesson and quests, saved on this device (GDD §7–10). Kept by
- * child ID, so children never share stats. Moves to SQLite in 5.1 and syncs with the server in
- * 3.4; until then the server's playerStats stay at zero.
+ * child ID, so children never share stats. The server keeps the real copy (sync/index.js): this one
+ * shows rewards straight away and is replaced by the server's when everything has been sent. Moves
+ * to SQLite in 5.1.
  */
 export const useProgressStore = create(
   persist(
@@ -27,6 +29,12 @@ export const useProgressStore = create(
         set((s) => ({ byChild: { ...s.byChild, [childId]: progress } }));
         return outcome;
       },
+
+      // Replaces a child's progress with the server's copy (GET /progress shape).
+      restore: (childId, server) =>
+        set((s) => ({
+          byChild: { ...s.byChild, [childId]: progressFromServer(server, s.byChild[childId]) },
+        })),
 
       // The level-up celebration for `level` has been shown.
       markCelebrated: (childId, level) =>

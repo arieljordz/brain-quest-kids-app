@@ -291,7 +291,9 @@ Unlocks are **not stored**: node N is unlocked if node N−1 has `bestStars ≥ 
 | Session timer for the break nudge | Memory only | 4.5 |
 | Content packs | App bundle (read-only) | 2.1 |
 
-On logout, everything except sound settings is wiped from the device.
+On logout, everything except sound settings is wiped from the device. *(Not yet done for cached progress and the results queue; see the 3.4 notes.)*
+
+**Sync (3.4).** The app works out rewards itself with the shared rules so the rewards screen is instant, then queues the result and sends it. Unsent results are retried every 15 s (backing off to 10 minutes), when the app returns to the front, and after the next lesson; a result the server refuses (4xx other than 401/408/429) is dropped. When a child is picked on "Who's playing?", queued results are sent first and then `GET /progress` replaces the device's copy; if results are still waiting, the device keeps its own copy until they are sent. Only the device tracks which level-ups were celebrated and which quests the guide has offered.
 
 ---
 
@@ -367,13 +369,13 @@ Errors: `409 CONFLICT` (details field `email`) if the email is already registere
 // 200 response
 { "result": { "stars": 3, "firstTryCorrect": 10, "rewards": { "xp": 120, "coins": 35 } },
   "levelUp": { "from": 3, "to": 4 },
-  "questsCompleted": [{ "questId": "numeria.q1", "rewards": { "xp": 50, "coins": 30 } }],
+  "questsCompleted": [{ "questId": "numeria.q1", "rewards": { "xp": 50, "coins": 30 } }],  // plus "itemId" when the quest gives an item
   "achievementsUnlocked": ["ach.shining-star"],
   "progress": { /* same shape as GET /progress */ } }
 ```
 Server rules:
-1. If `clientResultId` already exists for this child, return the stored response unchanged (**idempotent**).
-2. Reject unknown lesson or activity IDs, and activity lists that don't match the lesson in that content version.
+1. If `clientResultId` already exists for this child, return the stored outcome (`result`, `levelUp`, `questsCompleted`, `achievementsUnlocked`) unchanged, with the child's current `progress`, and change nothing (**idempotent**). Two copies arriving at once are caught by the unique index: one is saved, the other gets its outcome.
+2. Reject (`400 VALIDATION_FAILED`) unknown lessons, lessons of worlds not open yet (Letterwood until 4.1), and activity lists that don't match the lesson's activities in order. The server checks against the content it was deployed with; `contentVersion` is stored with the attempt. A correct activity needs `tries` (1–3); an activity the app couldn't show is sent as `{ activityId, skipped: true }` and counts neither way.
 3. Compute `firstTryCorrect`, stars and rewards with the shared reward functions (GDD §6–8). Never trust rewards sent by the app.
 4. In one transaction: insert the attempt, update `learningProgress`, `playerStats`, quest progress, achievements, and grant quest/achievement rewards.
 5. Accept results up to 30 days old (for offline play); reject `finishedAt` in the future.

@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { queryClient } from '../api/queryClient';
 import { restoreSession } from '../auth/session';
 import { useAuthStore } from '../stores/authStore';
+import { startResultSync } from '../sync';
 import { colors } from '../theme';
 
 // Keep the splash screen up until we know whether a parent is logged in.
@@ -28,6 +29,9 @@ export default function RootLayout() {
   useEffect(() => {
     if (status !== 'loading') SplashScreen.hide();
   }, [status]);
+
+  // While a parent is logged in, keep sending finished lessons the server hasn't got yet.
+  useEffect(() => (signedIn ? startResultSync() : undefined), [signedIn]);
 
   return (
     // Gesture Handler must wrap the app for drag-and-drop activities (Phase 2.2).
