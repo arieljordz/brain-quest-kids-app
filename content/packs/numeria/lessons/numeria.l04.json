@@ -1,0 +1,181 @@
+{
+  "id": "numeria.l04",
+  "worldId": "numeria",
+  "title": "Adding to 10",
+  "goal": "Put numbers together to make more. Let's add up to ten!",
+  "grade": 1,
+  "skillTags": ["math.addition-10", "math.word-problems"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l04.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "How many apples in all?" },
+      "stimulus": {
+        "text": "🍎 🍎 + 🍎",
+        "speech": "Two apples and one more apple."
+      },
+      "choices": [
+        { "id": "c3", "text": "3" },
+        { "id": "c2", "text": "2" },
+        { "id": "c4", "text": "4" }
+      ],
+      "answer": "c3",
+      "hint": "Count all the apples together.",
+      "explanation": "2 apples and 1 more apple make 3 apples.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l04.a02",
+      "type": "drag_drop",
+      "mode": "count",
+      "prompt": {
+        "text": "2 balls and 3 more balls. Put that many balls in the box."
+      },
+      "item": { "text": "⚽", "speech": "ball" },
+      "target": { "text": "📦", "speech": "box" },
+      "answer": 5,
+      "max": 8,
+      "hint": "Drop 2 balls, then 3 more, counting as you go.",
+      "explanation": "2 + 3 = 5 balls.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l04.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is 4 + 2?", "speech": "What is 4 plus 2?" },
+      "choices": [
+        { "id": "c6", "text": "6" },
+        { "id": "c5", "text": "5" },
+        { "id": "c7", "text": "7" }
+      ],
+      "answer": "c6",
+      "hint": "Start at 4 and count on 2 more: 5, ...",
+      "explanation": "4 + 2 = 6.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l04.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "3 + 4 = ?", "speech": "What is 3 plus 4?" },
+      "answer": "7",
+      "maxLength": 2,
+      "hint": "Start at the bigger number, 4, and count on 3 more.",
+      "explanation": "3 + 4 = 7.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l04.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each sum to its answer." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "1 + 1", "speech": "1 plus 1" },
+          "right": { "text": "2" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "2 + 3", "speech": "2 plus 3" },
+          "right": { "text": "5" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "4 + 4", "speech": "4 plus 4" },
+          "right": { "text": "8" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "6 + 3", "speech": "6 plus 3" },
+          "right": { "text": "9" }
+        }
+      ],
+      "hint": "Work out each sum, then find its answer.",
+      "explanation": "1 + 1 = 2, 2 + 3 = 5, 4 + 4 = 8, 6 + 3 = 9.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l04.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one makes 10?" },
+      "choices": [
+        { "id": "c6-4", "text": "6 + 4", "speech": "6 plus 4" },
+        { "id": "c5-4", "text": "5 + 4", "speech": "5 plus 4" },
+        { "id": "c7-2", "text": "7 + 2", "speech": "7 plus 2" }
+      ],
+      "answer": "c6-4",
+      "hint": "Work out each one. Which is exactly 10?",
+      "explanation": "6 + 4 = 10. 5 + 4 = 9 and 7 + 2 = 9.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l04.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "There are 5 birds in a tree. 3 more birds come. How many birds are there now?"
+      },
+      "stimulus": {
+        "text": "🐦 🐦 🐦 🐦 🐦 + 🐦 🐦 🐦",
+        "speech": "Five birds and three more birds."
+      },
+      "answer": "8",
+      "maxLength": 2,
+      "hint": "Start at 5 and count on 3 more.",
+      "explanation": "5 + 3 = 8 birds.",
+      "skillTags": ["math.addition-10", "math.word-problems"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l04.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is 0 + 9?", "speech": "What is 0 plus 9?" },
+      "choices": [
+        { "id": "c9", "text": "9" },
+        { "id": "c0", "text": "0" },
+        { "id": "c10", "text": "10" }
+      ],
+      "answer": "c9",
+      "hint": "Adding zero means adding nothing at all.",
+      "explanation": "0 + 9 = 9. Adding 0 doesn't change a number.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l04.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number is missing?  4 + ? = 10",
+        "speech": "What number do you add to 4 to make 10?"
+      },
+      "answer": "6",
+      "maxLength": 2,
+      "hint": "Start at 4 and count up to 10. How many did you count?",
+      "explanation": "4 + 6 = 10.",
+      "skillTags": ["math.addition-10"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l04.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Mia has 2 red pens, 3 blue pens and 1 green pen. How many pens does she have?"
+      },
+      "answer": "6",
+      "maxLength": 2,
+      "hint": "Add two of the numbers first, then add the last one.",
+      "explanation": "2 + 3 = 5, and 5 + 1 = 6 pens.",
+      "skillTags": ["math.addition-10", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

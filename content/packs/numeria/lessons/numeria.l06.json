@@ -1,0 +1,179 @@
+{
+  "id": "numeria.l06",
+  "worldId": "numeria",
+  "title": "Adding to 20",
+  "goal": "Bigger sums light brighter crystals. Let's add up to twenty!",
+  "grade": 2,
+  "skillTags": ["math.addition-20", "math.make-ten", "math.word-problems"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l06.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is 10 + 4?", "speech": "What is 10 plus 4?" },
+      "choices": [
+        { "id": "c14", "text": "14" },
+        { "id": "c104", "text": "104" },
+        { "id": "c15", "text": "15" }
+      ],
+      "answer": "c14",
+      "hint": "Ten and 4 more. How do we write one ten and four ones?",
+      "explanation": "10 + 4 = 14: one ten and four ones.",
+      "skillTags": ["math.addition-20"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l06.a02",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "8 + 2 = ?", "speech": "What is 8 plus 2?" },
+      "answer": "10",
+      "maxLength": 2,
+      "hint": "8 and 2 are a pair that makes a ten.",
+      "explanation": "8 + 2 = 10.",
+      "skillTags": ["math.addition-20", "math.make-ten"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l06.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is the same as 9 + 3?",
+        "speech": "Which one is the same as 9 plus 3?"
+      },
+      "choices": [
+        { "id": "c10-2", "text": "10 + 2", "speech": "10 plus 2" },
+        { "id": "c10-3", "text": "10 + 3", "speech": "10 plus 3" },
+        { "id": "c9-2", "text": "9 + 2", "speech": "9 plus 2" }
+      ],
+      "answer": "c10-2",
+      "hint": "Move 1 from the 3 to the 9 to make a ten.",
+      "explanation": "9 + 3 = 12, and 10 + 2 = 12 too.",
+      "skillTags": ["math.addition-20", "math.make-ten"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l06.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "7 + 6 = ?", "speech": "What is 7 plus 6?" },
+      "answer": "13",
+      "maxLength": 2,
+      "hint": "Make a ten first: 7 + 3 = 10. Then add the 3 that are left.",
+      "explanation": "7 + 6 = 13: 7 + 3 = 10, and 10 + 3 = 13.",
+      "skillTags": ["math.addition-20", "math.make-ten"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l06.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each sum to its answer." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "9 + 9", "speech": "9 plus 9" },
+          "right": { "text": "18" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "8 + 7", "speech": "8 plus 7" },
+          "right": { "text": "15" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "6 + 5", "speech": "6 plus 5" },
+          "right": { "text": "11" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "12 + 4", "speech": "12 plus 4" },
+          "right": { "text": "16" }
+        }
+      ],
+      "hint": "Making a ten first can help.",
+      "explanation": "9 + 9 = 18, 8 + 7 = 15, 6 + 5 = 11, 12 + 4 = 16.",
+      "skillTags": ["math.addition-20"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l06.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Double 8! What is 8 + 8?",
+        "speech": "Double 8! What is 8 plus 8?"
+      },
+      "choices": [
+        { "id": "c16", "text": "16" },
+        { "id": "c15", "text": "15" },
+        { "id": "c18", "text": "18" }
+      ],
+      "answer": "c16",
+      "hint": "You know 5 + 5 = 10. Then add 3 + 3.",
+      "explanation": "8 + 8 = 16.",
+      "skillTags": ["math.addition-20"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l06.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "There are 9 frogs in the pond. 5 more jump in. How many frogs are there now?"
+      },
+      "stimulus": {
+        "text": "🐸 🐸 🐸 🐸 🐸 🐸 🐸 🐸 🐸 + 🐸 🐸 🐸 🐸 🐸",
+        "speech": "Nine frogs and five more frogs."
+      },
+      "answer": "14",
+      "maxLength": 2,
+      "hint": "Make a ten: 9 + 1 = 10, then add the 4 that are left.",
+      "explanation": "9 + 5 = 14 frogs.",
+      "skillTags": ["math.addition-20", "math.word-problems"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l06.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one makes 17?" },
+      "choices": [
+        { "id": "c9-8", "text": "9 + 8", "speech": "9 plus 8" },
+        { "id": "c9-7", "text": "9 + 7", "speech": "9 plus 7" },
+        { "id": "c8-8", "text": "8 + 8", "speech": "8 plus 8" }
+      ],
+      "answer": "c9-8",
+      "hint": "Work out each one. Which is exactly 17?",
+      "explanation": "9 + 8 = 17. 9 + 7 = 16 and 8 + 8 = 16.",
+      "skillTags": ["math.addition-20"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l06.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number is missing?  6 + ? = 15",
+        "speech": "What number do you add to 6 to make 15?"
+      },
+      "answer": "9",
+      "maxLength": 2,
+      "hint": "From 6 to 10 is 4. From 10 to 15 is 5. Put them together.",
+      "explanation": "6 + 9 = 15.",
+      "skillTags": ["math.addition-20", "math.make-ten"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l06.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Zoe read 7 pages on Monday, 7 pages on Tuesday and 4 pages on Wednesday. How many pages did she read?"
+      },
+      "answer": "18",
+      "maxLength": 2,
+      "hint": "Double 7 first, then add the 4.",
+      "explanation": "7 + 7 = 14, and 14 + 4 = 18 pages.",
+      "skillTags": ["math.addition-20", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

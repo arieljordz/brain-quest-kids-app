@@ -103,7 +103,7 @@ function MatchCard({ tile, activityId, selected, badge, shakeKey, disabled, onPr
           pressed && styles.pressed,
         ]}
       >
-        <Tile tile={tile} contentId={activityId} textVariant="title" imageSize={56} />
+        <Tile tile={tile} contentId={activityId} textVariant="title" imageSize={56} bigEmoji />
         {isMatched ? (
           <View style={[styles.badge, { backgroundColor: color }]}>
             <Text variant="caption" style={styles.badgeText}>

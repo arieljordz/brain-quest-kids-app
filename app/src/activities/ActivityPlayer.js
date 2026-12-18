@@ -71,6 +71,7 @@ function Player({ activity, type, onComplete }) {
             contentId={activity.id}
             textVariant="display"
             imageSize={140}
+            bigEmoji
           />
         </Card>
       ) : null}

@@ -1,0 +1,178 @@
+{
+  "id": "numeria.l02",
+  "worldId": "numeria",
+  "title": "Counting to 100",
+  "goal": "The crystals go all the way up to one hundred. Let's count by tens and ones!",
+  "grade": 1,
+  "skillTags": [
+    "math.counting-100",
+    "math.skip-counting",
+    "math.tens-ones",
+    "math.number-order",
+    "math.number-names"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l02.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Count by tens: 10, 20, 30, ... What comes next?" },
+      "choices": [
+        { "id": "c40", "text": "40" },
+        { "id": "c31", "text": "31" },
+        { "id": "c50", "text": "50" }
+      ],
+      "answer": "c40",
+      "hint": "Counting by tens adds one more ten each time.",
+      "explanation": "10, 20, 30, 40: each step is one more ten.",
+      "skillTags": ["math.skip-counting"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l02.a02",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the tens in order, smallest first." },
+      "items": [
+        { "id": "i1-10", "text": "10" },
+        { "id": "i2-20", "text": "20" },
+        { "id": "i3-30", "text": "30" },
+        { "id": "i4-40", "text": "40" },
+        { "id": "i5-50", "text": "50" }
+      ],
+      "hint": "Say them: ten, twenty, thirty, ...",
+      "explanation": "We count by tens: 10, 20, 30, 40, 50.",
+      "skillTags": ["math.skip-counting", "math.number-order"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l02.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Each bag has 10 sweets. How many sweets are in 3 bags?"
+      },
+      "stimulus": { "text": "🛍️ 🛍️ 🛍️", "speech": "Three bags." },
+      "choices": [
+        { "id": "c30", "text": "30" },
+        { "id": "c13", "text": "13" },
+        { "id": "c3", "text": "3" }
+      ],
+      "answer": "c30",
+      "hint": "Count the bags by tens: ten, twenty, ...",
+      "explanation": "3 bags of 10 is 3 tens: 10, 20, 30.",
+      "skillTags": ["math.tens-ones", "math.skip-counting"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l02.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "What number comes after 39?" },
+      "answer": "40",
+      "maxLength": 2,
+      "hint": "After 9 ones, we make a new ten.",
+      "explanation": "After 39 comes 40.",
+      "skillTags": ["math.counting-100", "math.number-order"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l02.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which number is fifty-six?" },
+      "choices": [
+        { "id": "c56", "text": "56", "speech": "five six" },
+        { "id": "c65", "text": "65", "speech": "six five" },
+        { "id": "c506", "text": "506", "speech": "five zero six" }
+      ],
+      "answer": "c56",
+      "hint": "Fifty-six is 5 tens and 6 ones. The tens come first.",
+      "explanation": "Fifty-six is written 56: 5 tens and 6 ones.",
+      "skillTags": ["math.number-names", "math.tens-ones"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l02.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each number to its tens and ones." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "23" },
+          "right": { "text": "2 tens 3 ones" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "32" },
+          "right": { "text": "3 tens 2 ones" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "41" },
+          "right": { "text": "4 tens 1 one" }
+        }
+      ],
+      "hint": "The first digit tells you the tens.",
+      "explanation": "23 is 2 tens and 3 ones, 32 is 3 tens and 2 ones, and 41 is 4 tens and 1 one.",
+      "skillTags": ["math.tens-ones"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l02.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Count by fives: 5, 10, 15, 20, ... What comes next?"
+      },
+      "answer": "25",
+      "maxLength": 2,
+      "hint": "Add 5 more to 20. You can count on your fingers: 21, 22, ...",
+      "explanation": "5, 10, 15, 20, 25: each step is five more.",
+      "skillTags": ["math.skip-counting"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l02.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "What number comes just before 70?" },
+      "choices": [
+        { "id": "c69", "text": "69" },
+        { "id": "c71", "text": "71" },
+        { "id": "c60", "text": "60" }
+      ],
+      "answer": "c69",
+      "hint": "Count backwards by one from 70.",
+      "explanation": "Just before 70 comes 69.",
+      "skillTags": ["math.counting-100", "math.number-order"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l02.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the numbers in order, smallest first." },
+      "items": [
+        { "id": "i1-19", "text": "19" },
+        { "id": "i2-38", "text": "38" },
+        { "id": "i3-54", "text": "54" },
+        { "id": "i4-76", "text": "76" },
+        { "id": "i5-91", "text": "91" }
+      ],
+      "hint": "Look at the tens first. Fewer tens means a smaller number.",
+      "explanation": "19, 38, 54, 76, 91: 1 ten, 3 tens, 5 tens, 7 tens, 9 tens.",
+      "skillTags": ["math.number-order", "math.tens-ones"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l02.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "What number is 1 more than 99?" },
+      "answer": "100",
+      "maxLength": 3,
+      "hint": "After 9 tens and 9 ones, we have 10 tens.",
+      "explanation": "One more than 99 is 100: ten tens make one hundred.",
+      "skillTags": ["math.counting-100"],
+      "difficulty": 3
+    }
+  ]
+}

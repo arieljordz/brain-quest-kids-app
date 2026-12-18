@@ -98,7 +98,7 @@ Use lowercase letters, numbers and dashes only. IDs *inside* one activity (choic
 | `skillTags` | ✓ | e.g. `["math.counting-20"]` |
 | `difficulty` | ✓ | 1 easy, 2 medium, 3 hard (within the lesson's grade) |
 
-**Tiles.** Anything shown to the child (choices, cards, items) is a *tile*: `{ "text": "..." }`, `{ "image": "assets/..." }`, or both. Add `"speech"` when the read-aloud should differ from the text, e.g. so it doesn't give away the answer, or to read 🍎 🍎 as "two apples".
+**Tiles.** Anything shown to the child (choices, cards, items) is a *tile*: `{ "text": "..." }`, `{ "image": "assets/..." }`, or both. Add `"speech"` when the read-aloud should differ from the text, e.g. so it doesn't give away the answer, or to read 🍎 🍎 as "two apples". A stimulus, choice or matching card that is one lone symbol, like a clock 🕝 or a shape 🔺, is drawn at twice the size so it is easy to read.
 
 **Read-aloud tip.** Everything is read aloud for children who can't read yet. Check that reading a choice out loud doesn't reveal the answer. In *"Which one is fifteen?"*, the choices use `"speech": "one five"` instead of saying "fifteen".
 

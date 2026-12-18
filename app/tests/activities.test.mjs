@@ -11,6 +11,7 @@ import {
   CORRECT,
   PROGRESS,
   WRONG,
+  isLoneSymbol,
   isSupported,
   isSupportedType,
   isTypedAnswerRight,
@@ -225,4 +226,10 @@ test('progress steps never count as tries', () => {
   s = answer(s, { leftId: 't', rightId: 't' }, CORRECT);
   assert.equal(s.status, 'correct');
   assert.equal(s.wrongTries, 1);
+});
+
+test('a lone clock or shape is drawn big, but rows, numbers and words are not', () => {
+  for (const t of ['🕝', '🔺', '🟦', '▬', '⭐']) assert.equal(isLoneSymbol(t), true, t);
+  for (const t of ['🍎 🍎', '12', '25¢', 'Square', '<', '', undefined])
+    assert.equal(isLoneSymbol(t), false, String(t));
 });

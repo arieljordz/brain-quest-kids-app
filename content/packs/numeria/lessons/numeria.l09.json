@@ -1,0 +1,187 @@
+{
+  "id": "numeria.l09",
+  "worldId": "numeria",
+  "title": "What Time Is It?",
+  "goal": "Hoot's clock tower needs fixing. Let's read the clocks, on the hour and half past!",
+  "grade": 1,
+  "skillTags": ["math.time-hours", "math.time-half-hours"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l09.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What time is it?" },
+      "stimulus": { "text": "🕒", "speech": "Look at the clock." },
+      "choices": [
+        { "id": "c3-o-clock", "text": "3 o'clock" },
+        { "id": "c12-o-clock", "text": "12 o'clock" },
+        { "id": "c9-o-clock", "text": "9 o'clock" }
+      ],
+      "answer": "c3-o-clock",
+      "hint": "The short hand points to the hour. The long hand is on 12.",
+      "explanation": "The short hand is on 3 and the long hand is on 12, so it is 3 o'clock.",
+      "skillTags": ["math.time-hours"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l09.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The short hand points to 7. The long hand points to 12. What time is it?"
+      },
+      "choices": [
+        { "id": "c7-o-clock", "text": "7 o'clock" },
+        { "id": "c12-o-clock", "text": "12 o'clock" },
+        { "id": "c7-30", "text": "7:30" }
+      ],
+      "answer": "c7-o-clock",
+      "hint": "When the long hand is on 12, it is exactly on the hour.",
+      "explanation": "The short hand shows the hour, 7. The long hand on 12 means o'clock.",
+      "skillTags": ["math.time-hours"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l09.a03",
+      "type": "matching",
+      "prompt": { "text": "Match each clock to its time." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🕐", "speech": "this clock" },
+          "right": { "text": "1:00" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🕔", "speech": "this clock" },
+          "right": { "text": "5:00" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🕘", "speech": "this clock" },
+          "right": { "text": "9:00" }
+        }
+      ],
+      "hint": "Look where the short hand points on each clock.",
+      "explanation": "The short hands point to 1, 5 and 9: 1:00, 5:00 and 9:00.",
+      "skillTags": ["math.time-hours"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l09.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "The long hand points to 6. What does that mean?" },
+      "choices": [
+        { "id": "chalf-past-the-hour", "text": "Half past the hour" },
+        { "id": "con-the-hour-o-clock", "text": "On the hour (o'clock)" }
+      ],
+      "answer": "chalf-past-the-hour",
+      "hint": "The long hand goes all the way around in an hour. Where is it halfway round?",
+      "explanation": "When the long hand points to 6, it has gone halfway round: half past.",
+      "skillTags": ["math.time-half-hours"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l09.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What time is it?" },
+      "stimulus": { "text": "🕝", "speech": "Look at the clock." },
+      "choices": [
+        { "id": "c2-30", "text": "2:30" },
+        { "id": "c2-00", "text": "2:00" },
+        { "id": "c6-30", "text": "6:30" }
+      ],
+      "answer": "c2-30",
+      "hint": "The long hand is on 6, so it is half past. Which hour has the short hand just passed?",
+      "explanation": "The long hand is on 6 and the short hand is just past 2: it is 2:30, half past 2.",
+      "skillTags": ["math.time-half-hours"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l09.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "It is 4 o'clock. What hour will it be 1 hour later?"
+      },
+      "answer": "5",
+      "maxLength": 2,
+      "hint": "One hour later, the short hand moves to the next number.",
+      "explanation": "1 hour after 4 o'clock is 5 o'clock.",
+      "skillTags": ["math.time-hours"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l09.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the times in order, earliest first." },
+      "items": [
+        { "id": "i1-8-00", "text": "8:00" },
+        { "id": "i2-8-30", "text": "8:30" },
+        { "id": "i3-9-00", "text": "9:00" },
+        { "id": "i4-9-30", "text": "9:30" }
+      ],
+      "hint": "Half past 8 comes after 8 o'clock but before 9 o'clock.",
+      "explanation": "8:00, then half past 8 (8:30), then 9:00, then half past 9 (9:30).",
+      "skillTags": ["math.time-hours", "math.time-half-hours"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l09.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "What time is it?" },
+      "stimulus": { "text": "🕦", "speech": "Look at the clock." },
+      "choices": [
+        { "id": "c11-30", "text": "11:30" },
+        { "id": "c12-30", "text": "12:30" },
+        { "id": "c11-00", "text": "11:00" }
+      ],
+      "answer": "c11-30",
+      "hint": "At half past, the short hand is between two numbers. Read the one it has passed.",
+      "explanation": "The short hand is between 11 and 12 and the long hand is on 6: it is 11:30.",
+      "skillTags": ["math.time-half-hours"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l09.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each clock to its time." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🕡", "speech": "this clock" },
+          "right": { "text": "6:30" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🕥", "speech": "this clock" },
+          "right": { "text": "10:30" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🕖", "speech": "this clock" },
+          "right": { "text": "7:00" }
+        }
+      ],
+      "hint": "Long hand on 12 means o'clock. Long hand on 6 means half past.",
+      "explanation": "The clocks show half past 6 (6:30), half past 10 (10:30) and 7 o'clock (7:00).",
+      "skillTags": ["math.time-hours", "math.time-half-hours"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l09.a10",
+      "type": "multiple_choice",
+      "prompt": { "text": "It is 3:30. What time was it half an hour ago?" },
+      "choices": [
+        { "id": "c3-00", "text": "3:00" },
+        { "id": "c2-30", "text": "2:30" },
+        { "id": "c4-00", "text": "4:00" }
+      ],
+      "answer": "c3-00",
+      "hint": "Half an hour ago, the long hand was half a turn back, on 12.",
+      "explanation": "Half an hour before 3:30 is 3:00, 3 o'clock.",
+      "skillTags": ["math.time-half-hours"],
+      "difficulty": 3
+    }
+  ]
+}

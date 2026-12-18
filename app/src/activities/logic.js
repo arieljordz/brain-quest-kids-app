@@ -204,3 +204,8 @@ export function resultOf(activity, state) {
     revealed: state.status === 'revealed',
   };
 }
+
+/** True for text that is one picture symbol, like a clock 🕝 or a shape 🔺 or ▬. */
+export function isLoneSymbol(text) {
+  return /^[\p{Extended_Pictographic}\p{So}]\uFE0F?$/u.test(text ?? '');
+}

@@ -1,0 +1,183 @@
+{
+  "id": "numeria.l07",
+  "worldId": "numeria",
+  "title": "Taking Away to 20",
+  "goal": "The fog took some crystals. Let's take away and see what's left!",
+  "grade": 2,
+  "skillTags": [
+    "math.subtraction-20",
+    "math.fact-families",
+    "math.word-problems"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l07.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is 15 − 5?", "speech": "What is 15 minus 5?" },
+      "choices": [
+        { "id": "c10", "text": "10" },
+        { "id": "c20", "text": "20" },
+        { "id": "c11", "text": "11" }
+      ],
+      "answer": "c10",
+      "hint": "Take away the 5 ones from 15. What is left?",
+      "explanation": "15 − 5 = 10.",
+      "skillTags": ["math.subtraction-20"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l07.a02",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "12 − 2 = ?", "speech": "What is 12 minus 2?" },
+      "answer": "10",
+      "maxLength": 2,
+      "hint": "12 is a ten and 2 ones. Take away the 2 ones.",
+      "explanation": "12 − 2 = 10.",
+      "skillTags": ["math.subtraction-20"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l07.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 18 − 10?",
+        "speech": "What is 18 minus 10?"
+      },
+      "choices": [
+        { "id": "c8", "text": "8" },
+        { "id": "c28", "text": "28" },
+        { "id": "c10", "text": "10" }
+      ],
+      "answer": "c8",
+      "hint": "18 is a ten and 8 ones. Take away the ten.",
+      "explanation": "18 − 10 = 8.",
+      "skillTags": ["math.subtraction-20"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l07.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "13 − 4 = ?", "speech": "What is 13 minus 4?" },
+      "answer": "9",
+      "maxLength": 2,
+      "hint": "Take away 3 to get to 10, then take away 1 more.",
+      "explanation": "13 − 4 = 9: 13 − 3 = 10, and 10 − 1 = 9.",
+      "skillTags": ["math.subtraction-20"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l07.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each one to its answer." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "14 − 7", "speech": "14 minus 7" },
+          "right": { "text": "7" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "16 − 8", "speech": "16 minus 8" },
+          "right": { "text": "8" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "11 − 5", "speech": "11 minus 5" },
+          "right": { "text": "6" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "17 − 8", "speech": "17 minus 8" },
+          "right": { "text": "9" }
+        }
+      ],
+      "hint": "Think of the adding fact: 7 + 7 = 14, so 14 − 7 = 7.",
+      "explanation": "14 − 7 = 7, 16 − 8 = 8, 11 − 5 = 6, 17 − 8 = 9.",
+      "skillTags": ["math.subtraction-20", "math.fact-families"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l07.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one equals 7?" },
+      "choices": [
+        { "id": "c15-8", "text": "15 − 8", "speech": "15 minus 8" },
+        { "id": "c15-7", "text": "15 − 7", "speech": "15 minus 7" },
+        { "id": "c14-6", "text": "14 − 6", "speech": "14 minus 6" }
+      ],
+      "answer": "c15-8",
+      "hint": "Work out each one. Which is exactly 7?",
+      "explanation": "15 − 8 = 7. 15 − 7 = 8 and 14 − 6 = 8.",
+      "skillTags": ["math.subtraction-20"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l07.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "There were 16 ducks on the lake. 9 flew away. How many ducks are left?"
+      },
+      "answer": "7",
+      "maxLength": 2,
+      "hint": "What do you add to 9 to make 16?",
+      "explanation": "16 − 9 = 7 ducks, because 9 + 7 = 16.",
+      "skillTags": [
+        "math.subtraction-20",
+        "math.word-problems",
+        "math.fact-families"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l07.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "8 + 5 = 13. So what is 13 − 5?",
+        "speech": "Eight plus five is thirteen. So what is thirteen minus five?"
+      },
+      "choices": [
+        { "id": "c8", "text": "8" },
+        { "id": "c18", "text": "18" },
+        { "id": "c5", "text": "5" }
+      ],
+      "answer": "c8",
+      "hint": "Adding and taking away undo each other.",
+      "explanation": "8 + 5 = 13, so 13 − 5 = 8.",
+      "skillTags": ["math.fact-families"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l07.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number is missing?  ? − 6 = 9",
+        "speech": "What number minus 6 makes 9?"
+      },
+      "answer": "15",
+      "maxLength": 2,
+      "hint": "Add it back: 9 + 6.",
+      "explanation": "15 − 6 = 9, because 9 + 6 = 15.",
+      "skillTags": ["math.subtraction-20", "math.fact-families"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l07.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Ana has 20 beads. She uses 6 for a bracelet and 5 for a ring. How many beads are left?"
+      },
+      "answer": "9",
+      "maxLength": 2,
+      "hint": "Take away 6 first, then take away 5 more.",
+      "explanation": "20 − 6 = 14, and 14 − 5 = 9 beads.",
+      "skillTags": ["math.subtraction-20", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

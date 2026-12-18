@@ -12,11 +12,11 @@ export { currentQuest, newlyCompletedQuests, questProgress, questRewards, questT
 export const COMING_SOON = new Set(['letterwood']);
 
 /**
- * Worlds still on their sample lessons: Numeria until 3.3 adds its real ones. Their "finish the
- * world" quests wait, so no one becomes Master of Numeria after the one sample lesson. Remove a
- * world from here when its lessons are all in.
+ * Worlds still on their sample lessons. Their "finish the world" quests wait, so no one masters a
+ * world after one sample lesson. Add a world here while its lessons are being written and remove
+ * it when they are all in. Numeria's lessons came in 3.3.
  */
-export const LESSONS_STILL_COMING = new Set(['numeria']);
+export const LESSONS_STILL_COMING = new Set();
 
 /** A quest that can't be done yet because its world's lessons aren't all written. */
 export function isWaiting(worldId, quest) {

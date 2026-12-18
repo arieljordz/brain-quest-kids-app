@@ -109,7 +109,7 @@ function Choice({ choice, activityId, state, shakeKey, wide, disabled, onPress }
           pressed && styles.pressed,
         ]}
       >
-        <Tile tile={choice} contentId={activityId} textVariant="display" />
+        <Tile tile={choice} contentId={activityId} textVariant="display" bigEmoji />
         {s.icon ? (
           <Text style={styles.badge} accessibilityElementsHidden importantForAccessibility="no">
             {s.icon}

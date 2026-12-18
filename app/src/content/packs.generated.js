@@ -10,6 +10,15 @@ export const worlds = {
 
 export const lessons = {
   "numeria.l01": require('../../../content/packs/numeria/lessons/numeria.l01.json'),
+  "numeria.l02": require('../../../content/packs/numeria/lessons/numeria.l02.json'),
+  "numeria.l03": require('../../../content/packs/numeria/lessons/numeria.l03.json'),
+  "numeria.l04": require('../../../content/packs/numeria/lessons/numeria.l04.json'),
+  "numeria.l05": require('../../../content/packs/numeria/lessons/numeria.l05.json'),
+  "numeria.l06": require('../../../content/packs/numeria/lessons/numeria.l06.json'),
+  "numeria.l07": require('../../../content/packs/numeria/lessons/numeria.l07.json'),
+  "numeria.l08": require('../../../content/packs/numeria/lessons/numeria.l08.json'),
+  "numeria.l09": require('../../../content/packs/numeria/lessons/numeria.l09.json'),
+  "numeria.l10": require('../../../content/packs/numeria/lessons/numeria.l10.json'),
   "letterwood.l01": require('../../../content/packs/letterwood/lessons/letterwood.l01.json'),
 };
 
