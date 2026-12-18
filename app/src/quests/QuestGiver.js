@@ -6,7 +6,8 @@ import { Button, Card, ProgressBar, Text } from '../components';
 import { getQuests } from '../content';
 import { useBestStars, useChildProgress, useProgressStore } from '../stores/progressStore';
 import strings from '../strings';
-import { colors, guideArt, radius, spacing, touch } from '../theme';
+import { Guide } from '../art/Characters';
+import { colors, radius, spacing, touch } from '../theme';
 import { RewardChips, goalText } from './QuestCard';
 import { questStatus } from './logic';
 
@@ -29,7 +30,6 @@ export default function QuestGiver({ world, childId, color }) {
   const current = statuses.find((s) => !s.completed && !s.waiting) ?? null;
   const currentId = current?.quest.id;
   const isNew = Boolean(currentId) && !progress.questsGiven?.[currentId];
-  const icon = guideArt[world.guide.id] ?? '🧭';
 
   const show = () => {
     setOffer({ fresh: isNew });
@@ -49,7 +49,7 @@ export default function QuestGiver({ world, childId, color }) {
         accessibilityLabel={`${t.giverLabel(world.guide.name)}${isNew ? `, ${t.newQuest}` : ''}`}
         hitSlop={8}
       >
-        <Text style={styles.buttonIcon}>{icon}</Text>
+        <Guide id={world.guide.id} size={50} />
         {isNew ? (
           <View style={styles.badge}>
             <Text variant="caption" color="textOnPrimary">
@@ -69,13 +69,7 @@ export default function QuestGiver({ world, childId, color }) {
           <Animated.View entering={ZoomIn.springify().damping(12)}>
             <Card style={styles.dialog}>
               <View style={styles.header}>
-                <Text
-                  style={styles.guide}
-                  accessibilityElementsHidden
-                  importantForAccessibility="no"
-                >
-                  {icon}
-                </Text>
+                <Guide id={world.guide.id} size={64} bob />
                 <View style={styles.headerText}>
                   <Text variant="caption" color="textMuted">
                     {strings.lesson.guideSays(world.guide.name)}
@@ -178,10 +172,6 @@ const styles = StyleSheet.create({
   pressed: {
     transform: [{ scale: 0.94 }],
   },
-  buttonIcon: {
-    fontSize: 36,
-    lineHeight: 44,
-  },
   badge: {
     position: 'absolute',
     top: -4,
@@ -211,10 +201,6 @@ const styles = StyleSheet.create({
   },
   headerText: {
     flex: 1,
-  },
-  guide: {
-    fontSize: 48,
-    lineHeight: 58,
   },
   bubble: {
     padding: spacing.md,

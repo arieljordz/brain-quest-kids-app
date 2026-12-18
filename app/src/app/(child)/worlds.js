@@ -7,7 +7,7 @@ import { COMING_SOON } from '../../quests/logic';
 import { useBestStars } from '../../stores/progressStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
-import { colors, guideArt, spacing, worldArt, worldColors } from '../../theme';
+import { colors, spacing, worldArt, worldColors } from '../../theme';
 
 const t = strings.map;
 
@@ -37,7 +37,7 @@ export default function Worlds() {
             onPress={soon ? undefined : () => router.push(`/map/${w.id}`)}
             style={[
               styles.world,
-              { backgroundColor: worldColors[w.id]?.primary ?? colors.primary },
+              { backgroundColor: worldColors[w.id]?.ink ?? colors.primary },
               soon && styles.soon,
             ]}
             accessibilityLabel={
@@ -52,7 +52,7 @@ export default function Worlds() {
                 {w.name}
               </Text>
               <Text variant="bodyStrong" color="textOnPrimary">
-                {subject} · {w.guide.name} {guideArt[w.guide.id] ?? ''}
+                {subject} · {w.guide.name}
               </Text>
               {soon ? (
                 <View style={styles.badge}>

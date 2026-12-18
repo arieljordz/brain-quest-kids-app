@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useWorldMusic } from '../../../audio';
 import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
 import WorldMap from '../../../map/WorldMap';
@@ -14,6 +15,7 @@ import { colors, spacing, worldArt, worldColors } from '../../../theme';
 // G2 World map: the world's crystal path, read from its JSON, lit from this child's progress.
 export default function WorldMapScreen() {
   const { worldId } = useLocalSearchParams();
+  useWorldMusic(worldId);
   const router = useRouter();
   const child = useSessionStore((s) => s.activeChild);
   const equipped = useEquipped(child?.id);
@@ -40,7 +42,7 @@ export default function WorldMapScreen() {
       style={[styles.screen, { backgroundColor: tint(theme.primary) }]}
     >
       <View style={styles.header}>
-        <Text variant="title" color={theme.primary} style={styles.title}>
+        <Text variant="title" color={theme.ink ?? theme.primary} style={styles.title}>
           {world.name}
         </Text>
         <QuestGiver world={world} childId={child?.id} color={theme.primary} />

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar, Button, Card, FormError, Screen, Text } from '../../components';
 import { getAchievement } from '../../achievements';
+import { playSound } from '../../audio';
 import { SHOP_ITEMS, SLOTS, purchaseBlock, toggleItem } from '../../items';
 import { statsOf } from '../../lesson/progress';
 import ItemCard from '../../shop/ItemCard';
@@ -24,6 +25,10 @@ export default function Shop() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null); // { text, tone: 'error' | 'success' }
   const [badges, setBadges] = useState([]); // badges a purchase unlocked, shown one at a time
+  const nextBadge = badges[0] ?? null;
+  useEffect(() => {
+    if (nextBadge) playSound('unlock');
+  }, [nextBadge]);
 
   const picked = SHOP_ITEMS.find((i) => i.id === pickedId) ?? null;
   const facts = { coins: stats.coins, level: stats.level, owned: progress.items };
@@ -43,6 +48,7 @@ export default function Shop() {
     setMessage(null);
     try {
       const res = await buyItem(child.id, picked.id);
+      playSound('coin');
       setBadges((res?.achievementsUnlocked ?? []).map(getAchievement).filter(Boolean));
       setMessage({ text: `🎉 ${t.bought(picked.name)}`, tone: 'success' });
     } catch (err) {
@@ -77,7 +83,7 @@ export default function Shop() {
             </Text>
             {block === 'owned' ? (
               worn[picked.slot] === picked.id ? (
-                <Text variant="bodyStrong" color="success" align="center">
+                <Text variant="bodyStrong" color="successText" align="center">
                   ✓ {t.wearing}
                 </Text>
               ) : (
@@ -111,7 +117,7 @@ export default function Shop() {
         )}
         {message?.tone === 'error' ? <FormError message={message.text} /> : null}
         {message?.tone === 'success' ? (
-          <Text variant="bodyStrong" color="success" align="center">
+          <Text variant="bodyStrong" color="successText" align="center">
             {message.text}
           </Text>
         ) : null}

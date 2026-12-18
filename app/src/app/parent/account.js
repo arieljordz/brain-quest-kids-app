@@ -115,7 +115,7 @@ function NameForm({ current }) {
         autoComplete="name"
         maxLength={50}
       />
-      {saved ? <Text color="success">{t.nameSaved}</Text> : null}
+      {saved ? <Text color="successText">{t.nameSaved}</Text> : null}
       <Button
         title={saving ? t.saving : t.saveName}
         onPress={submit}
@@ -193,7 +193,7 @@ function PasswordForm() {
         autoCapitalize="none"
         autoCorrect={false}
       />
-      {saved ? <Text color="success">{t.passwordSaved}</Text> : null}
+      {saved ? <Text color="successText">{t.passwordSaved}</Text> : null}
       <Button
         title={saving ? t.saving : t.savePassword}
         onPress={submit}

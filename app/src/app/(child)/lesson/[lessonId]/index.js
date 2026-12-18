@@ -7,13 +7,16 @@ import { getLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import strings from '../../../../strings';
-import { colors, guideArt, spacing, worldColors } from '../../../../theme';
+import { Guide } from '../../../../art/Characters';
+import { colors, spacing, worldColors } from '../../../../theme';
+import { useWorldMusic } from '../../../../audio';
 
 const t = strings.lesson;
 
 // G3 Lesson intro: the world's guide says the goal (GDD §6), then the child taps Start.
 export default function LessonIntro() {
   const { lessonId } = useLocalSearchParams();
+  useWorldMusic(worldIdOf(lessonId));
   const router = useRouter();
   const start = useLessonStore((s) => s.start);
 
@@ -23,6 +26,7 @@ export default function LessonIntro() {
   const world = getWorld(lesson.worldId ?? worldIdOf(lessonId));
   const guide = world?.guide;
   const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
+  const ink = worldColors[lesson.worldId]?.ink ?? colors.primaryDark;
 
   const onStart = () => {
     start(lesson.id);
@@ -33,9 +37,7 @@ export default function LessonIntro() {
     <Screen scroll contentStyle={styles.content}>
       <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.hero}>
         <View style={[styles.guide, { backgroundColor: color }]}>
-          <Text style={styles.guideArt} accessibilityElementsHidden importantForAccessibility="no">
-            {guideArt[guide?.id] ?? '🧭'}
-          </Text>
+          <Guide id={guide?.id} size={112} bob />
         </View>
         <Text variant="title" align="center">
           {lesson.title}
@@ -65,7 +67,7 @@ export default function LessonIntro() {
           title={strings.child.start}
           icon="▶️"
           onPress={onStart}
-          style={{ backgroundColor: color, borderColor: color }}
+          style={{ backgroundColor: ink, borderColor: ink }}
         />
         <Button
           title={strings.child.back}
@@ -94,10 +96,6 @@ const styles = StyleSheet.create({
     borderRadius: 70,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  guideArt: {
-    fontSize: 80,
-    lineHeight: 96,
   },
   goal: {
     flexDirection: 'row',

@@ -13,6 +13,7 @@ import { AVAILABLE, COMPLETED, currentNodeIndex, nodeStates } from './rules';
 import { Avatar, Text } from '../components';
 import strings from '../strings';
 import { colors, radius, spacing, touch } from '../theme';
+import { playSound } from '../audio';
 
 const NODE = 76; // crystal diameter
 const SPACING = 150; // map height per node
@@ -196,6 +197,7 @@ function Node({ index, node, state, point, color, onPress }) {
     <View style={[styles.nodeWrap, { left: point.left - 70, top: point.top - NODE / 2 }]}>
       <Pressable
         onPress={() => {
+          playSound(locked ? 'wrong' : 'tap');
           if (locked && !reduceMotion) {
             shake.set(
               withSequence(

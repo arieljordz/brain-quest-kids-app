@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams, usePreventRemove, useRouter } from 'exp
 import ActivityPlayer from '../../../../activities/ActivityPlayer';
 import { stopSpeaking } from '../../../../activities/ReadAloud';
 import { Button, Card, ProgressBar, Screen, Text } from '../../../../components';
-import { getLesson } from '../../../../content';
+import { getLesson, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { progressOf } from '../../../../lesson/logic';
 import { useLessonStore } from '../../../../stores/lessonStore';
@@ -13,12 +13,14 @@ import { useSessionStore } from '../../../../stores/sessionStore';
 import { saveLessonResult } from '../../../../sync';
 import strings from '../../../../strings';
 import { colors, spacing, touch, worldColors } from '../../../../theme';
+import { useWorldMusic } from '../../../../audio';
 
 const t = strings.lesson;
 
 // G4 Lesson runner: one activity at a time with a progress bar and a way out (GDD §6).
 export default function LessonPlay() {
   const { lessonId } = useLocalSearchParams();
+  useWorldMusic(worldIdOf(lessonId));
   const router = useRouter();
   const store = useLessonStore();
   const [confirmLeave, setConfirmLeave] = useState(false);

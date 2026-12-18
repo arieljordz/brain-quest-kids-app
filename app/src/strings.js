@@ -102,6 +102,12 @@ const strings = {
     start: 'Start',
     back: 'Back',
     switchPlayer: 'Switch player',
+    music: 'Music',
+    musicHelp: 'A calm tune in each world',
+    sounds: 'Sounds',
+    soundsHelp: 'Clicks, chimes and coins',
+    on: 'On',
+    off: 'Off',
   },
 
   parent: {
@@ -241,6 +247,8 @@ const strings = {
     leaveYes: 'Leave',
     firstTry: (n, total) => `You got ${n} of ${total} right on the first try!`,
     stars: (n) => `${n} of 3 stars`,
+    pipSays: 'Pip says:',
+    breakNudge: 'Great questing! Time to rest your eyes? Your crystals will wait for you.',
     starMessages: {
       3: 'Amazing! A perfect crystal!',
       2: 'Great work! Your crystal is shining.',

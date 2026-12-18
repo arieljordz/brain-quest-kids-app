@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { Redirect, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Avatar, Button, Card, FormError, Screen, Text, TextField } from '../../components';
 import { useChild, useDeleteChild, useSaveChild } from '../../api/children';
@@ -32,7 +39,13 @@ export default function EditChildScreen() {
   const { child, isPending } = useChild(isNew ? null : id);
 
   if (gateHref) return <Redirect href={gateHref} />;
-  if (!isNew && isPending) return null;
+  if (!isNew && isPending) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
   if (!isNew && !child) {
     return (
       <Screen edges={['bottom']}>
@@ -210,6 +223,11 @@ function ChildForm({ child }) {
 }
 
 const styles = StyleSheet.create({
+  loading: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   fill: { flex: 1 },
   section: { gap: spacing.sm },
   avatars: {

@@ -1,25 +1,42 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import Celebration from '../../../../activities/Celebration';
 import ReadAloud from '../../../../activities/ReadAloud';
 import { Button, Card, Screen, Text } from '../../../../components';
-import { getLesson, getWorld } from '../../../../content';
+import { getLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
+import { takeNudge } from '../../../../lesson/breakNudge';
 import { lessonResults } from '../../../../lesson/logic';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import strings from '../../../../strings';
-import { colors, guideArt, spacing, worldColors } from '../../../../theme';
+import { Guide, Pip } from '../../../../art/Characters';
+import { colors, spacing, worldColors } from '../../../../theme';
+import { playSound, useWorldMusic } from '../../../../audio';
 
 const t = strings.lesson;
 
 // G5 Lesson results: stars and a message from the guide (GDD §6). Rewards come next (G6).
 export default function LessonResults() {
   const { lessonId } = useLocalSearchParams();
+  useWorldMusic(worldIdOf(lessonId));
   const router = useRouter();
   // What was played, kept as it was when this screen opened: "Play again" resets the store.
   const [{ lessonId: playedId, finished, attempts }] = useState(() => useLessonStore.getState());
+
+  // A chime as each earned star pops in, and a sparkle for all three.
+  const earned = finished ? lessonResults(attempts).stars : 0;
+  useEffect(() => {
+    const timers = [1, 2, 3]
+      .filter((n) => n <= earned)
+      .map((n) => setTimeout(() => playSound('coin'), 300 + n * 350));
+    if (earned === 3) timers.push(setTimeout(() => playSound('unlock'), 1500));
+    return () => timers.forEach(clearTimeout);
+  }, [earned]);
+
+  // After about 20 minutes of play, Pip suggests a break (decided once, when the screen opens).
+  const [nudge] = useState(() => finished && playedId === lessonId && takeNudge());
 
   const lesson = getLesson(lessonId);
   if (!lesson) return <LessonNotFound />;
@@ -29,6 +46,7 @@ export default function LessonResults() {
   const { stars, firstTry, total } = lessonResults(attempts);
   const guide = getWorld(lesson.worldId)?.guide;
   const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
+  const ink = worldColors[lesson.worldId]?.ink ?? colors.primaryDark;
   const message = t.starMessages[stars];
 
   return (
@@ -59,13 +77,7 @@ export default function LessonResults() {
       <Animated.View entering={FadeInDown.delay(1800)}>
         <Card style={styles.guideCard}>
           <View style={[styles.guide, { backgroundColor: color }]}>
-            <Text
-              style={styles.guideArt}
-              accessibilityElementsHidden
-              importantForAccessibility="no"
-            >
-              {guideArt[guide?.id] ?? '🧭'}
-            </Text>
+            <Guide id={guide?.id} size={48} />
           </View>
           <View style={styles.guideText}>
             {guide ? (
@@ -79,21 +91,39 @@ export default function LessonResults() {
         </Card>
       </Animated.View>
 
+      {nudge ? (
+        <Animated.View entering={FadeInDown.delay(2000)}>
+          <Card style={[styles.guideCard, styles.nudge]}>
+            <Pip size={56} bob />
+            <View style={styles.guideText}>
+              <Text variant="caption" color="textMuted">
+                {t.pipSays}
+              </Text>
+              <Text variant="bodyStrong">{t.breakNudge}</Text>
+            </View>
+            <ReadAloud parts={[t.breakNudge]} size={48} />
+          </Card>
+        </Animated.View>
+      ) : null}
+
       <Animated.View entering={FadeInDown.delay(2100)} style={styles.actions}>
         <Button
           title={t.continue}
           icon="➜"
           onPress={() => router.replace(`/lesson/${lesson.id}/rewards`)}
-          style={{ backgroundColor: color, borderColor: color }}
+          style={{ backgroundColor: ink, borderColor: ink }}
         />
       </Animated.View>
 
-      {stars === 3 ? <Celebration /> : null}
+      {stars === 3 ? <Celebration confetti /> : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  nudge: {
+    backgroundColor: colors.accentSoft,
+  },
   content: {
     flexGrow: 1,
     justifyContent: 'center',
@@ -123,10 +153,6 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  guideArt: {
-    fontSize: 32,
-    lineHeight: 40,
   },
   guideText: {
     flex: 1,

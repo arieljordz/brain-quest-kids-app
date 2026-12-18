@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { playSound } from '../audio';
 import { Text } from '../components';
 import { colors, radius, shadow, spacing, touch } from '../theme';
 
@@ -12,7 +13,10 @@ export default function ItemCard({ item, note, noteColor, selected, dim, onPress
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected: Boolean(selected) }}
-      onPress={onPress}
+      onPress={() => {
+        playSound('tap');
+        onPress?.();
+      }}
       style={({ pressed }) => [
         styles.card,
         selected && styles.selected,

@@ -288,7 +288,7 @@ Unlocks are **not stored**: node N is unlocked if node N−1 has `bestStars ≥ 
 | Last active child ID on this device (preselected on "Who's playing?") | AsyncStorage | 1.4 |
 | Cached progress per child (stats, learningProgress, quests, achievements, inventory) | AsyncStorage → SQLite in 5.1 | 2.4 / 3.4 |
 | Pending lesson results queue | AsyncStorage → SQLite in 5.1 | 3.4 |
-| Music / sound settings | AsyncStorage | 4.5 |
+| Music / sound settings (`bq.settings`) | AsyncStorage | 4.5 |
 | Session timer for the break nudge | Memory only | 4.5 |
 | Content packs | App bundle (read-only) | 2.1 |
 
@@ -471,7 +471,7 @@ We do **not** collect: child birth dates, photos, voice, location, device advert
 |---|---|---|---|---|
 | Local | `npm run dev` on the PC | Atlas dev DB (or in-memory for tests) | Expo Go / dev build | Daily development |
 | Staging | Render (decision Q2) | Atlas staging DB | EAS `preview` profile | Phone testing from Phase 3.4, beta |
-| Production | Render (paid plan) | Atlas production DB, backups on | EAS `production` profile | Store release (Phase 5.4) |
+| Production | Render (paid plan) | Atlas production DB, backups on | EAS `production` profile | APK release (Phase 5.3), store release (Phase 5.4) |
 
 ---
 

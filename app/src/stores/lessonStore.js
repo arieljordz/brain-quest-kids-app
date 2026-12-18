@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { getLesson } from '../content';
 import { recordAttempt } from '../lesson/logic';
+import { notePlay } from '../lesson/breakNudge';
 
 const EMPTY = {
   lessonId: null,
@@ -22,6 +23,7 @@ export const useLessonStore = create((set) => ({
 
   start: (lessonId) => {
     const now = Date.now();
+    notePlay(now);
     set({ ...EMPTY, lessonId, startedAt: now, activityStartedAt: now });
   },
 

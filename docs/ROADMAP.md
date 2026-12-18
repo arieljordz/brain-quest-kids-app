@@ -3,7 +3,7 @@
 Each phase is small (about 2–5 days) and ends with something you can run and test on a phone.
 Tick a box when the phase meets all its acceptance criteria.
 
-**Status key:** ⬜ not started · 🟨 in progress · ✅ done
+**Status key:** ⬜ not started · 🟨 in progress · ✅ done · ⏸ postponed
 
 ## How to run a phase
 
@@ -49,22 +49,32 @@ Tick a box when the phase meets all its acceptance criteria.
 - [x] ✅ [4.2 Character and inventory](phases/4.2-character-inventory.md)
 - [x] ✅ [4.3 Achievements](phases/4.3-achievements.md)
 - [x] ✅ [4.4 Parent progress view](phases/4.4-parent-progress.md)
-- [ ] ⬜ [4.5 Sound, animation and polish](phases/4.5-polish.md)
+- [x] ✅ [4.5 Sound, animation and polish](phases/4.5-polish.md)
 
-> 🎯 **Milestone: MVP.** Closed beta on TestFlight and Google Play internal testing.
+> 🎯 **Milestone: MVP.** Numeria and Letterwood are complete and polished. The closed beta (an Android APK shared with testers; TestFlight for iOS once there's an Apple Developer account) starts in 5.3.
 
 ## Stage 5: Launch readiness (weeks 11–12)
 
-- [ ] ⬜ [5.1 Offline play (local-first)](phases/5.1-offline.md)
-- [ ] ⬜ [5.2 Child privacy and compliance](phases/5.2-privacy-compliance.md)
-- [ ] ⬜ [5.3 Beta feedback fixes](phases/5.3-beta-fixes.md)
-- [ ] ⬜ [5.4 Store submission](phases/5.4-store-submission.md)
+Decided 2026-12-19: there are no store accounts yet, so v1.0 goes out first as an Android APK shared
+by link. Store submission (5.4) waits until there are Google Play and Apple developer accounts.
+
+**Postponed (2026-12-19):** the app works well on the phone, so Stage 6's new worlds come first.
+Stage 5 follows before v1.0 is released to families. Until then the app stays a beta for your own
+testers, on the staging server.
+
+- [ ] ⏸ [5.1 Offline play (local-first)](phases/5.1-offline.md)
+- [ ] ⏸ [5.2 Child privacy and compliance](phases/5.2-privacy-compliance.md)
+- [ ] ⏸ [5.3 Beta feedback fixes and APK release](phases/5.3-beta-fixes.md)
+
+> 📦 **Milestone: v1.0 for Android as an APK**, shared by link and running on the production server. iPhones need the App Store (5.4).
+
+- [ ] ⏸ [5.4 Store submission](phases/5.4-store-submission.md): postponed until the store accounts exist
 
 > 🚀 **Milestone: v1.0 in the App Store and Google Play.**
 
 ## Stage 6: After launch (about 1–2 weeks each)
 
-See [phases/6-post-launch.md](phases/6-post-launch.md).
+See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** the new worlds, starting with 6.1.
 
 - [ ] ⬜ 6.1 Science World
 - [ ] ⬜ 6.2 Geography & History World
@@ -90,7 +100,7 @@ See [phases/6-post-launch.md](phases/6-post-launch.md).
 
 Start these early, since they take calendar time:
 
-- [ ] Apple Developer account ($99/year) and Google Play Console account ($25 one-time)
+- [ ] Apple Developer account ($99/year) and Google Play Console account ($25 one-time). Needed only for 5.4: the beta and the first release are an Android APK.
 - [ ] Art direction and asset source (asset packs, AI art or a designer)
 - [ ] Sound effects and music source (royalty-free)
 - [ ] A child or two (and their parents) for playtesting after Stage 3

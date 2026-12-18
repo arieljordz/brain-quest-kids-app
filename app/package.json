@@ -6,11 +6,14 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@tanstack/react-query": "^5.108.7",
     "expo": "~58.1.3",
+    "expo-audio": "~58.0.12",
     "expo-constants": "~58.0.16",
+    "expo-haptics": "~58.0.8",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.1.0",
     "expo-secure-store": "~58.0.4",
     "expo-speech": "~58.0.4",
+    "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -19,6 +22,7 @@
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
     "react-native-web": "^0.21.4",
     "react-native-worklets": "0.13.0",
     "zustand": "^5.1.0"
@@ -31,10 +35,13 @@
     "lint": "expo lint",
     "format": "prettier --write \"src/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.js\"",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/**/*.test.mjs\""
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/**/*.test.mjs\"",
+    "sounds": "node scripts/make-sounds.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "private": true,
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.2.0",

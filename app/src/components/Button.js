@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
+import { playSound } from '../audio';
 import Text from './Text';
 import { colors, radius, spacing, touch } from '../theme';
 
@@ -35,6 +36,7 @@ export default function Button({
 
   const handlePress = () => {
     if (disabled) return;
+    if (size === 'child') playSound('tap');
     if (onPress) onPress();
     else if (href) router.push(href);
   };

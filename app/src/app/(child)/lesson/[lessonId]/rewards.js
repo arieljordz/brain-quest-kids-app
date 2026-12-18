@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { FadeInDown, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import Celebration from '../../../../activities/Celebration';
 import { Button, Card, Screen, Text, XpBar } from '../../../../components';
-import { getLesson, getWorld } from '../../../../content';
+import { getLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import QuestComplete from '../../../../quests/QuestComplete';
 import BadgeUnlocked from '../../../../trophies/BadgeUnlocked';
@@ -13,7 +13,8 @@ import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
 import { useSessionStore } from '../../../../stores/sessionStore';
 import strings from '../../../../strings';
-import { colors, guideArt, radius, spacing, worldColors } from '../../../../theme';
+import { colors, radius, spacing, worldColors } from '../../../../theme';
+import { playSound, useWorldMusic } from '../../../../audio';
 
 const t = strings.rewards;
 const START_DELAY = 500;
@@ -23,6 +24,7 @@ const COUNT_MS = 1200;
 // celebrations, one after another (GDD §5, §8, §10, §11).
 export default function LessonRewards() {
   const { lessonId } = useLocalSearchParams();
+  useWorldMusic(worldIdOf(lessonId));
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const start = useLessonStore((s) => s.start);
@@ -53,6 +55,18 @@ export default function LessonRewards() {
     return () => clearTimeout(timer);
   }, [ready, overlays, reduceMotion]);
 
+  // Coins chink as they start counting up.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const timer = setTimeout(() => playSound('coin'), reduceMotion ? 0 : START_DELAY);
+    return () => clearTimeout(timer);
+  }, [ready, reduceMotion]);
+
+  // Each celebration has its sound: a sparkle for quests and badges, a fanfare for a new level.
+  useEffect(() => {
+    if (overlay) playSound(overlay.type === 'level' ? 'levelup' : 'unlock');
+  }, [overlay]);
+
   // The level-up is marked as shown when it opens, so it's never shown twice for one level.
   useEffect(() => {
     if (overlay?.type === 'level') {
@@ -64,6 +78,7 @@ export default function LessonRewards() {
   if (!ready) return <Redirect href={`/map/${lesson.worldId}`} />;
 
   const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
+  const ink = worldColors[lesson.worldId]?.ink ?? colors.primaryDark;
   const guide = getWorld(lesson.worldId)?.guide;
   const totalXp = outcome.totalXp ?? outcome.xp;
   const totalCoins = outcome.totalCoins ?? outcome.coins;
@@ -154,7 +169,7 @@ export default function LessonRewards() {
           title={strings.lesson.backToMap}
           icon="🗺️"
           onPress={() => router.dismissTo(`/map/${lesson.worldId}`)}
-          style={{ backgroundColor: color, borderColor: color }}
+          style={{ backgroundColor: ink, borderColor: ink }}
         />
         <Button
           title={strings.lesson.playAgain}
@@ -166,7 +181,7 @@ export default function LessonRewards() {
 
       <QuestComplete
         quest={overlay?.type === 'quest' ? overlay.quest : null}
-        guideIcon={guideArt[guide?.id] ?? '🧭'}
+        guideId={guide?.id}
         guideName={guide?.name}
         onClose={() => setStep((n) => n + 1)}
       />
@@ -245,7 +260,7 @@ function LevelUp({ visible, level, onClose }) {
             <Button title={t.levelUpButton} icon="🎉" onPress={onClose} />
           </Card>
         </Animated.View>
-        {visible ? <Celebration /> : null}
+        {visible ? <Celebration confetti /> : null}
       </View>
     </Modal>
   );

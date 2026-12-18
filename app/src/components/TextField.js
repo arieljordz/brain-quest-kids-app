@@ -1,6 +1,6 @@
 import { forwardRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import Text from './Text';
+import Text, { MAX_TEXT_SCALE } from './Text';
 import { colors, radius, spacing, touch, typography } from '../theme';
 
 /**
@@ -21,6 +21,7 @@ const TextField = forwardRef(function TextField(
       </Text>
       <View style={[styles.box, focused && styles.boxFocused, error && styles.boxError]}>
         <TextInput
+          maxFontSizeMultiplier={MAX_TEXT_SCALE}
           ref={ref}
           style={styles.input}
           placeholderTextColor={colors.textMuted}

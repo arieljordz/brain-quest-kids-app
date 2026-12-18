@@ -6,7 +6,8 @@ import { COMING_SOON, questStatus } from '../../quests/logic';
 import { useBestStars, useChildProgress } from '../../stores/progressStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
-import { colors, guideArt, spacing, worldColors } from '../../theme';
+import { Guide } from '../../art/Characters';
+import { colors, spacing, worldColors } from '../../theme';
 
 const t = strings.quests;
 
@@ -26,12 +27,18 @@ export default function Quests() {
         const active = statuses.filter((s) => !s.completed);
         const done = statuses.filter((s) => s.completed);
         const color = worldColors[world.id]?.primary ?? colors.primary;
-        const icon = guideArt[world.guide.id] ?? '🧭';
         return (
           <View key={world.id} style={styles.world}>
-            <Text variant="heading" color={color}>
-              {world.name} · {world.guide.name} {icon}
-            </Text>
+            <View style={styles.worldHeader}>
+              <Guide id={world.guide.id} size={40} />
+              <Text
+                variant="heading"
+                color={worldColors[world.id]?.ink ?? color}
+                style={styles.flex}
+              >
+                {world.name} · {world.guide.name}
+              </Text>
+            </View>
 
             {!statuses.length ? (
               <Text color="textMuted">{t.none}</Text>
@@ -47,7 +54,7 @@ export default function Quests() {
                   {t.active}
                 </Text>
                 {active.map((s) => (
-                  <QuestCard key={s.quest.id} status={s} guideIcon={icon} color={color} />
+                  <QuestCard key={s.quest.id} status={s} guideId={world.guide.id} color={color} />
                 ))}
               </>
             )}
@@ -58,7 +65,7 @@ export default function Quests() {
                   {t.completed}
                 </Text>
                 {done.map((s) => (
-                  <QuestCard key={s.quest.id} status={s} guideIcon={icon} color={color} />
+                  <QuestCard key={s.quest.id} status={s} guideId={world.guide.id} color={color} />
                 ))}
               </>
             ) : null}
@@ -70,6 +77,14 @@ export default function Quests() {
 }
 
 const styles = StyleSheet.create({
+  worldHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  flex: {
+    flex: 1,
+  },
   world: {
     gap: spacing.md,
   },

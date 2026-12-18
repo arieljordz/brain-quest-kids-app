@@ -37,8 +37,52 @@ The app bundles the JSON packs from `../content/` (Metro watches that folder, se
 | `npm run lint` | ESLint (Expo rules + React hooks rules) |
 | `npm run format` | Format all code with Prettier |
 | `npm run format:check` | Check formatting without changing files |
+| `npm run sounds` | Rebuild the sound effects and world music in `assets/sounds/` and `assets/music/` (`scripts/make-sounds.mjs`) |
+| `npm run icons` | Rebuild the app icon, Android icon layers, splash image and favicon in `assets/` (`scripts/make-icons.mjs`) |
 
 Add packages with `npx expo install <package>`, not `npm install`, so versions match the Expo SDK.
+
+## Beta builds (EAS)
+
+Beta builds are made in the cloud with EAS, using your Expo account. They talk to the staging API
+(set in `eas.json`, because your `.env` isn't sent to the build). The store IDs are
+`com.brainquestkids.app` (`app.json`); change them **before the first build** if you want
+others, because the stores never let you change them afterwards.
+
+1. **Once:** make a free account at expo.dev, then from `app/`:
+   ```powershell
+   npx eas-cli login
+   npx eas-cli init
+   ```
+   `init` links the project and adds its ID to `app.json`: commit that change.
+2. **Android beta: an APK.** This is how the beta goes out for now; no Google Play account is
+   needed.
+   ```powershell
+   npx eas-cli build --profile preview --platform android
+   ```
+   When the build finishes, EAS shows a link and a QR code to the `.apk`. Send the link to your
+   testers (or download the file and share it yourself). On the phone, they open it, allow
+   "Install unknown apps" for their browser or file app when Android asks, and install.
+   - **Updates:** run the same command again and send the new link. Testers install it over the
+     old app, and their login and progress stay. This works because EAS signs every build with the
+     same key, which it keeps in your Expo account: don't delete it there, or testers would have
+     to uninstall first.
+   - Google Play Protect may warn that the app is from an unknown developer; testers can choose
+     to install anyway.
+3. **iOS, TestFlight** (only when you have the Apple Developer Program, $99/year):
+   ```powershell
+   npx eas-cli build --profile production --platform ios
+   npx eas-cli submit --platform ios
+   ```
+   EAS asks to sign in to Apple and sets up the certificates. In App Store Connect → TestFlight, add
+   testers by email.
+
+Google Play (internal testing, then the store) comes in Phase 5.4, once there's a Google Play
+Console account: build with `--profile production` for an `.aab` and upload it there.
+
+The staging API sleeps after 15 minutes unused (Render free tier) and takes about a minute to
+wake. The app gives up on a request after 15 seconds, so the first login after a quiet spell may
+say it can't reach BrainQuest: wait a moment and try again. Finished lessons are kept and sent later.
 
 ## Configuration
 

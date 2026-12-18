@@ -5,11 +5,12 @@ import { Button, Card, Text } from '../components';
 import strings from '../strings';
 import { colors, spacing } from '../theme';
 import { RewardChips } from './QuestCard';
+import { Guide } from '../art/Characters';
 
 const t = strings.quests;
 
 /** The quest-complete celebration: the guide's thank-you line and the reward (SRS overlay). */
-export default function QuestComplete({ quest, guideIcon, guideName, onClose }) {
+export default function QuestComplete({ quest, guideId, guideName, onClose }) {
   const visible = Boolean(quest);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -27,13 +28,7 @@ export default function QuestComplete({ quest, guideIcon, guideName, onClose }) 
                 {quest.title}
               </Text>
               <View style={styles.says}>
-                <Text
-                  style={styles.guide}
-                  accessibilityElementsHidden
-                  importantForAccessibility="no"
-                >
-                  {guideIcon}
-                </Text>
+                <Guide id={guideId} size={56} bob />
                 <View style={styles.bubble}>
                   {guideName ? (
                     <Text variant="caption" color="textMuted">
@@ -50,7 +45,7 @@ export default function QuestComplete({ quest, guideIcon, guideName, onClose }) 
             </Card>
           </Animated.View>
         ) : null}
-        {visible ? <Celebration key={quest.id} /> : null}
+        {visible ? <Celebration key={quest.id} confetti /> : null}
       </View>
     </Modal>
   );
@@ -75,10 +70,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.sm,
-  },
-  guide: {
-    fontSize: 40,
-    lineHeight: 48,
   },
   bubble: {
     flex: 1,

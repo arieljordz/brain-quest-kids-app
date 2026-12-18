@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { queryClient } from '../api/queryClient';
+import { useAudioSetup } from '../audio';
+import { noteAppActive } from '../lesson/breakNudge';
 import { restoreSession } from '../auth/session';
 import { useAuthStore } from '../stores/authStore';
 import { startResultSync } from '../sync';
@@ -21,6 +24,13 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const status = useAuthStore((s) => s.status);
   const signedIn = status === 'signedIn';
+  useAudioSetup();
+
+  // Time away from the app counts toward a break (lesson/breakNudge.js).
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => noteAppActive(state === 'active'));
+    return () => sub.remove();
+  }, []);
 
   useEffect(() => {
     restoreSession().catch(() => useAuthStore.getState().setSignedOut());

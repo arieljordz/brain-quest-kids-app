@@ -72,7 +72,11 @@ export default function ChildReport() {
             return (
               <Card key={w.worldId} style={styles.world}>
                 <View style={styles.worldTop}>
-                  <Text variant="bodyStrong" color={color} style={styles.flex}>
+                  <Text
+                    variant="bodyStrong"
+                    color={worldColors[w.worldId]?.ink ?? color}
+                    style={styles.flex}
+                  >
                     {worldArt[w.worldId]?.emoji ?? '🌍'} {world?.name ?? w.worldId}
                   </Text>
                   <Text variant="caption">{t.worldStars(w.stars, w.starsTotal)}</Text>

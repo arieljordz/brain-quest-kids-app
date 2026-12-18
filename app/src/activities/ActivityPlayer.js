@@ -2,11 +2,14 @@ import { Component, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Button, Card, Text } from '../components';
+import { playSound } from '../audio';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
+import { Pip } from '../art/Characters';
 import Celebration from './Celebration';
 import {
   CORRECT,
+  WRONG,
   activitySpeech,
   answer,
   feedbackFor,
@@ -52,6 +55,7 @@ function Player({ activity, type, onComplete }) {
     const result = type.evaluate(activity, response);
     // A different word of praise each time.
     if (result === CORRECT) setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+    playSound(result === CORRECT ? 'correct' : result === WRONG ? 'wrong' : 'tap');
     setAttempt((s) => answer(s, response, result));
     return result;
   };
@@ -91,7 +95,7 @@ function Player({ activity, type, onComplete }) {
         ) : null}
         {feedback === 'hint' ? (
           <Message
-            icon="🏮"
+            icon={<Pip size={52} bob />}
             title={strings.activity.pipSays}
             text={activity.hint}
             speech={activity.hint}
@@ -155,7 +159,11 @@ function Message({ icon, title, text, speech, tone = 'neutral', big, children })
       entering={FadeInDown.springify().damping(14)}
       style={[styles.message, { backgroundColor: t.bg, borderColor: t.border }]}
     >
-      <Text style={big ? styles.iconBig : styles.icon}>{icon}</Text>
+      {typeof icon === 'string' ? (
+        <Text style={big ? styles.iconBig : styles.icon}>{icon}</Text>
+      ) : (
+        icon
+      )}
       <View style={styles.messageBody}>
         {title ? <Text variant="bodyStrong">{title}</Text> : null}
         {text ? <Text variant={big ? 'title' : 'body'}>{text}</Text> : null}

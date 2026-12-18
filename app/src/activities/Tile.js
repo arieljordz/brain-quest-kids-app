@@ -1,4 +1,6 @@
 import { Image, StyleSheet, View } from 'react-native';
+import SymbolArt from '../art/SymbolArt';
+import { symbolArt } from '../art/symbols';
 import { Text } from '../components';
 import { typography } from '../theme';
 import { resolveAsset } from '../content';
@@ -7,8 +9,12 @@ import { isLoneSymbol } from './logic';
 /**
  * Shows a content tile: text, an image from the activity's pack, or both (content/README.md).
  * `contentId` is the activity ID, used to find the pack the image belongs to. With `bigEmoji`, a
- * tile that is one lone symbol is drawn at twice the size, so clock hands and shapes are clear.
+ * tile that is one lone symbol is drawn at twice the size. Clocks and shapes (🕒, 🔺, 🟦, ▬) are
+ * drawn by the app instead, so they look the same on every phone (art/symbols.js).
  */
+// Drawn clocks need room for their numbers.
+const MIN_ART = 84;
+
 export default function Tile({
   tile,
   contentId,
@@ -18,6 +24,14 @@ export default function Tile({
   bigEmoji = false,
 }) {
   if (!tile) return null;
+  const art = tile.image ? null : symbolArt(tile.text);
+  if (art) {
+    return (
+      <View style={styles.tile}>
+        <SymbolArt art={art} size={Math.max(MIN_ART, bigEmoji ? imageSize : imageSize * 0.8)} />
+      </View>
+    );
+  }
   const source = resolveAsset(contentId, tile.image);
   const big = bigEmoji && isLoneSymbol(tile.text) ? bigText(textVariant) : null;
   return (

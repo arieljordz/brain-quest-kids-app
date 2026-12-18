@@ -8,7 +8,7 @@ import QuestCard from '../../quests/QuestCard';
 import QuestComplete from '../../quests/QuestComplete';
 import { questStatus } from '../../quests/logic';
 import BadgeUnlocked from '../../trophies/BadgeUnlocked';
-import { colors, guideArt, spacing, worldColors } from '../../theme';
+import { colors, spacing, worldColors } from '../../theme';
 
 // A pretend world of 4 lessons with one quest of each kind. Nothing here is saved.
 const WORLD = {
@@ -137,17 +137,12 @@ export default function DevQuests() {
       </View>
 
       {statuses.map((s) => (
-        <QuestCard
-          key={s.quest.id}
-          status={s}
-          guideIcon={guideArt['professor-hoot']}
-          color={color}
-        />
+        <QuestCard key={s.quest.id} status={s} guideId="professor-hoot" color={color} />
       ))}
 
       <QuestComplete
         quest={queue[0]?.quest ?? null}
-        guideIcon={guideArt['professor-hoot']}
+        guideId="professor-hoot"
         guideName={WORLD.guide.name}
         onClose={() => setQueue((q) => q.slice(1))}
       />

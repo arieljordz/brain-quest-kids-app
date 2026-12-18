@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Card, ProgressBar, Text } from '../components';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
+import { Guide } from '../art/Characters';
 
 const t = strings.quests;
 
@@ -39,14 +40,18 @@ export function RewardChips({ rewards }) {
 }
 
 /** One quest in the quest log: title, the guide's story, a progress bar and the reward. */
-export default function QuestCard({ status, guideIcon, color }) {
+export default function QuestCard({ status, guideId, color }) {
   const { quest, progress, target, completed } = status;
   return (
     <Card style={[styles.card, completed && styles.cardDone]}>
       <View style={styles.header}>
-        <Text style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
-          {completed ? '✅' : guideIcon}
-        </Text>
+        {completed ? (
+          <Text style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
+            ✅
+          </Text>
+        ) : (
+          <Guide id={guideId} size={44} />
+        )}
         <View style={styles.headerText}>
           <Text variant="heading">{quest.title}</Text>
           <Text variant="caption" color="textMuted">

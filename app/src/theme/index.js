@@ -9,7 +9,8 @@ export const colors = {
   primarySoft: '#ECE6FF',
   accent: '#FFB703', // crystal gold: coins, stars, highlights
   accentSoft: '#FFF1C7',
-  success: '#2BB673',
+  success: '#2BB673', // fills and borders; text uses successText
+  successText: '#1E7F50', // 5:1 on white
   error: '#E5484D', // always paired with an icon or text, never color alone
   text: '#23203A',
   textMuted: '#6B6880',
@@ -20,15 +21,8 @@ export const colors = {
 
 // Per-world colors; must match theme.primaryColor/secondaryColor in content/packs/<world>/world.json.
 export const worldColors = {
-  numeria: { primary: '#2BB3A3', secondary: '#7B4FD6' },
-  letterwood: { primary: '#3F9B4A', secondary: '#E8B04B' },
-};
-
-// Stand-in art for each world's guide (content world.json guide.id) until the mascots are drawn
-// in Phase 4.5.
-export const guideArt = {
-  'professor-hoot': '🦉',
-  scribble: '🦊',
+  numeria: { primary: '#2BB3A3', secondary: '#7B4FD6', ink: '#13796E' },
+  letterwood: { primary: '#3F9B4A', secondary: '#E8B04B', ink: '#2B7A37' },
 };
 
 // Stand-in world art until the illustrated maps come in Phase 4.5: the world card's emoji and
@@ -85,7 +79,6 @@ export const shadow = {
 export const theme = {
   colors,
   worldColors,
-  guideArt,
   worldArt,
   spacing,
   radius,

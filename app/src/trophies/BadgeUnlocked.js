@@ -35,7 +35,7 @@ export default function BadgeUnlocked({ badge, onClose }) {
             </Card>
           </Animated.View>
         ) : null}
-        {visible ? <Celebration key={badge.id} /> : null}
+        {visible ? <Celebration key={badge.id} confetti /> : null}
       </View>
     </Modal>
   );
