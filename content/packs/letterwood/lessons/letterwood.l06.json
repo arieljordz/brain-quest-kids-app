@@ -1,0 +1,194 @@
+{
+  "id": "letterwood.l06",
+  "worldId": "letterwood",
+  "title": "Rhyme Time",
+  "goal": "The rhyming river sings! Find words that sound alike at the end.",
+  "grade": 1,
+  "skillTags": ["english.rhyming", "english.spelling"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "letterwood.l06.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which word rhymes with cat?" },
+      "choices": [
+        { "id": "c-hat", "text": "hat" },
+        { "id": "c-cup", "text": "cup" },
+        { "id": "c-dog", "text": "dog" }
+      ],
+      "answer": "c-hat",
+      "hint": "Rhyming words end with the same sound: c-at, h-at.",
+      "explanation": "Cat and hat both end in at.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l06.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which word rhymes with sun?" },
+      "choices": [
+        { "id": "c-run", "text": "run" },
+        { "id": "c-sit", "text": "sit" },
+        { "id": "c-cap", "text": "cap" }
+      ],
+      "answer": "c-run",
+      "hint": "Listen to the end of sun: un.",
+      "explanation": "Sun and run both end in un.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l06.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which picture rhymes with goat?" },
+      "choices": [
+        { "id": "c-boat", "text": "⛵", "speech": "boat" },
+        { "id": "c-fish", "text": "🐟", "speech": "fish" },
+        { "id": "c-bear", "text": "🐻", "speech": "bear" }
+      ],
+      "answer": "c-boat",
+      "hint": "Say each picture: boat, fish, bear. Which one ends like goat?",
+      "explanation": "Goat and boat both end in oat.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l06.a04",
+      "type": "matching",
+      "prompt": { "text": "Match the words that rhyme." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "dog" },
+          "right": { "text": "log" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "pen" },
+          "right": { "text": "ten" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "bug" },
+          "right": { "text": "rug" }
+        }
+      ],
+      "hint": "Look at the last two letters of each word.",
+      "explanation": "Dog and log, pen and ten, bug and rug.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l06.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word does NOT rhyme?",
+        "speech": "Which word does not rhyme with the others?"
+      },
+      "choices": [
+        { "id": "c-bell", "text": "bell" },
+        { "id": "c-shell", "text": "shell" },
+        { "id": "c-ball", "text": "ball" }
+      ],
+      "answer": "c-ball",
+      "hint": "Two words end in ell. Which one is different?",
+      "explanation": "Bell and shell rhyme. Ball ends in all, so it does not rhyme.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l06.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Sort the words: rhymes with cat, or rhymes with pig?" },
+      "targets": [
+        { "id": "at", "text": "Rhymes with cat" },
+        { "id": "ig", "text": "Rhymes with pig" }
+      ],
+      "items": [
+        { "id": "i1", "text": "bat", "target": "at" },
+        { "id": "i2", "text": "wig", "target": "ig" },
+        { "id": "i3", "text": "mat", "target": "at" },
+        { "id": "i4", "text": "dig", "target": "ig" },
+        { "id": "i5", "text": "hat", "target": "at" },
+        { "id": "i6", "text": "big", "target": "ig" }
+      ],
+      "hint": "Words that end in at rhyme with cat. Words that end in ig rhyme with pig.",
+      "explanation": "Bat, mat and hat rhyme with cat. Wig, dig and big rhyme with pig.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l06.a07",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Type a word that rhymes with cat." },
+      "answer": "hat",
+      "accept": [
+        "bat",
+        "mat",
+        "rat",
+        "sat",
+        "pat",
+        "fat",
+        "vat",
+        "that",
+        "chat",
+        "flat",
+        "spat",
+        "splat"
+      ],
+      "maxLength": 7,
+      "hint": "Keep the at and change the first letter: b-at, m-at, ...",
+      "explanation": "Hat, bat, mat, rat and sat all rhyme with cat.",
+      "skillTags": ["english.rhyming", "english.spelling"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l06.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which two words rhyme?" },
+      "choices": [
+        { "id": "c-moon-spoon", "text": "moon, spoon" },
+        { "id": "c-moon-star", "text": "moon, star" },
+        { "id": "c-sun-moon", "text": "sun, moon" }
+      ],
+      "answer": "c-moon-spoon",
+      "hint": "Find the pair that ends with the same sound.",
+      "explanation": "Moon and spoon both end in oon.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l06.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Finish the rhyme: The cat sat on the ___.",
+        "speech": "Finish the rhyme. The cat sat on the, blank."
+      },
+      "choices": [
+        { "id": "c-mat", "text": "mat" },
+        { "id": "c-dog", "text": "dog" },
+        { "id": "c-bed", "text": "bed" }
+      ],
+      "answer": "c-mat",
+      "hint": "Cat, sat, ... Which word ends in at too?",
+      "explanation": "The cat sat on the mat. Cat, sat and mat all rhyme.",
+      "skillTags": ["english.rhyming"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l06.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Type a word that rhymes with pig." },
+      "answer": "big",
+      "accept": ["dig", "wig", "fig", "jig", "rig", "gig", "twig"],
+      "maxLength": 6,
+      "hint": "Keep the ig and change the first letter: b-ig, d-ig, ...",
+      "explanation": "Big, dig, wig and fig all rhyme with pig.",
+      "skillTags": ["english.rhyming", "english.spelling"],
+      "difficulty": 3
+    }
+  ]
+}

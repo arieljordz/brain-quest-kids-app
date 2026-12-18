@@ -127,6 +127,38 @@
       "explanation": "The letter was M.",
       "skillTags": ["english.letter-recognition"],
       "difficulty": 3
+    },
+    {
+      "id": "letterwood.l01.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the letters in ABC order." },
+      "items": [
+        { "id": "i1-p", "text": "P" },
+        { "id": "i2-q", "text": "Q" },
+        { "id": "i3-r", "text": "R" },
+        { "id": "i4-s", "text": "S" },
+        { "id": "i5-t", "text": "T" }
+      ],
+      "hint": "Sing the alphabet song from L, M, N, O, ...",
+      "explanation": "P, Q, R, S, T: that is ABC order.",
+      "skillTags": ["english.alphabet-order"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l01.a10",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which letter comes just before H?" },
+      "choices": [
+        { "id": "c-the-letter-g", "text": "G", "speech": "the letter G" },
+        { "id": "c-the-letter-i", "text": "I", "speech": "the letter I" },
+        { "id": "c-the-letter-f", "text": "F", "speech": "the letter F" }
+      ],
+      "answer": "c-the-letter-g",
+      "hint": "Say the alphabet: E, F, G, ...",
+      "explanation": "G comes just before H: F, G, H.",
+      "skillTags": ["english.alphabet-order"],
+      "difficulty": 3
     }
   ]
 }

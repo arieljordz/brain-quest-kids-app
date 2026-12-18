@@ -45,7 +45,7 @@ Tick a box when the phase meets all its acceptance criteria.
 
 ## Stage 4: MVP completion (weeks 8–10)
 
-- [ ] ⬜ [4.1 English World (grades 1–2)](phases/4.1-english-world.md)
+- [x] ✅ [4.1 English World (grades 1–2)](phases/4.1-english-world.md)
 - [ ] ⬜ [4.2 Character and inventory](phases/4.2-character-inventory.md)
 - [ ] ⬜ [4.3 Achievements](phases/4.3-achievements.md)
 - [ ] ⬜ [4.4 Parent progress view](phases/4.4-parent-progress.md)

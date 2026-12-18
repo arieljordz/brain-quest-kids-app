@@ -1,0 +1,176 @@
+{
+  "id": "letterwood.l05",
+  "worldId": "letterwood",
+  "title": "Sight Words 2",
+  "goal": "More magic words are hiding in the trees. Can you find them all?",
+  "grade": 1,
+  "skillTags": ["english.sight-words-2", "english.sentences"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l05.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Listen, then find the word.", "speech": "Find the word said." },
+      "choices": [
+        { "id": "c-said", "text": "said", "speech": "this word" },
+        { "id": "c-sad", "text": "sad", "speech": "this word" },
+        { "id": "c-sand", "text": "sand", "speech": "this word" }
+      ],
+      "answer": "c-said",
+      "hint": "Said is a tricky word. It has the letters a and i in the middle.",
+      "explanation": "S-a-i-d spells said.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l05.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Listen, then find the word.", "speech": "Find the word was." },
+      "choices": [
+        { "id": "c-was", "text": "was", "speech": "this word" },
+        { "id": "c-saw", "text": "saw", "speech": "this word" },
+        { "id": "c-as", "text": "as", "speech": "this word" }
+      ],
+      "answer": "c-was",
+      "hint": "Was starts with w.",
+      "explanation": "W-a-s spells was. Saw has the same letters in the other order.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l05.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Listen, then find the word.", "speech": "Find the word you." },
+      "choices": [
+        { "id": "c-you", "text": "you", "speech": "this word" },
+        { "id": "c-your", "text": "your", "speech": "this word" },
+        { "id": "c-yes", "text": "yes", "speech": "this word" }
+      ],
+      "answer": "c-you",
+      "hint": "You has three letters: y, o, u.",
+      "explanation": "Y-o-u spells you.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l05.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Put every \"was\" in one basket and every \"saw\" in the other.",
+        "speech": "Put every word was in one basket, and every word saw in the other."
+      },
+      "targets": [
+        { "id": "was", "text": "was" },
+        { "id": "saw", "text": "saw" }
+      ],
+      "items": [
+        { "id": "i1", "text": "was", "speech": "this word", "target": "was" },
+        { "id": "i2", "text": "saw", "speech": "this word", "target": "saw" },
+        { "id": "i3", "text": "saw", "speech": "this word", "target": "saw" },
+        { "id": "i4", "text": "was", "speech": "this word", "target": "was" },
+        { "id": "i5", "text": "was", "speech": "this word", "target": "was" },
+        { "id": "i6", "text": "saw", "speech": "this word", "target": "saw" }
+      ],
+      "hint": "Look at the first letter: w or s?",
+      "explanation": "Was starts with w. Saw starts with s.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l05.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word fits? ___ are my friends.",
+        "speech": "Which word fits? Blank, are my friends."
+      },
+      "choices": [
+        { "id": "c-they", "text": "They", "speech": "this word" },
+        { "id": "c-was", "text": "Was", "speech": "this word" },
+        { "id": "c-said", "text": "Said", "speech": "this word" }
+      ],
+      "answer": "c-they",
+      "hint": "Who are my friends? Try each word.",
+      "explanation": "They are my friends.",
+      "skillTags": ["english.sight-words-2", "english.sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l05.a06",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Listen, then type the word.", "speech": "Type the word you." },
+      "answer": "you",
+      "maxLength": 5,
+      "hint": "Y, o, then one more letter.",
+      "explanation": "Y-o-u spells you.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l05.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word fits? ___ is in the box?",
+        "speech": "Which word fits? Blank, is in the box?"
+      },
+      "choices": [
+        { "id": "c-what", "text": "What", "speech": "this word" },
+        { "id": "c-have", "text": "Have", "speech": "this word" },
+        { "id": "c-come", "text": "Come", "speech": "this word" }
+      ],
+      "answer": "c-what",
+      "hint": "The sentence is a question. Which word asks a question?",
+      "explanation": "What is in the box?",
+      "skillTags": ["english.sight-words-2", "english.sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l05.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the words in order to make a sentence." },
+      "items": [
+        { "id": "i1-they", "text": "They" },
+        { "id": "i2-have", "text": "have" },
+        { "id": "i3-a", "text": "a" },
+        { "id": "i4-red", "text": "red" },
+        { "id": "i5-ball", "text": "ball" }
+      ],
+      "hint": "The word with a capital letter goes first.",
+      "explanation": "They have a red ball.",
+      "skillTags": ["english.sight-words-2", "english.sentences"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l05.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Listen, then type the word.", "speech": "Type the word said." },
+      "answer": "said",
+      "maxLength": 6,
+      "hint": "Said is tricky: s, a, i, d.",
+      "explanation": "S-a-i-d spells said.",
+      "skillTags": ["english.sight-words-2"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l05.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word fits? I have a lot ___ books.",
+        "speech": "Which word fits? I have a lot, blank, books."
+      },
+      "choices": [
+        { "id": "c-of", "text": "of", "speech": "this word" },
+        { "id": "c-off", "text": "off", "speech": "this word" },
+        { "id": "c-on", "text": "on", "speech": "this word" }
+      ],
+      "answer": "c-of",
+      "hint": "Read it out loud with each word. Which one sounds right?",
+      "explanation": "I have a lot of books.",
+      "skillTags": ["english.sight-words-2", "english.sentences"],
+      "difficulty": 3
+    }
+  ]
+}

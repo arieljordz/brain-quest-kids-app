@@ -135,20 +135,20 @@ test('missing asset file is reported', () => {
 test('lesson file not listed on the world map is reported', () => {
   const result = validateBroken(({ readJson, writeJson }) => {
     const lesson = readJson(NUMERIA_L01);
-    lesson.id = 'numeria.l02';
-    lesson.activities.forEach((a) => (a.id = a.id.replace('.l01.', '.l02.')));
-    writeJson('packs/numeria/lessons/numeria.l02.json', lesson);
+    lesson.id = 'numeria.l99';
+    lesson.activities.forEach((a) => (a.id = a.id.replace('.l01.', '.l99.')));
+    writeJson('packs/numeria/lessons/numeria.l99.json', lesson);
   });
-  assertError(result, { file: 'numeria.l02.json', message: 'not listed' });
+  assertError(result, { file: 'numeria.l99.json', message: 'not listed' });
 });
 
 test('lesson listed on the map without a file is reported', () => {
   const result = validateBroken(({ readJson, writeJson }) => {
     const world = readJson('packs/numeria/world.json');
-    world.lessons.push({ id: 'numeria.l02', x: 0.5, y: 0.5 });
+    world.lessons.push({ id: 'numeria.l99', x: 0.5, y: 0.5 });
     writeJson('packs/numeria/world.json', world);
   });
-  assertError(result, { file: 'world.json', message: 'no file lessons/numeria.l02.json' });
+  assertError(result, { file: 'world.json', message: 'no file lessons/numeria.l99.json' });
 });
 
 test('quest reward item must exist and be a quest item', () => {

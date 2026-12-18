@@ -17,9 +17,11 @@ import {
   isTypedAnswerRight,
   joinChoices,
   resultOf,
+  revealSpeech,
   shuffle,
   shuffleAway,
   speechOf,
+  stimulusVariant,
 } from '../src/activities/logic.js';
 
 const lesson = (id) =>
@@ -59,7 +61,7 @@ test('every sample multiple-choice activity has its answer among the choices', (
   const all = [...numeria.activities, ...letterwood.activities].filter(
     (a) => a.type === 'multiple_choice',
   );
-  assert.equal(all.length, 6);
+  assert.equal(all.length, 7);
   for (const a of all) assert.ok(mc.answerTile(a), a.id);
 });
 
@@ -232,4 +234,40 @@ test('a lone clock or shape is drawn big, but rows, numbers and words are not', 
   for (const t of ['🕝', '🔺', '🟦', '▬', '⭐']) assert.equal(isLoneSymbol(t), true, t);
   for (const t of ['🍎 🍎', '12', '25¢', 'Square', '<', '', undefined])
     assert.equal(isLoneSymbol(t), false, String(t));
+});
+
+test('the reveal message says the answer, not the placeholder that hid it', () => {
+  const cat = lesson('letterwood.l03').activities.find((a) => a.id === 'letterwood.l03.a01');
+  const right = cat.choices.find((c) => c.id === cat.answer);
+  assert.equal(right.speech, 'this word');
+  assert.equal(revealSpeech(cat, right), 'cat');
+  // Choices with their own words keep them.
+  const before = lesson('letterwood.l01').activities.find((a) => a.id === 'letterwood.l01.a10');
+  const g = before.choices.find((c) => c.id === before.answer);
+  assert.equal(revealSpeech(before, g), 'the letter G');
+  assert.equal(revealSpeech(cat, null), '');
+});
+
+test('Letterwood: reading choices never read the answer aloud', () => {
+  const world = JSON.parse(
+    readFileSync(new URL('../../content/packs/letterwood/world.json', import.meta.url), 'utf8'),
+  );
+  for (const { id } of world.lessons) {
+    for (const a of lesson(id).activities) {
+      if (a.type !== 'multiple_choice' || !/^Find the word /.test(a.prompt.speech ?? '')) continue;
+      assert.deepEqual(
+        activitySpeech(a, TYPES[a.type].prepare(a, Math.random)),
+        [a.prompt.speech],
+        a.id,
+      );
+    }
+  }
+});
+
+test('a story is drawn at reading size, a picture or a word stays big', () => {
+  assert.equal(stimulusVariant({ text: '🐱' }), 'display');
+  assert.equal(stimulusVariant({ text: 'c a t' }), 'display');
+  const story = lesson('letterwood.l09').activities[0].stimulus;
+  assert.equal(stimulusVariant(story), 'heading');
+  assert.equal(stimulusVariant(undefined), 'display');
 });

@@ -1,0 +1,205 @@
+{
+  "id": "letterwood.l02",
+  "worldId": "letterwood",
+  "title": "First Sounds",
+  "goal": "Every word starts with a sound. Listen closely and find the first sounds!",
+  "grade": 1,
+  "skillTags": ["english.beginning-sounds", "english.letter-recognition"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l02.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which picture starts like ball?",
+        "speech": "Which picture starts with the same sound as ball?"
+      },
+      "choices": [
+        { "id": "c-bear", "text": "🐻", "speech": "bear" },
+        { "id": "c-cat", "text": "🐱", "speech": "cat" },
+        { "id": "c-fish", "text": "🐟", "speech": "fish" }
+      ],
+      "answer": "c-bear",
+      "hint": "Say ball slowly. Listen to the very first sound: b.",
+      "explanation": "Ball and bear both start with the b sound.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l02.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which letter does sun start with?" },
+      "stimulus": { "text": "☀️", "speech": "sun" },
+      "choices": [
+        { "id": "c-the-letter-s", "text": "S", "speech": "the letter S" },
+        { "id": "c-the-letter-m", "text": "M", "speech": "the letter M" },
+        { "id": "c-the-letter-t", "text": "T", "speech": "the letter T" }
+      ],
+      "answer": "c-the-letter-s",
+      "hint": "Say sun slowly: sss-un. Which letter makes the sss sound?",
+      "explanation": "Sun starts with S.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l02.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which picture starts like fish?",
+        "speech": "Which picture starts with the same sound as fish?"
+      },
+      "choices": [
+        { "id": "c-fox", "text": "🦊", "speech": "fox" },
+        { "id": "c-pig", "text": "🐷", "speech": "pig" },
+        { "id": "c-cow", "text": "🐮", "speech": "cow" }
+      ],
+      "answer": "c-fox",
+      "hint": "Fish starts with a fff sound, like air out of a tire.",
+      "explanation": "Fish and fox both start with the f sound.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l02.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each letter to the picture that starts with it." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "M" },
+          "right": { "text": "🌙", "speech": "moon" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "S" },
+          "right": { "text": "☀️", "speech": "sun" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "D" },
+          "right": { "text": "🐶", "speech": "dog" }
+        }
+      ],
+      "hint": "Say the name of each picture. Which letter makes its first sound?",
+      "explanation": "Moon starts with M, sun starts with S and dog starts with D.",
+      "skillTags": ["english.beginning-sounds", "english.letter-recognition"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l02.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Put the b words in one basket and the m words in the other.",
+        "speech": "Put the pictures that start with b in one basket, and the pictures that start with m in the other."
+      },
+      "targets": [
+        { "id": "b", "text": "Starts with b" },
+        { "id": "m", "text": "Starts with m" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🐻", "speech": "bear", "target": "b" },
+        { "id": "i2", "text": "🚌", "speech": "bus", "target": "b" },
+        { "id": "i3", "text": "🍌", "speech": "banana", "target": "b" },
+        { "id": "i4", "text": "🐭", "speech": "mouse", "target": "m" },
+        { "id": "i5", "text": "🐵", "speech": "monkey", "target": "m" },
+        { "id": "i6", "text": "🥛", "speech": "milk", "target": "m" }
+      ],
+      "hint": "Say each picture out loud: bear, bus, banana, mouse, monkey, milk.",
+      "explanation": "Bear, bus and banana start with b. Mouse, monkey and milk start with m.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l02.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which letter does hat start with?" },
+      "stimulus": { "text": "🎩", "speech": "hat" },
+      "choices": [
+        { "id": "c-the-letter-h", "text": "H", "speech": "the letter H" },
+        { "id": "c-the-letter-n", "text": "N", "speech": "the letter N" },
+        { "id": "c-the-letter-k", "text": "K", "speech": "the letter K" }
+      ],
+      "answer": "c-the-letter-h",
+      "hint": "Say hat slowly: h-at. Feel the puff of air at the start.",
+      "explanation": "Hat starts with H.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l02.a07",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Type the first letter of dog." },
+      "stimulus": { "text": "🐶", "speech": "dog" },
+      "answer": "d",
+      "maxLength": 1,
+      "hint": "Say dog slowly: d-og.",
+      "explanation": "Dog starts with d.",
+      "skillTags": ["english.beginning-sounds", "english.letter-recognition"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l02.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which picture starts with t?",
+        "speech": "Which picture starts with the letter T?"
+      },
+      "choices": [
+        { "id": "c-tiger", "text": "🐯", "speech": "tiger" },
+        { "id": "c-lion", "text": "🦁", "speech": "lion" },
+        { "id": "c-elephant", "text": "🐘", "speech": "elephant" }
+      ],
+      "answer": "c-tiger",
+      "hint": "T makes a short t sound, like a clock: t, t, t.",
+      "explanation": "Tiger starts with t.",
+      "skillTags": ["english.beginning-sounds"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l02.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each letter to the picture that starts with it." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "R" },
+          "right": { "text": "🌈", "speech": "rainbow" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "P" },
+          "right": { "text": "🐷", "speech": "pig" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "L" },
+          "right": { "text": "🦁", "speech": "lion" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "C" },
+          "right": { "text": "🚗", "speech": "car" }
+        }
+      ],
+      "hint": "Name each picture first: rainbow, pig, lion, car.",
+      "explanation": "Rainbow starts with R, pig with P, lion with L and car with C.",
+      "skillTags": ["english.beginning-sounds", "english.letter-recognition"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l02.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Type the first letter of lemon." },
+      "stimulus": { "text": "🍋", "speech": "lemon" },
+      "answer": "l",
+      "maxLength": 1,
+      "hint": "Say lemon slowly: lll-emon. Your tongue touches the top of your mouth.",
+      "explanation": "Lemon starts with l.",
+      "skillTags": ["english.beginning-sounds", "english.letter-recognition"],
+      "difficulty": 3
+    }
+  ]
+}

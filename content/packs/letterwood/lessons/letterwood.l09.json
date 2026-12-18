@@ -1,0 +1,185 @@
+{
+  "id": "letterwood.l09",
+  "worldId": "letterwood",
+  "title": "Story Time",
+  "goal": "Scribble found some little stories. Read them and answer the questions!",
+  "grade": 2,
+  "skillTags": ["english.reading-comprehension", "english.sequencing"],
+  "estimatedMinutes": 9,
+  "activities": [
+    {
+      "id": "letterwood.l09.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What color is the ball?" },
+      "stimulus": { "text": "Max has a red ball. He kicks the ball to Pip. Pip kicks it back." },
+      "choices": [
+        { "id": "c-red", "text": "red" },
+        { "id": "c-blue", "text": "blue" },
+        { "id": "c-green", "text": "green" }
+      ],
+      "answer": "c-red",
+      "hint": "Look at the first sentence.",
+      "explanation": "Max has a red ball.",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l09.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Who does Max kick the ball to?" },
+      "stimulus": { "text": "Max has a red ball. He kicks the ball to Pip. Pip kicks it back." },
+      "choices": [
+        { "id": "c-pip", "text": "Pip" },
+        { "id": "c-lily", "text": "Lily" },
+        { "id": "c-ben", "text": "Ben" }
+      ],
+      "answer": "c-pip",
+      "hint": "Find the word kicks in the story.",
+      "explanation": "He kicks the ball to Pip.",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l09.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where does Lily go?" },
+      "stimulus": {
+        "text": "It is a hot day. Lily goes to the pond. She sees a frog on a log. The frog jumps in the water. Splash!"
+      },
+      "choices": [
+        { "id": "c-to-the-pond", "text": "to the pond" },
+        { "id": "c-to-the-shop", "text": "to the shop" },
+        { "id": "c-to-school", "text": "to school" }
+      ],
+      "answer": "c-to-the-pond",
+      "hint": "Look at the second sentence.",
+      "explanation": "Lily goes to the pond.",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l09.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does Lily see on the log?" },
+      "stimulus": {
+        "text": "It is a hot day. Lily goes to the pond. She sees a frog on a log. The frog jumps in the water. Splash!"
+      },
+      "choices": [
+        { "id": "c-a-frog", "text": "a frog" },
+        { "id": "c-a-fish", "text": "a fish" },
+        { "id": "c-a-duck", "text": "a duck" }
+      ],
+      "answer": "c-a-frog",
+      "hint": "Find the word log in the story.",
+      "explanation": "She sees a frog on a log.",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l09.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does the frog do?" },
+      "stimulus": {
+        "text": "It is a hot day. Lily goes to the pond. She sees a frog on a log. The frog jumps in the water. Splash!"
+      },
+      "choices": [
+        { "id": "c-it-jumps-in-the-water", "text": "It jumps in the water." },
+        { "id": "c-it-sleeps-on-the-log", "text": "It sleeps on the log." },
+        { "id": "c-it-eats-a-bug", "text": "It eats a bug." }
+      ],
+      "answer": "c-it-jumps-in-the-water",
+      "hint": "What sound does the story end with?",
+      "explanation": "The frog jumps in the water. Splash!",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l09.a06",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put what happens in order." },
+      "stimulus": {
+        "text": "It is a hot day. Lily goes to the pond. She sees a frog on a log. The frog jumps in the water. Splash!"
+      },
+      "items": [
+        { "id": "i1-lily-goes-to-the-pond", "text": "Lily goes to the pond." },
+        { "id": "i2-she-sees-a-frog", "text": "She sees a frog." },
+        { "id": "i3-the-frog-jumps-in", "text": "The frog jumps in." }
+      ],
+      "hint": "What happens first, next and last in the story?",
+      "explanation": "First Lily goes to the pond, then she sees a frog, then the frog jumps in.",
+      "skillTags": ["english.reading-comprehension", "english.sequencing"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l09.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where does Ben look first?" },
+      "stimulus": {
+        "text": "Ben's cat is lost. Ben looks under the bed. Then he looks in the box. The cat is in the box! Ben is happy."
+      },
+      "choices": [
+        { "id": "c-under-the-bed", "text": "under the bed" },
+        { "id": "c-in-the-box", "text": "in the box" },
+        { "id": "c-in-the-garden", "text": "in the garden" }
+      ],
+      "answer": "c-under-the-bed",
+      "hint": "Look at the second sentence.",
+      "explanation": "Ben looks under the bed first. Then he looks in the box.",
+      "skillTags": ["english.reading-comprehension", "english.sequencing"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l09.a08",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Where is the cat? Type your answer." },
+      "stimulus": {
+        "text": "Ben's cat is lost. Ben looks under the bed. Then he looks in the box. The cat is in the box! Ben is happy."
+      },
+      "answer": "box",
+      "accept": ["the box", "in the box", "a box", "in a box"],
+      "maxLength": 12,
+      "hint": "Find the sentence with the exclamation mark.",
+      "explanation": "The cat is in the box!",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l09.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "How does Ben feel at the end?" },
+      "stimulus": {
+        "text": "Ben's cat is lost. Ben looks under the bed. Then he looks in the box. The cat is in the box! Ben is happy."
+      },
+      "choices": [
+        { "id": "c-happy", "text": "😀 happy", "speech": "happy" },
+        { "id": "c-sad", "text": "😢 sad", "speech": "sad" },
+        { "id": "c-angry", "text": "😠 angry", "speech": "angry" }
+      ],
+      "answer": "c-happy",
+      "hint": "Read the last sentence.",
+      "explanation": "Ben is happy because he found his cat.",
+      "skillTags": ["english.reading-comprehension"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l09.a10",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put what happens in order." },
+      "stimulus": {
+        "text": "Ben's cat is lost. Ben looks under the bed. Then he looks in the box. The cat is in the box! Ben is happy."
+      },
+      "items": [
+        { "id": "i1-ben-s-cat-is-lost", "text": "Ben's cat is lost." },
+        { "id": "i2-ben-looks-under-the-bed", "text": "Ben looks under the bed." },
+        { "id": "i3-ben-finds-the-cat-in-the-box", "text": "Ben finds the cat in the box." }
+      ],
+      "hint": "Read the story again from the start.",
+      "explanation": "The cat is lost, Ben looks under the bed, then he finds it in the box.",
+      "skillTags": ["english.reading-comprehension", "english.sequencing"],
+      "difficulty": 3
+    }
+  ]
+}

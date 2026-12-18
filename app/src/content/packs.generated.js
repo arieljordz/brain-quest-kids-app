@@ -20,6 +20,15 @@ export const lessons = {
   "numeria.l09": require('../../../content/packs/numeria/lessons/numeria.l09.json'),
   "numeria.l10": require('../../../content/packs/numeria/lessons/numeria.l10.json'),
   "letterwood.l01": require('../../../content/packs/letterwood/lessons/letterwood.l01.json'),
+  "letterwood.l02": require('../../../content/packs/letterwood/lessons/letterwood.l02.json'),
+  "letterwood.l03": require('../../../content/packs/letterwood/lessons/letterwood.l03.json'),
+  "letterwood.l04": require('../../../content/packs/letterwood/lessons/letterwood.l04.json'),
+  "letterwood.l05": require('../../../content/packs/letterwood/lessons/letterwood.l05.json'),
+  "letterwood.l06": require('../../../content/packs/letterwood/lessons/letterwood.l06.json'),
+  "letterwood.l07": require('../../../content/packs/letterwood/lessons/letterwood.l07.json'),
+  "letterwood.l08": require('../../../content/packs/letterwood/lessons/letterwood.l08.json'),
+  "letterwood.l09": require('../../../content/packs/letterwood/lessons/letterwood.l09.json'),
+  "letterwood.l10": require('../../../content/packs/letterwood/lessons/letterwood.l10.json'),
 };
 
 export const quests = {

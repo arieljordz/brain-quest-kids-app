@@ -8,8 +8,11 @@ import {
 
 export { currentQuest, newlyCompletedQuests, questProgress, questRewards, questTarget };
 
-/** Worlds whose lessons aren't written yet: no map and no quests. Letterwood opens in 4.1. */
-export const COMING_SOON = new Set(['letterwood']);
+/**
+ * Worlds whose lessons aren't written yet: no map and no quests. Add a world here (and to
+ * WORLDS_NOT_OPEN in api/src/config/content.js) until its lessons are in. Letterwood opened in 4.1.
+ */
+export const COMING_SOON = new Set();
 
 /**
  * Worlds still on their sample lessons. Their "finish the world" quests wait, so no one masters a

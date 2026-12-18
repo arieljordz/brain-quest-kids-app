@@ -11,7 +11,7 @@ const Attempt = require('../src/models/Attempt');
 const LearningProgress = require('../src/models/LearningProgress');
 const QuestProgress = require('../src/models/QuestProgress');
 const { CURRENT_CONSENT_VERSION } = require('../src/config/constants');
-const { getLesson, getWorld } = require('../src/config/content');
+const { getLesson, getWorld, WORLDS_NOT_OPEN } = require('../src/config/content');
 const { startTestDb, stopTestDb } = require('./helpers/testDb');
 const { testConfig } = require('./helpers/testConfig');
 
@@ -198,15 +198,15 @@ describe('POST /children/:id/lesson-results', () => {
     expect(res.body.error.details).toContainEqual({ field: 'rewards', issue: 'unknown field' });
   });
 
-  it.each([
-    ['an unknown lesson', { lessonId: 'numeria.l99' }, 'lessonId'],
-    ['a lesson whose world is not open yet', { lessonId: 'letterwood.l01' }, 'lessonId'],
-  ])('rejects %s', async (_name, change, field) => {
-    const p = await newParentWithChild();
-    const res = await p.send({ ...resultFor('numeria.l01'), ...change });
-    expect(res.status).toBe(400);
-    expect(res.body.error.details[0].field).toBe(field);
-  });
+  it.each([['an unknown lesson', { lessonId: 'numeria.l99' }, 'lessonId']])(
+    'rejects %s',
+    async (_name, change, field) => {
+      const p = await newParentWithChild();
+      const res = await p.send({ ...resultFor('numeria.l01'), ...change });
+      expect(res.status).toBe(400);
+      expect(res.body.error.details[0].field).toBe(field);
+    },
+  );
 
   it("rejects activities that don't match the lesson", async () => {
     const p = await newParentWithChild();
@@ -291,6 +291,34 @@ describe('POST /children/:id/lesson-results', () => {
     const replay = await p.send(resultFor('numeria.l03', { firstTry: 0 })).expect(200);
     expect(replay.body.questsCompleted).toEqual([]);
     expect(replay.body.progress.stats.xp).toBe(before.xp + replay.body.result.rewards.xp);
+  });
+
+  it("takes Letterwood's lessons, and finishing them all gives Scribble's quill", async () => {
+    const letterwood = getWorld('letterwood');
+    expect(letterwood.lessonIds).toHaveLength(10);
+    const p = await newParentWithChild();
+    const done = [];
+    let last;
+    for (const lessonId of letterwood.lessonIds) {
+      last = await p.send(resultFor(lessonId)).expect(200);
+      done.push(...last.body.questsCompleted.map((q) => q.questId));
+    }
+    expect(done).toEqual(['letterwood.q1', 'letterwood.q2', 'letterwood.q3']);
+    expect(last.body.questsCompleted[0].itemId).toBe('item.accessory.scribbles-quill');
+    expect(last.body.progress.inventory.owned).toEqual(['item.accessory.scribbles-quill']);
+    expect(last.body.progress.stats).toMatchObject({ totalStars: 30, xp: 10 * 120 + 3 * 50 });
+  });
+
+  it('rejects a lesson whose world is not open yet', async () => {
+    WORLDS_NOT_OPEN.add('letterwood');
+    try {
+      const p = await newParentWithChild();
+      const res = await p.send(resultFor('letterwood.l01'));
+      expect(res.status).toBe(400);
+      expect(res.body.error.details[0].field).toBe('lessonId');
+    } finally {
+      WORLDS_NOT_OPEN.delete('letterwood');
+    }
   });
 
   it('finishing every Numeria lesson completes Master of Numeria and gives the spectacles', async () => {

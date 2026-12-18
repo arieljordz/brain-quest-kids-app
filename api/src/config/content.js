@@ -18,9 +18,10 @@ const AVATAR_IDS = avatars.map((a) => a.id);
 
 /**
  * Worlds whose lessons aren't open to children yet, so the server takes no results for them.
- * Matches COMING_SOON in app/src/quests/logic.js; Letterwood opens in 4.1.
+ * Matches COMING_SOON in app/src/quests/logic.js. Letterwood opened in 4.1. Read on every check, so
+ * tests can close a world for a moment.
  */
-const WORLDS_NOT_OPEN = new Set(['letterwood']);
+const WORLDS_NOT_OPEN = new Set();
 
 /** Loads every pack: worlds by id and lessons by id. Exported for tests. */
 function loadPacks(packsDir = PACKS_DIR) {
@@ -36,7 +37,9 @@ function loadPacks(packsDir = PACKS_DIR) {
       version: world.version,
       lessonIds: world.lessons.map((l) => l.id),
       quests,
-      open: !WORLDS_NOT_OPEN.has(world.id),
+      get open() {
+        return !WORLDS_NOT_OPEN.has(this.id);
+      },
     });
     for (const { id } of world.lessons) {
       const lesson = readJson(packsDir, dir.name, 'lessons', `${id}.json`);

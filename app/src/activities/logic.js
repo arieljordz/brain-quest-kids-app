@@ -41,6 +41,24 @@ export function speechOf(tile) {
   return tile?.speech ?? tile?.text ?? '';
 }
 
+/**
+ * What the reveal message says for the answer tile. While answering, reading choices can all say
+ * the same placeholder ("this word") so read-aloud doesn't give the answer away; once the answer
+ * is shown, the placeholder makes no sense, so it says what is on the tile.
+ */
+export function revealSpeech(activity, tile) {
+  if (!tile) return '';
+  const choices = activity.type === 'multiple_choice' ? activity.choices : [];
+  const hidden = choices.length > 1 && new Set(choices.map(speechOf)).size === 1;
+  return hidden ? (tile.text ?? '') : speechOf(tile);
+}
+
+/** Stimulus text size: big for a picture or a few words, reading size for a story (4.1). */
+export const STORY_LENGTH = 40;
+export function stimulusVariant(tile) {
+  return (tile?.text ?? '').length > STORY_LENGTH ? 'heading' : 'display';
+}
+
 /** "4", "5" and "6" → "4, 5, or 6" */
 export function joinChoices(words) {
   if (words.length <= 1) return words.join('');

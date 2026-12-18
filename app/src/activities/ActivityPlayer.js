@@ -12,7 +12,8 @@ import {
   feedbackFor,
   initialAttempt,
   resultOf,
-  speechOf,
+  revealSpeech,
+  stimulusVariant,
 } from './logic';
 import ReadAloud from './ReadAloud';
 import { getActivityType } from './registry';
@@ -69,7 +70,7 @@ function Player({ activity, type, onComplete }) {
           <Tile
             tile={activity.stimulus}
             contentId={activity.id}
-            textVariant="display"
+            textVariant={stimulusVariant(activity.stimulus)}
             imageSize={140}
             bigEmoji
           />
@@ -119,7 +120,7 @@ function Player({ activity, type, onComplete }) {
 }
 
 function RevealedAnswer({ activity, tile }) {
-  const said = speechOf(tile);
+  const said = revealSpeech(activity, tile);
   // Screens that show the solution themselves (matching, drag and drop) have no answer tile.
   const title = tile ? strings.activity.theAnswerIs : strings.activity.hereItIs;
   return (

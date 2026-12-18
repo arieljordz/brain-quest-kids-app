@@ -375,7 +375,7 @@ Errors: `409 CONFLICT` (details field `email`) if the email is already registere
 ```
 Server rules:
 1. If `clientResultId` already exists for this child, return the stored outcome (`result`, `levelUp`, `questsCompleted`, `achievementsUnlocked`) unchanged, with the child's current `progress`, and change nothing (**idempotent**). Two copies arriving at once are caught by the unique index: one is saved, the other gets its outcome.
-2. Reject (`400 VALIDATION_FAILED`) unknown lessons, lessons of worlds not open yet (Letterwood until 4.1), and activity lists that don't match the lesson's activities in order. The server checks against the content it was deployed with; `contentVersion` is stored with the attempt. A correct activity needs `tries` (1–3); an activity the app couldn't show is sent as `{ activityId, skipped: true }` and counts neither way.
+2. Reject (`400 VALIDATION_FAILED`) unknown lessons, lessons of worlds not open yet (`WORLDS_NOT_OPEN`; none since Letterwood opened in 4.1), and activity lists that don't match the lesson's activities in order. The server checks against the content it was deployed with; `contentVersion` is stored with the attempt. A correct activity needs `tries` (1–3); an activity the app couldn't show is sent as `{ activityId, skipped: true }` and counts neither way.
 3. Compute `firstTryCorrect`, stars and rewards with the shared reward functions (GDD §6–8). Never trust rewards sent by the app.
 4. In one transaction: insert the attempt, update `learningProgress`, `playerStats`, quest progress, achievements, and grant quest/achievement rewards.
 5. Accept results up to 30 days old (for offline play); reject `finishedAt` in the future.

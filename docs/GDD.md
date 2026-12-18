@@ -58,9 +58,9 @@ Both worlds are open from the start. The child chooses where to go.
 
 **Numeria (Math):** counting to 20 · counting to 100 · comparing numbers · addition within 10 · subtraction within 10 · addition within 20 · subtraction within 20 · shapes · telling time (hours and half hours) · money basics
 
-**Letterwood (English):** letter recognition · letter sounds · CVC words · sight words 1 · sight words 2 · rhyming words · simple sentences · nouns and verbs · short reading comprehension · spelling simple words
+**Letterwood (English):** letter recognition · letter sounds (as the first sounds of words) · CVC words · sight words 1 · sight words 2 · rhyming words · simple sentences · nouns and verbs · short reading comprehension · spelling simple words
 
-Final topic lists are confirmed in Phases 3.3 and 4.1.
+Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 
 ## 5. Core game loop
 
@@ -282,6 +282,8 @@ Locked badges show as silhouettes with a hint about how to earn them. "Played on
 - Short, satisfying sound effects for taps, correct answers, coins, unlocks and level-ups.
 - Calm, loopable background music per world, quiet enough not to distract.
 - Prompts are read aloud with device text-to-speech for the MVP. Recorded guide voices are a post-MVP idea.
+- Text-to-speech can't say a letter sound on its own, so letter sounds are taught through whole words ("Which picture starts like ball?").
+- Where reading choices aloud would give the answer away ("Find the word *the*", spelling), the choices aren't read; rhyming choices are, because hearing them is the task.
 - Music and sound effects have separate on/off switches.
 
 ### Accessibility
@@ -314,6 +316,7 @@ These are rules for every phase, not features.
 | 5 | Reward pace | Keep the tables in sections 7 and 8; tune in Phase 5.3 with beta data | 2026-12-17 |
 | 6 | Break nudge | Keep Pip's suggestion after about 20 minutes | 2026-12-17 |
 | 7 | Language | English only for the MVP | 2026-12-17 |
+| 8 | Letter sounds | Taught through the first sounds of whole words, with text-to-speech; no recorded audio | 2026-12-18 |
 
 ## Appendix A: Full vision (post-MVP)
 
