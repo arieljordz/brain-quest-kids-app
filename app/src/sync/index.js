@@ -53,8 +53,53 @@ export const useResultQueue = create(
   ),
 );
 
+/**
+ * What each child wears, changed on this device and not yet saved on the server (the wardrobe works
+ * offline). Only the latest choice per child is kept; it goes out with the results.
+ */
+export const useEquipQueue = create(
+  persist(
+    (set) => ({
+      byChild: {}, // childId → { hat, outfit, accessory, pet }
+      put: (childId, equipped) => set((s) => ({ byChild: { ...s.byChild, [childId]: equipped } })),
+      // Sent (or refused): forget it, unless the child changed their look again meanwhile.
+      done: (childId, equipped) =>
+        set((s) => {
+          if (s.byChild[childId] !== equipped) return s;
+          const { [childId]: _sent, ...rest } = s.byChild;
+          return { byChild: rest };
+        }),
+      forgetChild: (childId) =>
+        set((s) => {
+          const { [childId]: _gone, ...rest } = s.byChild;
+          return { byChild: rest };
+        }),
+    }),
+    {
+      name: 'bq.equipped',
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (s) => ({ byChild: s.byChild }),
+    },
+  ),
+);
+
 const signedIn = () => useAuthStore.getState().status === 'signedIn';
 const waitingFor = (childId) => useResultQueue.getState().items.some((i) => i.childId === childId);
+const somethingToSend = () =>
+  useResultQueue.getState().items.length > 0 ||
+  Object.keys(useEquipQueue.getState().byChild).length > 0;
+
+/**
+ * Takes the server's copy of a child's progress, once none of their results are waiting (the
+ * device's copy already includes those). A look chosen on this device and not yet sent is kept.
+ */
+function applyServer(childId, progress) {
+  if (waitingFor(childId)) return;
+  useProgressStore.getState().restore(childId, progress);
+  const look = useEquipQueue.getState().byChild[childId];
+  if (look) useProgressStore.getState().setEquipped(childId, look);
+}
 
 /** Adds a finished lesson run to the queue and tries to send it. */
 export function saveLessonResult(childId, lesson, run, finishedAt = Date.now()) {
@@ -97,13 +142,35 @@ async function sendQueued(force) {
         continue;
       }
       queue.failed();
+      return finish(latest);
+    }
+  }
+  // Then each child's new look, unless the server can't be reached.
+  const due = force || Date.now() >= useResultQueue.getState().nextTryAt;
+  for (const [childId, equipped] of Object.entries(useEquipQueue.getState().byChild)) {
+    if (!signedIn() || !due) break;
+    try {
+      const res = await authedRequest(`/children/${childId}/equipped`, {
+        method: 'PUT',
+        body: equipped,
+      });
+      useEquipQueue.getState().done(childId, equipped);
+      latest.set(childId, res.progress);
+    } catch (err) {
+      if (afterFailure(err) === 'drop') {
+        useEquipQueue.getState().done(childId, equipped);
+        continue;
+      }
+      useResultQueue.getState().failed();
       break;
     }
   }
-  // The server's copy wins once a child has nothing left to send.
-  for (const [childId, progress] of latest) {
-    if (!waitingFor(childId)) useProgressStore.getState().restore(childId, progress);
-  }
+  return finish(latest);
+}
+
+// The server's copy wins once a child has nothing left to send.
+function finish(latest) {
+  for (const [childId, progress] of latest) applyServer(childId, progress);
 }
 
 /**
@@ -116,7 +183,7 @@ export async function syncChild(childId) {
   if (!signedIn() || waitingFor(childId)) return;
   try {
     const progress = await authedRequest(`/children/${childId}/progress`);
-    if (!waitingFor(childId)) useProgressStore.getState().restore(childId, progress);
+    applyServer(childId, progress);
   } catch {
     // Offline: play on with the device's copy.
   }
@@ -125,7 +192,7 @@ export async function syncChild(childId) {
 /** Retries unsent results while the app is open. Returns a function that stops it. */
 export function startResultSync() {
   const tick = () => {
-    if (useResultQueue.getState().items.length) sendResults().catch(() => {});
+    if (somethingToSend()) sendResults().catch(() => {});
   };
   const timer = setInterval(tick, 15000);
   const sub = AppState.addEventListener('change', (state) => {
@@ -136,6 +203,38 @@ export function startResultSync() {
     clearInterval(timer);
     sub.remove();
   };
+}
+
+/** Thrown by buyItem when the server can't be reached, or earlier lessons couldn't be sent yet. */
+export const OFFLINE = 'OFFLINE';
+
+/**
+ * Buys an item (needs the server: it checks the coins). Lessons not sent yet go first, so the
+ * server counts every coin the child has earned. Then the server's copy replaces the device's.
+ */
+export async function buyItem(childId, itemId) {
+  await sendResults({ force: true }).catch(() => {});
+  if (!signedIn() || waitingFor(childId))
+    throw Object.assign(new Error(OFFLINE), { code: OFFLINE });
+  let res;
+  try {
+    res = await authedRequest(`/children/${childId}/purchases`, {
+      method: 'POST',
+      body: { itemId },
+    });
+  } catch (err) {
+    if (!err?.status) throw Object.assign(new Error(OFFLINE), { code: OFFLINE });
+    throw err;
+  }
+  applyServer(childId, res.progress);
+  return res;
+}
+
+/** Puts on an owned item, or takes it off. Works offline; the new look is sent when it can be. */
+export function wearItem(childId, equipped) {
+  useProgressStore.getState().setEquipped(childId, equipped);
+  useEquipQueue.getState().put(childId, equipped);
+  sendResults({ force: true }).catch(() => {});
 }
 
 export { progressFromServer };

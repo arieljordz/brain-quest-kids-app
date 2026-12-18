@@ -9,6 +9,8 @@ const childController = require('../controllers/childController');
 const { createChildBody, updateChildBody } = require('../validators/children');
 const progressController = require('../controllers/progressController');
 const { lessonResultBody } = require('../validators/progress');
+const shopController = require('../controllers/shopController');
+const { purchaseBody, equippedBody } = require('../validators/shop');
 
 /**
  * Everything under /api/v1 (SRS §7.2).
@@ -58,6 +60,20 @@ function createApiRouter({ config, auth, requireAuth }) {
     requireAuth,
     validate({ body: lessonResultBody }),
     progressController.addLessonResult,
+  );
+
+  // Shop and wardrobe (Phase 4.2).
+  router.post(
+    '/children/:id/purchases',
+    requireAuth,
+    validate({ body: purchaseBody }),
+    shopController.buy,
+  );
+  router.put(
+    '/children/:id/equipped',
+    requireAuth,
+    validate({ body: equippedBody }),
+    shopController.setEquipped,
   );
 
   return router;

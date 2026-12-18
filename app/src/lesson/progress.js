@@ -12,7 +12,8 @@ export const EMPTY_PROGRESS = {
   celebratedLevel: 1, // the highest level whose level-up celebration has been shown
   quests: {}, // questId → { completedAt }: the quest is done and its reward was given
   questsGiven: {}, // questId → true: the guide has told the child about this quest
-  items: [], // item ids won from quests, for the wardrobe in 4.2
+  items: [], // item ids owned: bought in the shop or won from quests
+  equipped: { hat: null, outfit: null, accessory: null, pet: null }, // item id worn in each slot
 };
 
 /** Lesson id → best stars, from a child's progress. */

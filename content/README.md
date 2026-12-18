@@ -291,10 +291,12 @@ Extra spaces before and after are always ignored.
 ## Shop items (`global/items.json`)
 
 ```json
-{ "id": "item.hat.wizard", "name": "Wizard Hat", "slot": "hat", "source": "shop", "price": 75, "levelRequired": 3 }
+{ "id": "item.hat.wizard", "name": "Magic Hat", "slot": "hat", "source": "shop", "price": 75, "levelRequired": 3, "emoji": "🎩" }
+{ "id": "item.outfit.coat-blue", "name": "Blue Coat", "slot": "outfit", "source": "shop", "price": 40, "levelRequired": 1, "emoji": "🧥", "color": "#3B82F6" }
 ```
 
 - `slot`: `hat`, `outfit`, `accessory` or `pet` (must match the ID).
+- `emoji`: how the item looks on the character until drawn art arrives (Phase 4.5). Outfits also have a `color`: the ring around the avatar.
 - `source`: `"shop"` items need a `price`; `"quest"` items have no price and are only given by quests.
 - Price bands from the GDD: 30–50 coins (level 1), 60–90 (levels 3–5), 100–150 (levels 8–10).
 

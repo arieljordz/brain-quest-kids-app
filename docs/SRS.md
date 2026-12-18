@@ -380,7 +380,9 @@ Server rules:
 4. In one transaction: insert the attempt, update `learningProgress`, `playerStats`, quest progress, achievements, and grant quest/achievement rewards.
 5. Accept results up to 30 days old (for offline play); reject `finishedAt` in the future.
 
-**`POST /children/:id/purchases`** checks the item exists, the child's level meets the item's level requirement, the child doesn't already own it, and coins are enough (`INSUFFICIENT_COINS` otherwise). It deducts coins and adds the item in one transaction, then runs the achievement checks (for *First Treasure*), returning the updated `progress` and any `achievementsUnlocked`.
+**`POST /children/:id/purchases`** checks the item exists and is sold in the shop (quest prizes aren't: 400), the child's level meets the item's level requirement (403 `FORBIDDEN`), the child doesn't already own it (409 `CONFLICT`), and coins are enough (409 `INSUFFICIENT_COINS`). It deducts coins and adds the item in one transaction, guarded so two purchases at once can't spend the same coins, then runs the achievement checks (for *First Treasure*, from 4.3), returning **201** with the updated `progress` and any `achievementsUnlocked`. Buying needs a connection; the app sends unsent lesson results first.
+
+**`PUT /children/:id/equipped`** takes all four slots (each an item id or `null`). Every item must be owned and fit its slot (400 with the slot as `field` otherwise). Returns **200** with the updated `progress`. The app saves a new look on the device first and sends it when it can, so the wardrobe works offline.
 
 **`GET /children/:id/report`** (all times in the parent's device time zone, passed as `?tz=`)
 ```json

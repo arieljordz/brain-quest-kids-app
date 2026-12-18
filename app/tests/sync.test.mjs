@@ -139,3 +139,29 @@ test('one run at a time, and a run with nothing to do never blocks the next one'
   await instant();
   assert.equal(quick, 3);
 });
+
+test('what the child wears comes back from the server too', () => {
+  const dressed = {
+    ...server,
+    inventory: {
+      owned: ['item.hat.cap-red', 'item.pet.owl-chick'],
+      equipped: {
+        hat: 'item.hat.cap-red',
+        outfit: null,
+        accessory: null,
+        pet: 'item.pet.owl-chick',
+      },
+    },
+  };
+  const p = progressFromServer(dressed, {
+    ...EMPTY_PROGRESS,
+    equipped: { hat: 'item.hat.wizard' },
+  });
+  assert.deepEqual(p.items, ['item.hat.cap-red', 'item.pet.owl-chick']);
+  assert.deepEqual(p.equipped, {
+    hat: 'item.hat.cap-red',
+    outfit: null,
+    accessory: null,
+    pet: 'item.pet.owl-chick',
+  });
+});

@@ -13,6 +13,12 @@ const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), '
 
 const avatars = readJson(CONTENT_DIR, 'global', 'avatars.json');
 
+/** Shop and quest items by ID (content/global/items.json). */
+const items = new Map(readJson(CONTENT_DIR, 'global', 'items.json').map((i) => [i.id, i]));
+
+/** `{ id, name, slot, source, price?, levelRequired }` or undefined. */
+const getItem = (id) => items.get(id);
+
 /** Valid avatar IDs, e.g. "avatar.fox" (content/global/avatars.json). */
 const AVATAR_IDS = avatars.map((a) => a.id);
 
@@ -61,4 +67,12 @@ const getLesson = (id) => packs.lessons.get(id);
 /** `{ id, version, lessonIds, quests, open }` or undefined. */
 const getWorld = (id) => packs.worlds.get(id);
 
-module.exports = { CONTENT_DIR, AVATAR_IDS, WORLDS_NOT_OPEN, loadPacks, getLesson, getWorld };
+module.exports = {
+  CONTENT_DIR,
+  AVATAR_IDS,
+  WORLDS_NOT_OPEN,
+  loadPacks,
+  getLesson,
+  getWorld,
+  getItem,
+};

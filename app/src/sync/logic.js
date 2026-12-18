@@ -102,6 +102,12 @@ export function progressFromServer(server, local) {
     quests,
     questsGiven,
     items: [...(server?.inventory?.owned ?? [])],
+    equipped: {
+      hat: server?.inventory?.equipped?.hat ?? null,
+      outfit: server?.inventory?.equipped?.outfit ?? null,
+      accessory: server?.inventory?.equipped?.accessory ?? null,
+      pet: server?.inventory?.equipped?.pet ?? null,
+    },
   };
 }
 

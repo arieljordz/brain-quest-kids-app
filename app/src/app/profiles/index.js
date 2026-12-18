@@ -5,6 +5,7 @@ import { MAX_CHILDREN, useChildren } from '../../api/children';
 import { useGateStore } from '../../stores/gateStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import { syncChild } from '../../sync';
+import { useProgressStore } from '../../stores/progressStore';
 import strings from '../../strings';
 import { colors, spacing } from '../../theme';
 
@@ -17,6 +18,7 @@ export default function WhoIsPlaying() {
   const { data: children, isPending, isError, refetch, isRefetching } = useChildren();
   const lastChildId = useSessionStore((s) => s.lastChildId);
   const setActiveChild = useSessionStore((s) => s.setActiveChild);
+  const progressByChild = useProgressStore((s) => s.byChild);
 
   const play = (child) => {
     useGateStore.getState().close(); // entering the child area ends the parental gate
@@ -78,7 +80,12 @@ export default function WhoIsPlaying() {
                     : t.playAs(child.displayName)
                 }
               >
-                <Avatar avatarId={child.avatarId} size={88} selected={isLast} />
+                <Avatar
+                  avatarId={child.avatarId}
+                  equipped={progressByChild[child.id]?.equipped}
+                  size={88}
+                  selected={isLast}
+                />
                 <Text variant="heading" numberOfLines={1}>
                   {child.displayName}
                 </Text>

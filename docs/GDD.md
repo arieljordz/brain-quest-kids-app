@@ -216,13 +216,15 @@ Coins are only spent on cosmetic items (section 9). The MVP shop's 20 items cost
 
 | Price band | Count | Examples | Level needed |
 |---|---|---|---|
-| 30–50 coins | 8 | Basic caps, colored capes, star badge | 1 |
+| 30–50 coins | 8 | Basic caps, colored coats, star badge | 1 |
 | 60–90 coins | 7 | Wizard hat, explorer outfit, crystal wand | 3–5 |
 | 100–150 coins | 5 | Pets (baby dragon, owl chick, glow fox), royal crown | 8–10 |
 
 - Items are **cosmetic only**: they never affect learning or difficulty.
 - Items are **only ever bought with earned coins.** No real money, no random boxes.
 - The character appears on the map, the HUD and the profile chooser.
+- **The full catalog** (names, prices, levels) is in `content/global/items.json` and listed in [Phase 4.2](phases/4.2-character-inventory.md). Until the drawn layers in 4.5, items show as emoji around the avatar: the hat on top, the outfit colors the ring, the accessory as a corner badge, the pet beside.
+- Quest prizes (e.g. Hoot's Spectacles) are worn like shop items but can't be bought.
 
 ## 10. Quests
 

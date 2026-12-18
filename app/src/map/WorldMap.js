@@ -32,7 +32,15 @@ const t = strings.map;
  * - `nodes`: `[{ id, x, y, title }]` in map order.
  * - `bestStars`: lesson id → best stars for this child.
  */
-export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId, onOpen }) {
+export default function WorldMap({
+  nodes,
+  bestStars,
+  color,
+  decor = [],
+  avatarId,
+  equipped,
+  onOpen,
+}) {
   const [size, setSize] = useState(null);
   const [lockedTap, setLockedTap] = useState(null);
   const scroll = useRef(null);
@@ -103,7 +111,9 @@ export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId
               }
             />
           ))}
-          {points[current] ? <Marker point={points[current]} avatarId={avatarId} /> : null}
+          {points[current] ? (
+            <Marker point={points[current]} avatarId={avatarId} equipped={equipped} />
+          ) : null}
         </ScrollView>
       ) : null}
 
@@ -243,7 +253,7 @@ function Node({ index, node, state, point, color, onPress }) {
 }
 
 /** The child's avatar above the current crystal. It walks to a new crystal when one unlocks. */
-function Marker({ point, avatarId }) {
+function Marker({ point, avatarId, equipped }) {
   const reduceMotion = useReducedMotion();
   const left = useSharedValue(point.left);
   const top = useSharedValue(point.top);
@@ -269,7 +279,7 @@ function Marker({ point, avatarId }) {
 
   return (
     <Animated.View style={[styles.marker, style]} pointerEvents="none">
-      <Avatar avatarId={avatarId} size={52} style={styles.markerAvatar} />
+      <Avatar avatarId={avatarId} equipped={equipped} size={52} style={styles.markerAvatar} />
       <View style={styles.markerTip} />
     </Animated.View>
   );

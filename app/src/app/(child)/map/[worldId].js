@@ -6,7 +6,7 @@ import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
 import WorldMap from '../../../map/WorldMap';
 import QuestGiver from '../../../quests/QuestGiver';
-import { useBestStars } from '../../../stores/progressStore';
+import { useBestStars, useEquipped } from '../../../stores/progressStore';
 import { useSessionStore } from '../../../stores/sessionStore';
 import strings from '../../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../../theme';
@@ -16,6 +16,7 @@ export default function WorldMapScreen() {
   const { worldId } = useLocalSearchParams();
   const router = useRouter();
   const child = useSessionStore((s) => s.activeChild);
+  const equipped = useEquipped(child?.id);
   const bestStars = useBestStars(child?.id);
   const world = getWorld(worldId);
 
@@ -51,6 +52,7 @@ export default function WorldMapScreen() {
         color={theme.primary}
         decor={worldArt[world.id]?.decor}
         avatarId={child?.avatarId}
+        equipped={equipped}
         onOpen={(lessonId) => router.push(`/lesson/${lessonId}`)}
       />
 

@@ -13,7 +13,9 @@
       "source": { "enum": ["shop", "quest"] },
       "price": { "type": "integer", "minimum": 1 },
       "levelRequired": { "type": "integer", "minimum": 1 },
-      "image": { "$ref": "common.schema.json#/$defs/assetPath" }
+      "image": { "$ref": "common.schema.json#/$defs/assetPath" },
+      "emoji": { "type": "string", "minLength": 1, "maxLength": 16, "description": "Shown until drawn art arrives (Phase 4.5)." },
+      "color": { "$ref": "common.schema.json#/$defs/color", "description": "Outfits: the color of the ring around the character." }
     },
     "required": ["id", "name", "slot", "source", "levelRequired"],
     "if": { "properties": { "source": { "const": "shop" } } },

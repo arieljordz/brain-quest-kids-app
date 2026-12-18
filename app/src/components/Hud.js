@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { statsOf } from '../lesson/progress';
-import { useChildProgress } from '../stores/progressStore';
+import { useChildProgress, useEquipped } from '../stores/progressStore';
 import { useSessionStore } from '../stores/sessionStore';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
@@ -17,10 +17,11 @@ export default function Hud() {
   const insets = useSafeAreaInsets();
   const child = useSessionStore((s) => s.activeChild);
   const stats = statsOf(useChildProgress(child?.id));
+  const equipped = useEquipped(child?.id);
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
-      <Avatar avatarId={child?.avatarId} size={44} style={styles.avatar} />
+      <Avatar avatarId={child?.avatarId} equipped={equipped} size={44} style={styles.avatar} />
       <View style={styles.player}>
         <Text variant="bodyStrong" numberOfLines={1}>
           {child?.displayName ?? 'Quester'}

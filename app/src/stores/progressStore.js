@@ -36,6 +36,13 @@ export const useProgressStore = create(
           byChild: { ...s.byChild, [childId]: progressFromServer(server, s.byChild[childId]) },
         })),
 
+      // What the child wears, set on this device first (the wardrobe); sync/index.js sends it.
+      setEquipped: (childId, equipped) =>
+        set((s) => {
+          const p = { ...EMPTY_PROGRESS, ...s.byChild[childId] };
+          return { byChild: { ...s.byChild, [childId]: { ...p, equipped } } };
+        }),
+
       // The level-up celebration for `level` has been shown.
       markCelebrated: (childId, level) =>
         set((s) => {
@@ -84,6 +91,12 @@ function worldOf(lessonId) {
 export function useChildProgress(childId) {
   return useProgressStore((s) => (childId ? s.byChild[childId] : undefined)) ?? EMPTY_PROGRESS;
 }
+
+/** What a child wears: { hat, outfit, accessory, pet }, each an item id or null. */
+export function useEquipped(childId) {
+  return useProgressStore((s) => (childId ? s.byChild[childId]?.equipped : undefined)) ?? NOTHING;
+}
+const NOTHING = EMPTY_PROGRESS.equipped;
 
 /** Lesson id → best stars for a child, for the map and world select (unlocks come from these). */
 export function useBestStars(childId) {
