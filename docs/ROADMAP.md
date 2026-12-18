@@ -37,7 +37,7 @@ Tick a box when the phase meets all its acceptance criteria.
 ## Stage 3: First world (weeks 6–7)
 
 - [x] ✅ [3.1 World map](phases/3.1-world-map.md)
-- [ ] ⬜ [3.2 Quests](phases/3.2-quests.md)
+- [x] ✅ [3.2 Quests](phases/3.2-quests.md)
 - [ ] ⬜ [3.3 Math World content (grades 1–2)](phases/3.3-math-content.md)
 - [ ] ⬜ [3.4 Progress saved to the backend](phases/3.4-progress-sync.md)
 

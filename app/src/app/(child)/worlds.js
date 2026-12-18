@@ -3,15 +3,13 @@ import { useRouter } from 'expo-router';
 import { Button, Card, Screen, Text } from '../../components';
 import { listWorlds } from '../../content';
 import { nodeStates, worldSummary } from '../../map/rules';
+import { COMING_SOON } from '../../quests/logic';
 import { useBestStars } from '../../stores/progressStore';
 import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
 import { colors, guideArt, spacing, worldArt, worldColors } from '../../theme';
 
 const t = strings.map;
-
-// Worlds whose lessons aren't written yet. Letterwood opens in 4.1.
-const COMING_SOON = new Set(['letterwood']);
 
 // G1 World select: every world in the content, with this child's stars and lit crystals.
 // Both MVP worlds are open from the start (GDD §7), once their lessons exist.

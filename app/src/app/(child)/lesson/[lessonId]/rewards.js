@@ -4,20 +4,22 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { FadeInDown, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import Celebration from '../../../../activities/Celebration';
 import { Button, Card, Screen, Text, XpBar } from '../../../../components';
-import { getLesson } from '../../../../content';
+import { getLesson, getWorld } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
+import QuestComplete from '../../../../quests/QuestComplete';
 import { levelProgress, shouldCelebrate } from '../../../../lesson/progress';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
 import { useSessionStore } from '../../../../stores/sessionStore';
 import strings from '../../../../strings';
-import { colors, radius, spacing, worldColors } from '../../../../theme';
+import { colors, guideArt, radius, spacing, worldColors } from '../../../../theme';
 
 const t = strings.rewards;
 const START_DELAY = 500;
 const COUNT_MS = 1200;
 
-// G6 Rewards: XP bar filling, coins counting up, and a level-up celebration (GDD §5, §8).
+// G6 Rewards: XP bar filling, coins counting up, then any quest-complete and level-up
+// celebrations, one after another (GDD §5, §8, §10).
 export default function LessonRewards() {
   const { lessonId } = useLocalSearchParams();
   const router = useRouter();
@@ -30,29 +32,39 @@ export default function LessonRewards() {
   const [celebrate] = useState(() =>
     shouldCelebrate(outcome, useProgressStore.getState().byChild[childId]?.celebratedLevel),
   );
-  const [showLevelUp, setShowLevelUp] = useState(false);
+  // The celebrations to play after the counting: each quest completed, then a new level.
+  const [overlays] = useState(() => [
+    ...(outcome?.quests ?? []).map((quest) => ({ type: 'quest', quest })),
+    ...(celebrate ? [{ type: 'level' }] : []),
+  ]);
+  const [step, setStep] = useState(-1);
+  const overlay = overlays[step];
 
   const lesson = getLesson(lessonId);
   const ready = Boolean(lesson) && Boolean(outcome) && playedId === lesson?.id;
 
-  // After the bar and the coins have finished, celebrate a new level (once per level).
+  // After the bar and the coins have finished, start the celebrations.
   useEffect(() => {
-    if (!ready || !celebrate) return undefined;
-    const timer = setTimeout(
-      () => {
-        setShowLevelUp(true);
-        useProgressStore.getState().markCelebrated(childId, outcome.levelUp.to);
-      },
-      reduceMotion ? 300 : START_DELAY + COUNT_MS + 300,
-    );
+    if (!ready || !overlays.length) return undefined;
+    const timer = setTimeout(() => setStep(0), reduceMotion ? 300 : START_DELAY + COUNT_MS + 300);
     return () => clearTimeout(timer);
-  }, [ready, celebrate, childId, outcome, reduceMotion]);
+  }, [ready, overlays, reduceMotion]);
+
+  // The level-up is marked as shown when it opens, so it's never shown twice for one level.
+  useEffect(() => {
+    if (overlay?.type === 'level') {
+      useProgressStore.getState().markCelebrated(childId, outcome.levelUp.to);
+    }
+  }, [overlay, childId, outcome]);
 
   if (!lesson) return <LessonNotFound />;
   if (!ready) return <Redirect href={`/map/${lesson.worldId}`} />;
 
   const color = worldColors[lesson.worldId]?.primary ?? colors.primary;
-  const after = levelProgress(outcome.xpBefore + outcome.xp);
+  const guide = getWorld(lesson.worldId)?.guide;
+  const totalXp = outcome.totalXp ?? outcome.xp;
+  const totalCoins = outcome.totalCoins ?? outcome.coins;
+  const after = levelProgress(outcome.xpBefore + totalXp);
   const { activities, completion, starCoins } = outcome.breakdown;
 
   const playAgain = () => {
@@ -69,23 +81,23 @@ export default function LessonRewards() {
       <View style={styles.totals}>
         <Animated.View entering={ZoomIn.delay(150).springify().damping(12)} style={styles.total}>
           <Text variant="display" color="primary">
-            {t.xp(outcome.xp)}
+            {t.xp(totalXp)}
           </Text>
         </Animated.View>
         <Animated.View
           entering={ZoomIn.delay(300).springify().damping(12)}
           style={[styles.total, styles.coinTotal]}
           accessible
-          accessibilityLabel={t.coinsLabel(outcome.coins)}
+          accessibilityLabel={t.coinsLabel(totalCoins)}
         >
-          <Text variant="display">🪙 {t.coins(outcome.coins)}</Text>
+          <Text variant="display">🪙 {t.coins(totalCoins)}</Text>
         </Animated.View>
       </View>
 
       <Card style={styles.card}>
         <XpBar
           fromXp={outcome.xpBefore}
-          toXp={outcome.xpBefore + outcome.xp}
+          toXp={outcome.xpBefore + totalXp}
           delay={START_DELAY}
           duration={COUNT_MS}
           color={color}
@@ -97,7 +109,7 @@ export default function LessonRewards() {
           <Text variant="bodyStrong">🪙</Text>
           <CountUp
             from={outcome.coinsBefore}
-            to={outcome.coinsBefore + outcome.coins}
+            to={outcome.coinsBefore + totalCoins}
             delay={START_DELAY}
             duration={COUNT_MS}
           />
@@ -115,6 +127,14 @@ export default function LessonRewards() {
           {outcome.newStars > 0 ? (
             <Line label={`⭐ ${t.newStars(outcome.newStars)}`} coins={starCoins} />
           ) : null}
+          {(outcome.quests ?? []).map((q) => (
+            <Line
+              key={q.id}
+              label={`📜 ${t.questDone(q.title)}`}
+              xp={q.rewards?.xp}
+              coins={q.rewards?.coins}
+            />
+          ))}
         </Card>
       </Animated.View>
 
@@ -133,10 +153,16 @@ export default function LessonRewards() {
         />
       </Animated.View>
 
+      <QuestComplete
+        quest={overlay?.type === 'quest' ? overlay.quest : null}
+        guideIcon={guideArt[guide?.id] ?? '🧭'}
+        guideName={guide?.name}
+        onClose={() => setStep((n) => n + 1)}
+      />
       <LevelUp
-        visible={showLevelUp}
+        visible={overlay?.type === 'level'}
         level={outcome.levelUp?.to}
-        onClose={() => setShowLevelUp(false)}
+        onClose={() => setStep((n) => n + 1)}
       />
     </Screen>
   );

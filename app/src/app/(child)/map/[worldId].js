@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
 import WorldMap from '../../../map/WorldMap';
+import QuestGiver from '../../../quests/QuestGiver';
 import { useBestStars } from '../../../stores/progressStore';
 import { useSessionStore } from '../../../stores/sessionStore';
 import strings from '../../../strings';
@@ -38,9 +39,10 @@ export default function WorldMapScreen() {
       style={[styles.screen, { backgroundColor: tint(theme.primary) }]}
     >
       <View style={styles.header}>
-        <Text variant="title" color={theme.primary}>
+        <Text variant="title" color={theme.primary} style={styles.title}>
           {world.name}
         </Text>
+        <QuestGiver world={world} childId={child?.id} color={theme.primary} />
       </View>
 
       <WorldMap
@@ -84,8 +86,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.md,
+  },
+  title: {
+    flex: 1,
   },
   bar: {
     flexDirection: 'row',

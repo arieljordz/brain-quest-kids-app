@@ -57,6 +57,7 @@ export default function RootLayout() {
             <Stack.Screen name="dev/playground" />
             <Stack.Screen name="dev/activity/[id]" />
             <Stack.Screen name="dev/map" />
+            <Stack.Screen name="dev/quests" />
           </Stack>
         </QueryClientProvider>
       </SafeAreaProvider>

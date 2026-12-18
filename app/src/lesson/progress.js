@@ -1,4 +1,5 @@
 import { levelProgress } from '../../../shared/levels.js';
+import { newlyCompletedQuests, questRewards } from '../../../shared/quests.js';
 import { lessonRewards, levelChange } from '../../../shared/rewards.js';
 
 export { levelProgress };
@@ -9,13 +10,28 @@ export const EMPTY_PROGRESS = {
   coins: 0,
   lessons: {}, // lessonId → { bestStars, completions }
   celebratedLevel: 1, // the highest level whose level-up celebration has been shown
+  quests: {}, // questId → { completedAt }: the quest is done and its reward was given
+  questsGiven: {}, // questId → true: the guide has told the child about this quest
+  items: [], // item ids won from quests, for the wardrobe in 4.2
 };
+
+/** Lesson id → best stars, from a child's progress. */
+export function bestStarsOf(progress) {
+  return Object.fromEntries(
+    Object.entries(progress?.lessons ?? {}).map(([id, l]) => [id, l.bestStars ?? 0]),
+  );
+}
 
 /**
  * Adds a finished lesson run to a child's progress. Returns the new progress and the outcome the
- * rewards screen shows (stars, XP, coins with a breakdown, totals before, and any level-up).
+ * rewards screen shows (stars, XP, coins with a breakdown, totals before, quests completed and
+ * any level-up).
+ *
+ * `world` is the lesson's world, `{ lessonIds, quests }`, for quest progress. A quest's reward is
+ * given in the same update that first finds it done, and the quest is then marked completed, so
+ * it is given exactly once.
  */
-export function applyLessonRun(progress, lessonId, attempts) {
+export function applyLessonRun(progress, lessonId, attempts, world, now = Date.now()) {
   const before = { ...EMPTY_PROGRESS, ...progress };
   const previous = before.lessons[lessonId];
   const rewards = lessonRewards(attempts, previous);
@@ -28,6 +44,21 @@ export function applyLessonRun(progress, lessonId, attempts) {
       [lessonId]: { bestStars: rewards.bestStars, completions: (previous?.completions ?? 0) + 1 },
     },
   };
+
+  const done = world
+    ? newlyCompletedQuests(world.quests, world.lessonIds, bestStarsOf(next), next.quests)
+    : [];
+  const bonus = questRewards(done);
+  if (done.length) {
+    next.xp += bonus.xp;
+    next.coins += bonus.coins;
+    next.quests = {
+      ...next.quests,
+      ...Object.fromEntries(done.map((q) => [q.id, { completedAt: now }])),
+    };
+    next.items = [...new Set([...next.items, ...bonus.itemIds])];
+  }
+
   return {
     progress: next,
     outcome: {
@@ -35,7 +66,17 @@ export function applyLessonRun(progress, lessonId, attempts) {
       lessonId,
       xpBefore: before.xp,
       coinsBefore: before.coins,
-      levelUp: levelChange(before.xp, rewards.xp),
+      quests: done.map(({ id, title, completeText, rewards: r }) => ({
+        id,
+        title,
+        completeText,
+        rewards: r,
+      })),
+      questXp: bonus.xp,
+      questCoins: bonus.coins,
+      totalXp: rewards.xp + bonus.xp,
+      totalCoins: rewards.coins + bonus.coins,
+      levelUp: levelChange(before.xp, rewards.xp + bonus.xp),
     },
   };
 }

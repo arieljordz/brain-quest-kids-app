@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Redirect, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import ActivityPlayer from '../../../../activities/ActivityPlayer';
 import { stopSpeaking } from '../../../../activities/ReadAloud';
-import { Button, Card, Screen, Text } from '../../../../components';
+import { Button, Card, ProgressBar, Screen, Text } from '../../../../components';
 import { getLesson } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { progressOf } from '../../../../lesson/logic';
@@ -12,7 +11,7 @@ import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
 import { useSessionStore } from '../../../../stores/sessionStore';
 import strings from '../../../../strings';
-import { colors, radius, spacing, touch, worldColors } from '../../../../theme';
+import { colors, spacing, touch, worldColors } from '../../../../theme';
 
 const t = strings.lesson;
 
@@ -102,25 +101,6 @@ export default function LessonPlay() {
   );
 }
 
-function ProgressBar({ value, color, label }) {
-  const width = useSharedValue(value);
-  useEffect(() => {
-    width.set(withTiming(value, { duration: 400 }));
-  }, [value, width]);
-  const fill = useAnimatedStyle(() => ({ width: `${width.get() * 100}%` }));
-
-  return (
-    <View
-      style={styles.track}
-      accessibilityRole="progressbar"
-      accessibilityLabel={label}
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
-    >
-      <Animated.View style={[styles.fill, { backgroundColor: color }, fill]} />
-    </View>
-  );
-}
-
 function LeaveDialog({ visible, onStay, onLeave }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onStay}>
@@ -172,17 +152,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '800',
     color: colors.textMuted,
-  },
-  track: {
-    flex: 1,
-    height: 16,
-    borderRadius: radius.pill,
-    backgroundColor: colors.border,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: '100%',
-    borderRadius: radius.pill,
   },
   count: {
     minWidth: 48,
