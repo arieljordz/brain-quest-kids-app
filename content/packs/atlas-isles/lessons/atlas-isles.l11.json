@@ -1,0 +1,198 @@
+{
+  "id": "atlas-isles.l11",
+  "worldId": "atlas-isles",
+  "title": "Map Grids and Scale",
+  "goal": "Grids help us find places, and a scale tells us how far they really are. Let us read my maps!",
+  "grade": 3,
+  "skillTags": ["geography.map-grids"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l11.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A map has lines that make squares, with letters and numbers. What is it called?"
+      },
+      "stimulus": { "text": "🗺️", "speech": "map" },
+      "choices": [
+        { "id": "c-a-grid", "text": "a grid" },
+        { "id": "c-a-scale", "text": "a scale" },
+        { "id": "c-a-compass", "text": "a compass" }
+      ],
+      "answer": "c-a-grid",
+      "hint": "Think of a checkerboard of squares.",
+      "explanation": "Lines that make squares on a map are a grid. Each square has a letter and a number.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l11.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does the key on a map tell you?" },
+      "choices": [
+        { "id": "c-what-the-symbols-mean", "text": "what the symbols mean" },
+        { "id": "c-how-old-the-map-is", "text": "how old the map is" },
+        { "id": "c-who-drew-the-map", "text": "who drew the map" }
+      ],
+      "answer": "c-what-the-symbols-mean",
+      "hint": "It is also called a legend.",
+      "explanation": "The key, or legend, tells you what each symbol on the map means.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l11.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does the scale on a map tell you?" },
+      "choices": [
+        {
+          "id": "c-how-far-places-really-are",
+          "text": "how far places really are"
+        },
+        { "id": "c-which-way-is-north", "text": "which way is north" },
+        { "id": "c-what-the-weather-is", "text": "what the weather is" }
+      ],
+      "answer": "c-how-far-places-really-are",
+      "hint": "It is often a little ruler with numbers.",
+      "explanation": "The scale tells you how a distance on the map compares to the real distance.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l11.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which direction is halfway between north and east?"
+      },
+      "stimulus": { "text": "🧭", "speech": "compass" },
+      "choices": [
+        { "id": "c-northeast", "text": "northeast" },
+        { "id": "c-southwest", "text": "southwest" },
+        { "id": "c-northwest", "text": "northwest" }
+      ],
+      "answer": "c-northeast",
+      "hint": "Put the two names together.",
+      "explanation": "Halfway between north and east is northeast.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l11.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "On a map, 1 cm stands for 1 km. Two towns are 5 cm apart on the map. How far apart are they really?",
+        "speech": "On a map, 1 centimeter stands for 1 kilometer. Two towns are 5 centimeters apart on the map. How far apart are they really?"
+      },
+      "choices": [
+        { "id": "c-5-km", "text": "5 km", "speech": "5 kilometers" },
+        { "id": "c-1-km", "text": "1 km", "speech": "1 kilometers" },
+        { "id": "c-50-km", "text": "50 km", "speech": "50 kilometers" }
+      ],
+      "answer": "c-5-km",
+      "hint": "Each centimeter is one kilometer.",
+      "explanation": "5 centimeters on the map stand for 5 kilometers.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l11.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "On a map, 1 cm stands for 10 km. A lake is 3 cm long on the map. How long is it really?",
+        "speech": "On a map, 1 centimeter stands for 10 kilometers. A lake is 3 centimeters long on the map. How long is it really?"
+      },
+      "choices": [
+        { "id": "c-30-km", "text": "30 km", "speech": "30 kilometers" },
+        { "id": "c-3-km", "text": "3 km", "speech": "3 kilometers" },
+        { "id": "c-13-km", "text": "13 km", "speech": "13 kilometers" }
+      ],
+      "answer": "c-30-km",
+      "hint": "Count 10 kilometers for each centimeter.",
+      "explanation": "3 times 10 kilometers is 30 kilometers.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l11.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each map word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "grid" },
+          "right": { "text": "squares to find places" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "key" },
+          "right": { "text": "what the symbols mean" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "scale" },
+          "right": { "text": "real distances" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "compass rose" },
+          "right": { "text": "the directions" }
+        }
+      ],
+      "hint": "A compass rose shows north, south, east and west.",
+      "explanation": "A grid helps you find places, a key explains symbols, a scale shows distances and a compass rose shows directions.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l11.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the directions in order, going clockwise from north."
+      },
+      "items": [
+        { "id": "i1-north", "text": "north" },
+        { "id": "i2-east", "text": "east" },
+        { "id": "i3-south", "text": "south" },
+        { "id": "i4-west", "text": "west" }
+      ],
+      "hint": "Clockwise is the way a clock's hands go.",
+      "explanation": "Clockwise from north: north, east, south, west. Some people remember it as \"Never Eat Soggy Waffles\".",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l11.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You walk north, then turn around. Which way are you facing now?"
+      },
+      "choices": [
+        { "id": "c-south", "text": "south" },
+        { "id": "c-east", "text": "east" },
+        { "id": "c-north", "text": "north" }
+      ],
+      "answer": "c-south",
+      "hint": "Turning around means facing the opposite way.",
+      "explanation": "The opposite of north is south.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l11.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The part of a map that explains the symbols is the k___.",
+        "speech": "The part of a map that explains the symbols is the... what? It starts with k."
+      },
+      "answer": "key",
+      "accept": ["legend"],
+      "maxLength": 8,
+      "hint": "K-e-y.",
+      "explanation": "The key explains the symbols. It is also called a legend.",
+      "skillTags": ["geography.map-grids"],
+      "difficulty": 3
+    }
+  ]
+}

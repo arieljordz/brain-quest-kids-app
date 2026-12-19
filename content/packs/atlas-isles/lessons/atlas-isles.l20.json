@@ -1,0 +1,227 @@
+{
+  "id": "atlas-isles.l20",
+  "worldId": "atlas-isles",
+  "title": "Journeys and Explorers",
+  "goal": "Across oceans, up mountains and even to the Moon! Let us follow the great explorers.",
+  "grade": 4,
+  "skillTags": [
+    "history.explorers",
+    "geography.record-places",
+    "history.timelines",
+    "geography.climate-zones"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l20.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does an explorer do?" },
+      "choices": [
+        {
+          "id": "c-travels-to-find-out-about-new-places",
+          "text": "travels to find out about new places"
+        },
+        { "id": "c-stays-home-every-day", "text": "stays home every day" },
+        {
+          "id": "c-only-reads-maps-of-their-own-town",
+          "text": "only reads maps of their own town"
+        }
+      ],
+      "answer": "c-travels-to-find-out-about-new-places",
+      "hint": "Pebble is one!",
+      "explanation": "An explorer travels to find out about places.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l20.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Who made the first airplane flight, in 1903?" },
+      "stimulus": { "text": "✈️", "speech": "airplane" },
+      "choices": [
+        { "id": "c-the-wright-brothers", "text": "the Wright brothers" },
+        { "id": "c-neil-armstrong", "text": "Neil Armstrong" },
+        { "id": "c-ibn-battuta", "text": "Ibn Battuta" }
+      ],
+      "answer": "c-the-wright-brothers",
+      "hint": "Two brothers, Orville and Wilbur.",
+      "explanation": "Orville and Wilbur Wright made the first airplane flight in 1903.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l20.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Who was the first person to walk on the Moon?" },
+      "stimulus": { "text": "🌕", "speech": "the Moon" },
+      "choices": [
+        { "id": "c-neil-armstrong", "text": "Neil Armstrong" },
+        { "id": "c-marco-polo", "text": "Marco Polo" },
+        { "id": "c-amelia-earhart", "text": "Amelia Earhart" }
+      ],
+      "answer": "c-neil-armstrong",
+      "hint": "He stepped onto the Moon in 1969.",
+      "explanation": "Neil Armstrong was the first person to walk on the Moon, in 1969.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l20.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each explorer to their journey." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "Ibn Battuta" },
+          "right": { "text": "traveled from Morocco across Africa and Asia" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "Marco Polo" },
+          "right": { "text": "traveled from Italy to China" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "Amelia Earhart" },
+          "right": { "text": "flew alone across the Atlantic" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "Neil Armstrong" },
+          "right": { "text": "walked on the Moon" }
+        }
+      ],
+      "hint": "Amelia Earhart was a pilot.",
+      "explanation": "Ibn Battuta traveled from Morocco, Marco Polo went to China, Amelia Earhart flew across the Atlantic and Neil Armstrong walked on the Moon.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l20.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who were the first people to reach the top of Mount Everest, in 1953?"
+      },
+      "choices": [
+        {
+          "id": "c-tenzing-norgay-and-edmund-hillary",
+          "text": "Tenzing Norgay and Edmund Hillary"
+        },
+        { "id": "c-the-wright-brothers", "text": "the Wright brothers" },
+        {
+          "id": "c-marco-polo-and-ibn-battuta",
+          "text": "Marco Polo and Ibn Battuta"
+        }
+      ],
+      "answer": "c-tenzing-norgay-and-edmund-hillary",
+      "hint": "One was a Sherpa climber from Nepal.",
+      "explanation": "Tenzing Norgay and Edmund Hillary reached the top of Everest in 1953.",
+      "skillTags": ["history.explorers", "geography.record-places"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l20.a06",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put these journeys in order, from earliest to latest."
+      },
+      "items": [
+        {
+          "id": "i1-the-first-airplane-flight",
+          "text": "the first airplane flight"
+        },
+        {
+          "id": "i2-the-first-trip-to-the-south-pole",
+          "text": "the first trip to the South Pole"
+        },
+        {
+          "id": "i3-the-first-climb-of-everest",
+          "text": "the first climb of Everest"
+        },
+        {
+          "id": "i4-the-first-walk-on-the-moon",
+          "text": "the first walk on the Moon"
+        }
+      ],
+      "hint": "The first flight was in 1903, and the Moon walk in 1969.",
+      "explanation": "The first flight was in 1903, the South Pole in 1911, Everest in 1953 and the Moon in 1969.",
+      "skillTags": ["history.explorers", "history.timelines"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l20.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who led the first team to reach the South Pole, in 1911?"
+      },
+      "choices": [
+        { "id": "c-roald-amundsen", "text": "Roald Amundsen" },
+        { "id": "c-neil-armstrong", "text": "Neil Armstrong" },
+        { "id": "c-amelia-earhart", "text": "Amelia Earhart" }
+      ],
+      "answer": "c-roald-amundsen",
+      "hint": "He came from Norway and used dog sleds.",
+      "explanation": "Roald Amundsen from Norway led the first team to the South Pole in 1911.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l20.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who was the first woman to travel into space, in 1963?"
+      },
+      "stimulus": { "text": "🚀", "speech": "rocket" },
+      "choices": [
+        { "id": "c-valentina-tereshkova", "text": "Valentina Tereshkova" },
+        { "id": "c-amelia-earhart", "text": "Amelia Earhart" },
+        { "id": "c-marco-polo", "text": "Marco Polo" }
+      ],
+      "answer": "c-valentina-tereshkova",
+      "hint": "Her name starts with V.",
+      "explanation": "Valentina Tereshkova was the first woman in space, in 1963.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l20.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which would an explorer of the South Pole need most?"
+      },
+      "choices": [
+        {
+          "id": "c-warm-clothes-and-a-sled",
+          "text": "warm clothes and a sled"
+        },
+        {
+          "id": "c-a-swimsuit-and-sunglasses",
+          "text": "a swimsuit and sunglasses"
+        },
+        { "id": "c-a-bucket-and-spade", "text": "a bucket and spade" }
+      ],
+      "answer": "c-warm-clothes-and-a-sled",
+      "hint": "The South Pole is in icy Antarctica.",
+      "explanation": "Antarctica is icy cold, so explorers need warm clothes and a sled.",
+      "skillTags": ["history.explorers", "geography.climate-zones"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l20.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A person who travels to find out about new places is an e___.",
+        "speech": "A person who travels to find out about new places is an... what? It starts with e."
+      },
+      "answer": "explorer",
+      "accept": ["explorers"],
+      "maxLength": 11,
+      "hint": "E-x-p-l-o-r-e-r.",
+      "explanation": "A person who explores is an explorer.",
+      "skillTags": ["history.explorers"],
+      "difficulty": 3
+    }
+  ]
+}

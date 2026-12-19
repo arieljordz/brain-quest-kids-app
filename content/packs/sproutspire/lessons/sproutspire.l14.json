@@ -1,0 +1,186 @@
+{
+  "id": "sproutspire.l14",
+  "worldId": "sproutspire",
+  "title": "The Human Body",
+  "goal": "Your body is an amazing machine! Let us explore your bones, muscles, heart and lungs.",
+  "grade": 3,
+  "skillTags": ["science.human-body"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l14.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which organ pumps blood around your body?" },
+      "choices": [
+        { "id": "c-heart", "text": "heart" },
+        { "id": "c-lungs", "text": "lungs" },
+        { "id": "c-stomach", "text": "stomach" }
+      ],
+      "answer": "c-heart",
+      "hint": "You can feel it beating in your chest.",
+      "explanation": "Your heart pumps blood all around your body.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l14.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do your lungs do?" },
+      "choices": [
+        { "id": "c-help-you-breathe", "text": "help you breathe" },
+        { "id": "c-pump-blood", "text": "pump blood" },
+        { "id": "c-help-you-see", "text": "help you see" }
+      ],
+      "answer": "c-help-you-breathe",
+      "hint": "They fill up with air.",
+      "explanation": "Your lungs take in air when you breathe.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l14.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which bones protect your brain?" },
+      "choices": [
+        { "id": "c-your-skull", "text": "your skull" },
+        { "id": "c-your-ribs", "text": "your ribs" },
+        { "id": "c-your-toes", "text": "your toes" }
+      ],
+      "answer": "c-your-skull",
+      "hint": "It is the hard bone of your head.",
+      "explanation": "Your skull protects your brain.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l14.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each organ to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "heart" },
+          "right": { "text": "pumps blood" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "lungs" },
+          "right": { "text": "take in air" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "stomach" },
+          "right": { "text": "breaks down food" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "brain" },
+          "right": { "text": "controls the body" }
+        }
+      ],
+      "hint": "The brain is like the body's boss.",
+      "explanation": "The heart pumps blood, the lungs take in air, the stomach breaks down food and the brain controls the body.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l14.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do your muscles do?" },
+      "choices": [
+        {
+          "id": "c-pull-on-bones-to-move-you",
+          "text": "pull on bones to move you"
+        },
+        { "id": "c-carry-blood", "text": "carry blood" },
+        { "id": "c-help-you-smell", "text": "help you smell" }
+      ],
+      "answer": "c-pull-on-bones-to-move-you",
+      "hint": "Make a muscle with your arm. What happens?",
+      "explanation": "Muscles pull on your bones so you can move.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l14.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "About how many bones does a grown-up have?" },
+      "choices": [
+        { "id": "c-206", "text": "206" },
+        { "id": "c-50", "text": "50" },
+        { "id": "c-1-000", "text": "1,000" }
+      ],
+      "answer": "c-206",
+      "hint": "It is about two hundred.",
+      "explanation": "A grown-up has about 206 bones.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l14.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do your ribs protect?" },
+      "choices": [
+        { "id": "c-your-heart-and-lungs", "text": "your heart and lungs" },
+        { "id": "c-your-feet", "text": "your feet" },
+        { "id": "c-your-eyes", "text": "your eyes" }
+      ],
+      "answer": "c-your-heart-and-lungs",
+      "hint": "Your ribs make a cage around your chest.",
+      "explanation": "Your ribs are like a cage that protects your heart and lungs.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l14.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Where does food go after you swallow? Put it in order."
+      },
+      "items": [
+        { "id": "i1-mouth", "text": "mouth" },
+        { "id": "i2-food-pipe", "text": "food pipe" },
+        { "id": "i3-stomach", "text": "stomach" },
+        { "id": "i4-intestines", "text": "intestines" }
+      ],
+      "hint": "It starts in your mouth.",
+      "explanation": "Food goes from your mouth, down the food pipe, into your stomach, then the intestines.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l14.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why does your heart beat faster when you run?" },
+      "choices": [
+        {
+          "id": "c-your-muscles-need-more-oxygen",
+          "text": "Your muscles need more oxygen."
+        },
+        { "id": "c-your-bones-get-bigger", "text": "Your bones get bigger." },
+        { "id": "c-your-stomach-is-hungry", "text": "Your stomach is hungry." }
+      ],
+      "answer": "c-your-muscles-need-more-oxygen",
+      "hint": "Blood carries oxygen to your muscles.",
+      "explanation": "Running muscles need more oxygen, so your heart pumps blood faster.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l14.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The organ that pumps blood is your h___.",
+        "speech": "The organ that pumps blood is your... what? It starts with h."
+      },
+      "answer": "heart",
+      "maxLength": 7,
+      "hint": "H-e-a-r-t.",
+      "explanation": "Your heart pumps blood.",
+      "skillTags": ["science.human-body"],
+      "difficulty": 3
+    }
+  ]
+}

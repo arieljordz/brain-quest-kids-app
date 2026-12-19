@@ -1,0 +1,230 @@
+{
+  "id": "sproutspire.l13",
+  "worldId": "sproutspire",
+  "title": "Habitats and Adaptations",
+  "goal": "Animals have amazing tricks for living in deserts, oceans and snow. Let us find them!",
+  "grade": 3,
+  "skillTags": ["science.adaptations"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l13.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which animal is suited to life in the desert?" },
+      "choices": [
+        { "id": "c-camel", "text": "🐫 camel", "speech": "camel" },
+        { "id": "c-penguin", "text": "🐧 penguin", "speech": "penguin" },
+        { "id": "c-whale", "text": "🐋 whale", "speech": "whale" }
+      ],
+      "answer": "c-camel",
+      "hint": "It can go a long time without drinking.",
+      "explanation": "A camel can go days without water, so it is suited to the desert.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l13.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why does a polar bear have thick fur?" },
+      "choices": [
+        {
+          "id": "c-to-stay-warm-in-the-cold",
+          "text": "to stay warm in the cold"
+        },
+        { "id": "c-to-swim-faster", "text": "to swim faster" },
+        { "id": "c-to-climb-trees", "text": "to climb trees" }
+      ],
+      "answer": "c-to-stay-warm-in-the-cold",
+      "hint": "Polar bears live where there is ice and snow.",
+      "explanation": "Thick fur keeps the polar bear warm in the icy Arctic.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l13.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A fish breathes underwater with its..." },
+      "stimulus": { "text": "🐟", "speech": "fish" },
+      "choices": [
+        { "id": "c-gills", "text": "gills" },
+        { "id": "c-lungs", "text": "lungs" },
+        { "id": "c-tail", "text": "tail" }
+      ],
+      "answer": "c-gills",
+      "hint": "They are on the sides of its head.",
+      "explanation": "Fish breathe with gills, which take oxygen from water.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l13.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each animal to its habitat." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🐫 camel", "speech": "camel" },
+          "right": { "text": "desert" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🐧 penguin", "speech": "penguin" },
+          "right": { "text": "icy coast" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🐒 monkey", "speech": "monkey" },
+          "right": { "text": "rainforest" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "🦈 shark", "speech": "shark" },
+          "right": { "text": "ocean" }
+        }
+      ],
+      "hint": "Penguins live where it is icy and cold.",
+      "explanation": "Camels live in deserts, penguins on icy coasts, monkeys in rainforests and sharks in the ocean.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l13.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is an adaptation?" },
+      "choices": [
+        {
+          "id": "c-a-feature-that-helps-a-living-thing-survive",
+          "text": "a feature that helps a living thing survive"
+        },
+        { "id": "c-a-kind-of-house", "text": "a kind of house" },
+        { "id": "c-a-type-of-weather", "text": "a type of weather" }
+      ],
+      "answer": "c-a-feature-that-helps-a-living-thing-survive",
+      "hint": "A camel's hump and a duck's webbed feet are examples.",
+      "explanation": "An adaptation is a feature that helps a plant or animal survive where it lives.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l13.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why does a cactus have sharp spines?" },
+      "stimulus": { "text": "🌵", "speech": "cactus" },
+      "choices": [
+        {
+          "id": "c-to-stop-animals-from-eating-it",
+          "text": "to stop animals from eating it"
+        },
+        { "id": "c-to-catch-fish", "text": "to catch fish" },
+        { "id": "c-to-help-it-fly", "text": "to help it fly" }
+      ],
+      "answer": "c-to-stop-animals-from-eating-it",
+      "hint": "Would you want to bite something prickly?",
+      "explanation": "Spines protect a cactus from thirsty animals that want to eat it.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l13.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why is an Arctic fox white in winter?" },
+      "choices": [
+        {
+          "id": "c-to-blend-in-with-the-snow",
+          "text": "to blend in with the snow"
+        },
+        { "id": "c-to-stay-cool", "text": "to stay cool" },
+        { "id": "c-to-see-in-the-dark", "text": "to see in the dark" }
+      ],
+      "answer": "c-to-blend-in-with-the-snow",
+      "hint": "What color is the ground in winter?",
+      "explanation": "White fur blends in with the snow, so the fox is hard to see.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l13.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it live in the desert or the ocean?" },
+      "targets": [
+        { "id": "desert", "text": "Desert" },
+        { "id": "ocean", "text": "Ocean" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "🐫 camel",
+          "speech": "camel",
+          "target": "desert"
+        },
+        {
+          "id": "i2",
+          "text": "🌵 cactus",
+          "speech": "cactus",
+          "target": "desert"
+        },
+        {
+          "id": "i3",
+          "text": "🦂 scorpion",
+          "speech": "scorpion",
+          "target": "desert"
+        },
+        {
+          "id": "i4",
+          "text": "🐋 whale",
+          "speech": "whale",
+          "target": "ocean"
+        },
+        {
+          "id": "i5",
+          "text": "🐙 octopus",
+          "speech": "octopus",
+          "target": "ocean"
+        },
+        {
+          "id": "i6",
+          "text": "🐠 clownfish",
+          "speech": "clownfish",
+          "target": "ocean"
+        }
+      ],
+      "hint": "Which ones need water all around them?",
+      "explanation": "Camels, cacti and scorpions live in deserts. Whales, octopuses and clownfish live in the ocean.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l13.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Some birds fly to warmer places for the winter. What is this called?"
+      },
+      "choices": [
+        { "id": "c-migration", "text": "migration" },
+        { "id": "c-hibernation", "text": "hibernation" },
+        { "id": "c-camouflage", "text": "camouflage" }
+      ],
+      "answer": "c-migration",
+      "hint": "They make a long journey and come back in spring.",
+      "explanation": "A long journey to a warmer place is called migration.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l13.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Hiding by blending in with the background is called c___.",
+        "speech": "Hiding by blending in with the background is called... what? It starts with c."
+      },
+      "answer": "camouflage",
+      "maxLength": 12,
+      "hint": "C-a-m-o-u-f-l-a-g-e.",
+      "explanation": "Blending in to hide is called camouflage.",
+      "skillTags": ["science.adaptations"],
+      "difficulty": 3
+    }
+  ]
+}

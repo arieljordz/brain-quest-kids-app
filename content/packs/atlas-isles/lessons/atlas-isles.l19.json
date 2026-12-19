@@ -1,0 +1,198 @@
+{
+  "id": "atlas-isles.l19",
+  "worldId": "atlas-isles",
+  "title": "Great Inventions",
+  "goal": "Clever ideas changed the world! Let us look at some great inventions.",
+  "grade": 4,
+  "skillTags": ["history.inventions", "history.timelines"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l19.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is an invention?" },
+      "choices": [
+        {
+          "id": "c-something-new-that-someone-made-for-the-first-time",
+          "text": "something new that someone made for the first time"
+        },
+        { "id": "c-a-kind-of-plant", "text": "a kind of plant" },
+        { "id": "c-a-very-old-rock", "text": "a very old rock" }
+      ],
+      "answer": "c-something-new-that-someone-made-for-the-first-time",
+      "hint": "The person who makes it is an inventor.",
+      "explanation": "An invention is something new that someone made for the first time.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l19.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which invention helps carts and cars roll along?" },
+      "choices": [
+        { "id": "c-the-wheel", "text": "the wheel" },
+        { "id": "c-the-telephone", "text": "the telephone" },
+        { "id": "c-the-light-bulb", "text": "the light bulb" }
+      ],
+      "answer": "c-the-wheel",
+      "hint": "It is round.",
+      "explanation": "The wheel helps carts, bikes and cars roll.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l19.a03",
+      "type": "matching",
+      "prompt": { "text": "Match each invention to what it does." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "📞 telephone", "speech": "telephone" },
+          "right": { "text": "talk to someone far away" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "💡 light bulb", "speech": "light bulb" },
+          "right": { "text": "light up a dark room" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🧭 compass", "speech": "compass" },
+          "right": { "text": "find north" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "🖨️ printer", "speech": "printer" },
+          "right": { "text": "print many pages" }
+        }
+      ],
+      "hint": "A compass needle points north.",
+      "explanation": "A telephone lets you talk far away, a light bulb lights a room, a compass finds north and a printer prints pages.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l19.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where was paper first made?" },
+      "choices": [
+        { "id": "c-china", "text": "China" },
+        { "id": "c-canada", "text": "Canada" },
+        { "id": "c-australia", "text": "Australia" }
+      ],
+      "answer": "c-china",
+      "hint": "It is in Asia.",
+      "explanation": "Paper was first made in China, about 2,000 years ago.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l19.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why was the printing press so important?" },
+      "choices": [
+        {
+          "id": "c-books-could-be-made-quickly-so-more-people-could-read",
+          "text": "Books could be made quickly, so more people could read."
+        },
+        { "id": "c-it-made-music-louder", "text": "It made music louder." },
+        { "id": "c-it-helped-ships-float", "text": "It helped ships float." }
+      ],
+      "answer": "c-books-could-be-made-quickly-so-more-people-could-read",
+      "hint": "Before it, every book was copied by hand.",
+      "explanation": "Before the printing press, books were copied by hand. Printing made books faster and cheaper, so more people could read.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l19.a06",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the inventions in order, from oldest to newest."
+      },
+      "items": [
+        { "id": "i1-the-wheel", "text": "the wheel" },
+        { "id": "i2-the-printing-press", "text": "the printing press" },
+        { "id": "i3-the-telephone", "text": "the telephone" },
+        { "id": "i4-the-smartphone", "text": "the smartphone" }
+      ],
+      "hint": "The wheel is thousands of years old.",
+      "explanation": "The wheel came first, then the printing press, then the telephone, and the smartphone is the newest.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l19.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Was it invented long ago or quite recently?" },
+      "targets": [
+        { "id": "old", "text": "Long ago" },
+        { "id": "new", "text": "Recently" }
+      ],
+      "items": [
+        { "id": "i1", "text": "the wheel", "target": "old" },
+        { "id": "i2", "text": "paper", "target": "old" },
+        { "id": "i3", "text": "the compass", "target": "old" },
+        { "id": "i4", "text": "the internet", "target": "new" },
+        { "id": "i5", "text": "the smartphone", "target": "new" },
+        { "id": "i6", "text": "the tablet computer", "target": "new" }
+      ],
+      "hint": "Did your great-great-grandparents have it?",
+      "explanation": "The wheel, paper and the compass are very old. The internet, smartphones and tablets are recent.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l19.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Before telephones, how did people send news far away?"
+      },
+      "choices": [
+        { "id": "c-by-writing-letters", "text": "by writing letters" },
+        { "id": "c-by-text-message", "text": "by text message" },
+        { "id": "c-by-video-call", "text": "by video call" }
+      ],
+      "answer": "c-by-writing-letters",
+      "hint": "Text messages and video calls need phones.",
+      "explanation": "Before telephones, people wrote letters.",
+      "skillTags": ["history.inventions", "history.timelines"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l19.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which invention helped sailors find their way at sea?"
+      },
+      "choices": [
+        { "id": "c-the-compass", "text": "the compass" },
+        { "id": "c-the-toaster", "text": "the toaster" },
+        { "id": "c-the-bicycle", "text": "the bicycle" }
+      ],
+      "answer": "c-the-compass",
+      "hint": "Its needle always points north.",
+      "explanation": "A compass helped sailors know which way they were going.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l19.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A person who makes a new invention is an i___.",
+        "speech": "A person who makes a new invention is an... what? It starts with i."
+      },
+      "answer": "inventor",
+      "accept": ["inventors"],
+      "maxLength": 11,
+      "hint": "I-n-v-e-n-t-o-r.",
+      "explanation": "A person who invents things is an inventor.",
+      "skillTags": ["history.inventions"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -74,6 +74,19 @@
   { "tag": "science.seasons", "name": "Seasons" },
   { "tag": "science.forces", "name": "Pushes and pulls" },
   { "tag": "science.sky", "name": "Day, night and the sky" },
+  { "tag": "science.life-cycles", "name": "Life cycles" },
+  { "tag": "science.food-chains", "name": "Food chains" },
+  { "tag": "science.adaptations", "name": "Habitats and adaptations" },
+  { "tag": "science.human-body", "name": "The human body" },
+  {
+    "tag": "science.changing-states",
+    "name": "Melting, freezing and evaporating"
+  },
+  { "tag": "science.water-cycle", "name": "The water cycle" },
+  { "tag": "science.forces-magnets", "name": "Forces and magnets" },
+  { "tag": "science.light-sound", "name": "Light and sound" },
+  { "tag": "science.circuits", "name": "Simple circuits" },
+  { "tag": "science.solar-system", "name": "Sun, Moon and planets" },
   { "tag": "geography.maps", "name": "Reading maps" },
   { "tag": "geography.directions", "name": "Directions" },
   { "tag": "geography.landforms", "name": "Land and water" },
@@ -83,5 +96,15 @@
   { "tag": "geography.landmarks", "name": "Famous places" },
   { "tag": "geography.cultures", "name": "Around the world" },
   { "tag": "history.then-and-now", "name": "Then and now" },
-  { "tag": "history.time", "name": "Past, present and future" }
+  { "tag": "history.time", "name": "Past, present and future" },
+  { "tag": "geography.map-grids", "name": "Map grids and scale" },
+  { "tag": "geography.hemispheres", "name": "The equator and hemispheres" },
+  { "tag": "geography.climate-zones", "name": "Climate zones" },
+  { "tag": "geography.record-places", "name": "Record-breaking places" },
+  { "tag": "geography.natural-resources", "name": "Natural resources" },
+  { "tag": "geography.countries-capitals", "name": "Countries and capitals" },
+  { "tag": "history.timelines", "name": "Timelines" },
+  { "tag": "history.ancient-egypt", "name": "Ancient Egypt" },
+  { "tag": "history.inventions", "name": "Great inventions" },
+  { "tag": "history.explorers", "name": "Journeys and explorers" }
 ]

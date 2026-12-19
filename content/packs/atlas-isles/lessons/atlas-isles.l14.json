@@ -1,0 +1,191 @@
+{
+  "id": "atlas-isles.l14",
+  "worldId": "atlas-isles",
+  "title": "Record-Breaking Places",
+  "goal": "The highest, the longest, the biggest! Let us visit the record-breaking places of the world.",
+  "grade": 3,
+  "skillTags": ["geography.record-places"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l14.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is the highest mountain in the world?" },
+      "stimulus": { "text": "🏔️", "speech": "mountain" },
+      "choices": [
+        { "id": "c-mount-everest", "text": "Mount Everest" },
+        { "id": "c-mount-fuji", "text": "Mount Fuji" },
+        { "id": "c-mount-kilimanjaro", "text": "Mount Kilimanjaro" }
+      ],
+      "answer": "c-mount-everest",
+      "hint": "It is in the Himalayas, in Asia.",
+      "explanation": "Mount Everest, in the Himalayas, is the highest mountain in the world.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l14.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which are the two longest rivers in the world?" },
+      "choices": [
+        {
+          "id": "c-the-nile-and-the-amazon",
+          "text": "the Nile and the Amazon"
+        },
+        {
+          "id": "c-the-thames-and-the-seine",
+          "text": "the Thames and the Seine"
+        },
+        {
+          "id": "c-the-rhine-and-the-danube",
+          "text": "the Rhine and the Danube"
+        }
+      ],
+      "answer": "c-the-nile-and-the-amazon",
+      "hint": "One is in Africa and one is in South America.",
+      "explanation": "The Nile in Africa and the Amazon in South America are the two longest rivers.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l14.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is the biggest hot desert in the world?" },
+      "stimulus": { "text": "🏜️", "speech": "desert" },
+      "choices": [
+        { "id": "c-the-sahara", "text": "the Sahara" },
+        { "id": "c-the-gobi", "text": "the Gobi" },
+        { "id": "c-the-atacama", "text": "the Atacama" }
+      ],
+      "answer": "c-the-sahara",
+      "hint": "It covers much of northern Africa.",
+      "explanation": "The Sahara in northern Africa is the biggest hot desert.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l14.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is the biggest rainforest in the world?" },
+      "choices": [
+        { "id": "c-the-amazon-rainforest", "text": "the Amazon rainforest" },
+        { "id": "c-a-city-park", "text": "a city park" },
+        { "id": "c-the-sahara", "text": "the Sahara" }
+      ],
+      "answer": "c-the-amazon-rainforest",
+      "hint": "It grows around a very long river in South America.",
+      "explanation": "The Amazon rainforest in South America is the biggest rainforest.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l14.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each record-breaker to its continent." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "Mount Everest" },
+          "right": { "text": "Asia" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "the Sahara" },
+          "right": { "text": "Africa" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "the Amazon rainforest" },
+          "right": { "text": "South America" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "the Great Barrier Reef" },
+          "right": { "text": "Australia" }
+        }
+      ],
+      "hint": "The Great Barrier Reef is off the coast of Australia.",
+      "explanation": "Everest is in Asia, the Sahara in Africa, the Amazon in South America and the Great Barrier Reef by Australia.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l14.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is the tallest waterfall in the world?" },
+      "choices": [
+        { "id": "c-angel-falls", "text": "Angel Falls" },
+        { "id": "c-a-garden-fountain", "text": "a garden fountain" },
+        { "id": "c-a-rain-puddle", "text": "a rain puddle" }
+      ],
+      "answer": "c-angel-falls",
+      "hint": "It is in Venezuela, in South America.",
+      "explanation": "Angel Falls in Venezuela is the tallest waterfall in the world.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l14.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Great Barrier Reef is the biggest..." },
+      "choices": [
+        { "id": "c-coral-reef", "text": "coral reef" },
+        { "id": "c-mountain", "text": "mountain" },
+        { "id": "c-desert", "text": "desert" }
+      ],
+      "answer": "c-coral-reef",
+      "hint": "Colorful fish swim around it in the sea.",
+      "explanation": "The Great Barrier Reef is the biggest coral reef in the world.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l14.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is the biggest island in the world?" },
+      "choices": [
+        { "id": "c-greenland", "text": "Greenland" },
+        { "id": "c-japan", "text": "Japan" },
+        { "id": "c-madagascar", "text": "Madagascar" }
+      ],
+      "answer": "c-greenland",
+      "hint": "It is big, icy and far in the north.",
+      "explanation": "Greenland is the biggest island. (Australia is bigger, but it is a continent.)",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l14.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the mountains in order, from highest to lowest."
+      },
+      "items": [
+        { "id": "i1-mount-everest", "text": "Mount Everest" },
+        { "id": "i2-mount-kilimanjaro", "text": "Mount Kilimanjaro" },
+        { "id": "i3-mount-fuji", "text": "Mount Fuji" }
+      ],
+      "hint": "Everest is the highest of all.",
+      "explanation": "Everest is about 8,800 meters, Kilimanjaro about 5,900 and Fuji about 3,800.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l14.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The highest mountain in the world is Mount E___.",
+        "speech": "The highest mountain in the world is Mount... what? It starts with E."
+      },
+      "answer": "Everest",
+      "accept": ["Mount Everest"],
+      "maxLength": 15,
+      "hint": "E-v-e-r-e-s-t.",
+      "explanation": "The highest mountain is Mount Everest.",
+      "skillTags": ["geography.record-places"],
+      "difficulty": 3
+    }
+  ]
+}

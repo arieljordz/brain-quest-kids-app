@@ -1,0 +1,187 @@
+{
+  "id": "sproutspire.l16",
+  "worldId": "sproutspire",
+  "title": "The Water Cycle",
+  "goal": "The rain on my greenhouse has been on a long trip! Let us follow the water cycle.",
+  "grade": 3,
+  "skillTags": ["science.water-cycle", "science.changing-states"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l16.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where is most of the water on Earth?" },
+      "choices": [
+        { "id": "c-in-the-oceans", "text": "in the oceans" },
+        { "id": "c-in-rivers", "text": "in rivers" },
+        { "id": "c-in-clouds", "text": "in clouds" }
+      ],
+      "answer": "c-in-the-oceans",
+      "hint": "They cover most of the planet.",
+      "explanation": "Most of Earth's water is in the oceans.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l16.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What makes water evaporate from the sea?" },
+      "choices": [
+        { "id": "c-the-sun-s-heat", "text": "the Sun's heat" },
+        { "id": "c-the-moon", "text": "the Moon" },
+        { "id": "c-the-fish", "text": "the fish" }
+      ],
+      "answer": "c-the-sun-s-heat",
+      "hint": "It warms the water.",
+      "explanation": "The Sun's heat makes water evaporate and rise into the air.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l16.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Clouds are made of..." },
+      "stimulus": { "text": "☁️", "speech": "cloud" },
+      "choices": [
+        { "id": "c-tiny-drops-of-water", "text": "tiny drops of water" },
+        { "id": "c-cotton", "text": "cotton" },
+        { "id": "c-smoke", "text": "smoke" }
+      ],
+      "answer": "c-tiny-drops-of-water",
+      "hint": "Clouds can turn into rain.",
+      "explanation": "Clouds are made of tiny drops of water (or ice).",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l16.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the water cycle in order." },
+      "items": [
+        { "id": "i1-evaporation", "text": "evaporation" },
+        { "id": "i2-condensation", "text": "condensation" },
+        { "id": "i3-precipitation", "text": "precipitation" },
+        { "id": "i4-collection", "text": "collection" }
+      ],
+      "hint": "First the water rises, then it makes clouds.",
+      "explanation": "Water evaporates, condenses into clouds, falls as precipitation and collects in seas and rivers. Then it starts again.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l16.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each step of the water cycle to what happens."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "evaporation" },
+          "right": { "text": "water rises as vapor" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "condensation" },
+          "right": { "text": "vapor cools into clouds" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "precipitation" },
+          "right": { "text": "rain or snow falls" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "collection" },
+          "right": { "text": "water gathers in seas" }
+        }
+      ],
+      "hint": "Precipitation is anything that falls from clouds.",
+      "explanation": "Evaporation: water rises. Condensation: clouds form. Precipitation: rain or snow falls. Collection: water gathers.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l16.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Rain, snow and hail are all kinds of..." },
+      "choices": [
+        { "id": "c-precipitation", "text": "precipitation" },
+        { "id": "c-evaporation", "text": "evaporation" },
+        { "id": "c-condensation", "text": "condensation" }
+      ],
+      "answer": "c-precipitation",
+      "hint": "Water that falls from the clouds.",
+      "explanation": "Rain, snow and hail are precipitation.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l16.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do clouds drop rain?" },
+      "choices": [
+        {
+          "id": "c-the-drops-get-too-big-and-heavy",
+          "text": "The drops get too big and heavy."
+        },
+        { "id": "c-the-clouds-get-tired", "text": "The clouds get tired." },
+        { "id": "c-the-sun-pushes-them", "text": "The Sun pushes them." }
+      ],
+      "answer": "c-the-drops-get-too-big-and-heavy",
+      "hint": "Tiny drops join together.",
+      "explanation": "Tiny drops join into bigger, heavier drops, which fall as rain.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l16.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Water vapor is water as a..." },
+      "choices": [
+        { "id": "c-gas", "text": "gas" },
+        { "id": "c-solid", "text": "solid" },
+        { "id": "c-liquid", "text": "liquid" }
+      ],
+      "answer": "c-gas",
+      "hint": "You cannot see it in the air.",
+      "explanation": "Water vapor is water as a gas.",
+      "skillTags": ["science.water-cycle", "science.changing-states"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l16.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Does the water cycle ever stop?" },
+      "choices": [
+        {
+          "id": "c-no-it-goes-round-and-round",
+          "text": "No, it goes round and round."
+        },
+        { "id": "c-yes-every-winter", "text": "Yes, every winter." },
+        { "id": "c-yes-at-night", "text": "Yes, at night." }
+      ],
+      "answer": "c-no-it-goes-round-and-round",
+      "hint": "It is called a cycle.",
+      "explanation": "The water cycle never stops. The same water goes round and round.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l16.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Water falling from clouds in drops is r___.",
+        "speech": "Water falling from clouds in drops is... what? It starts with r."
+      },
+      "answer": "rain",
+      "maxLength": 6,
+      "hint": "R-a-i-n.",
+      "explanation": "Water falling in drops is rain.",
+      "skillTags": ["science.water-cycle"],
+      "difficulty": 3
+    }
+  ]
+}

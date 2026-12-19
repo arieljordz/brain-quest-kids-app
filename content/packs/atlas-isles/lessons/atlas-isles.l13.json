@@ -1,0 +1,209 @@
+{
+  "id": "atlas-isles.l13",
+  "worldId": "atlas-isles",
+  "title": "Climate Zones",
+  "goal": "Some places are always hot and some always cold. Let us visit the climate zones of the world!",
+  "grade": 3,
+  "skillTags": ["geography.climate-zones", "geography.hemispheres"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l13.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is climate?" },
+      "choices": [
+        {
+          "id": "c-the-usual-weather-of-a-place-over-many-years",
+          "text": "the usual weather of a place over many years"
+        },
+        { "id": "c-the-weather-today", "text": "the weather today" },
+        { "id": "c-a-kind-of-cloud", "text": "a kind of cloud" }
+      ],
+      "answer": "c-the-usual-weather-of-a-place-over-many-years",
+      "hint": "Weather changes every day. Climate is what a place is usually like.",
+      "explanation": "Climate is the usual weather of a place over many years.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l13.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where are the coldest places on Earth?" },
+      "choices": [
+        {
+          "id": "c-near-the-north-and-south-poles",
+          "text": "near the North and South Poles"
+        },
+        { "id": "c-near-the-equator", "text": "near the equator" },
+        {
+          "id": "c-in-the-middle-of-deserts",
+          "text": "in the middle of deserts"
+        }
+      ],
+      "answer": "c-near-the-north-and-south-poles",
+      "hint": "Think of ice and polar bears.",
+      "explanation": "The polar zones, near the poles, are the coldest places.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l13.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A tropical place is usually..." },
+      "stimulus": { "text": "🌴", "speech": "palm tree" },
+      "choices": [
+        { "id": "c-hot-and-often-rainy", "text": "hot and often rainy" },
+        { "id": "c-cold-and-icy", "text": "cold and icy" },
+        { "id": "c-snowy-in-winter", "text": "snowy in winter" }
+      ],
+      "answer": "c-hot-and-often-rainy",
+      "hint": "Tropical places are near the equator.",
+      "explanation": "Tropical places are hot, and many get lots of rain.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l13.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each climate zone to what it is like." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "polar" },
+          "right": { "text": "cold all year" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "tropical" },
+          "right": { "text": "hot all year" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "temperate" },
+          "right": { "text": "four seasons" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "desert" },
+          "right": { "text": "very little rain" }
+        }
+      ],
+      "hint": "Temperate places have spring, summer, autumn and winter.",
+      "explanation": "Polar is cold, tropical is hot, temperate has four seasons and a desert gets very little rain.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l13.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a hot or a cold place?" },
+      "targets": [
+        { "id": "hot", "text": "Hot" },
+        { "id": "cold", "text": "Cold" }
+      ],
+      "items": [
+        { "id": "i1", "text": "the Sahara Desert", "target": "hot" },
+        { "id": "i2", "text": "the Amazon rainforest", "target": "hot" },
+        { "id": "i3", "text": "the Congo rainforest", "target": "hot" },
+        { "id": "i4", "text": "Antarctica", "target": "cold" },
+        { "id": "i5", "text": "the Arctic", "target": "cold" },
+        { "id": "i6", "text": "Greenland", "target": "cold" }
+      ],
+      "hint": "Rainforests and the Sahara are near the equator.",
+      "explanation": "The Sahara and the Amazon and Congo rainforests are hot. Antarctica, the Arctic and Greenland are cold.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l13.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which animal lives in a polar zone?" },
+      "choices": [
+        { "id": "c-penguin", "text": "🐧 penguin", "speech": "penguin" },
+        { "id": "c-monkey", "text": "🐒 monkey", "speech": "monkey" },
+        { "id": "c-lizard", "text": "🦎 lizard", "speech": "lizard" }
+      ],
+      "answer": "c-penguin",
+      "hint": "It slides on the ice.",
+      "explanation": "Penguins live in the cold polar zone around Antarctica.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l13.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which clothes are best for a hot desert?" },
+      "choices": [
+        {
+          "id": "c-light-loose-clothes-and-a-hat",
+          "text": "light, loose clothes and a hat"
+        },
+        {
+          "id": "c-a-thick-coat-and-gloves",
+          "text": "a thick coat and gloves"
+        },
+        { "id": "c-a-wet-swimsuit", "text": "a wet swimsuit" }
+      ],
+      "answer": "c-light-loose-clothes-and-a-hat",
+      "hint": "You need to stay cool and keep the sun off.",
+      "explanation": "Light, loose clothes and a hat keep you cool and shaded.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l13.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are places near the equator hot?" },
+      "choices": [
+        {
+          "id": "c-the-sun-shines-most-directly-there",
+          "text": "The Sun shines most directly there."
+        },
+        {
+          "id": "c-they-are-closer-to-the-moon",
+          "text": "They are closer to the Moon."
+        },
+        {
+          "id": "c-they-have-more-volcanoes",
+          "text": "They have more volcanoes."
+        }
+      ],
+      "answer": "c-the-sun-shines-most-directly-there",
+      "hint": "The Sun is high in the sky there all year.",
+      "explanation": "Near the equator, sunlight hits the ground most directly, so it is hot.",
+      "skillTags": ["geography.climate-zones", "geography.hemispheres"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l13.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which zone has warm summers and cold winters?" },
+      "choices": [
+        { "id": "c-temperate", "text": "temperate" },
+        { "id": "c-tropical", "text": "tropical" },
+        { "id": "c-polar", "text": "polar" }
+      ],
+      "answer": "c-temperate",
+      "hint": "It is between the hot and the cold zones.",
+      "explanation": "The temperate zone has four seasons, with warm summers and cold winters.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l13.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The usual weather of a place over many years is its c___.",
+        "speech": "The usual weather of a place over many years is its... what? It starts with c."
+      },
+      "answer": "climate",
+      "maxLength": 9,
+      "hint": "C-l-i-m-a-t-e.",
+      "explanation": "The usual weather over many years is the climate.",
+      "skillTags": ["geography.climate-zones"],
+      "difficulty": 3
+    }
+  ]
+}

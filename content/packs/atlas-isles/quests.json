@@ -5,13 +5,8 @@
     "title": "Light the Lighthouse",
     "story": "Ahoy, Quester! The Fog of Forgetting rolled over my islands and the lighthouse went dark. Finish three lessons to light it again!",
     "completeText": "The lighthouse is shining! Now the boats can find their way home. Thank you, Quester!",
-    "goal": {
-      "type": "complete_lessons",
-      "count": 3
-    },
-    "rewards": {
-      "xp": 50
-    }
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
   },
   {
     "id": "atlas-isles.q2",
@@ -19,13 +14,8 @@
     "title": "Pebble's Map Book",
     "story": "I draw a map of every island I visit. Can you earn three stars on three lessons to fill my map book?",
     "completeText": "Three perfect maps! You are a careful explorer, just like me.",
-    "goal": {
-      "type": "perfect_lessons",
-      "count": 3
-    },
-    "rewards": {
-      "xp": 50
-    }
+    "goal": { "type": "perfect_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
   },
   {
     "id": "atlas-isles.q3",
@@ -33,11 +23,37 @@
     "title": "Keeper of Atlas Isles",
     "story": "Every island is waiting for its light. Light every crystal in Atlas Isles!",
     "completeText": "Every island is glowing, from shore to shore! You are the Keeper of Atlas Isles.",
-    "goal": {
-      "type": "complete_world"
-    },
-    "rewards": {
-      "xp": 50
-    }
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q4",
+    "worldId": "atlas-isles",
+    "pathId": "grades-3-4",
+    "title": "The Far Islands",
+    "story": "Beyond my islands lie the Far Islands, full of new maps and old stories. Finish three lessons on the Grades 3–4 path to sail there with me!",
+    "completeText": "Land ahoy! We reached the Far Islands.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q5",
+    "worldId": "atlas-isles",
+    "pathId": "grades-3-4",
+    "title": "Pebble's Treasure Map",
+    "story": "My treasure map needs fifteen stars to show the way. Can you earn them on the Grades 3–4 path?",
+    "completeText": "Fifteen stars! The treasure map glows with every path.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q6",
+    "worldId": "atlas-isles",
+    "pathId": "grades-3-4",
+    "title": "Champion of Atlas Isles",
+    "story": "Only a true champion can light every crystal on the Grades 3–4 path. Will you take the journey?",
+    "completeText": "Every crystal on the path is shining! You are the Champion of Atlas Isles.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

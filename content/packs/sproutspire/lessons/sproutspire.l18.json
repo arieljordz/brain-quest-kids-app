@@ -1,0 +1,194 @@
+{
+  "id": "sproutspire.l18",
+  "worldId": "sproutspire",
+  "title": "Light and Sound",
+  "goal": "Flash! Boom! Let us find out how light and sound travel.",
+  "grade": 4,
+  "skillTags": ["science.light-sound"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l18.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one makes its own light?" },
+      "choices": [
+        { "id": "c-the-sun", "text": "the Sun" },
+        { "id": "c-the-moon", "text": "the Moon" },
+        { "id": "c-a-mirror", "text": "a mirror" }
+      ],
+      "answer": "c-the-sun",
+      "hint": "The Moon and a mirror only bounce light back.",
+      "explanation": "The Sun makes its own light. The Moon and mirrors reflect it.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l18.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Sounds are made when something..." },
+      "choices": [
+        { "id": "c-vibrates", "text": "vibrates" },
+        { "id": "c-freezes", "text": "freezes" },
+        { "id": "c-melts", "text": "melts" }
+      ],
+      "answer": "c-vibrates",
+      "hint": "Touch your throat while you hum.",
+      "explanation": "Sound is made by vibrations, very fast shaking.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l18.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a shadow?" },
+      "choices": [
+        {
+          "id": "c-a-dark-place-where-light-is-blocked",
+          "text": "a dark place where light is blocked"
+        },
+        { "id": "c-a-kind-of-light", "text": "a kind of light" },
+        { "id": "c-a-reflection-in-water", "text": "a reflection in water" }
+      ],
+      "answer": "c-a-dark-place-where-light-is-blocked",
+      "hint": "Stand in the sunshine and look at the ground.",
+      "explanation": "A shadow forms where an object blocks the light.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l18.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it make light, or only reflect it?" },
+      "targets": [
+        { "id": "makes", "text": "Makes light" },
+        { "id": "reflects", "text": "Reflects light" }
+      ],
+      "items": [
+        { "id": "i1", "text": "the Sun", "target": "makes" },
+        { "id": "i2", "text": "a flashlight", "target": "makes" },
+        { "id": "i3", "text": "a candle flame", "target": "makes" },
+        { "id": "i4", "text": "the Moon", "target": "reflects" },
+        { "id": "i5", "text": "a mirror", "target": "reflects" },
+        { "id": "i6", "text": "a shiny spoon", "target": "reflects" }
+      ],
+      "hint": "Things that make light shine in the dark by themselves.",
+      "explanation": "The Sun, a flashlight and a flame make light. The Moon, a mirror and a spoon reflect it.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l18.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Light travels in..." },
+      "choices": [
+        { "id": "c-straight-lines", "text": "straight lines" },
+        { "id": "c-circles", "text": "circles" },
+        { "id": "c-zigzags", "text": "zigzags" }
+      ],
+      "answer": "c-straight-lines",
+      "hint": "Think of a flashlight beam.",
+      "explanation": "Light travels in straight lines. That is why shadows form.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l18.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one travels faster?" },
+      "choices": [
+        { "id": "c-light", "text": "light" },
+        { "id": "c-sound", "text": "sound" }
+      ],
+      "answer": "c-light",
+      "hint": "You see lightning before you hear thunder.",
+      "explanation": "Light is much faster than sound.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l18.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Loud sounds have big vibrations. Quiet sounds have..."
+      },
+      "choices": [
+        { "id": "c-smaller-vibrations", "text": "smaller vibrations" },
+        { "id": "c-bigger-vibrations", "text": "bigger vibrations" },
+        { "id": "c-no-vibrations", "text": "no vibrations" }
+      ],
+      "answer": "c-smaller-vibrations",
+      "hint": "Tap a drum softly. Does it shake a lot?",
+      "explanation": "Quiet sounds have smaller vibrations.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l18.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which material lets light shine straight through?" },
+      "choices": [
+        { "id": "c-clear-glass", "text": "clear glass" },
+        { "id": "c-wood", "text": "wood" },
+        { "id": "c-metal", "text": "metal" }
+      ],
+      "answer": "c-clear-glass",
+      "hint": "Windows are made of it.",
+      "explanation": "Clear glass is transparent: light passes through it.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l18.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "transparent" },
+          "right": { "text": "lets light through" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "opaque" },
+          "right": { "text": "blocks all light" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "reflect" },
+          "right": { "text": "bounce light back" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "pitch" },
+          "right": { "text": "how high or low a sound is" }
+        }
+      ],
+      "hint": "A window is transparent. A wall is opaque.",
+      "explanation": "Transparent lets light through, opaque blocks it, reflect means bounce back and pitch is how high or low a sound is.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l18.a10",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do you see lightning before you hear thunder?" },
+      "choices": [
+        {
+          "id": "c-light-travels-faster-than-sound",
+          "text": "Light travels faster than sound."
+        },
+        { "id": "c-thunder-is-shy", "text": "Thunder is shy." },
+        {
+          "id": "c-your-eyes-are-faster-than-your-ears",
+          "text": "Your eyes are faster than your ears."
+        }
+      ],
+      "answer": "c-light-travels-faster-than-sound",
+      "hint": "They happen at the same time.",
+      "explanation": "They happen together, but light reaches you first because it travels faster.",
+      "skillTags": ["science.light-sound"],
+      "difficulty": 3
+    }
+  ]
+}

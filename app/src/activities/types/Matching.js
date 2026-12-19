@@ -13,6 +13,16 @@ const t = strings.activity;
 const PAIR_COLORS = ['#2BB3A3', '#7B4FD6', '#E8892B', '#D6457B', '#3F7FD6'];
 
 /**
+ * Text size for one column of cards, by its longest text, so long phrases fit half the screen:
+ * up to 12 characters 'title', up to 20 'heading', longer 'bodyStrong'.
+ */
+export function matchTextVariant(tiles) {
+  const longest = Math.max(0, ...tiles.map((tile) => [...(tile.text ?? '')].length));
+  if (longest > 20) return 'bodyStrong';
+  return longest > 12 ? 'heading' : 'title';
+}
+
+/**
  * matching: tap a card on one side, then its partner on the other (either side first).
  * Right pairs lock in with a matching color and number; a wrong pair shakes and counts as a try.
  * When the answer is revealed, every pair is shown joined up.
@@ -52,12 +62,17 @@ export default function Matching({ activity, view, status, onAnswer }) {
     }
   };
 
+  const variants = {
+    left: matchTextVariant(activity.pairs.map((p) => p.left)),
+    right: matchTextVariant(activity.pairs.map((p) => p.right)),
+  };
   const card = (side, pairId, tile) => {
     const badge = badgeOf(pairId);
     return (
       <MatchCard
         key={`${side}:${pairId}`}
         tile={tile}
+        textVariant={variants[side]}
         activityId={activity.id}
         selected={selected?.side === side && selected.id === pairId}
         badge={badge}
@@ -76,7 +91,16 @@ export default function Matching({ activity, view, status, onAnswer }) {
   );
 }
 
-function MatchCard({ tile, activityId, selected, badge, shakeKey, disabled, onPress }) {
+function MatchCard({
+  tile,
+  textVariant,
+  activityId,
+  selected,
+  badge,
+  shakeKey,
+  disabled,
+  onPress,
+}) {
   const isMatched = badge >= 0;
   const color = isMatched ? PAIR_COLORS[badge % PAIR_COLORS.length] : null;
   const motion = useFeedbackMotion({ shakeKey, bounce: isMatched });
@@ -103,7 +127,13 @@ function MatchCard({ tile, activityId, selected, badge, shakeKey, disabled, onPr
           pressed && styles.pressed,
         ]}
       >
-        <Tile tile={tile} contentId={activityId} textVariant="title" imageSize={56} bigEmoji />
+        <Tile
+          tile={tile}
+          contentId={activityId}
+          textVariant={textVariant}
+          imageSize={56}
+          bigEmoji
+        />
         {isMatched ? (
           <View style={[styles.badge, { backgroundColor: color }]}>
             <Text variant="caption" style={styles.badgeText}>

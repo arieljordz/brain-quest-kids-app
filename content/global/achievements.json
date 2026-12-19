@@ -176,5 +176,29 @@
       "worldId": "letterwood",
       "pathId": "grades-3-4"
     }
+  },
+  {
+    "id": "ach.sproutspire-champion",
+    "name": "Sproutspire Champion",
+    "description": "You lit every crystal on the Grades 3–4 path in Sproutspire!",
+    "hint": "Finish every Grades 3–4 lesson in Sproutspire.",
+    "emoji": "🔬",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "sproutspire",
+      "pathId": "grades-3-4"
+    }
+  },
+  {
+    "id": "ach.atlas-isles-champion",
+    "name": "Atlas Isles Champion",
+    "description": "You lit every crystal on the Grades 3–4 path in Atlas Isles!",
+    "hint": "Finish every Grades 3–4 lesson in Atlas Isles.",
+    "emoji": "🌍",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "atlas-isles",
+      "pathId": "grades-3-4"
+    }
   }
 ]

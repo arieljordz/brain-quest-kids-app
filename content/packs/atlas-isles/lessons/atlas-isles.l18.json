@@ -1,0 +1,188 @@
+{
+  "id": "atlas-isles.l18",
+  "worldId": "atlas-isles",
+  "title": "Ancient Egypt",
+  "goal": "Thousands of years ago, people built pyramids beside the Nile. Let us explore Ancient Egypt!",
+  "grade": 4,
+  "skillTags": ["history.ancient-egypt"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l18.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which river was Ancient Egypt built beside?" },
+      "choices": [
+        { "id": "c-the-nile", "text": "the Nile" },
+        { "id": "c-the-amazon", "text": "the Amazon" },
+        { "id": "c-the-thames", "text": "the Thames" }
+      ],
+      "answer": "c-the-nile",
+      "hint": "It is one of the two longest rivers in the world.",
+      "explanation": "Ancient Egypt grew up beside the river Nile.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l18.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "On which continent is Egypt?" },
+      "choices": [
+        { "id": "c-africa", "text": "Africa" },
+        { "id": "c-asia", "text": "Asia" },
+        { "id": "c-europe", "text": "Europe" }
+      ],
+      "answer": "c-africa",
+      "hint": "The Sahara is on the same continent.",
+      "explanation": "Egypt is in the north-east of Africa.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l18.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What did the kings of Ancient Egypt build as huge tombs?"
+      },
+      "stimulus": { "text": "🔺", "speech": "Take a look." },
+      "choices": [
+        { "id": "c-pyramids", "text": "pyramids" },
+        { "id": "c-castles", "text": "castles" },
+        { "id": "c-skyscrapers", "text": "skyscrapers" }
+      ],
+      "answer": "c-pyramids",
+      "hint": "They have four sloping sides that meet at a point.",
+      "explanation": "The kings of Ancient Egypt built pyramids as huge tombs.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l18.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "What were the kings of Ancient Egypt called?" },
+      "choices": [
+        { "id": "c-pharaohs", "text": "pharaohs" },
+        { "id": "c-pilots", "text": "pilots" },
+        { "id": "c-pirates", "text": "pirates" }
+      ],
+      "answer": "c-pharaohs",
+      "hint": "It starts with \"ph\".",
+      "explanation": "The kings of Ancient Egypt were called pharaohs.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l18.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What are hieroglyphs?" },
+      "choices": [
+        {
+          "id": "c-writing-made-of-little-pictures",
+          "text": "writing made of little pictures"
+        },
+        { "id": "c-a-kind-of-boat", "text": "a kind of boat" },
+        { "id": "c-a-desert-animal", "text": "a desert animal" }
+      ],
+      "answer": "c-writing-made-of-little-pictures",
+      "hint": "Egyptians carved them on walls.",
+      "explanation": "Hieroglyphs are Egyptian writing made of little pictures and signs.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l18.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why was the Nile so important to farmers?" },
+      "choices": [
+        {
+          "id": "c-its-floods-left-rich-soil-for-crops",
+          "text": "Its floods left rich soil for crops."
+        },
+        { "id": "c-it-was-full-of-gold", "text": "It was full of gold." },
+        { "id": "c-it-kept-the-sand-cold", "text": "It kept the sand cold." }
+      ],
+      "answer": "c-its-floods-left-rich-soil-for-crops",
+      "hint": "Every year, the river flooded the land beside it.",
+      "explanation": "Each year the Nile flooded and left rich, dark soil where crops grew well.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l18.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each Ancient Egypt word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "pharaoh" },
+          "right": { "text": "a king of Egypt" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "pyramid" },
+          "right": { "text": "a huge stone tomb" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "hieroglyphs" },
+          "right": { "text": "picture writing" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "papyrus" },
+          "right": { "text": "paper made from a plant" }
+        }
+      ],
+      "hint": "Papyrus grew by the river.",
+      "explanation": "A pharaoh was a king, a pyramid a tomb, hieroglyphs picture writing and papyrus a paper made from reeds.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l18.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What did Egyptians write on, made from a river plant?"
+      },
+      "choices": [
+        { "id": "c-papyrus", "text": "papyrus" },
+        { "id": "c-plastic", "text": "plastic" },
+        { "id": "c-glass", "text": "glass" }
+      ],
+      "answer": "c-papyrus",
+      "hint": "Our word \"paper\" comes from it.",
+      "explanation": "They wrote on papyrus, made from reeds that grew by the Nile.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l18.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Great Sphinx has the body of which animal?" },
+      "choices": [
+        { "id": "c-lion", "text": "🦁 lion", "speech": "lion" },
+        { "id": "c-camel", "text": "🐫 camel", "speech": "camel" },
+        { "id": "c-crocodile", "text": "🐊 crocodile", "speech": "crocodile" }
+      ],
+      "answer": "c-lion",
+      "hint": "It is a big cat.",
+      "explanation": "The Great Sphinx has a lion's body and a person's head.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l18.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The big river of Egypt is the N___.",
+        "speech": "The big river of Egypt is the... what? It starts with N."
+      },
+      "answer": "Nile",
+      "maxLength": 6,
+      "hint": "N-i-l-e.",
+      "explanation": "The big river of Egypt is the Nile.",
+      "skillTags": ["history.ancient-egypt"],
+      "difficulty": 3
+    }
+  ]
+}

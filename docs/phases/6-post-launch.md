@@ -11,7 +11,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.1 | [Science World](6.1-science-world.md): Sproutspire | 1–2 weeks | Grades 1–2: living things, weather, materials, senses, simple forces. New world art and quests. | 4.5 |
 | 6.2 | [Geography & History World](6.2-geography-history-world.md) | 1–2 weeks | Grades 1–2: maps, continents, communities, landmarks, then-and-now. Atlas Isles with Pebble the sea turtle. | 4.5 |
 | 6.3a | [Grades 3–4 for Numeria and Letterwood](6.3a-grades-3-4-math-english.md) | 1–2 weeks | A second path of 10 grade 3–4 lessons in each world, shown as map tabs next to grades 1–2, both open from the start. New quests and a Champion badge per world. | 6.2 |
-| 6.3b | Grades 3–4 for Sproutspire and Atlas Isles | 1–2 weeks | The same for Science and Geography & History. | 6.3a |
+| 6.3b | [Grades 3–4 for Sproutspire and Atlas Isles](6.3b-grades-3-4-science-geography.md) | 1–2 weeks | The same for Science and Geography & History. | 6.3a |
 | 6.6 | Coding World | 2 weeks | Sequencing, loops and conditions through puzzle activities. Likely needs a new `block_sequence` activity type. | 4.5 |
 | 6.7 | Life Skills World | 1–2 weeks | Feelings, healthy habits, safety, money and time management. | 4.5 |
 | 6.8 | Grades 5–6 content | 2–3 weeks | Extend all worlds to grades 5–6, likely with harder activity types (multi-step, word problems). | 6.3 |

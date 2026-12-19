@@ -1,0 +1,206 @@
+{
+  "id": "atlas-isles.l16",
+  "worldId": "atlas-isles",
+  "title": "Countries and Capitals",
+  "goal": "Every country has a capital city. Let us sail around the world and visit them!",
+  "grade": 3,
+  "skillTags": ["geography.countries-capitals"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l16.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a capital city?" },
+      "choices": [
+        {
+          "id": "c-the-city-where-a-country-is-run-from",
+          "text": "the city where a country is run from"
+        },
+        {
+          "id": "c-the-smallest-town-in-a-country",
+          "text": "the smallest town in a country"
+        },
+        { "id": "c-a-city-with-no-people", "text": "a city with no people" }
+      ],
+      "answer": "c-the-city-where-a-country-is-run-from",
+      "hint": "A country's government meets there.",
+      "explanation": "A capital is the city where a country's government works.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l16.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is the capital of Japan?" },
+      "choices": [
+        { "id": "c-tokyo", "text": "Tokyo" },
+        { "id": "c-paris", "text": "Paris" },
+        { "id": "c-cairo", "text": "Cairo" }
+      ],
+      "answer": "c-tokyo",
+      "hint": "It is one of the biggest cities in the world.",
+      "explanation": "Tokyo is the capital of Japan.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l16.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is the capital of France?" },
+      "choices": [
+        { "id": "c-paris", "text": "Paris" },
+        { "id": "c-rome", "text": "Rome" },
+        { "id": "c-lima", "text": "Lima" }
+      ],
+      "answer": "c-paris",
+      "hint": "The Eiffel Tower is there.",
+      "explanation": "Paris is the capital of France.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l16.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each country to its capital." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "Egypt" },
+          "right": { "text": "Cairo" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "Kenya" },
+          "right": { "text": "Nairobi" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "Peru" },
+          "right": { "text": "Lima" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "Italy" },
+          "right": { "text": "Rome" }
+        }
+      ],
+      "hint": "Cairo is beside the Nile.",
+      "explanation": "Cairo is the capital of Egypt, Nairobi of Kenya, Lima of Peru and Rome of Italy.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l16.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is the capital of Australia?" },
+      "choices": [
+        { "id": "c-canberra", "text": "Canberra" },
+        { "id": "c-sydney", "text": "Sydney" },
+        { "id": "c-tokyo", "text": "Tokyo" }
+      ],
+      "answer": "c-canberra",
+      "hint": "It is not the biggest city.",
+      "explanation": "Canberra is the capital of Australia, even though Sydney is bigger.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l16.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is the capital of Canada?" },
+      "choices": [
+        { "id": "c-ottawa", "text": "Ottawa" },
+        { "id": "c-nairobi", "text": "Nairobi" },
+        { "id": "c-beijing", "text": "Beijing" }
+      ],
+      "answer": "c-ottawa",
+      "hint": "It starts with O.",
+      "explanation": "Ottawa is the capital of Canada.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l16.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Which continent is the country in?" },
+      "targets": [
+        { "id": "asia", "text": "Asia" },
+        { "id": "south-america", "text": "South America" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Japan", "target": "asia" },
+        { "id": "i2", "text": "India", "target": "asia" },
+        { "id": "i3", "text": "China", "target": "asia" },
+        { "id": "i4", "text": "Brazil", "target": "south-america" },
+        { "id": "i5", "text": "Peru", "target": "south-america" },
+        { "id": "i6", "text": "Argentina", "target": "south-america" }
+      ],
+      "hint": "The Amazon rainforest is in South America.",
+      "explanation": "Japan, India and China are in Asia. Brazil, Peru and Argentina are in South America.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l16.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each capital to its country." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "Beijing" },
+          "right": { "text": "China" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "New Delhi" },
+          "right": { "text": "India" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "Brasília" },
+          "right": { "text": "Brazil" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "Mexico City" },
+          "right": { "text": "Mexico" }
+        }
+      ],
+      "hint": "Mexico City has the country's name in it.",
+      "explanation": "Beijing is in China, New Delhi in India, Brasília in Brazil and Mexico City in Mexico.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l16.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which city is the capital of Brazil?" },
+      "choices": [
+        { "id": "c-bras-lia", "text": "Brasília" },
+        { "id": "c-lima", "text": "Lima" },
+        { "id": "c-rome", "text": "Rome" }
+      ],
+      "answer": "c-bras-lia",
+      "hint": "Its name sounds like the country.",
+      "explanation": "Brasília is the capital of Brazil.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l16.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The capital of Japan is T___.",
+        "speech": "The capital of Japan is... what? It starts with T."
+      },
+      "answer": "Tokyo",
+      "maxLength": 7,
+      "hint": "T-o-k-y-o.",
+      "explanation": "The capital of Japan is Tokyo.",
+      "skillTags": ["geography.countries-capitals"],
+      "difficulty": 3
+    }
+  ]
+}

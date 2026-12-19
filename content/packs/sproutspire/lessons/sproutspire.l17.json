@@ -1,0 +1,190 @@
+{
+  "id": "sproutspire.l17",
+  "worldId": "sproutspire",
+  "title": "Forces and Magnets",
+  "goal": "Push, pull, stick and slide! Let us test forces and magnets in my lab.",
+  "grade": 4,
+  "skillTags": ["science.forces-magnets"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l17.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a force?" },
+      "choices": [
+        { "id": "c-a-push-or-a-pull", "text": "a push or a pull" },
+        { "id": "c-a-kind-of-light", "text": "a kind of light" },
+        { "id": "c-a-sound", "text": "a sound" }
+      ],
+      "answer": "c-a-push-or-a-pull",
+      "hint": "Opening a door needs one.",
+      "explanation": "A force is a push or a pull.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l17.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one will a magnet pick up?" },
+      "choices": [
+        { "id": "c-an-iron-nail", "text": "an iron nail" },
+        { "id": "c-a-wooden-spoon", "text": "a wooden spoon" },
+        { "id": "c-a-plastic-cup", "text": "a plastic cup" }
+      ],
+      "answer": "c-an-iron-nail",
+      "hint": "Magnets attract some metals, like iron.",
+      "explanation": "Magnets attract iron, so they pick up an iron nail.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l17.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which force pulls things down toward the Earth?" },
+      "choices": [
+        { "id": "c-gravity", "text": "gravity" },
+        { "id": "c-magnetism", "text": "magnetism" },
+        { "id": "c-friction", "text": "friction" }
+      ],
+      "answer": "c-gravity",
+      "hint": "It is why a ball falls when you drop it.",
+      "explanation": "Gravity pulls everything down toward the Earth.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l17.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Will a magnet pick it up?" },
+      "targets": [
+        { "id": "yes", "text": "Magnetic" },
+        { "id": "no", "text": "Not magnetic" }
+      ],
+      "items": [
+        { "id": "i1", "text": "iron nail", "target": "yes" },
+        { "id": "i2", "text": "steel paper clip", "target": "yes" },
+        { "id": "i3", "text": "iron screw", "target": "yes" },
+        { "id": "i4", "text": "wooden block", "target": "no" },
+        { "id": "i5", "text": "plastic ruler", "target": "no" },
+        { "id": "i6", "text": "glass marble", "target": "no" }
+      ],
+      "hint": "Magnets attract iron and steel.",
+      "explanation": "Iron and steel things are magnetic. Wood, plastic and glass are not.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l17.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You push the north poles of two magnets together. What happens?"
+      },
+      "choices": [
+        { "id": "c-they-push-apart", "text": "They push apart." },
+        { "id": "c-they-stick-together", "text": "They stick together." },
+        { "id": "c-nothing-happens", "text": "Nothing happens." }
+      ],
+      "answer": "c-they-push-apart",
+      "hint": "Like poles do not like each other.",
+      "explanation": "Two north poles push apart. Opposite poles, north and south, pull together.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l17.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Friction is a force that..." },
+      "choices": [
+        {
+          "id": "c-slows-things-down-when-they-rub",
+          "text": "slows things down when they rub"
+        },
+        { "id": "c-makes-things-float", "text": "makes things float" },
+        { "id": "c-lifts-things-up", "text": "lifts things up" }
+      ],
+      "answer": "c-slows-things-down-when-they-rub",
+      "hint": "Rub your hands together. Feel it?",
+      "explanation": "Friction happens when things rub. It slows them down.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l17.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where will a toy car roll the shortest distance?" },
+      "choices": [
+        { "id": "c-on-a-thick-carpet", "text": "on a thick carpet" },
+        { "id": "c-on-ice", "text": "on ice" },
+        { "id": "c-on-a-smooth-floor", "text": "on a smooth floor" }
+      ],
+      "answer": "c-on-a-thick-carpet",
+      "hint": "Which surface is the roughest?",
+      "explanation": "A thick carpet has the most friction, so the car stops soonest.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l17.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each force to an example." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "gravity" },
+          "right": { "text": "an apple falls from a tree" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "friction" },
+          "right": { "text": "a bike slows when you brake" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "magnetism" },
+          "right": { "text": "a magnet picks up pins" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "a push" },
+          "right": { "text": "kicking a ball" }
+        }
+      ],
+      "hint": "Brakes rub on the wheel.",
+      "explanation": "Gravity makes the apple fall, friction slows the bike, magnetism picks up pins and kicking is a push.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l17.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "A compass needle points north because it is a..." },
+      "stimulus": { "text": "🧭", "speech": "compass" },
+      "choices": [
+        { "id": "c-magnet", "text": "magnet" },
+        { "id": "c-mirror", "text": "mirror" },
+        { "id": "c-battery", "text": "battery" }
+      ],
+      "answer": "c-magnet",
+      "hint": "The Earth acts like a giant magnet.",
+      "explanation": "The needle is a small magnet, so it lines up with the Earth's magnetism.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l17.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The force that pulls you down is g___.",
+        "speech": "The force that pulls you down is... what? It starts with g."
+      },
+      "answer": "gravity",
+      "maxLength": 9,
+      "hint": "G-r-a-v-i-t-y.",
+      "explanation": "Gravity pulls you down.",
+      "skillTags": ["science.forces-magnets"],
+      "difficulty": 3
+    }
+  ]
+}

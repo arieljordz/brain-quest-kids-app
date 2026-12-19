@@ -1,0 +1,212 @@
+{
+  "id": "sproutspire.l19",
+  "worldId": "sproutspire",
+  "title": "Simple Circuits",
+  "goal": "My gadgets need electricity! Let us build circuits and light a bulb.",
+  "grade": 4,
+  "skillTags": ["science.circuits"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l19.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What gives a circuit its energy?" },
+      "choices": [
+        { "id": "c-a-battery", "text": "a battery" },
+        { "id": "c-a-wire", "text": "a wire" },
+        { "id": "c-a-switch", "text": "a switch" }
+      ],
+      "answer": "c-a-battery",
+      "hint": "Toys and flashlights use them.",
+      "explanation": "The battery gives the circuit its energy.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l19.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "For a bulb to light up, the circuit must be..." },
+      "stimulus": { "text": "💡", "speech": "light bulb" },
+      "choices": [
+        { "id": "c-a-complete-loop", "text": "a complete loop" },
+        { "id": "c-broken-in-the-middle", "text": "broken in the middle" },
+        { "id": "c-made-of-wood", "text": "made of wood" }
+      ],
+      "answer": "c-a-complete-loop",
+      "hint": "Electricity needs a path all the way around.",
+      "explanation": "Electricity flows only around a complete loop.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l19.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does a switch do?" },
+      "choices": [
+        {
+          "id": "c-opens-and-closes-the-circuit",
+          "text": "opens and closes the circuit"
+        },
+        {
+          "id": "c-makes-the-battery-bigger",
+          "text": "makes the battery bigger"
+        },
+        {
+          "id": "c-changes-the-color-of-the-bulb",
+          "text": "changes the color of the bulb"
+        }
+      ],
+      "answer": "c-opens-and-closes-the-circuit",
+      "hint": "You use one to turn on a light.",
+      "explanation": "A switch opens and closes the circuit, turning things off and on.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l19.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it let electricity through?" },
+      "targets": [
+        { "id": "conductor", "text": "Conductor (yes)" },
+        { "id": "insulator", "text": "Insulator (no)" }
+      ],
+      "items": [
+        { "id": "i1", "text": "copper wire", "target": "conductor" },
+        { "id": "i2", "text": "iron nail", "target": "conductor" },
+        { "id": "i3", "text": "aluminum foil", "target": "conductor" },
+        { "id": "i4", "text": "rubber", "target": "insulator" },
+        { "id": "i5", "text": "plastic", "target": "insulator" },
+        { "id": "i6", "text": "wood", "target": "insulator" }
+      ],
+      "hint": "Most metals let electricity through.",
+      "explanation": "Metals like copper, iron and aluminum are conductors. Rubber, plastic and wood are insulators.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l19.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each part of a circuit to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "battery" },
+          "right": { "text": "gives energy" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "wire" },
+          "right": { "text": "carries electricity" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "bulb" },
+          "right": { "text": "makes light" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "switch" },
+          "right": { "text": "turns it on and off" }
+        }
+      ],
+      "hint": "The wire is the path.",
+      "explanation": "The battery gives energy, the wire carries it, the bulb makes light and the switch turns it on and off.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l19.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are electric wires covered in plastic?" },
+      "choices": [
+        {
+          "id": "c-plastic-stops-electricity-so-it-keeps-us-safe",
+          "text": "Plastic stops electricity, so it keeps us safe."
+        },
+        {
+          "id": "c-plastic-makes-the-wire-faster",
+          "text": "Plastic makes the wire faster."
+        },
+        {
+          "id": "c-plastic-makes-the-wire-look-nice",
+          "text": "Plastic makes the wire look nice."
+        }
+      ],
+      "answer": "c-plastic-stops-electricity-so-it-keeps-us-safe",
+      "hint": "Plastic is an insulator.",
+      "explanation": "Plastic is an insulator, so the covering keeps electricity in the wire and keeps us safe.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l19.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "You open the switch. What happens to the bulb?" },
+      "choices": [
+        { "id": "c-it-goes-out", "text": "It goes out." },
+        { "id": "c-it-gets-brighter", "text": "It gets brighter." },
+        { "id": "c-it-turns-blue", "text": "It turns blue." }
+      ],
+      "answer": "c-it-goes-out",
+      "hint": "An open switch breaks the loop.",
+      "explanation": "An open switch breaks the circuit, so the bulb goes out.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l19.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is the safe thing to do?" },
+      "choices": [
+        {
+          "id": "c-keep-electrical-things-away-from-water",
+          "text": "Keep electrical things away from water."
+        },
+        {
+          "id": "c-poke-things-into-wall-sockets",
+          "text": "Poke things into wall sockets."
+        },
+        {
+          "id": "c-pull-plugs-out-by-the-wire",
+          "text": "Pull plugs out by the wire."
+        }
+      ],
+      "answer": "c-keep-electrical-things-away-from-water",
+      "hint": "Water and electricity are a dangerous mix.",
+      "explanation": "Keep electrical things away from water, never poke into sockets, and pull plugs by the plug.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l19.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Is a metal spoon a conductor or an insulator?" },
+      "choices": [
+        { "id": "c-a-conductor", "text": "a conductor" },
+        { "id": "c-an-insulator", "text": "an insulator" }
+      ],
+      "answer": "c-a-conductor",
+      "hint": "Most metals let electricity through.",
+      "explanation": "A metal spoon is a conductor.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l19.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A material that blocks electricity is an i___.",
+        "speech": "A material that blocks electricity is an... what? It starts with i."
+      },
+      "answer": "insulator",
+      "accept": ["insulators"],
+      "maxLength": 12,
+      "hint": "I-n-s-u-l-a-t-o-r.",
+      "explanation": "A material that blocks electricity is an insulator.",
+      "skillTags": ["science.circuits"],
+      "difficulty": 3
+    }
+  ]
+}

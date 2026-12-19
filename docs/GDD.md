@@ -49,14 +49,14 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 | Name | **Numeria** | **Letterwood** | **Sproutspire** | **Atlas Isles** |
 | Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets | A ring of little islands, each a different land, joined by rope bridges and boats |
 | Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles | **Pebble**, an old sea turtle explorer with a map and a spyglass, who has seen the whole world and remembers long ago |
-| Lessons | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 10 (grades 1–2) | 10 (grades 1–2) |
-| Quests | 6 | 6 | 3 | 3 |
+| Lessons | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) |
+| Quests | 6 | 6 | 6 | 6 |
 
 All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1, and Atlas Isles in Phase 6.2.
 
 ### Paths (Phase 6.3a)
 
-A world can have more than one **path** of 10 lessons, one per pair of grades. Numeria and Letterwood have two: **Grades 1–2** and **Grades 3–4**, shown as two tabs at the top of the map. Both paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Sproutspire and Atlas Isles get their grade 3–4 paths in Phase 6.3b.
+A world can have more than one **path** of 10 lessons, one per pair of grades. Every world has two: **Grades 1–2** and **Grades 3–4**, shown as two tabs at the top of the map. Both paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Numeria and Letterwood got their grade 3–4 paths in Phase 6.3a, Sproutspire and Atlas Isles in Phase 6.3b.
 
 ### Who plays
 
@@ -80,7 +80,11 @@ Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 
 **Letterwood, grades 3–4 (Phase 6.3a):** prefixes and suffixes · synonyms and antonyms · homophones · plurals · past tense verbs · adjectives and adverbs · punctuation (capitals, question marks, commas, apostrophes) · compound words and contractions · main idea and details (short passages) · story detective (sequence and clues). Sound-alike words are spelled out by read-aloud.
 
-Both grade 3–4 lists were confirmed on 2026-12-19.
+**Sproutspire, grades 3–4 (Phase 6.3b):** life cycles (plants, frogs, butterflies) · food chains · habitats and adaptations · the human body (bones, muscles, heart, lungs) · changing states (melting, freezing, evaporating) · the water cycle · forces and magnets · light and sound · simple circuits · Sun, Moon and planets. Temperatures in °C.
+
+**Atlas Isles, grades 3–4 (Phase 6.3b):** map grids and scale · the equator and hemispheres · climate zones · record-breaking places (highest mountain, longest rivers, biggest hot desert) · natural resources and caring for them · countries and capitals · timelines (decades, centuries) · Ancient Egypt (pyramids, the Nile, hieroglyphs) · great inventions (the wheel, printing, the telephone) · journeys and explorers (the first flight, the poles, Everest, the Moon landing). The same worldwide mix and the same topics left out as grades 1–2; Ancient Egypt sticks to daily life, building and writing.
+
+All four grade 3–4 lists were confirmed on 2026-12-19.
 
 ## 5. Core game loop
 
@@ -209,13 +213,13 @@ Badges give no XP: the badge is the reward.
 
 | Source | XP |
 |---|---|
-| 60 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 6,600 |
-| 60 lessons, perfect (120 XP each) | 7,200 |
-| 18 quests | 900 |
-| **Total, average play with no replays** | **7,500 (level 16)** |
-| **Total, perfect play with no replays** | **8,100 (level 17)** |
+| 80 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 8,800 |
+| 80 lessons, perfect (120 XP each) | 9,600 |
+| 24 quests | 1,200 |
+| **Total, average play with no replays** | **10,000 (level 19)** |
+| **Total, perfect play with no replays** | **10,800 (level 20)** |
 
-So finishing every path of all four worlds puts a player at about **level 16–17** (the grade 1–2 paths alone: about level 13–14), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
+So finishing every path of all four worlds puts a player at about **level 19–20** (the grade 1–2 paths alone: about level 13–14), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
 
 ## 9. Character
 
@@ -256,9 +260,11 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 2. *Pebble's Map Book* — get 3 stars on 3 Atlas Isles lessons.
 3. *Keeper of Atlas Isles* — complete all 10 Atlas Isles lessons.
 
-**Grades 3–4 paths** (Phase 6.3a). These count only the lessons of the grade 3–4 path; the quests above count the grade 1–2 path, as before.
+**Grades 3–4 paths** (Phases 6.3a and 6.3b). These count only the lessons of the grade 3–4 path; the quests above count the grade 1–2 path, as before.
 - **Numeria:** *The Crystal Vault* — complete 3 lessons · *Hoot's Star Map* — earn 15 stars · *Champion of Numeria* — complete all 10 lessons.
 - **Letterwood:** *The Tricky Word Trail* — complete 3 lessons · *Scribble's Big Book* — earn 15 stars · *Champion of Letterwood* — complete all 10 lessons.
+- **Sproutspire:** *The Secret Lab* — complete 3 lessons · *Bramble's Star Chart* — earn 15 stars · *Champion of Sproutspire* — complete all 10 lessons.
+- **Atlas Isles:** *The Far Islands* — complete 3 lessons · *Pebble's Treasure Map* — earn 15 stars · *Champion of Atlas Isles* — complete all 10 lessons.
 
 The guide on the map gives the quests of the tab that is open. Each quest gives 50 XP.
 
@@ -282,6 +288,8 @@ The guide on the map gives the quests of the tab that is open. Each quest gives 
 | 14 | Atlas Isles Hero | Complete all Atlas Isles lessons (Phase 6.2) |
 | 15 | Numeria Champion | Complete every Grades 3–4 lesson in Numeria (Phase 6.3a) |
 | 16 | Letterwood Champion | Complete every Grades 3–4 lesson in Letterwood (Phase 6.3a) |
+| 17 | Sproutspire Champion | Complete every Grades 3–4 lesson in Sproutspire (Phase 6.3b) |
+| 18 | Atlas Isles Champion | Complete every Grades 3–4 lesson in Atlas Isles (Phase 6.3b) |
 
 The Hero badges count the grade 1–2 path, so badges earned before Phase 6.3a keep their meaning.
 
@@ -345,7 +353,7 @@ These are rules for every phase, not features.
 | 9 | Science World | *Sproutspire* with *Bramble* the hedgehog; 10 grade 1–2 topics; a hero badge, and Explorer's rule stays at two worlds | 2026-12-19 |
 | 10 | A simpler game | No parents, accounts or profiles: one player per phone, opening on Choose a world, with the name and avatar in Settings. No coins, shop, outfits or quest items; XP, levels, stars, quests (XP only) and badges (no reward) stay. Progress lives on the phone (SQLite). Anonymous play results go to our API and MongoDB Atlas for the owner's dashboard; players see group numbers only. Everyone starts fresh (Phase 6.0a) | 2026-12-19 |
 | 11 | Geography & History World | *Atlas Isles* with *Pebble* the sea turtle; 10 grade 1–2 topics with worldwide examples; a hero badge | 2026-12-19 |
-| 12 | Grades 3–4 | A second path per world, as map tabs, both open from the start; the last tab is remembered. Numeria and Letterwood first (6.3a), Sproutspire and Atlas Isles next (6.3b). 3 new quests and a Champion badge per world; the old quests and Hero badges stay with grades 1–2. Read-aloud unchanged | 2026-12-19 |
+| 12 | Grades 3–4 | A second path per world, as map tabs, both open from the start; the last tab is remembered. Numeria and Letterwood first (6.3a), Sproutspire and Atlas Isles next (6.3b, topics confirmed 2026-12-19). 3 new quests and a Champion badge per world; the old quests and Hero badges stay with grades 1–2. Read-aloud unchanged | 2026-12-19 |
 
 ## Appendix A: Full vision (post-MVP)
 

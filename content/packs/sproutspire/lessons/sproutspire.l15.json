@@ -1,0 +1,186 @@
+{
+  "id": "sproutspire.l15",
+  "worldId": "sproutspire",
+  "title": "Changing States",
+  "goal": "Ice can melt and water can disappear into the air! Let us watch things change.",
+  "grade": 3,
+  "skillTags": ["science.changing-states"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l15.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What happens to ice when it gets warm?" },
+      "choices": [
+        { "id": "c-it-melts", "text": "It melts." },
+        { "id": "c-it-freezes", "text": "It freezes." },
+        { "id": "c-it-grows", "text": "It grows." }
+      ],
+      "answer": "c-it-melts",
+      "hint": "Think of an ice pop on a hot day.",
+      "explanation": "Warm ice melts into water.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l15.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What happens to water in a freezer?" },
+      "choices": [
+        { "id": "c-it-freezes-into-ice", "text": "It freezes into ice." },
+        { "id": "c-it-boils", "text": "It boils." },
+        { "id": "c-it-turns-into-air", "text": "It turns into air." }
+      ],
+      "answer": "c-it-freezes-into-ice",
+      "hint": "A freezer is very cold.",
+      "explanation": "Water freezes into ice when it gets very cold.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l15.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A puddle dries up in the sun. The water has..." },
+      "choices": [
+        { "id": "c-evaporated", "text": "evaporated" },
+        { "id": "c-frozen", "text": "frozen" },
+        { "id": "c-melted", "text": "melted" }
+      ],
+      "answer": "c-evaporated",
+      "hint": "The water turned into a gas in the air.",
+      "explanation": "The water evaporated: it turned into water vapor, a gas.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l15.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each change to what happens." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "melting" },
+          "right": { "text": "solid to liquid" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "freezing" },
+          "right": { "text": "liquid to solid" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "evaporating" },
+          "right": { "text": "liquid to gas" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "condensing" },
+          "right": { "text": "gas to liquid" }
+        }
+      ],
+      "hint": "Ice is a solid and water is a liquid.",
+      "explanation": "Melting: solid to liquid. Freezing: liquid to solid. Evaporating: liquid to gas. Condensing: gas to liquid.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l15.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it caused by heating or cooling?" },
+      "targets": [
+        { "id": "heating", "text": "Heating" },
+        { "id": "cooling", "text": "Cooling" }
+      ],
+      "items": [
+        { "id": "i1", "text": "melting", "target": "heating" },
+        { "id": "i2", "text": "evaporating", "target": "heating" },
+        { "id": "i3", "text": "boiling", "target": "heating" },
+        { "id": "i4", "text": "freezing", "target": "cooling" },
+        { "id": "i5", "text": "condensing", "target": "cooling" }
+      ],
+      "hint": "Melting happens when things warm up.",
+      "explanation": "Melting, evaporating and boiling need heat. Freezing and condensing happen when things cool down.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l15.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Water drops form on the outside of a cold glass. What is this called?"
+      },
+      "choices": [
+        { "id": "c-condensation", "text": "condensation" },
+        { "id": "c-evaporation", "text": "evaporation" },
+        { "id": "c-melting", "text": "melting" }
+      ],
+      "answer": "c-condensation",
+      "hint": "Water vapor in the air cools down and turns into drops.",
+      "explanation": "Water vapor in the air touches the cold glass and turns into drops: condensation.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l15.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "At what temperature does water freeze?" },
+      "choices": [
+        { "id": "c-0-c", "text": "0 °C", "speech": "0  degrees Celsius" },
+        { "id": "c-100-c", "text": "100 °C", "speech": "100  degrees Celsius" },
+        { "id": "c-50-c", "text": "50 °C", "speech": "50  degrees Celsius" }
+      ],
+      "answer": "c-0-c",
+      "hint": "It is the smallest number.",
+      "explanation": "Water freezes at 0 degrees Celsius.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l15.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "At what temperature does water boil?" },
+      "choices": [
+        { "id": "c-100-c", "text": "100 °C", "speech": "100  degrees Celsius" },
+        { "id": "c-0-c", "text": "0 °C", "speech": "0  degrees Celsius" },
+        { "id": "c-10-c", "text": "10 °C", "speech": "10  degrees Celsius" }
+      ],
+      "answer": "c-100-c",
+      "hint": "It is a very hot, round number.",
+      "explanation": "Water boils at 100 degrees Celsius (at sea level).",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l15.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which change can be undone?" },
+      "choices": [
+        { "id": "c-melting-chocolate", "text": "melting chocolate" },
+        { "id": "c-baking-a-cake", "text": "baking a cake" },
+        { "id": "c-burning-paper", "text": "burning paper" }
+      ],
+      "answer": "c-melting-chocolate",
+      "hint": "Can you turn it back the way it was?",
+      "explanation": "Melted chocolate can be cooled and set again. A baked cake or burned paper cannot be changed back.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l15.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When ice turns into water, it m___.",
+        "speech": "When ice turns into water, it... what? It starts with m."
+      },
+      "answer": "melts",
+      "accept": ["melt", "melted", "melting"],
+      "maxLength": 9,
+      "hint": "M-e-l-t-s.",
+      "explanation": "Ice melts into water.",
+      "skillTags": ["science.changing-states"],
+      "difficulty": 3
+    }
+  ]
+}
