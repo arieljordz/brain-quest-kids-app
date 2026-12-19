@@ -1,0 +1,308 @@
+{
+  "id": "letterwood.l19",
+  "worldId": "letterwood",
+  "title": "The Big Idea",
+  "goal": "Every story has a big idea. Let us read like detectives and find it!",
+  "grade": 4,
+  "skillTags": ["english.main-idea", "english.spelling"],
+  "estimatedMinutes": 9,
+  "activities": [
+    {
+      "id": "letterwood.l19.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is the main idea?"
+      },
+      "stimulus": {
+        "text": "Bees are busy helpers. They carry pollen from flower to flower, which helps plants make seeds and fruit. Bees also make honey and wax."
+      },
+      "choices": [
+        {
+          "id": "c-bees-are-busy-helpers",
+          "text": "Bees are busy helpers."
+        },
+        {
+          "id": "c-bees-make-wax",
+          "text": "Bees make wax."
+        },
+        {
+          "id": "c-flowers-are-pretty",
+          "text": "Flowers are pretty."
+        }
+      ],
+      "answer": "c-bees-are-busy-helpers",
+      "hint": "The main idea is what the whole passage is about.",
+      "explanation": "The whole passage tells how bees are busy helpers.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l19.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do penguins use their wings?"
+      },
+      "stimulus": {
+        "text": "Penguins are birds that cannot fly. They use their wings like flippers to swim fast. Their thick feathers keep them warm in the icy sea."
+      },
+      "choices": [
+        {
+          "id": "c-like-flippers-to-swim",
+          "text": "like flippers to swim"
+        },
+        {
+          "id": "c-to-fly-high-in-the-sky",
+          "text": "to fly high in the sky"
+        },
+        {
+          "id": "c-to-dig-holes",
+          "text": "to dig holes"
+        }
+      ],
+      "answer": "c-like-flippers-to-swim",
+      "hint": "Look at the second sentence.",
+      "explanation": "Penguins use their wings like flippers to swim fast.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l19.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which detail tells how bees help plants?"
+      },
+      "stimulus": {
+        "text": "Bees are busy helpers. They carry pollen from flower to flower, which helps plants make seeds and fruit. Bees also make honey and wax."
+      },
+      "choices": [
+        {
+          "id": "c-they-carry-pollen-from-flower-to-flower",
+          "text": "They carry pollen from flower to flower."
+        },
+        {
+          "id": "c-bees-make-honey",
+          "text": "Bees make honey."
+        },
+        {
+          "id": "c-bees-are-insects",
+          "text": "Bees are insects."
+        }
+      ],
+      "answer": "c-they-carry-pollen-from-flower-to-flower",
+      "hint": "Find the sentence that says what bees do for plants.",
+      "explanation": "Carrying pollen helps plants make seeds and fruit.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l19.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is this passage mostly about?"
+      },
+      "stimulus": {
+        "text": "Penguins are birds that cannot fly. They use their wings like flippers to swim fast. Their thick feathers keep them warm in the icy sea."
+      },
+      "choices": [
+        {
+          "id": "c-how-penguins-live-and-swim",
+          "text": "how penguins live and swim"
+        },
+        {
+          "id": "c-birds-that-fly-south",
+          "text": "birds that fly south"
+        },
+        {
+          "id": "c-how-to-build-a-nest",
+          "text": "how to build a nest"
+        }
+      ],
+      "answer": "c-how-penguins-live-and-swim",
+      "hint": "Every sentence is about penguins.",
+      "explanation": "The passage tells how penguins swim and stay warm.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l19.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What keeps penguins warm?"
+      },
+      "stimulus": {
+        "text": "Penguins are birds that cannot fly. They use their wings like flippers to swim fast. Their thick feathers keep them warm in the icy sea."
+      },
+      "choices": [
+        {
+          "id": "c-their-thick-feathers",
+          "text": "their thick feathers"
+        },
+        {
+          "id": "c-the-hot-sun",
+          "text": "the hot sun"
+        },
+        {
+          "id": "c-their-nests",
+          "text": "their nests"
+        }
+      ],
+      "answer": "c-their-thick-feathers",
+      "hint": "Look at the last sentence.",
+      "explanation": "Their thick feathers keep them warm in the icy sea.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l19.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it the main idea or a detail?"
+      },
+      "targets": [
+        {
+          "id": "main",
+          "text": "Main idea"
+        },
+        {
+          "id": "detail",
+          "text": "Detail"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Our town has a new park.",
+          "target": "main"
+        },
+        {
+          "id": "i2",
+          "text": "It has a big slide.",
+          "target": "detail"
+        },
+        {
+          "id": "i3",
+          "text": "There is a pond with ducks.",
+          "target": "detail"
+        },
+        {
+          "id": "i4",
+          "text": "Families come for picnics.",
+          "target": "detail"
+        }
+      ],
+      "stimulus": {
+        "text": "Our town has a new park. It has a big slide, three swings and a pond with ducks. On weekends, families come to have picnics."
+      },
+      "hint": "The main idea is the big idea. Details tell more about it.",
+      "explanation": "Our town has a new park is the main idea. The slide, the ducks and the picnics are details.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l19.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the best title for this passage?"
+      },
+      "stimulus": {
+        "text": "Our town has a new park. It has a big slide, three swings and a pond with ducks. On weekends, families come to have picnics."
+      },
+      "choices": [
+        {
+          "id": "c-our-new-park",
+          "text": "Our New Park"
+        },
+        {
+          "id": "c-ducks-can-swim",
+          "text": "Ducks Can Swim"
+        },
+        {
+          "id": "c-my-big-slide",
+          "text": "My Big Slide"
+        }
+      ],
+      "answer": "c-our-new-park",
+      "hint": "A good title tells the main idea.",
+      "explanation": "Our New Park tells what the whole passage is about.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l19.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is the main idea?"
+      },
+      "stimulus": {
+        "text": "Long ago, people sent messages in many ways. Some used smoke signals. Others beat drums. Some even sent birds called homing pigeons."
+      },
+      "choices": [
+        {
+          "id": "c-people-sent-messages-in-many-ways-long-ago",
+          "text": "People sent messages in many ways long ago."
+        },
+        {
+          "id": "c-drums-are-loud",
+          "text": "Drums are loud."
+        },
+        {
+          "id": "c-pigeons-are-birds",
+          "text": "Pigeons are birds."
+        }
+      ],
+      "answer": "c-people-sent-messages-in-many-ways-long-ago",
+      "hint": "Which sentence do all the others tell more about?",
+      "explanation": "Smoke, drums and pigeons are all ways people sent messages long ago.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l19.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a detail from the passage?"
+      },
+      "stimulus": {
+        "text": "Long ago, people sent messages in many ways. Some used smoke signals. Others beat drums. Some even sent birds called homing pigeons."
+      },
+      "choices": [
+        {
+          "id": "c-some-used-smoke-signals",
+          "text": "Some used smoke signals."
+        },
+        {
+          "id": "c-people-used-phones",
+          "text": "People used phones."
+        },
+        {
+          "id": "c-letters-came-by-plane",
+          "text": "Letters came by plane."
+        }
+      ],
+      "answer": "c-some-used-smoke-signals",
+      "hint": "A detail must be in the passage.",
+      "explanation": "The passage says some people used smoke signals.",
+      "skillTags": ["english.main-idea"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l19.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Which insect is this passage about? Write one word."
+      },
+      "stimulus": {
+        "text": "Bees are busy helpers. They carry pollen from flower to flower, which helps plants make seeds and fruit. Bees also make honey and wax."
+      },
+      "answer": "bees",
+      "accept": ["bee"],
+      "maxLength": 6,
+      "hint": "Look at the first word.",
+      "explanation": "The passage is all about bees.",
+      "skillTags": ["english.main-idea", "english.spelling"],
+      "difficulty": 3
+    }
+  ]
+}

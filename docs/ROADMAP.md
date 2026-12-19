@@ -73,7 +73,8 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.0b Owner dashboard and group numbers](phases/6.0b-dashboard.md)
 - [x] ✅ [6.1 Science World](phases/6.1-science-world.md)
 - [x] ✅ [6.2 Geography & History World](phases/6.2-geography-history-world.md)
-- [ ] ⬜ 6.3 Grades 3–4 content for existing worlds
+- [x] ✅ [6.3a Grades 3–4 for Numeria and Letterwood](phases/6.3a-grades-3-4-math-english.md)
+- [ ] ⬜ 6.3b Grades 3–4 for Sproutspire and Atlas Isles
 - [ ] ⬜ 6.4 Life Skills World
 - [ ] ⬜ 6.5 Grades 5–6 content
 

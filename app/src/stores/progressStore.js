@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { badgeWorlds, lessonIdsByPath } from '../../../shared/paths.js';
 import { ACHIEVEMENTS } from '../achievements';
 import { getLesson, getQuests, getWorld, listWorlds } from '../content';
 import { EMPTY_PROGRESS, applyLessonRun, bestStarsOf } from '../lesson/progress';
@@ -56,13 +57,13 @@ export const useProgressStore = create(
   ),
 );
 
-/** A lesson's world for quest progress: its lesson ids in map order and its quests. */
+/** A lesson's world for quest progress: its lesson ids per path, in map order, and its quests. */
 function worldOf(lessonId) {
   const worldId = getLesson(lessonId)?.worldId;
   const world = worldId ? getWorld(worldId) : null;
   if (!world) return null;
   return {
-    lessonIds: world.lessons.map((l) => l.id),
+    lessonIds: lessonIdsByPath(world),
     quests: questsInPlay(world.id, getQuests(world.id)),
   };
 }
@@ -71,7 +72,7 @@ function worldOf(lessonId) {
 function badgeRules() {
   return {
     achievements: ACHIEVEMENTS,
-    worlds: listWorlds().map((w) => ({ id: w.id, lessonIds: w.lessons.map((l) => l.id) })),
+    worlds: badgeWorlds(listWorlds()),
   };
 }
 

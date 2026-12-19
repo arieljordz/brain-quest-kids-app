@@ -12,6 +12,9 @@ const MAX_STARS = 3;
 /** "numeria.l01" → "numeria". */
 const worldOfLesson = (lessonId) => String(lessonId).split('.')[0];
 
+/** The key a world (or one of its paths) has in finishedIn and worldsCompleted. */
+const worldKey = (worldId, pathId) => (pathId ? `${worldId}/${pathId}` : worldId);
+
 /** Activities answered correctly on the third try ("Never Give Up"). */
 function retrySuccessesIn(activities) {
   return (activities ?? []).filter((a) => a && !a.skipped && a.correct && (a.tries ?? 0) >= 3)
@@ -21,7 +24,8 @@ function retrySuccessesIn(activities) {
 /**
  * The facts badges are checked against.
  * - `bestStars`: lesson id → best stars (a finished lesson always has at least 1).
- * - `worlds`: `[{ id, lessonIds }]`, for "finish every lesson in a world".
+ * - `worlds`: `[{ id, pathId?, lessonIds }]`, for "finish every lesson in a world" (or in one of
+ *   its paths: shared/paths.js badgeWorlds gives one entry per path).
  * - `level`, `daysPlayed`, `retrySuccesses`: counts.
  */
 function achievementFacts({
@@ -41,17 +45,17 @@ function achievementFacts({
     level_reached: Number(level) || 1,
     worlds_played: new Set(finished.map(([id]) => worldOfLesson(id))).size,
     retry_success: Number(retrySuccesses) || 0,
-    // World id → finished lessons on its map.
+    // World id (or "world/path") → finished lessons on it.
     finishedIn: Object.fromEntries(
       worlds.map((w) => [
-        w.id,
+        worldKey(w.id, w.pathId),
         (w.lessonIds ?? []).filter((id) => Number(bestStars[id]) > 0).length,
       ]),
     ),
     worldsCompleted: new Set(
       worlds
         .filter((w) => w.lessonIds?.length && w.lessonIds.every((id) => Number(bestStars[id]) > 0))
-        .map((w) => w.id),
+        .map((w) => worldKey(w.id, w.pathId)),
     ),
   };
 }
@@ -63,10 +67,11 @@ function achievementFacts({
 function achievementProgress(achievement, facts, worlds = []) {
   const rule = achievement?.rule ?? {};
   if (rule.type === 'world_completed') {
-    if (facts.worldsCompleted.has(rule.worldId)) return { progress: 1, target: 1, done: true };
-    const world = worlds.find((w) => w.id === rule.worldId);
+    const key = worldKey(rule.worldId, rule.pathId);
+    if (facts.worldsCompleted.has(key)) return { progress: 1, target: 1, done: true };
+    const world = worlds.find((w) => worldKey(w.id, w.pathId) === key);
     const target = world?.lessonIds?.length ?? 0;
-    const progress = facts.finishedIn?.[rule.worldId] ?? 0;
+    const progress = facts.finishedIn?.[key] ?? 0;
     return { progress: Math.min(progress, target), target, done: false };
   }
   const target = Math.max(1, Number(rule.count) || 0);

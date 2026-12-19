@@ -2,13 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.com/brainquest/schema/quests.schema.json",
   "title": "Quests",
-  "description": "The quests of one world. Goals count only lessons in that world.",
+  "description": "The quests of one world. Goals count only the lessons of the quest's path: the first path, or the one named by pathId.",
   "type": "array",
   "items": {
     "type": "object",
     "properties": {
       "id": { "$ref": "common.schema.json#/$defs/questId" },
       "worldId": { "$ref": "common.schema.json#/$defs/worldId" },
+      "pathId": {
+        "description": "A path in world.json paths. Missing means the first path (lessons).",
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
       "title": { "type": "string", "minLength": 1, "maxLength": 40 },
       "story": {
         "description": "What the guide says when giving the quest.",

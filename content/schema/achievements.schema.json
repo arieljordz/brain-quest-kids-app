@@ -46,10 +46,11 @@
             "additionalProperties": false
           },
           {
-            "description": "Finish every lesson in one world.",
+            "description": "Finish every lesson in one path of a world: the first path, or the one named by pathId.",
             "properties": {
               "type": { "const": "world_completed" },
-              "worldId": { "$ref": "common.schema.json#/$defs/worldId" }
+              "worldId": { "$ref": "common.schema.json#/$defs/worldId" },
+              "pathId": { "type": "string", "pattern": "^[a-z0-9-]+$" }
             },
             "required": ["type", "worldId"],
             "additionalProperties": false

@@ -1,6 +1,6 @@
 {
   "id": "letterwood",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "Letterwood",
   "subject": "english",
   "description": "A storybook forest with talking books, letter-shaped trees and rhyming rivers.",
@@ -22,5 +22,24 @@
     { "id": "letterwood.l08", "x": 0.45, "y": 0.26 },
     { "id": "letterwood.l09", "x": 0.78, "y": 0.16 },
     { "id": "letterwood.l10", "x": 0.5, "y": 0.05 }
+  ],
+  "paths": [
+    {
+      "id": "grades-3-4",
+      "name": "Grades 3–4",
+      "grades": [3, 4],
+      "lessons": [
+        { "id": "letterwood.l11", "x": 0.22, "y": 0.95 },
+        { "id": "letterwood.l12", "x": 0.55, "y": 0.86 },
+        { "id": "letterwood.l13", "x": 0.82, "y": 0.76 },
+        { "id": "letterwood.l14", "x": 0.55, "y": 0.66 },
+        { "id": "letterwood.l15", "x": 0.22, "y": 0.56 },
+        { "id": "letterwood.l16", "x": 0.45, "y": 0.46 },
+        { "id": "letterwood.l17", "x": 0.8, "y": 0.36 },
+        { "id": "letterwood.l18", "x": 0.55, "y": 0.26 },
+        { "id": "letterwood.l19", "x": 0.22, "y": 0.16 },
+        { "id": "letterwood.l20", "x": 0.5, "y": 0.05 }
+      ]
+    }
   ]
 }

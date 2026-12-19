@@ -61,8 +61,8 @@ There is one player per phone. There are no parent accounts, child profiles or p
 
 | ID | Screen | Description | Built in |
 |---|---|---|---|
-| G1 | World select | The first screen: every world's card with progress (stars / crystals lit); Quests, Trophies and Settings buttons; HUD at top | 3.1, 6.0a |
-| G2 | World map | Scrollable map of crystal nodes; avatar on current node; quest giver; HUD | 3.1 |
+| G1 | World select | The first screen: every world's card with progress (stars / crystals lit, one line per path in a world with two paths); Quests, Trophies and Settings buttons; HUD at top | 3.1, 6.0a, 6.3a |
+| G2 | World map | Scrollable map of crystal nodes; avatar on current node; quest giver; HUD. A world with two paths shows a tab per path (Grades 1–2, Grades 3–4); the guide gives the open tab's quests | 3.1, 6.3a |
 | G3 | Lesson intro | Guide character, lesson goal (read aloud), "Start" | 2.3 |
 | G4 | Activity player | One activity at a time, progress bar, 🔊 read-aloud, hint from Pip, exit button | 2.1–2.3 |
 | G5 | Lesson results | Stars, correct count, guide message | 2.3 |
@@ -113,14 +113,15 @@ Content lives in the app bundle, so the database stores **string IDs** that poin
 | Thing | ID format | Example |
 |---|---|---|
 | World | `<world>` | `numeria` |
-| Lesson | `<world>.l<nn>` | `numeria.l04` |
+| Path | `grades-<a>-<b>` (the first path, `lessons` in `world.json`, is `main`) | `grades-3-4` |
+| Lesson | `<world>.l<nn>` (l01–l10 grades 1–2, l11–l20 grades 3–4) | `numeria.l04` |
 | Activity | `<lesson>.a<nn>` | `numeria.l04.a07` |
 | Quest | `<world>.q<n>` | `letterwood.q2` |
 | Achievement | `ach.<slug>` | `ach.first-light` |
 | Avatar | `avatar.<slug>` | `avatar.kid-1`, `avatar.fox` |
 | Skill tag | `<subject>.<skill>` | `math.addition-10` |
 
-The exact JSON format is defined in Phase 0.3 (`content/schema/`).
+The exact JSON format is defined in Phase 0.3 (`content/schema/`). From Phase 6.3a a world can list more paths in `paths`; quests and the `world_completed` badge rule take an optional `pathId`, and count the first path when it is missing. Lesson and quest IDs stay unique across a world's paths, so stored results need no path.
 
 ---
 
@@ -184,7 +185,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | `bq.player` | Name (default "Quester"), avatar, install ID | 6.0a |
 | `bq.progress` | XP, best stars and completions per lesson, quests, badges, days played, third-try answers, celebrated level, quests the guide has offered | 2.4, 6.0a |
 | `bq.results` | Results waiting to be uploaded | 6.0a |
-| `bq.settings` | Music and sound switches | 4.5 |
+| `bq.settings` | Music and sound switches; the map tab last open per world | 4.5, 6.3a |
 | `bq.stats` | The last group numbers from the server, and when they were fetched | 6.0b |
 | (memory) | The lesson being played; the break-nudge timer | 2.3, 4.5 |
 | (app bundle) | Content packs, read-only | 2.1 |
@@ -338,6 +339,7 @@ For now the staging server is the only server (decision Q7).
 | §4 Who plays | G1 as the first screen, G11, `bq.player` |
 | §5 Core loop | Screens G1–G6 |
 | §6 Lessons, mistakes, stars | G3–G5, shared star rules, server rule 4 in §7.3 |
+| §4 Paths | G1, G2 tabs, `bq.settings`, `shared/paths.js` |
 | §7 Progression, levels | `bq.progress`, unlock rule in §5 |
 | §8 Rewards | Shared reward functions |
 | §9 Character | Avatar in G11, HUD and map |

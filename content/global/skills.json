@@ -18,6 +18,19 @@
   { "tag": "math.time-hours", "name": "Telling time (hours)" },
   { "tag": "math.time-half-hours", "name": "Telling time (half hours)" },
   { "tag": "math.money-coins", "name": "Coins and money" },
+  { "tag": "math.place-value-10000", "name": "Place value to 10,000" },
+  {
+    "tag": "math.add-subtract-1000",
+    "name": "Adding and taking away to 1,000"
+  },
+  { "tag": "math.multiplication", "name": "Multiplying as equal groups" },
+  { "tag": "math.times-tables", "name": "Times tables" },
+  { "tag": "math.division", "name": "Dividing as sharing" },
+  { "tag": "math.fractions", "name": "Fractions" },
+  { "tag": "math.compare-fractions", "name": "Comparing fractions" },
+  { "tag": "math.measurement", "name": "Measuring (metric)" },
+  { "tag": "math.time-minutes", "name": "Telling time to the minute" },
+  { "tag": "math.area-perimeter", "name": "Area and perimeter" },
   { "tag": "english.letter-recognition", "name": "Knowing letters" },
   { "tag": "english.upper-lower-case", "name": "Capital and small letters" },
   { "tag": "english.alphabet-order", "name": "Alphabet order" },
@@ -34,6 +47,22 @@
   { "tag": "english.verbs", "name": "Doing words (verbs)" },
   { "tag": "english.reading-comprehension", "name": "Understanding stories" },
   { "tag": "english.sequencing", "name": "Story order" },
+  { "tag": "english.prefixes-suffixes", "name": "Prefixes and suffixes" },
+  { "tag": "english.synonyms-antonyms", "name": "Synonyms and antonyms" },
+  { "tag": "english.homophones", "name": "Homophones (there, their)" },
+  { "tag": "english.plurals", "name": "Plurals" },
+  { "tag": "english.past-tense", "name": "Past tense verbs" },
+  { "tag": "english.adjectives-adverbs", "name": "Adjectives and adverbs" },
+  {
+    "tag": "english.punctuation-3-4",
+    "name": "Commas, question marks and apostrophes"
+  },
+  {
+    "tag": "english.compounds-contractions",
+    "name": "Compound words and contractions"
+  },
+  { "tag": "english.main-idea", "name": "Main idea and details" },
+  { "tag": "english.inference", "name": "Reading between the lines" },
   { "tag": "science.living-things", "name": "Living and non-living things" },
   { "tag": "science.plants", "name": "How plants grow" },
   { "tag": "science.animal-habitats", "name": "Where animals live" },

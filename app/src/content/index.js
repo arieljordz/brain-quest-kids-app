@@ -1,5 +1,6 @@
 // Content loader: the JSON packs in content/, bundled with the app (MVP, SRS §6).
 // Files are listed in packs.generated.js, which `npm run content:index` writes.
+import { allLessonIds } from '../../../shared/paths.js';
 import { assets, lessons, manifest, quests, worlds } from './packs.generated';
 
 export { manifest };
@@ -39,7 +40,7 @@ export function getActivity(activityId) {
 /** Every activity in every lesson, in pack order. Used by the dev playground. */
 export function listActivities() {
   return manifest.worlds.flatMap((worldId) =>
-    (worlds[worldId]?.lessons ?? []).flatMap(({ id }) => lessons[id]?.activities ?? []),
+    allLessonIds(worlds[worldId]).flatMap((id) => lessons[id]?.activities ?? []),
   );
 }
 

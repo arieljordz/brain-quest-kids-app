@@ -14,8 +14,23 @@ import { colors, radius, shadow, spacing } from '../../theme';
 import { speechOf } from '../logic';
 import Tile from '../Tile';
 
-// Choices are big cards: at least 96 dp tall, well over the 64 dp child minimum (SRS §10).
+// Choices are big cards: at least 96 dp tall, well over the 64 dp child minimum (SRS §10). Sentence
+// choices sit one per row and are 72 dp tall, so three of them still fit under a reading passage.
 const CHOICE_HEIGHT = 96;
+const ROW_HEIGHT = 72;
+
+/**
+ * How the choices are laid out, from the longest text: short answers in a grid in big type, longer
+ * ones in smaller type, and sentences (grade 3–4 reading, Phase 6.3a) one per row.
+ */
+export function choiceLayout(choices) {
+  const longest = Math.max(0, ...choices.map((c) => [...(c.text ?? '')].length));
+  if (longest > 16) return { cell: 'row', textVariant: 'heading' };
+  return {
+    cell: choices.length === 2 ? 'wide' : 'grid',
+    textVariant: longest > 8 ? 'title' : 'display',
+  };
+}
 
 /**
  * multiple_choice: tap the right answer from 2–4 shuffled choices (`view.choices`).
@@ -26,6 +41,7 @@ const CHOICE_HEIGHT = 96;
 export default function MultipleChoice({ activity, view, status, wrongResponses, onAnswer }) {
   const answering = status === 'answering';
   const lastWrong = answering ? wrongResponses[wrongResponses.length - 1] : undefined;
+  const layout = choiceLayout(view.choices);
   return (
     <View style={styles.grid} accessibilityRole="radiogroup">
       {view.choices.map((choice) => {
@@ -42,7 +58,7 @@ export default function MultipleChoice({ activity, view, status, wrongResponses,
             state={state}
             // Changes on every wrong try, so picking the same wrong choice again shakes again.
             shakeKey={state === 'wrong' ? wrongResponses.length : 0}
-            wide={view.choices.length === 2}
+            layout={layout}
             disabled={!answering}
             onPress={() => onAnswer(choice.id)}
           />
@@ -59,7 +75,7 @@ const STATE_STYLES = {
   answer: { bg: '#E3F7EC', border: colors.success, icon: '👉' },
 };
 
-function Choice({ choice, activityId, state, shakeKey, wide, disabled, onPress }) {
+function Choice({ choice, activityId, state, shakeKey, layout, disabled, onPress }) {
   const reduceMotion = useReducedMotion();
   const x = useSharedValue(0);
   const scale = useSharedValue(1);
@@ -95,7 +111,7 @@ function Choice({ choice, activityId, state, shakeKey, wide, disabled, onPress }
         : strings.activity.choiceRight;
 
   return (
-    <Animated.View style={[wide ? styles.cellWide : styles.cell, animated]}>
+    <Animated.View style={[CELL_STYLES[layout.cell], animated]}>
       <Pressable
         accessibilityRole="radio"
         accessibilityLabel={[spoken, stateLabel].filter(Boolean).join(', ')}
@@ -104,12 +120,13 @@ function Choice({ choice, activityId, state, shakeKey, wide, disabled, onPress }
         onPress={onPress}
         style={({ pressed }) => [
           styles.choice,
+          layout.cell === 'row' && styles.choiceRow,
           { backgroundColor: s.bg, borderColor: s.border },
           state === 'wrong' && styles.dimmed,
           pressed && styles.pressed,
         ]}
       >
-        <Tile tile={choice} contentId={activityId} textVariant="display" bigEmoji />
+        <Tile tile={choice} contentId={activityId} textVariant={layout.textVariant} bigEmoji />
         {s.icon ? (
           <Text style={styles.badge} accessibilityElementsHidden importantForAccessibility="no">
             {s.icon}
@@ -133,6 +150,9 @@ const styles = StyleSheet.create({
   cellWide: {
     flex: 1,
   },
+  cellRow: {
+    width: '100%',
+  },
   choice: {
     minHeight: CHOICE_HEIGHT,
     borderRadius: radius.md,
@@ -142,6 +162,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     ...shadow.card,
+  },
+  choiceRow: {
+    minHeight: ROW_HEIGHT,
+    paddingHorizontal: spacing.lg,
   },
   dimmed: {
     opacity: 0.6,
@@ -156,3 +180,5 @@ const styles = StyleSheet.create({
     fontSize: 20,
   },
 });
+
+const CELL_STYLES = { grid: styles.cell, wide: styles.cellWide, row: styles.cellRow };

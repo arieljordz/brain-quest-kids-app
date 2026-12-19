@@ -2,17 +2,22 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FIRST_PATH, worldPaths } from '../../../../../shared/paths.js';
 import { useWorldMusic } from '../../../audio';
 import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
+import PathTabs from '../../../map/PathTabs';
 import WorldMap from '../../../map/WorldMap';
 import QuestGiver from '../../../quests/QuestGiver';
 import { usePlayerStore } from '../../../stores/playerStore';
 import { useBestStars } from '../../../stores/progressStore';
+import { useSettingsStore } from '../../../stores/settingsStore';
 import strings from '../../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../../theme';
 
-// G2 World map: the world's crystal path, read from its JSON, lit from the player's progress.
+// G2 World map: the world's crystal path, read from its JSON, lit from the player's progress. A
+// world with more than one path (grades 1–2 and 3–4, Phase 6.3a) shows tabs; the phone remembers
+// the last one per world.
 export default function WorldMapScreen() {
   const { worldId } = useLocalSearchParams();
   useWorldMusic(worldId);
@@ -20,16 +25,21 @@ export default function WorldMapScreen() {
   const avatarId = usePlayerStore((s) => s.avatarId);
   const bestStars = useBestStars();
   const world = getWorld(worldId);
+  const paths = useMemo(() => worldPaths(world), [world]);
+  const savedPath = useSettingsStore((s) => s.mapPaths?.[worldId]);
+  const setMapPath = useSettingsStore((s) => s.setMapPath);
+  const path = paths.find((p) => p.id === savedPath) ?? paths[0];
+  const pathId = path?.id ?? FIRST_PATH;
 
   const nodes = useMemo(
     () =>
-      (world?.lessons ?? []).map(({ id, x, y }) => ({
+      (path?.lessons ?? []).map(({ id, x, y }) => ({
         id,
         x,
         y,
         title: getLesson(id)?.title ?? id,
       })),
-    [world],
+    [path],
   );
 
   if (!world) return <Redirect href="/worlds" />;
@@ -44,10 +54,18 @@ export default function WorldMapScreen() {
         <Text variant="title" color={theme.ink ?? theme.primary} style={styles.title}>
           {world.name}
         </Text>
-        <QuestGiver world={world} color={theme.ink ?? theme.primary} />
+        <QuestGiver world={world} pathId={pathId} color={theme.ink ?? theme.primary} />
       </View>
 
+      <PathTabs
+        paths={paths}
+        selected={pathId}
+        color={theme.ink ?? theme.primary}
+        onSelect={(id) => setMapPath(world.id, id)}
+      />
+
       <WorldMap
+        key={pathId}
         nodes={nodes}
         bestStars={bestStars}
         color={theme.primary}

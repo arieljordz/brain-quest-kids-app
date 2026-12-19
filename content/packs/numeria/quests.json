@@ -25,5 +25,35 @@
     "completeText": "Every crystal is shining! You are the Master of Numeria.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q4",
+    "worldId": "numeria",
+    "pathId": "grades-3-4",
+    "title": "The Crystal Vault",
+    "story": "Hoo! Deep in the caves is a vault of giant numbers. Open it by finishing three lessons on the Grades 3–4 path!",
+    "completeText": "The vault is open! Those big numbers are no match for you.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q5",
+    "worldId": "numeria",
+    "pathId": "grades-3-4",
+    "title": "Hoot's Star Map",
+    "story": "I am drawing a map of the night sky. Can you earn fifteen stars on the Grades 3–4 path to fill it in?",
+    "completeText": "Fifteen stars! My star map is the finest in all of Numeria.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q6",
+    "worldId": "numeria",
+    "pathId": "grades-3-4",
+    "title": "Champion of Numeria",
+    "story": "Only a champion can light every crystal on the Grades 3–4 path. Will you take the challenge?",
+    "completeText": "Every crystal on the path is shining! You are the Champion of Numeria.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button, Card, Screen, Text } from '../../components';
+import { worldPaths } from '../../../../shared/paths.js';
 import { listWorlds } from '../../content';
 import { nodeStates, worldSummary } from '../../map/rules';
 import { COMING_SOON } from '../../quests/logic';
@@ -11,6 +12,7 @@ import strings from '../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../theme';
 
 const t = strings.map;
+const sumOf = (list, key) => list.reduce((total, item) => total + item[key], 0);
 
 // G1 World select, the first screen: every world in the content, with the player's stars and lit
 // crystals. Every world is open from the start (GDD §7).
@@ -24,12 +26,21 @@ export default function Worlds() {
       <Text variant="title">{strings.game.worlds}</Text>
 
       {listWorlds().map((w) => {
-        const summary = worldSummary(
-          nodeStates(
-            w.lessons.map((l) => l.id),
-            bestStars,
+        // One summary per path; most worlds have one (grades 3–4 came as a second path in 6.3a).
+        const paths = worldPaths(w).map((p) => ({
+          name: p.name,
+          ...worldSummary(
+            nodeStates(
+              p.lessons.map((l) => l.id),
+              bestStars,
+            ),
           ),
-        );
+        }));
+        const summary = paths[0];
+        const progressText =
+          paths.length > 1
+            ? paths.map((p) => t.pathSpoken(p.name, p.lit, p.total, t.stars(p.stars))).join('. ')
+            : `${t.worldLit(summary.lit, summary.total)}, ${t.stars(summary.stars)}`;
         const subject = t.subjects[w.subject] ?? w.subject;
         const soon = COMING_SOON.has(w.id);
         const players = groupCount(worldCounts, w.id);
@@ -46,7 +57,7 @@ export default function Worlds() {
             accessibilityLabel={
               soon
                 ? `${w.name}, ${subject}: ${t.comingSoon}`
-                : `${t.worldCard(w.name, subject)}. ${t.worldLit(summary.lit, summary.total)}, ${t.stars(summary.stars)}${playersText ? `. ${playersText.replace('👥 ', '')}` : ''}`
+                : `${t.worldCard(w.name, subject)}. ${progressText}${playersText ? `. ${playersText.replace('👥 ', '')}` : ''}`
             }
           >
             <Text style={styles.worldEmoji}>{worldArt[w.id]?.emoji ?? '🗺️'}</Text>
@@ -63,10 +74,23 @@ export default function Worlds() {
                 </View>
               ) : (
                 <>
-                  <Text variant="caption" color="textOnPrimary">
-                    {t.worldStars(summary.stars, summary.maxStars)} ·{' '}
-                    {t.worldLit(summary.lit, summary.total)}
-                  </Text>
+                  {paths.length > 1 ? (
+                    <>
+                      <Text variant="caption" color="textOnPrimary">
+                        {t.worldStars(sumOf(paths, 'stars'), sumOf(paths, 'maxStars'))}
+                      </Text>
+                      {paths.map((p) => (
+                        <Text key={p.name} variant="caption" color="textOnPrimary">
+                          {t.pathLine(p.name, p.lit, p.total)}
+                        </Text>
+                      ))}
+                    </>
+                  ) : (
+                    <Text variant="caption" color="textOnPrimary">
+                      {t.worldStars(summary.stars, summary.maxStars)} ·{' '}
+                      {t.worldLit(summary.lit, summary.total)}
+                    </Text>
+                  )}
                   {playersText ? (
                     <Text variant="caption" color="textOnPrimary">
                       {playersText}

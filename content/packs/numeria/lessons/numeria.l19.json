@@ -1,0 +1,306 @@
+{
+  "id": "numeria.l19",
+  "worldId": "numeria",
+  "title": "Time to the Minute",
+  "goal": "Tick, tock! Let us read the time to the minute and work out how long things take.",
+  "grade": 4,
+  "skillTags": ["math.time-minutes", "math.word-problems"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l19.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How many minutes are in 1 hour?"
+      },
+      "choices": [
+        {
+          "id": "c-60",
+          "text": "60"
+        },
+        {
+          "id": "c-100",
+          "text": "100"
+        },
+        {
+          "id": "c-30",
+          "text": "30"
+        }
+      ],
+      "answer": "c-60",
+      "hint": "The minute hand goes all the way around once.",
+      "explanation": "1 hour = 60 minutes.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l19.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What time is it 15 minutes after 3:00?",
+        "speech": "What time is it 15 minutes after 3 o'clock?"
+      },
+      "choices": [
+        {
+          "id": "c-3-15",
+          "text": "3:15",
+          "speech": "3 15"
+        },
+        {
+          "id": "c-3-30",
+          "text": "3:30",
+          "speech": "3 30"
+        },
+        {
+          "id": "c-3-oh-5",
+          "text": "3:05",
+          "speech": "3 oh 5"
+        }
+      ],
+      "answer": "c-3-15",
+      "hint": "Count on 15 minutes from 3:00.",
+      "explanation": "15 minutes after 3:00 is 3:15, also called quarter past 3.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l19.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The clock says 7:45. Which is the same time?",
+        "speech": "The clock says 7 45. Which is the same time?"
+      },
+      "choices": [
+        {
+          "id": "c-quarter-to-8",
+          "text": "quarter to 8"
+        },
+        {
+          "id": "c-quarter-past-7",
+          "text": "quarter past 7"
+        },
+        {
+          "id": "c-half-past-7",
+          "text": "half past 7"
+        }
+      ],
+      "answer": "c-quarter-to-8",
+      "hint": "45 minutes past 7 is 15 minutes before 8.",
+      "explanation": "7:45 is 15 minutes before 8, so it is quarter to 8.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l19.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the times in order, earliest first."
+      },
+      "items": [
+        {
+          "id": "i1-8-oh-5",
+          "text": "8:05",
+          "speech": "8 oh 5"
+        },
+        {
+          "id": "i2-8-20",
+          "text": "8:20",
+          "speech": "8 20"
+        },
+        {
+          "id": "i3-8-50",
+          "text": "8:50",
+          "speech": "8 50"
+        },
+        {
+          "id": "i4-9-10",
+          "text": "9:10",
+          "speech": "9 10"
+        }
+      ],
+      "hint": "Look at the hour first, then the minutes.",
+      "explanation": "8:05, 8:20, 8:50, then 9:10.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l19.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each time to how we say it."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "6:30",
+            "speech": "6 30"
+          },
+          "right": {
+            "text": "half past 6"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "6:15",
+            "speech": "6 15"
+          },
+          "right": {
+            "text": "quarter past 6"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "6:45",
+            "speech": "6 45"
+          },
+          "right": {
+            "text": "quarter to 7"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "6:00",
+            "speech": "6 o'clock"
+          },
+          "right": {
+            "text": "6 o'clock"
+          }
+        }
+      ],
+      "hint": "A quarter of an hour is 15 minutes. Half an hour is 30 minutes.",
+      "explanation": "6:30 is half past 6, 6:15 is quarter past 6, 6:45 is quarter to 7 and 6:00 is 6 o'clock.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l19.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "School starts at 8:30 in the morning and ends at 2:30 in the afternoon. How long is the school day?",
+        "speech": "School starts at 8 30 in the morning and ends at 2 30 in the afternoon. How long is the school day?"
+      },
+      "choices": [
+        {
+          "id": "c-6-hours",
+          "text": "6 hours"
+        },
+        {
+          "id": "c-4-hours",
+          "text": "4 hours"
+        },
+        {
+          "id": "c-10-hours",
+          "text": "10 hours"
+        }
+      ],
+      "answer": "c-6-hours",
+      "hint": "Count the hours: 8:30 to 12:30, then on to 2:30.",
+      "explanation": "8:30 to 12:30 is 4 hours, and 12:30 to 2:30 is 2 more: 6 hours.",
+      "skillTags": ["math.time-minutes", "math.word-problems"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l19.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What time is it 25 minutes after 4:10?",
+        "speech": "What time is it 25 minutes after 4 10?"
+      },
+      "choices": [
+        {
+          "id": "c-4-35",
+          "text": "4:35",
+          "speech": "4 35"
+        },
+        {
+          "id": "c-4-25",
+          "text": "4:25",
+          "speech": "4 25"
+        },
+        {
+          "id": "c-4-45",
+          "text": "4:45",
+          "speech": "4 45"
+        }
+      ],
+      "answer": "c-4-35",
+      "hint": "Add 25 to the 10 minutes.",
+      "explanation": "10 + 25 = 35, so the time is 4:35.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l19.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "How many minutes are in 2 hours?"
+      },
+      "answer": "120",
+      "maxLength": 5,
+      "hint": "Each hour is 60 minutes.",
+      "explanation": "60 + 60 = 120 minutes.",
+      "skillTags": ["math.time-minutes"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l19.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Professor Hoot starts reading at 6:40 and stops at 7:05. How long was that?",
+        "speech": "Professor Hoot starts reading at 6 40 and stops at 7 oh 5. How long was that?"
+      },
+      "choices": [
+        {
+          "id": "c-25-minutes",
+          "text": "25 minutes"
+        },
+        {
+          "id": "c-35-minutes",
+          "text": "35 minutes"
+        },
+        {
+          "id": "c-45-minutes",
+          "text": "45 minutes"
+        }
+      ],
+      "answer": "c-25-minutes",
+      "hint": "6:40 to 7:00 is 20 minutes. Then 5 more.",
+      "explanation": "20 minutes to 7:00, then 5 more: 25 minutes.",
+      "skillTags": ["math.time-minutes", "math.word-problems"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l19.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The bus comes at 9:55. It is 9:38 now. How many minutes until the bus comes?",
+        "speech": "The bus comes at 9 55. It is 9 38 now. How many minutes until the bus comes?"
+      },
+      "choices": [
+        {
+          "id": "c-17-minutes",
+          "text": "17 minutes"
+        },
+        {
+          "id": "c-23-minutes",
+          "text": "23 minutes"
+        },
+        {
+          "id": "c-27-minutes",
+          "text": "27 minutes"
+        }
+      ],
+      "answer": "c-17-minutes",
+      "hint": "Count on from 38 to 55.",
+      "explanation": "55 − 38 = 17 minutes.",
+      "skillTags": ["math.time-minutes", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

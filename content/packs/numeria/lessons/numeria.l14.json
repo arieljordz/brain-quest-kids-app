@@ -1,0 +1,289 @@
+{
+  "id": "numeria.l14",
+  "worldId": "numeria",
+  "title": "Times Tables",
+  "goal": "Owls are famous for their times tables. Let us practice the 2s, 3s, 4s, 5s and 10s!",
+  "grade": 3,
+  "skillTags": ["math.times-tables", "math.word-problems"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l14.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "2 × 6 = ?",
+        "speech": "What is 2 times 6?"
+      },
+      "choices": [
+        {
+          "id": "c-12",
+          "text": "12"
+        },
+        {
+          "id": "c-8",
+          "text": "8"
+        },
+        {
+          "id": "c-26",
+          "text": "26"
+        }
+      ],
+      "answer": "c-12",
+      "hint": "Double 6.",
+      "explanation": "2 × 6 = 12.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l14.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "5 × 4 = ?",
+        "speech": "What is 5 times 4?"
+      },
+      "choices": [
+        {
+          "id": "c-20",
+          "text": "20"
+        },
+        {
+          "id": "c-9",
+          "text": "9"
+        },
+        {
+          "id": "c-25",
+          "text": "25"
+        }
+      ],
+      "answer": "c-20",
+      "hint": "Count by 5s: 5, 10, 15, ...",
+      "explanation": "5 × 4 = 20.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l14.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "10 × 7 = ?",
+        "speech": "What is 10 times 7?"
+      },
+      "choices": [
+        {
+          "id": "c-70",
+          "text": "70"
+        },
+        {
+          "id": "c-17",
+          "text": "17"
+        },
+        {
+          "id": "c-107",
+          "text": "107"
+        }
+      ],
+      "answer": "c-70",
+      "hint": "Times 10: put a 0 after the 7.",
+      "explanation": "10 × 7 = 70.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l14.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Count by 5s. Put the numbers in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "i1-15",
+          "text": "15"
+        },
+        {
+          "id": "i2-20",
+          "text": "20"
+        },
+        {
+          "id": "i3-25",
+          "text": "25"
+        },
+        {
+          "id": "i4-30",
+          "text": "30"
+        },
+        {
+          "id": "i5-35",
+          "text": "35"
+        }
+      ],
+      "hint": "Each number is 5 more than the one before.",
+      "explanation": "15, 20, 25, 30, 35.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l14.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each fact to its answer."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "3 × 3",
+            "speech": "3 times 3"
+          },
+          "right": {
+            "text": "9"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "4 × 5",
+            "speech": "4 times 5"
+          },
+          "right": {
+            "text": "20"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "2 × 8",
+            "speech": "2 times 8"
+          },
+          "right": {
+            "text": "16"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "10 × 3",
+            "speech": "10 times 3"
+          },
+          "right": {
+            "text": "30"
+          }
+        }
+      ],
+      "hint": "2 × 8 is double 8.",
+      "explanation": "3 × 3 = 9, 4 × 5 = 20, 2 × 8 = 16 and 10 × 3 = 30.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l14.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "3 × 7 = ?",
+        "speech": "What is 3 times 7?"
+      },
+      "choices": [
+        {
+          "id": "c-21",
+          "text": "21"
+        },
+        {
+          "id": "c-24",
+          "text": "24"
+        },
+        {
+          "id": "c-10",
+          "text": "10"
+        }
+      ],
+      "answer": "c-21",
+      "hint": "Count by 3s seven times, or add 7 + 7 + 7.",
+      "explanation": "3 × 7 = 21.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l14.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "4 × 6 = ?",
+        "speech": "What is 4 times 6?"
+      },
+      "choices": [
+        {
+          "id": "c-24",
+          "text": "24"
+        },
+        {
+          "id": "c-20",
+          "text": "20"
+        },
+        {
+          "id": "c-28",
+          "text": "28"
+        }
+      ],
+      "answer": "c-24",
+      "hint": "Double 6 is 12, and double 12 is ...",
+      "explanation": "4 × 6 = 24.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l14.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "5 × 9 = ?",
+        "speech": "What is 5 times 9?"
+      },
+      "answer": "45",
+      "maxLength": 4,
+      "hint": "10 × 9 is 90. Half of that is ...",
+      "explanation": "5 × 9 = 45.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l14.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "4 × 8 = ?",
+        "speech": "What is 4 times 8?"
+      },
+      "answer": "32",
+      "maxLength": 4,
+      "hint": "Double 8, then double again.",
+      "explanation": "4 × 8 = 32.",
+      "skillTags": ["math.times-tables"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l14.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Each hand has 5 fingers. How many fingers are on 6 hands?"
+      },
+      "choices": [
+        {
+          "id": "c-30",
+          "text": "30"
+        },
+        {
+          "id": "c-11",
+          "text": "11"
+        },
+        {
+          "id": "c-25",
+          "text": "25"
+        }
+      ],
+      "answer": "c-30",
+      "hint": "Count by 5s six times.",
+      "explanation": "6 × 5 = 30 fingers.",
+      "skillTags": ["math.times-tables", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

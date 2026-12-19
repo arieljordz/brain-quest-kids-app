@@ -1,0 +1,324 @@
+{
+  "id": "letterwood.l17",
+  "worldId": "letterwood",
+  "title": "Punctuation Power",
+  "goal": "Little marks make a big difference! Let us use capitals, question marks, commas and apostrophes.",
+  "grade": 4,
+  "skillTags": ["english.punctuation-3-4"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l17.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sentence is a question?"
+      },
+      "choices": [
+        {
+          "id": "c-where-is-my-hat",
+          "text": "Where is my hat?"
+        },
+        {
+          "id": "c-my-hat-is-red",
+          "text": "My hat is red."
+        },
+        {
+          "id": "c-i-lost-my-hat",
+          "text": "I lost my hat."
+        }
+      ],
+      "answer": "c-where-is-my-hat",
+      "hint": "A question asks something.",
+      "explanation": "Where is my hat? asks something, so it ends with a question mark.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l17.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which mark goes at the end?  What time is it",
+        "speech": "Which mark goes at the end of: What time is it"
+      },
+      "choices": [
+        {
+          "id": "c-question-mark",
+          "text": "?",
+          "speech": "question mark"
+        },
+        {
+          "id": "c-period",
+          "text": ".",
+          "speech": "period"
+        },
+        {
+          "id": "c-comma",
+          "text": ",",
+          "speech": "comma"
+        }
+      ],
+      "answer": "c-question-mark",
+      "hint": "It is asking something.",
+      "explanation": "What time is it? is a question, so it needs a question mark.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l17.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which name of a city is written correctly?"
+      },
+      "choices": [
+        {
+          "id": "c-paris",
+          "text": "Paris",
+          "speech": "this one"
+        },
+        {
+          "id": "c-parisx",
+          "text": "paris",
+          "speech": "this one"
+        },
+        {
+          "id": "c-parisxx",
+          "text": "pARIS",
+          "speech": "this one"
+        }
+      ],
+      "answer": "c-paris",
+      "hint": "Names of places start with a capital letter.",
+      "explanation": "Paris is a name, so it starts with a capital P.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l17.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sentence uses capital letters correctly?"
+      },
+      "choices": [
+        {
+          "id": "c-on-monday-mia-went-to-london",
+          "text": "On Monday, Mia went to London.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-on-monday-mia-went-to-londonx",
+          "text": "on monday, mia went to london.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-on-monday-mia-went-to-londonxx",
+          "text": "On monday, Mia went to london.",
+          "speech": "this one"
+        }
+      ],
+      "answer": "c-on-monday-mia-went-to-london",
+      "hint": "Days, names and places all need capitals. So does the first word.",
+      "explanation": "On, Monday, Mia and London all need capital letters.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l17.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which list uses commas correctly?"
+      },
+      "choices": [
+        {
+          "id": "c-i-like-apples-pears-and-grapes",
+          "text": "I like apples, pears and grapes.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-i-like-apples-pears-and-grapesx",
+          "text": "I like, apples pears and grapes.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-i-like-apples-pears-and-grapesxx",
+          "text": "I like apples pears, and, grapes.",
+          "speech": "this one"
+        }
+      ],
+      "answer": "c-i-like-apples-pears-and-grapes",
+      "hint": "A comma goes between the things in a list.",
+      "explanation": "The comma goes between apples and pears.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l17.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one shows the bone belongs to the dog?"
+      },
+      "choices": [
+        {
+          "id": "c-the-dog-s-bone",
+          "text": "the dog's bone",
+          "speech": "this one"
+        },
+        {
+          "id": "c-the-dogs-bone",
+          "text": "the dogs bone",
+          "speech": "this one"
+        },
+        {
+          "id": "c-the-do-gs-bone",
+          "text": "the do'gs bone",
+          "speech": "this one"
+        }
+      ],
+      "answer": "c-the-dog-s-bone",
+      "hint": "An apostrophe and s show who something belongs to.",
+      "explanation": "The dog's bone: the apostrophe and s show the bone belongs to the dog.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l17.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Which mark ends each sentence?"
+      },
+      "targets": [
+        {
+          "id": "q",
+          "text": "Question mark ?"
+        },
+        {
+          "id": "p",
+          "text": "Period ."
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Is it raining",
+          "target": "q"
+        },
+        {
+          "id": "i2",
+          "text": "Can you swim",
+          "target": "q"
+        },
+        {
+          "id": "i3",
+          "text": "Who is that",
+          "target": "q"
+        },
+        {
+          "id": "i4",
+          "text": "I like rain",
+          "target": "p"
+        },
+        {
+          "id": "i5",
+          "text": "The sun is hot",
+          "target": "p"
+        },
+        {
+          "id": "i6",
+          "text": "We can swim",
+          "target": "p"
+        }
+      ],
+      "hint": "Questions often start with is, can or who.",
+      "explanation": "Is it raining? Can you swim? Who is that? are questions. The others are telling sentences.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l17.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one needs an exclamation mark?"
+      },
+      "choices": [
+        {
+          "id": "c-watch-out",
+          "text": "Watch out"
+        },
+        {
+          "id": "c-i-have-a-pencil",
+          "text": "I have a pencil"
+        },
+        {
+          "id": "c-the-book-is-blue",
+          "text": "The book is blue"
+        }
+      ],
+      "answer": "c-watch-out",
+      "hint": "Which one would you shout?",
+      "explanation": "Watch out! is said with strong feeling, so it gets an exclamation mark.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l17.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where does the comma go?"
+      },
+      "stimulus": {
+        "text": "Yes I would like some tea."
+      },
+      "choices": [
+        {
+          "id": "c-yes-i-would-like-some-tea",
+          "text": "Yes, I would like some tea.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-yes-i-would-like-some-teax",
+          "text": "Yes I, would like some tea.",
+          "speech": "this one"
+        },
+        {
+          "id": "c-yes-i-would-like-some-teaxx",
+          "text": "Yes I would, like some tea.",
+          "speech": "this one"
+        }
+      ],
+      "answer": "c-yes-i-would-like-some-tea",
+      "hint": "Put a comma after yes or no at the start.",
+      "explanation": "Yes, I would like some tea. The comma comes after yes.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l17.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word needs a capital letter?"
+      },
+      "stimulus": {
+        "text": "We visited sam at the park."
+      },
+      "choices": [
+        {
+          "id": "c-sam",
+          "text": "sam"
+        },
+        {
+          "id": "c-visited",
+          "text": "visited"
+        },
+        {
+          "id": "c-park",
+          "text": "park"
+        }
+      ],
+      "answer": "c-sam",
+      "hint": "Look for a person's name.",
+      "explanation": "Sam is a name, so it needs a capital S.",
+      "skillTags": ["english.punctuation-3-4"],
+      "difficulty": 3
+    }
+  ]
+}

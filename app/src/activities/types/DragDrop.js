@@ -49,6 +49,8 @@ function Sort({ activity, view, status, onAnswer }) {
   };
 
   const loose = view.items.filter((item) => !where(item));
+  // Sentence cards (grade 3–4 reading, Phase 6.3a) use smaller type so they fit the screen.
+  const long = longestText(activity.items) > LONG_TEXT;
 
   return (
     <View style={styles.wrap}>
@@ -73,7 +75,7 @@ function Sort({ activity, view, status, onAnswer }) {
                     <Tile
                       tile={item}
                       contentId={activity.id}
-                      textVariant="heading"
+                      textVariant={long ? 'bodyStrong' : 'heading'}
                       imageSize={32}
                     />
                   </View>
@@ -91,6 +93,7 @@ function Sort({ activity, view, status, onAnswer }) {
             activityId={activity.id}
             selected={selected === item.id}
             shakeKey={wrong.id === item.id ? wrong.n : 0}
+            textVariant={long ? 'heading' : 'title'}
             disabled={!answering}
             onDrop={async (x, y) => drop(item.id, await findZone(x, y))}
             onTap={() => setSelected((s) => (s === item.id ? null : item.id))}
@@ -136,9 +139,17 @@ function Order({ activity, view, status, wrongResponses, onAnswer }) {
 
   const pile = view.items.filter((item) => !shown.includes(item.id));
   // Short cards (numbers, letters) fit in one row; words like "Wednesday" need two slots a row.
-  const longest = Math.max(...activity.items.map((item) => [...(item.text ?? '')].length));
+  const longest = longestText(activity.items);
   const fitsSmall = longest <= (n <= 4 ? 4 : 5);
-  const slotWidth = !fitsSmall ? '47%' : n <= 4 ? `${Math.floor(100 / n) - 3}%` : '30%';
+  // Sentences (grade 3–4 story order, Phase 6.3a) get a whole row each.
+  const sentence = longest > SENTENCE;
+  const slotWidth = sentence
+    ? '100%'
+    : !fitsSmall
+      ? '47%'
+      : n <= 4
+        ? `${Math.floor(100 / n) - 3}%`
+        : '30%';
   const slotText = longest > 7 ? 'heading' : 'title';
 
   return (
@@ -181,6 +192,7 @@ function Order({ activity, view, status, wrongResponses, onAnswer }) {
             key={item.id}
             tile={item}
             activityId={activity.id}
+            textVariant={longest > LONG_TEXT ? 'heading' : 'title'}
             disabled={!answering}
             onDrop={async (x, y) => {
               const zone = await findZone(x, y);
@@ -294,10 +306,25 @@ function Count({ activity, status, wrongResponses, onAnswer }) {
 
 // ── shared ────────────────────────────────────────────────────────────────────────────────
 
-function Piece({ tile, activityId, selected, shakeKey, disabled, onDrop, onTap, ...a11y }) {
+// Cards whose text is longer than this use smaller type; longer than SENTENCE, a whole row.
+const LONG_TEXT = 12;
+const SENTENCE = 16;
+const longestText = (items) => Math.max(0, ...items.map((item) => [...(item.text ?? '')].length));
+
+function Piece({
+  tile,
+  activityId,
+  selected,
+  shakeKey,
+  disabled,
+  onDrop,
+  onTap,
+  textVariant = 'title',
+  ...a11y
+}) {
   const motion = useFeedbackMotion({ shakeKey });
   return (
-    <Animated.View style={motion}>
+    <Animated.View style={[styles.pieceWrap, motion]}>
       <Draggable
         onDrop={onDrop}
         onTap={onTap}
@@ -306,7 +333,7 @@ function Piece({ tile, activityId, selected, shakeKey, disabled, onDrop, onTap, 
         style={[styles.piece, selected && styles.pieceSelected]}
         {...a11y}
       >
-        <Tile tile={tile} contentId={activityId} textVariant="title" imageSize={48} />
+        <Tile tile={tile} contentId={activityId} textVariant={textVariant} imageSize={48} />
       </Draggable>
     </Animated.View>
   );
@@ -337,6 +364,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accentSoft,
   },
   inBasket: {
+    alignSelf: 'stretch',
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
@@ -348,6 +376,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.md,
     minHeight: 72,
+  },
+  pieceWrap: {
+    maxWidth: '100%',
   },
   piece: {
     minWidth: 72,
@@ -363,6 +394,7 @@ const styles = StyleSheet.create({
     ...shadow.card,
   },
   pieceSmall: {
+    maxWidth: '100%',
     minWidth: 48,
     minHeight: 48,
     borderBottomWidth: 3,

@@ -1,0 +1,321 @@
+{
+  "id": "letterwood.l11",
+  "worldId": "letterwood",
+  "title": "Prefixes and Suffixes",
+  "goal": "Little word parts can change a whole word! Let us collect them in my word basket.",
+  "grade": 3,
+  "skillTags": ["english.prefixes-suffixes", "english.spelling"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l11.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"unhappy\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-not-happy",
+          "text": "not happy"
+        },
+        {
+          "id": "c-very-happy",
+          "text": "very happy"
+        },
+        {
+          "id": "c-happy-again",
+          "text": "happy again"
+        }
+      ],
+      "answer": "c-not-happy",
+      "hint": "The prefix un- means \"not\".",
+      "explanation": "Unhappy means not happy.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l11.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"redo\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-do-again",
+          "text": "do again"
+        },
+        {
+          "id": "c-not-do",
+          "text": "not do"
+        },
+        {
+          "id": "c-do-badly",
+          "text": "do badly"
+        }
+      ],
+      "answer": "c-do-again",
+      "hint": "The prefix re- means \"again\".",
+      "explanation": "Redo means do again.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l11.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"careful\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-full-of-care",
+          "text": "full of care"
+        },
+        {
+          "id": "c-without-care",
+          "text": "without care"
+        },
+        {
+          "id": "c-care-again",
+          "text": "care again"
+        }
+      ],
+      "answer": "c-full-of-care",
+      "hint": "The suffix -ful means \"full of\".",
+      "explanation": "Careful means full of care.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l11.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"fearless\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-without-fear",
+          "text": "without fear"
+        },
+        {
+          "id": "c-full-of-fear",
+          "text": "full of fear"
+        },
+        {
+          "id": "c-fear-again",
+          "text": "fear again"
+        }
+      ],
+      "answer": "c-without-fear",
+      "hint": "The suffix -less means \"without\".",
+      "explanation": "Fearless means without fear.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l11.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word part to what it means."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "un-",
+            "speech": "u n, at the start"
+          },
+          "right": {
+            "text": "not"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "re-",
+            "speech": "r e, at the start"
+          },
+          "right": {
+            "text": "again"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "-ful",
+            "speech": "f u l, at the end"
+          },
+          "right": {
+            "text": "full of"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "-less",
+            "speech": "l e s s, at the end"
+          },
+          "right": {
+            "text": "without"
+          }
+        }
+      ],
+      "hint": "Think of unhappy, redo, careful and fearless.",
+      "explanation": "un- means not, re- means again, -ful means full of and -less means without.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l11.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is the word part at the start or the end?",
+        "speech": "Is the extra word part at the start, a prefix, or at the end, a suffix?"
+      },
+      "targets": [
+        {
+          "id": "prefix",
+          "text": "Prefix (start)"
+        },
+        {
+          "id": "suffix",
+          "text": "Suffix (end)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "unlock",
+          "target": "prefix"
+        },
+        {
+          "id": "i2",
+          "text": "reread",
+          "target": "prefix"
+        },
+        {
+          "id": "i3",
+          "text": "untie",
+          "target": "prefix"
+        },
+        {
+          "id": "i4",
+          "text": "helpful",
+          "target": "suffix"
+        },
+        {
+          "id": "i5",
+          "text": "hopeless",
+          "target": "suffix"
+        },
+        {
+          "id": "i6",
+          "text": "playful",
+          "target": "suffix"
+        }
+      ],
+      "hint": "A prefix comes before the base word. A suffix comes after it.",
+      "explanation": "Unlock, reread and untie have prefixes. Helpful, hopeless and playful have suffixes.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l11.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Add un- to \"kind\". What is the new word?",
+        "speech": "Add u n to the front of kind. What is the new word?"
+      },
+      "choices": [
+        {
+          "id": "c-unkind",
+          "text": "unkind",
+          "speech": "this word"
+        },
+        {
+          "id": "c-kindun",
+          "text": "kindun",
+          "speech": "this word"
+        },
+        {
+          "id": "c-rekind",
+          "text": "rekind",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-unkind",
+      "hint": "A prefix goes at the start of the word.",
+      "explanation": "un + kind = unkind, which means not kind.",
+      "skillTags": ["english.prefixes-suffixes", "english.spelling"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l11.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word means \"without a home\"?"
+      },
+      "choices": [
+        {
+          "id": "c-homeless",
+          "text": "homeless"
+        },
+        {
+          "id": "c-homeful",
+          "text": "homeful"
+        },
+        {
+          "id": "c-rehome",
+          "text": "rehome"
+        }
+      ],
+      "answer": "c-homeless",
+      "hint": "Which ending means \"without\"?",
+      "explanation": "Homeless means without a home.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l11.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Add re- to the word \"fill\". Write the new word.",
+        "speech": "Add r e to the front of the word fill. Write the new word."
+      },
+      "answer": "refill",
+      "maxLength": 8,
+      "hint": "Put re at the start: re + fill.",
+      "explanation": "re + fill = refill, which means fill again.",
+      "skillTags": ["english.prefixes-suffixes", "english.spelling"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l11.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Sam left the gate open, and the dog ran out. That was ___ of Sam.",
+        "speech": "Sam left the gate open, and the dog ran out. That was blank of Sam."
+      },
+      "choices": [
+        {
+          "id": "c-careless",
+          "text": "careless"
+        },
+        {
+          "id": "c-careful",
+          "text": "careful"
+        },
+        {
+          "id": "c-recare",
+          "text": "recare"
+        }
+      ],
+      "answer": "c-careless",
+      "hint": "Sam did not take care.",
+      "explanation": "Careless means without care. Leaving the gate open was careless.",
+      "skillTags": ["english.prefixes-suffixes"],
+      "difficulty": 3
+    }
+  ]
+}

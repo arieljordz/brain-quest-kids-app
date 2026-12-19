@@ -152,5 +152,29 @@
       "type": "world_completed",
       "worldId": "atlas-isles"
     }
+  },
+  {
+    "id": "ach.numeria-champion",
+    "name": "Numeria Champion",
+    "description": "You lit every crystal on the Grades 3–4 path in Numeria!",
+    "hint": "Finish every Grades 3–4 lesson in Numeria.",
+    "emoji": "🧮",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "numeria",
+      "pathId": "grades-3-4"
+    }
+  },
+  {
+    "id": "ach.letterwood-champion",
+    "name": "Letterwood Champion",
+    "description": "You lit every crystal on the Grades 3–4 path in Letterwood!",
+    "hint": "Finish every Grades 3–4 lesson in Letterwood.",
+    "emoji": "🖋️",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "letterwood",
+      "pathId": "grades-3-4"
+    }
   }
 ]

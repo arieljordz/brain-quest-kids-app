@@ -1,0 +1,341 @@
+{
+  "id": "letterwood.l14",
+  "worldId": "letterwood",
+  "title": "One and Many",
+  "goal": "One mouse, two ... mouses? Let us learn how words change when there are more!",
+  "grade": 3,
+  "skillTags": ["english.plurals", "english.spelling"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l14.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do you write more than one cat?"
+      },
+      "stimulus": {
+        "text": "🐱🐱🐱",
+        "speech": "three cats"
+      },
+      "choices": [
+        {
+          "id": "c-cats",
+          "text": "cats",
+          "speech": "this word"
+        },
+        {
+          "id": "c-cates",
+          "text": "cates",
+          "speech": "this word"
+        },
+        {
+          "id": "c-caties",
+          "text": "caties",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-cats",
+      "hint": "Most words just add -s.",
+      "explanation": "One cat, two cats. Just add -s.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l14.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do you write more than one box?"
+      },
+      "stimulus": {
+        "text": "📦📦",
+        "speech": "two boxes"
+      },
+      "choices": [
+        {
+          "id": "c-boxes",
+          "text": "boxes",
+          "speech": "this word"
+        },
+        {
+          "id": "c-boxs",
+          "text": "boxs",
+          "speech": "this word"
+        },
+        {
+          "id": "c-boxies",
+          "text": "boxies",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-boxes",
+      "hint": "Words that end in x add -es.",
+      "explanation": "One box, two boxes. Words ending in x add -es.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l14.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do you write more than one mouse?"
+      },
+      "stimulus": {
+        "text": "🐭🐭",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-mice",
+          "text": "mice",
+          "speech": "this word"
+        },
+        {
+          "id": "c-mouses",
+          "text": "mouses",
+          "speech": "this word"
+        },
+        {
+          "id": "c-mousies",
+          "text": "mousies",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-mice",
+      "hint": "This word changes in a special way.",
+      "explanation": "One mouse, two mice.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l14.a04",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to its plural.",
+        "speech": "Match each word to the word for more than one."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "child"
+          },
+          "right": {
+            "text": "children"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "foot"
+          },
+          "right": {
+            "text": "feet"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "tooth"
+          },
+          "right": {
+            "text": "teeth"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "man"
+          },
+          "right": {
+            "text": "men"
+          }
+        },
+        {
+          "id": "p5",
+          "left": {
+            "text": "goose"
+          },
+          "right": {
+            "text": "geese"
+          }
+        }
+      ],
+      "hint": "These words change inside instead of adding -s.",
+      "explanation": "Child and children, foot and feet, tooth and teeth, man and men, goose and geese.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l14.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "To make more than one, add -s or -es?"
+      },
+      "targets": [
+        {
+          "id": "s",
+          "text": "+ s"
+        },
+        {
+          "id": "es",
+          "text": "+ es"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "dog",
+          "target": "s"
+        },
+        {
+          "id": "i2",
+          "text": "book",
+          "target": "s"
+        },
+        {
+          "id": "i3",
+          "text": "tree",
+          "target": "s"
+        },
+        {
+          "id": "i4",
+          "text": "bus",
+          "target": "es"
+        },
+        {
+          "id": "i5",
+          "text": "dish",
+          "target": "es"
+        },
+        {
+          "id": "i6",
+          "text": "fox",
+          "target": "es"
+        }
+      ],
+      "hint": "Words ending in s, sh, ch or x add -es.",
+      "explanation": "Dogs, books and trees add -s. Buses, dishes and foxes add -es.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l14.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do you write more than one baby?"
+      },
+      "choices": [
+        {
+          "id": "c-babies",
+          "text": "babies",
+          "speech": "this word"
+        },
+        {
+          "id": "c-babys",
+          "text": "babys",
+          "speech": "this word"
+        },
+        {
+          "id": "c-babyes",
+          "text": "babyes",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-babies",
+      "hint": "Change the y to i, then add -es.",
+      "explanation": "One baby, two babies: change y to i and add -es.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l14.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do you write more than one leaf?"
+      },
+      "stimulus": {
+        "text": "🍂",
+        "speech": "leaves"
+      },
+      "choices": [
+        {
+          "id": "c-leaves",
+          "text": "leaves",
+          "speech": "this word"
+        },
+        {
+          "id": "c-leafs",
+          "text": "leafs",
+          "speech": "this word"
+        },
+        {
+          "id": "c-leafes",
+          "text": "leafes",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-leaves",
+      "hint": "Change the f to v, then add -es.",
+      "explanation": "One leaf, two leaves.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l14.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word stays the same for one and for more than one?"
+      },
+      "choices": [
+        {
+          "id": "c-sheep",
+          "text": "sheep"
+        },
+        {
+          "id": "c-cow",
+          "text": "cow"
+        },
+        {
+          "id": "c-goat",
+          "text": "goat"
+        }
+      ],
+      "answer": "c-sheep",
+      "hint": "One ___, ten ___. The word does not change.",
+      "explanation": "One sheep, ten sheep.",
+      "skillTags": ["english.plurals"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l14.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "One woman, two w___.",
+        "speech": "One woman, two... what? It starts with w."
+      },
+      "answer": "women",
+      "maxLength": 7,
+      "hint": "Like man and men: w-o-m-e-n.",
+      "explanation": "One woman, two women.",
+      "skillTags": ["english.plurals", "english.spelling"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l14.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "One wish, two w___.",
+        "speech": "One wish, two... what? It starts with w."
+      },
+      "answer": "wishes",
+      "maxLength": 8,
+      "hint": "Words ending in sh add -es.",
+      "explanation": "One wish, two wishes.",
+      "skillTags": ["english.plurals", "english.spelling"],
+      "difficulty": 3
+    }
+  ]
+}

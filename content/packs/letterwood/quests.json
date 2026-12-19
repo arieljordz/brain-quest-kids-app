@@ -25,5 +25,35 @@
     "completeText": "Letterwood is shining! You are the Keeper of Letterwood.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q4",
+    "worldId": "letterwood",
+    "pathId": "grades-3-4",
+    "title": "The Tricky Word Trail",
+    "story": "Deeper in the forest, the words get trickier! Finish three lessons on the Grades 3–4 path to clear the trail.",
+    "completeText": "The trail is clear! No tricky word can stop you now.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q5",
+    "worldId": "letterwood",
+    "pathId": "grades-3-4",
+    "title": "Scribble's Big Book",
+    "story": "I am writing my biggest book ever. Can you earn fifteen stars on the Grades 3–4 path to fill its pages?",
+    "completeText": "Fifteen stars! My big book is finished, and it is wonderful.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q6",
+    "worldId": "letterwood",
+    "pathId": "grades-3-4",
+    "title": "Champion of Letterwood",
+    "story": "Only a champion can light every crystal on the Grades 3–4 path. Are you ready for the challenge?",
+    "completeText": "Every crystal on the path is shining! You are the Champion of Letterwood.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

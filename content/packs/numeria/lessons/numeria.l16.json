@@ -1,0 +1,304 @@
+{
+  "id": "numeria.l16",
+  "worldId": "numeria",
+  "title": "Fractions",
+  "goal": "I cut my moon pie into equal parts. Let us learn halves, thirds and quarters!",
+  "grade": 3,
+  "skillTags": ["math.fractions", "math.word-problems"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l16.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A pizza is cut into 2 equal parts. What is one part called?"
+      },
+      "stimulus": {
+        "text": "🍕",
+        "speech": "pizza"
+      },
+      "choices": [
+        {
+          "id": "c-one-half",
+          "text": "one half"
+        },
+        {
+          "id": "c-one-third",
+          "text": "one third"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "one quarter"
+        }
+      ],
+      "answer": "c-one-half",
+      "hint": "Two equal parts are halves.",
+      "explanation": "One of 2 equal parts is one half, written 1/2.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l16.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What fraction of the circles is blue?"
+      },
+      "stimulus": {
+        "text": "🔵⚪⚪⚪",
+        "speech": "1 blue circle and 3 white circles"
+      },
+      "choices": [
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "c-one-third",
+          "text": "1/3",
+          "speech": "one third"
+        },
+        {
+          "id": "c-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        }
+      ],
+      "answer": "c-one-quarter",
+      "hint": "There are 4 circles in all. How many are blue?",
+      "explanation": "1 of the 4 circles is blue, so 1/4 is blue.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l16.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How many thirds make one whole?"
+      },
+      "choices": [
+        {
+          "id": "c-3",
+          "text": "3"
+        },
+        {
+          "id": "c-2",
+          "text": "2"
+        },
+        {
+          "id": "c-4",
+          "text": "4"
+        }
+      ],
+      "answer": "c-3",
+      "hint": "A whole cut into thirds has how many parts?",
+      "explanation": "3 thirds make one whole: 3/3 = 1.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l16.a04",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each fraction to its name."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "1/2"
+          },
+          "right": {
+            "text": "one half"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "1/3"
+          },
+          "right": {
+            "text": "one third"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "1/4"
+          },
+          "right": {
+            "text": "one quarter"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "3/4"
+          },
+          "right": {
+            "text": "three quarters"
+          }
+        }
+      ],
+      "hint": "The bottom number tells how many equal parts.",
+      "explanation": "1/2 is one half, 1/3 is one third, 1/4 is one quarter and 3/4 is three quarters.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l16.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In 2/3, what does the 3 tell you?",
+        "speech": "In two thirds, written 2 over 3, what does the 3 tell you?"
+      },
+      "choices": [
+        {
+          "id": "c-the-whole-has-3-equal-parts",
+          "text": "the whole has 3 equal parts"
+        },
+        {
+          "id": "c-3-parts-are-shaded",
+          "text": "3 parts are shaded"
+        },
+        {
+          "id": "c-there-are-3-wholes",
+          "text": "there are 3 wholes"
+        }
+      ],
+      "answer": "c-the-whole-has-3-equal-parts",
+      "hint": "The bottom number is about the whole.",
+      "explanation": "The bottom number, 3, tells how many equal parts the whole is cut into.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l16.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What fraction of the circles is blue?"
+      },
+      "stimulus": {
+        "text": "🔵🔵🔵⚪",
+        "speech": "3 blue circles and 1 white circle"
+      },
+      "choices": [
+        {
+          "id": "c-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "c-three-thirds",
+          "text": "3/3",
+          "speech": "three thirds"
+        }
+      ],
+      "answer": "c-three-quarters",
+      "hint": "Count the blue circles, then all the circles.",
+      "explanation": "3 of the 4 circles are blue, so 3/4 is blue.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l16.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is half of 10?"
+      },
+      "choices": [
+        {
+          "id": "c-5",
+          "text": "5"
+        },
+        {
+          "id": "c-2",
+          "text": "2"
+        },
+        {
+          "id": "c-20",
+          "text": "20"
+        }
+      ],
+      "answer": "c-5",
+      "hint": "Share 10 into 2 equal groups.",
+      "explanation": "Half of 10 is 5.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l16.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "There are 12 cookies. How many cookies is one quarter of them?"
+      },
+      "answer": "3",
+      "maxLength": 3,
+      "hint": "Share 12 into 4 equal groups.",
+      "explanation": "12 ÷ 4 = 3, so one quarter of 12 is 3.",
+      "skillTags": ["math.fractions", "math.word-problems"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l16.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Professor Hoot ate 1 of 3 equal slices of pie. What fraction of the pie was eaten?"
+      },
+      "choices": [
+        {
+          "id": "c-one-third",
+          "text": "1/3",
+          "speech": "one third"
+        },
+        {
+          "id": "c-one-half",
+          "text": "1/2",
+          "speech": "one half"
+        },
+        {
+          "id": "c-two-thirds",
+          "text": "2/3",
+          "speech": "two thirds"
+        }
+      ],
+      "answer": "c-one-third",
+      "hint": "1 slice out of 3 equal slices.",
+      "explanation": "1 of 3 equal slices is 1/3.",
+      "skillTags": ["math.fractions", "math.word-problems"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l16.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is one third of 9?"
+      },
+      "choices": [
+        {
+          "id": "c-3",
+          "text": "3"
+        },
+        {
+          "id": "c-6",
+          "text": "6"
+        },
+        {
+          "id": "c-4",
+          "text": "4"
+        }
+      ],
+      "answer": "c-3",
+      "hint": "Share 9 into 3 equal groups.",
+      "explanation": "9 ÷ 3 = 3, so one third of 9 is 3.",
+      "skillTags": ["math.fractions"],
+      "difficulty": 3
+    }
+  ]
+}

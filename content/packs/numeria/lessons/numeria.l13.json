@@ -1,0 +1,302 @@
+{
+  "id": "numeria.l13",
+  "worldId": "numeria",
+  "title": "Equal Groups",
+  "goal": "My owlets always sit in equal groups. Let us use them to learn multiplying!",
+  "grade": 3,
+  "skillTags": ["math.multiplication", "math.word-problems"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l13.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "There are 2 groups of 3 apples. How many apples are there in all?"
+      },
+      "stimulus": {
+        "text": "🍎🍎🍎   🍎🍎🍎",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-6",
+          "text": "6"
+        },
+        {
+          "id": "c-5",
+          "text": "5"
+        },
+        {
+          "id": "c-9",
+          "text": "9"
+        }
+      ],
+      "answer": "c-6",
+      "hint": "Count 3, then 3 more.",
+      "explanation": "2 groups of 3 is 3 + 3 = 6. We write it 2 × 3 = 6.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l13.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the same as 4 + 4 + 4?",
+        "speech": "Which is the same as 4 plus 4 plus 4?"
+      },
+      "choices": [
+        {
+          "id": "c-3-times-4",
+          "text": "3 × 4",
+          "speech": "3 times 4"
+        },
+        {
+          "id": "c-4-times-4",
+          "text": "4 × 4",
+          "speech": "4 times 4"
+        },
+        {
+          "id": "c-3-plus-4",
+          "text": "3 + 4",
+          "speech": "3 plus 4"
+        }
+      ],
+      "answer": "c-3-times-4",
+      "hint": "How many 4s are you adding?",
+      "explanation": "Three 4s is 3 × 4, which is 12.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l13.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 5 groups of 2?"
+      },
+      "choices": [
+        {
+          "id": "c-10",
+          "text": "10"
+        },
+        {
+          "id": "c-7",
+          "text": "7"
+        },
+        {
+          "id": "c-8",
+          "text": "8"
+        }
+      ],
+      "answer": "c-10",
+      "hint": "Count by 2s five times: 2, 4, 6, 8, ...",
+      "explanation": "5 groups of 2 is 10.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l13.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "This array has 3 rows of 4 stars. Which number sentence matches it?"
+      },
+      "stimulus": {
+        "text": "⭐⭐⭐⭐\n⭐⭐⭐⭐\n⭐⭐⭐⭐",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-3-times-4",
+          "text": "3 × 4",
+          "speech": "3 times 4"
+        },
+        {
+          "id": "c-3-plus-4",
+          "text": "3 + 4",
+          "speech": "3 plus 4"
+        },
+        {
+          "id": "c-4-minus-3",
+          "text": "4 − 3",
+          "speech": "4 minus 3"
+        }
+      ],
+      "answer": "c-3-times-4",
+      "hint": "Rows of the same size are equal groups.",
+      "explanation": "3 rows of 4 is 3 × 4 = 12 stars.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l13.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each multiplication to the same addition."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "2 × 3",
+            "speech": "2 times 3"
+          },
+          "right": {
+            "text": "3 + 3",
+            "speech": "3 plus 3"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "4 × 2",
+            "speech": "4 times 2"
+          },
+          "right": {
+            "text": "2 + 2 + 2 + 2",
+            "speech": "2 plus 2 plus 2 plus 2"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "3 × 5",
+            "speech": "3 times 5"
+          },
+          "right": {
+            "text": "5 + 5 + 5",
+            "speech": "5 plus 5 plus 5"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "2 × 5",
+            "speech": "2 times 5"
+          },
+          "right": {
+            "text": "5 + 5",
+            "speech": "5 plus 5"
+          }
+        }
+      ],
+      "hint": "4 × 2 means four 2s.",
+      "explanation": "2 × 3 is two 3s, 4 × 2 is four 2s, 3 × 5 is three 5s and 2 × 5 is two 5s.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l13.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "7 × 0 = ?",
+        "speech": "What is 7 times 0?"
+      },
+      "choices": [
+        {
+          "id": "c-0",
+          "text": "0"
+        },
+        {
+          "id": "c-7",
+          "text": "7"
+        },
+        {
+          "id": "c-1",
+          "text": "1"
+        }
+      ],
+      "answer": "c-0",
+      "hint": "Seven groups with nothing in each.",
+      "explanation": "Any number times 0 is 0.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l13.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "There are 4 boxes with 5 crayons in each box. How many crayons are there?"
+      },
+      "answer": "20",
+      "maxLength": 4,
+      "hint": "Count by 5s four times.",
+      "explanation": "4 × 5 = 20 crayons.",
+      "skillTags": ["math.multiplication", "math.word-problems"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l13.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the same as 3 × 6?",
+        "speech": "Which is the same as 3 times 6?"
+      },
+      "choices": [
+        {
+          "id": "c-6-times-3",
+          "text": "6 × 3",
+          "speech": "6 times 3"
+        },
+        {
+          "id": "c-6-plus-3",
+          "text": "6 + 3",
+          "speech": "6 plus 3"
+        },
+        {
+          "id": "c-3-plus-3",
+          "text": "3 + 3",
+          "speech": "3 plus 3"
+        }
+      ],
+      "answer": "c-6-times-3",
+      "hint": "You can turn an array around and it has the same number of dots.",
+      "explanation": "3 × 6 and 6 × 3 are both 18.",
+      "skillTags": ["math.multiplication"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l13.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A spider has 8 legs. How many legs do 3 spiders have?"
+      },
+      "stimulus": {
+        "text": "🕷️ 🕷️ 🕷️",
+        "speech": "3 spiders"
+      },
+      "choices": [
+        {
+          "id": "c-24",
+          "text": "24"
+        },
+        {
+          "id": "c-11",
+          "text": "11"
+        },
+        {
+          "id": "c-16",
+          "text": "16"
+        }
+      ],
+      "answer": "c-24",
+      "hint": "Add 8 three times: 8 + 8 + 8.",
+      "explanation": "3 × 8 = 24 legs.",
+      "skillTags": ["math.multiplication", "math.word-problems"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l13.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Professor Hoot sets out 6 rows of chairs with 3 chairs in each row. How many chairs are there?"
+      },
+      "answer": "18",
+      "maxLength": 4,
+      "hint": "Count by 3s six times.",
+      "explanation": "6 × 3 = 18 chairs.",
+      "skillTags": ["math.multiplication", "math.word-problems"],
+      "difficulty": 3
+    }
+  ]
+}

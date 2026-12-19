@@ -122,6 +122,8 @@ function validateContent(contentDir) {
     stats.skills = skills.length;
   }
   const usedTags = new Set();
+  const pathRefs = []; // { file, where, worldId, pathId }: badge rules naming a world's path
+  const worldPaths = new Map(); // worldId → ids of its extra paths
 
   const achievementsFile = path.join(globalDir, 'achievements.json');
   const achievements = readJson(achievementsFile);
@@ -132,6 +134,8 @@ function validateContent(contentDir) {
       if (a.rule.worldId && !worldIds.includes(a.rule.worldId)) {
         error(achievementsFile, `${where} rule.worldId`, `world "${a.rule.worldId}" is not in manifest.json`);
       }
+      // A rule's pathId is checked once the worlds are read.
+      if (a.rule.pathId) pathRefs.push({ file: achievementsFile, where: `${where} rule.pathId`, worldId: a.rule.worldId, pathId: a.rule.pathId });
       checkAsset(globalDir, a.icon, achievementsFile, `${where} icon`);
     });
     stats.achievements = achievements.length;
@@ -160,20 +164,32 @@ function validateContent(contentDir) {
     checkAsset(packDir, world.theme.mapBackground, worldFile, 'theme.mapBackground');
     checkAsset(packDir, world.theme.music, worldFile, 'theme.music');
 
-    // Lessons: every listed lesson has a file, every file is listed.
+    // Paths: "lessons" is the first path, "paths" holds any more (Phase 6.3a).
+    const extraPaths = world.paths ?? [];
+    const pathLessons = new Map([[undefined, world.lessons], ...extraPaths.map((p) => [p.id, p.lessons])]);
+    worldPaths.set(worldId, new Set(extraPaths.map((p) => p.id)));
+    extraPaths.forEach((p, i) => {
+      if (extraPaths.findIndex((o) => o.id === p.id) !== i) error(worldFile, `paths[${i}] id`, `path "${p.id}" is listed twice`);
+      if (p.id === 'main') error(worldFile, `paths[${i}] id`, '"main" is the first path ("lessons"); pick another id');
+    });
+
+    // Lessons: every listed lesson has a file, every file is listed, in one path only.
     const lessonsDir = path.join(packDir, 'lessons');
-    const listed = world.lessons.map((l) => l.id);
+    const entries = [
+      ...world.lessons.map((entry, i) => ({ entry, where: `lessons[${i}]` })),
+      ...extraPaths.flatMap((p, pi) => p.lessons.map((entry, i) => ({ entry, where: `paths[${pi}].lessons[${i}]` }))),
+    ];
+    const listed = entries.map(({ entry }) => entry.id);
     const lessonFiles = fs.existsSync(lessonsDir)
       ? fs.readdirSync(lessonsDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
       : [];
     for (const file of lessonFiles) {
       if (!listed.includes(file)) {
-        error(path.join(lessonsDir, `${file}.json`), '', `lesson file is not listed in ${worldId}/world.json "lessons"`);
+        error(path.join(lessonsDir, `${file}.json`), '', `lesson file is not listed in ${worldId}/world.json "lessons" or "paths"`);
       }
     }
 
-    world.lessons.forEach((entry, i) => {
-      const where = `lessons[${i}]`;
+    entries.forEach(({ entry, where }, i) => {
       if (!entry.id.startsWith(`${worldId}.`)) error(worldFile, where, `lesson "${entry.id}" must start with "${worldId}."`);
       if (listed.indexOf(entry.id) !== i) error(worldFile, where, `lesson "${entry.id}" is listed twice`);
     });
@@ -201,13 +217,18 @@ function validateContent(contentDir) {
           claimId(q.id, questsFile, where);
           if (q.worldId !== worldId) error(questsFile, `${where} worldId`, `must be "${worldId}"`);
           if (!q.id.startsWith(`${worldId}.`)) error(questsFile, `${where} id`, `must start with "${worldId}."`);
-          const n = world.lessons.length;
+          if (!pathLessons.has(q.pathId)) {
+            error(questsFile, `${where} pathId`, `${worldId} has no path "${q.pathId}" in world.json "paths"`);
+            return;
+          }
+          const n = pathLessons.get(q.pathId).length;
+          const scope = q.pathId ? `${worldId} path "${q.pathId}"` : worldId;
           const { type, count } = q.goal;
           if ((type === 'complete_lessons' || type === 'perfect_lessons') && count > n) {
-            warn(questsFile, where, `needs ${count} lessons but ${worldId} has only ${n}, so it can't be completed yet`);
+            warn(questsFile, where, `needs ${count} lessons but ${scope} has only ${n}, so it can't be completed yet`);
           }
           if (type === 'earn_stars' && count > n * 3) {
-            warn(questsFile, where, `needs ${count} stars but ${worldId} has only ${n * 3} available, so it can't be completed yet`);
+            warn(questsFile, where, `needs ${count} stars but ${scope} has only ${n * 3} available, so it can't be completed yet`);
           }
         });
         stats.quests += quests.length;
@@ -215,6 +236,11 @@ function validateContent(contentDir) {
     } else {
       warn(packDir, '', 'no quests.json');
     }
+  }
+
+  for (const ref of pathRefs) {
+    const paths = worldPaths.get(ref.worldId);
+    if (paths && !paths.has(ref.pathId)) error(ref.file, ref.where, `${ref.worldId} has no path "${ref.pathId}" in world.json "paths"`);
   }
 
   function checkLesson(lesson, file, packDir, worldId) {

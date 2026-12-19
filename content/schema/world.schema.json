@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.com/brainquest/schema/world.schema.json",
   "title": "World",
-  "description": "A learning world: its look, its guide, and the lessons on its map in order.",
+  "description": "A learning world: its look, its guide, and its lessons. \"lessons\" is the first path on the map; \"paths\" lists any more (Phase 6.3a).",
   "type": "object",
   "properties": {
     "id": { "$ref": "common.schema.json#/$defs/worldId" },
@@ -16,6 +16,7 @@
     },
     "description": { "$ref": "common.schema.json#/$defs/shortText" },
     "grades": {
+      "description": "The grades of the first path (lessons).",
       "type": "array",
       "items": { "$ref": "common.schema.json#/$defs/grade" },
       "minItems": 1,
@@ -54,6 +55,31 @@
           "y": { "type": "number", "minimum": 0, "maximum": 1 }
         },
         "required": ["id", "x", "y"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "paths": {
+      "description": "More paths on the map after the first, e.g. grades 3-4, shown as tabs. Each path starts open.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Quests and badges name it as pathId.",
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": { "description": "The tab label.", "type": "string", "minLength": 1, "maxLength": 20 },
+          "grades": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/grade" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "lessons": { "$ref": "#/properties/lessons" }
+        },
+        "required": ["id", "name", "grades", "lessons"],
         "additionalProperties": false
       },
       "minItems": 1

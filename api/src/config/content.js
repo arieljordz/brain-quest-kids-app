@@ -6,6 +6,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { allLessonIds } = require('../../../shared/paths');
 
 const CONTENT_DIR = path.join(__dirname, '..', '..', '..', 'content');
 const PACKS_DIR = path.join(CONTENT_DIR, 'packs');
@@ -46,13 +47,14 @@ function loadPacks(packsDir = PACKS_DIR) {
       id: world.id,
       name: world.name,
       version: world.version,
-      lessonIds: world.lessons.map((l) => l.id),
+      // Every path's lessons (grades 3–4 came as a second path in 6.3a).
+      lessonIds: allLessonIds(world),
       quests,
       get open() {
         return !WORLDS_NOT_OPEN.has(this.id);
       },
     });
-    for (const { id } of world.lessons) {
+    for (const id of allLessonIds(world)) {
       const lesson = readJson(packsDir, dir.name, 'lessons', `${id}.json`);
       lessons.set(id, {
         id,

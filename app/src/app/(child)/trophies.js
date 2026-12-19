@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { badgeWorlds } from '../../../../shared/paths.js';
 import { Card, ProgressBar, Screen, Text } from '../../components';
 import { ACHIEVEMENTS, achievementFacts, achievementProgress } from '../../achievements';
 import { listWorlds } from '../../content';
@@ -14,7 +15,7 @@ const t = strings.trophies;
 // them and how close the player is (GDD §11).
 export default function Trophies() {
   const progress = useProgress();
-  const worlds = listWorlds().map((w) => ({ id: w.id, lessonIds: w.lessons.map((l) => l.id) }));
+  const worlds = badgeWorlds(listWorlds());
   const facts = achievementFacts({
     bestStars: bestStarsOf(progress),
     worlds,

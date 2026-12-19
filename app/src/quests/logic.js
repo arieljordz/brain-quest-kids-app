@@ -3,9 +3,11 @@ import {
   newlyCompletedQuests,
   questProgress,
   questTarget,
+  questsOnPath,
 } from '../../../shared/quests.js';
+import { lessonIdsByPath } from '../../../shared/paths.js';
 
-export { currentQuest, newlyCompletedQuests, questProgress, questTarget };
+export { currentQuest, newlyCompletedQuests, questProgress, questTarget, questsOnPath };
 
 /**
  * Worlds whose lessons aren't written yet: no map and no quests. Add a world here (and to
@@ -36,7 +38,8 @@ export function questsInPlay(worldId, quests) {
  * `waiting` means its world's lessons aren't all written yet.
  */
 export function questStatus(world, quests, bestStars, completed = {}) {
-  const lessonIds = (world?.lessons ?? []).map((l) => l.id);
+  // Each quest counts the lessons of its own path (Phase 6.3a).
+  const lessonIds = lessonIdsByPath(world);
   return (quests ?? []).map((quest) => {
     const p = questProgress(quest, lessonIds, bestStars);
     const isCompleted = Boolean(completed?.[quest.id]);

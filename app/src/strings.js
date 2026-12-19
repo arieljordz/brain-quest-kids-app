@@ -113,6 +113,10 @@ const strings = {
     worldCard: (name, subject) => `Go to ${name}, the ${subject} world`,
     worldStars: (stars, max) => `⭐ ${stars} / ${max}`,
     worldLit: (lit, total) => `${lit} of ${total} crystals lit`,
+    // A world with more than one path (6.3a): one line per path on its card.
+    pathLine: (name, lit, total) => `${name}: ${lit} of ${total} lit`,
+    pathSpoken: (name, lit, total, stars) => `${name}: ${lit} of ${total} crystals lit, ${stars}`,
+    pathTabs: 'Grades',
     // Group numbers (6.0b): never about one player.
     worldPlayers: (count, name) => `👥 ${count} Questers explore ${name}`,
     subjects: {

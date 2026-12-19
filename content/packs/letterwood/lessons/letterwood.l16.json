@@ -1,0 +1,325 @@
+{
+  "id": "letterwood.l16",
+  "worldId": "letterwood",
+  "title": "Describing Words",
+  "goal": "Good stories are full of colorful words. Let us find words that describe!",
+  "grade": 3,
+  "skillTags": ["english.adjectives-adverbs", "english.spelling"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l16.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "An adjective describes a thing. Which word is the adjective?"
+      },
+      "stimulus": {
+        "text": "The red ball bounced."
+      },
+      "choices": [
+        {
+          "id": "c-red",
+          "text": "red"
+        },
+        {
+          "id": "c-ball",
+          "text": "ball"
+        },
+        {
+          "id": "c-bounced",
+          "text": "bounced"
+        }
+      ],
+      "answer": "c-red",
+      "hint": "Which word tells what the ball is like?",
+      "explanation": "Red describes the ball, so red is an adjective.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l16.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word tells HOW the turtle moved?",
+        "speech": "Which word tells how the turtle moved?"
+      },
+      "stimulus": {
+        "text": "The turtle moved slowly."
+      },
+      "choices": [
+        {
+          "id": "c-slowly",
+          "text": "slowly"
+        },
+        {
+          "id": "c-turtle",
+          "text": "turtle"
+        },
+        {
+          "id": "c-moved",
+          "text": "moved"
+        }
+      ],
+      "answer": "c-slowly",
+      "hint": "Words that tell how often end in -ly.",
+      "explanation": "Slowly tells how the turtle moved. It is an adverb.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l16.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it an adjective or an adverb?",
+        "speech": "Is it an adjective, which describes a thing, or an adverb, which tells how?"
+      },
+      "targets": [
+        {
+          "id": "adjective",
+          "text": "Adjective"
+        },
+        {
+          "id": "adverb",
+          "text": "Adverb"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "tall",
+          "target": "adjective"
+        },
+        {
+          "id": "i2",
+          "text": "soft",
+          "target": "adjective"
+        },
+        {
+          "id": "i3",
+          "text": "happy",
+          "target": "adjective"
+        },
+        {
+          "id": "i4",
+          "text": "quickly",
+          "target": "adverb"
+        },
+        {
+          "id": "i5",
+          "text": "loudly",
+          "target": "adverb"
+        },
+        {
+          "id": "i6",
+          "text": "gently",
+          "target": "adverb"
+        }
+      ],
+      "hint": "Many adverbs end in -ly.",
+      "explanation": "Tall, soft and happy are adjectives. Quickly, loudly and gently are adverbs.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l16.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is an adverb?"
+      },
+      "choices": [
+        {
+          "id": "c-softly",
+          "text": "softly"
+        },
+        {
+          "id": "c-pillow",
+          "text": "pillow"
+        },
+        {
+          "id": "c-green",
+          "text": "green"
+        }
+      ],
+      "answer": "c-softly",
+      "hint": "An adverb tells how something is done.",
+      "explanation": "Softly tells how, so it is an adverb.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l16.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The kitten is ___.",
+        "speech": "The kitten is blank."
+      },
+      "choices": [
+        {
+          "id": "c-fluffy",
+          "text": "fluffy"
+        },
+        {
+          "id": "c-quickly",
+          "text": "quickly"
+        },
+        {
+          "id": "c-jump",
+          "text": "jump"
+        }
+      ],
+      "answer": "c-fluffy",
+      "hint": "Which word describes the kitten?",
+      "explanation": "The kitten is fluffy. Fluffy is an adjective.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l16.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The lion roared ___.",
+        "speech": "The lion roared blank."
+      },
+      "choices": [
+        {
+          "id": "c-loudly",
+          "text": "loudly"
+        },
+        {
+          "id": "c-lion",
+          "text": "lion"
+        },
+        {
+          "id": "c-green",
+          "text": "green"
+        }
+      ],
+      "answer": "c-loudly",
+      "hint": "Which word tells how the lion roared?",
+      "explanation": "The lion roared loudly. Loudly is an adverb.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l16.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each adjective to its adverb."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "quick"
+          },
+          "right": {
+            "text": "quickly"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "quiet"
+          },
+          "right": {
+            "text": "quietly"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "happy"
+          },
+          "right": {
+            "text": "happily"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "careful"
+          },
+          "right": {
+            "text": "carefully"
+          }
+        }
+      ],
+      "hint": "Most adverbs add -ly. Happy changes y to i.",
+      "explanation": "Quick, quickly. Quiet, quietly. Happy, happily. Careful, carefully.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l16.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sentence has an adverb?"
+      },
+      "choices": [
+        {
+          "id": "c-the-bird-sang-sweetly",
+          "text": "The bird sang sweetly."
+        },
+        {
+          "id": "c-the-bird-is-small",
+          "text": "The bird is small."
+        },
+        {
+          "id": "c-the-bird-has-a-nest",
+          "text": "The bird has a nest."
+        }
+      ],
+      "answer": "c-the-bird-sang-sweetly",
+      "hint": "Look for a word that tells how.",
+      "explanation": "Sweetly tells how the bird sang.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l16.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which adjective best describes a lemon?"
+      },
+      "stimulus": {
+        "text": "🍋",
+        "speech": "lemon"
+      },
+      "choices": [
+        {
+          "id": "c-sour",
+          "text": "sour"
+        },
+        {
+          "id": "c-furry",
+          "text": "furry"
+        },
+        {
+          "id": "c-loud",
+          "text": "loud"
+        }
+      ],
+      "answer": "c-sour",
+      "hint": "Think of how a lemon tastes.",
+      "explanation": "A lemon is sour.",
+      "skillTags": ["english.adjectives-adverbs"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l16.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Make an adverb: slow + ly",
+        "speech": "Make an adverb. Add l y to slow."
+      },
+      "answer": "slowly",
+      "maxLength": 8,
+      "hint": "Just add -ly to the end.",
+      "explanation": "slow + ly = slowly.",
+      "skillTags": ["english.adjectives-adverbs", "english.spelling"],
+      "difficulty": 3
+    }
+  ]
+}

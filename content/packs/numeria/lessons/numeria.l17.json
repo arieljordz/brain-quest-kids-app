@@ -1,0 +1,296 @@
+{
+  "id": "numeria.l17",
+  "worldId": "numeria",
+  "title": "Comparing Fractions",
+  "goal": "Which slice is bigger? Let us compare fractions like a true owl scholar!",
+  "grade": 4,
+  "skillTags": [
+    "math.compare-fractions",
+    "math.fractions",
+    "math.word-problems"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l17.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is bigger?"
+      },
+      "choices": [
+        {
+          "id": "c-one-half",
+          "text": "1/2",
+          "speech": "one half"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        }
+      ],
+      "answer": "c-one-half",
+      "hint": "Cutting a pie into more parts makes each part smaller.",
+      "explanation": "1/2 is bigger than 1/4. Halves are bigger pieces than quarters.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l17.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is smaller?"
+      },
+      "choices": [
+        {
+          "id": "c-one-third",
+          "text": "1/3",
+          "speech": "one third"
+        },
+        {
+          "id": "c-one-half",
+          "text": "1/2",
+          "speech": "one half"
+        }
+      ],
+      "answer": "c-one-third",
+      "hint": "Thirds are smaller pieces than halves.",
+      "explanation": "1/3 is smaller than 1/2.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l17.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is bigger?"
+      },
+      "choices": [
+        {
+          "id": "c-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        }
+      ],
+      "answer": "c-three-quarters",
+      "hint": "Both are quarters. Which has more of them?",
+      "explanation": "3 quarters is more than 1 quarter.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l17.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the fractions in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "i1-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "i2-one-third",
+          "text": "1/3",
+          "speech": "one third"
+        },
+        {
+          "id": "i3-one-half",
+          "text": "1/2",
+          "speech": "one half"
+        }
+      ],
+      "hint": "The more parts the whole is cut into, the smaller each part.",
+      "explanation": "1/4 is smallest, then 1/3, then 1/2.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l17.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which fraction is the same as one whole?"
+      },
+      "choices": [
+        {
+          "id": "c-four-quarters",
+          "text": "4/4",
+          "speech": "four quarters"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "c-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        }
+      ],
+      "answer": "c-four-quarters",
+      "hint": "All the parts together make the whole.",
+      "explanation": "4 quarters make one whole, so 4/4 = 1.",
+      "skillTags": ["math.compare-fractions", "math.fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l17.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which fraction is equal to 1/2?",
+        "speech": "Which fraction is equal to one half?"
+      },
+      "choices": [
+        {
+          "id": "c-two-quarters",
+          "text": "2/4",
+          "speech": "two quarters"
+        },
+        {
+          "id": "c-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "c-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        }
+      ],
+      "answer": "c-two-quarters",
+      "hint": "Cut each half into 2 pieces. How many quarters is that?",
+      "explanation": "2 quarters are the same as 1 half: 2/4 = 1/2.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l17.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sign makes this true?  2/3 ? 1/3",
+        "speech": "Which sign makes this true? Two thirds, blank, one third."
+      },
+      "choices": [
+        {
+          "id": "c-is-greater-than",
+          "text": ">",
+          "speech": "is greater than"
+        },
+        {
+          "id": "c-is-less-than",
+          "text": "<",
+          "speech": "is less than"
+        },
+        {
+          "id": "c-is-equal-to",
+          "text": "=",
+          "speech": "is equal to"
+        }
+      ],
+      "answer": "c-is-greater-than",
+      "hint": "2 thirds is more than 1 third. The open side faces the bigger one.",
+      "explanation": "2/3 > 1/3. Two thirds is greater than one third.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l17.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Ana ate 1/2 of a sandwich. Ben ate 1/4 of a sandwich the same size. Who ate more?",
+        "speech": "Ana ate one half of a sandwich. Ben ate one quarter of a sandwich the same size. Who ate more?"
+      },
+      "choices": [
+        {
+          "id": "c-ana",
+          "text": "Ana"
+        },
+        {
+          "id": "c-ben",
+          "text": "Ben"
+        },
+        {
+          "id": "c-they-ate-the-same",
+          "text": "They ate the same"
+        }
+      ],
+      "answer": "c-ana",
+      "hint": "Which is bigger, a half or a quarter?",
+      "explanation": "1/2 is more than 1/4, so Ana ate more.",
+      "skillTags": ["math.compare-fractions", "math.word-problems"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l17.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sign makes this true?  1/4 ? 1/3",
+        "speech": "Which sign makes this true? One quarter, blank, one third."
+      },
+      "choices": [
+        {
+          "id": "c-is-greater-than",
+          "text": ">",
+          "speech": "is greater than"
+        },
+        {
+          "id": "c-is-less-than",
+          "text": "<",
+          "speech": "is less than"
+        },
+        {
+          "id": "c-is-equal-to",
+          "text": "=",
+          "speech": "is equal to"
+        }
+      ],
+      "answer": "c-is-less-than",
+      "hint": "Quarters are smaller pieces than thirds.",
+      "explanation": "1/4 < 1/3. One quarter is less than one third.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l17.a10",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the fractions in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "i1-one-quarter",
+          "text": "1/4",
+          "speech": "one quarter"
+        },
+        {
+          "id": "i2-two-quarters",
+          "text": "2/4",
+          "speech": "two quarters"
+        },
+        {
+          "id": "i3-three-quarters",
+          "text": "3/4",
+          "speech": "three quarters"
+        },
+        {
+          "id": "i4-four-quarters",
+          "text": "4/4",
+          "speech": "four quarters"
+        }
+      ],
+      "hint": "They are all quarters. Count how many.",
+      "explanation": "1/4, 2/4, 3/4, 4/4: one more quarter each time.",
+      "skillTags": ["math.compare-fractions"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -9,24 +9,30 @@ import strings from '../strings';
 import { Guide } from '../art/Characters';
 import { colors, radius, spacing, touch } from '../theme';
 import { RewardChips, goalText } from './QuestCard';
-import { questStatus } from './logic';
+import { questStatus, questsOnPath } from './logic';
 
 const t = strings.quests;
 const AUTO_OPEN_MS = 600;
 
 /**
- * The world's guide on the map (GDD §2, §10). Tapping them shows the quest they're giving now.
+ * The world's guide on the map (GDD §2, §10). Tapping them shows the quest they're giving now on
+ * the path the map shows (`pathId`, Phase 6.3a).
  * The first time the map is on screen with a quest the player hasn't heard yet, the guide offers
  * it on their own. A "!" marks a quest not heard yet.
  */
-export default function QuestGiver({ world, color }) {
+export default function QuestGiver({ world, pathId, color }) {
   const router = useRouter();
   const progress = useProgress();
   const bestStars = useBestStars();
   // null when closed; otherwise whether the quest was new when the guide offered it.
   const [offer, setOffer] = useState(null);
 
-  const statuses = questStatus(world, getQuests(world.id), bestStars, progress.quests);
+  const statuses = questStatus(
+    world,
+    questsOnPath(getQuests(world.id), pathId),
+    bestStars,
+    progress.quests,
+  );
   const current = statuses.find((s) => !s.completed && !s.waiting) ?? null;
   const currentId = current?.quest.id;
   const isNew = Boolean(currentId) && !progress.questsGiven?.[currentId];
