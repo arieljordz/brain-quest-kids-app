@@ -47,6 +47,12 @@
       ],
       "expo-sqlite"
     ],
-    "scheme": "brainquest"
+    "scheme": "brainquest",
+    "extra": {
+      "eas": {
+        "projectId": "3571c702-6955-4210-9a76-1da5c81fd3c1"
+      }
+    },
+    "owner": "arieljordz"
   }
 }
