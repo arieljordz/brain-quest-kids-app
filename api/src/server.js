@@ -6,11 +6,15 @@
 const { loadConfig } = require('./config');
 const { connectDb, disconnectDb } = require('./config/db');
 const { createApp } = require('./app');
+const { startCleanupSchedule } = require('./services/cleanupService');
 const logger = require('./utils/logger');
 
 async function main() {
   const config = loadConfig();
   await connectDb(config.mongodbUri);
+
+  // The 12-month clean-up runs now and daily (Phase 6.0b).
+  const stopCleanup = startCleanupSchedule();
 
   const app = createApp(config);
   const server = app.listen(config.port, config.host, () => {
@@ -24,6 +28,7 @@ async function main() {
   const shutdown = async (signal) => {
     if (shuttingDown) return;
     shuttingDown = true;
+    stopCleanup();
     logger.info('server.stopping', { signal });
     server.close();
     await disconnectDb();

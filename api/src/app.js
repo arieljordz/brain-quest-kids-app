@@ -6,7 +6,9 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const requestContext = require('./middleware/requestContext');
-const { createApiRateLimiter } = require('./middleware/rateLimit');
+const { createApiRateLimiter, createRateLimiter } = require('./middleware/rateLimit');
+const dashboardAuth = require('./middleware/dashboardAuth');
+const dashboardController = require('./controllers/dashboardController');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const { getHealth } = require('./controllers/healthController');
@@ -29,6 +31,14 @@ function createApp(config) {
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', getHealth);
+
+  // The owner's dashboard (Phase 6.0b). Wrong passwords are limited per network.
+  app.get(
+    '/dashboard',
+    createRateLimiter({ max: config.dashboardRateLimitMax, skipSuccessfulRequests: true }),
+    dashboardAuth(config.dashboardPassword),
+    dashboardController.dashboard,
+  );
 
   app.use(
     '/api/v1',

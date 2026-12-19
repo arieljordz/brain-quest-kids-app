@@ -10,6 +10,7 @@ import { usePlayerStore } from '../stores/playerStore';
 import { useProgressStore } from '../stores/progressStore';
 import { clearOldDataOnce } from '../stores/storage';
 import { startResultSync } from '../sync';
+import { startStatsRefresh } from '../stats';
 import { colors } from '../theme';
 
 // Keep the splash screen up until the player's progress has been read from the phone.
@@ -38,6 +39,7 @@ export default function RootLayout() {
 
   // Keep sending finished lessons the server hasn't got yet (anonymous, for statistics).
   useEffect(() => (ready ? startResultSync() : undefined), [ready]);
+  useEffect(() => (ready ? startStatsRefresh() : undefined), [ready]);
 
   if (!ready) return null;
 

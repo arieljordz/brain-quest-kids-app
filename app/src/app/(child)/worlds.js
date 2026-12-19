@@ -5,6 +5,8 @@ import { listWorlds } from '../../content';
 import { nodeStates, worldSummary } from '../../map/rules';
 import { COMING_SOON } from '../../quests/logic';
 import { useBestStars } from '../../stores/progressStore';
+import { useStatsStore } from '../../stats';
+import { formatCount, groupCount } from '../../stats/logic';
 import strings from '../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../theme';
 
@@ -15,6 +17,7 @@ const t = strings.map;
 export default function Worlds() {
   const router = useRouter();
   const bestStars = useBestStars();
+  const worldCounts = useStatsStore((s) => s.worlds);
 
   return (
     <Screen scroll edges={['bottom']}>
@@ -29,6 +32,8 @@ export default function Worlds() {
         );
         const subject = t.subjects[w.subject] ?? w.subject;
         const soon = COMING_SOON.has(w.id);
+        const players = groupCount(worldCounts, w.id);
+        const playersText = players ? t.worldPlayers(formatCount(players), w.name) : null;
         return (
           <Card
             key={w.id}
@@ -41,7 +46,7 @@ export default function Worlds() {
             accessibilityLabel={
               soon
                 ? `${w.name}, ${subject}: ${t.comingSoon}`
-                : `${t.worldCard(w.name, subject)}. ${t.worldLit(summary.lit, summary.total)}, ${t.stars(summary.stars)}`
+                : `${t.worldCard(w.name, subject)}. ${t.worldLit(summary.lit, summary.total)}, ${t.stars(summary.stars)}${playersText ? `. ${playersText.replace('👥 ', '')}` : ''}`
             }
           >
             <Text style={styles.worldEmoji}>{worldArt[w.id]?.emoji ?? '🗺️'}</Text>
@@ -57,10 +62,17 @@ export default function Worlds() {
                   <Text variant="caption">🚧 {t.comingSoon}</Text>
                 </View>
               ) : (
-                <Text variant="caption" color="textOnPrimary">
-                  {t.worldStars(summary.stars, summary.maxStars)} ·{' '}
-                  {t.worldLit(summary.lit, summary.total)}
-                </Text>
+                <>
+                  <Text variant="caption" color="textOnPrimary">
+                    {t.worldStars(summary.stars, summary.maxStars)} ·{' '}
+                    {t.worldLit(summary.lit, summary.total)}
+                  </Text>
+                  {playersText ? (
+                    <Text variant="caption" color="textOnPrimary">
+                      {playersText}
+                    </Text>
+                  ) : null}
+                </>
               )}
             </View>
           </Card>

@@ -6,6 +6,8 @@ import { Button, Card, Screen, Text } from '../../../../components';
 import { getLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { useLessonStore } from '../../../../stores/lessonStore';
+import { useLessonPlayers } from '../../../../stats';
+import { formatCount } from '../../../../stats/logic';
 import strings from '../../../../strings';
 import { Guide } from '../../../../art/Characters';
 import { colors, spacing, worldColors } from '../../../../theme';
@@ -19,6 +21,7 @@ export default function LessonIntro() {
   useWorldMusic(worldIdOf(lessonId));
   const router = useRouter();
   const start = useLessonStore((s) => s.start);
+  const players = useLessonPlayers(lessonId);
 
   const lesson = getLesson(lessonId);
   if (!lesson) return <LessonNotFound />;
@@ -61,6 +64,11 @@ export default function LessonIntro() {
       <Text variant="caption" color="textMuted" align="center">
         {t.about(lesson.activities.length, lesson.estimatedMinutes)}
       </Text>
+      {players ? (
+        <Text variant="caption" color="textMuted" align="center">
+          {t.litBy(formatCount(players))}
+        </Text>
+      ) : null}
 
       <View style={styles.actions}>
         <Button

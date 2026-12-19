@@ -45,6 +45,24 @@ describe('loadConfig', () => {
     }
   });
 
+  it('has no dashboard without a password, and refuses a short one', () => {
+    expect(loadConfig(VALID).dashboardPassword).toBeUndefined();
+    expect(loadConfig({ ...VALID, DASHBOARD_PASSWORD: '' }).dashboardPassword).toBeUndefined();
+    expect(() => loadConfig({ ...VALID, DASHBOARD_PASSWORD: 'short-one' })).toThrow(
+      /12 characters/,
+    );
+    expect(loadConfig({ ...VALID, DASHBOARD_PASSWORD: 'a-long-enough-one' })).toMatchObject({
+      dashboardPassword: 'a-long-enough-one',
+      dashboardRateLimitMax: 10,
+    });
+  });
+
+  it('never puts the dashboard password in error messages', () => {
+    expect(() => loadConfig({ ...VALID, DASHBOARD_PASSWORD: 'tiny-pw' })).toThrow(
+      expect.objectContaining({ message: expect.not.stringContaining('tiny-pw') }),
+    );
+  });
+
   it('needs no database in tests', () => {
     const c = loadConfig({ NODE_ENV: 'test' });
     expect(c.isTest).toBe(true);

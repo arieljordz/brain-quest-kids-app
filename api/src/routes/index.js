@@ -4,6 +4,7 @@ const { version } = require('../../package.json');
 const validate = require('../middleware/validate');
 const { createInstallRateLimiter } = require('../middleware/rateLimit');
 const progressController = require('../controllers/progressController');
+const dashboardController = require('../controllers/dashboardController');
 const { installParams, lessonResultBody } = require('../validators/progress');
 
 /**
@@ -23,6 +24,9 @@ function createApiRouter({ config }) {
     validate({ params: installParams, body: lessonResultBody }),
     progressController.addLessonResult,
   );
+
+  // Group numbers the game shows (Phase 6.0b): counts from 10 installs, nothing per install.
+  router.get('/stats', dashboardController.groupNumbers);
 
   return router;
 }

@@ -159,7 +159,15 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 
 **Indexes:** `{ installId, clientResultId }` unique; `{ lessonId, finishedAt: -1 }`; `finishedAt`.
 
-**Retention (Phase 6.0b):** an install not played for 12 months is deleted with its results; only anonymous totals are kept.
+### 5.3 `totals` (kept from deleted installs)
+
+| Field | Type | Notes |
+|---|---|---|
+| key | String | Unique. `all`, `world:<id>`, `lesson:<id>`, `quest:<id>` or `badge:<id>` |
+| installs | Number | Deleted installs that explored the world, lit the crystal, finished the quest or won the badge (`all`: every deleted install) |
+| completions / stars | Number | Lessons finished and sum of best stars (`all` and `lesson:` keys) |
+
+**Retention (Phase 6.0b):** an install not played for 12 months is deleted with its results, once at server start and then daily. In the same transaction its counts are added to `totals`, so group numbers and the dashboard's totals never drop. Nothing in `totals` belongs to one install.
 
 Unlocks are **not stored** anywhere: node N is unlocked if node N−1 has at least 1 star (GDD §7).
 
@@ -177,6 +185,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | `bq.progress` | XP, best stars and completions per lesson, quests, badges, days played, third-try answers, celebrated level, quests the guide has offered | 2.4, 6.0a |
 | `bq.results` | Results waiting to be uploaded | 6.0a |
 | `bq.settings` | Music and sound switches | 4.5 |
+| `bq.stats` | The last group numbers from the server, and when they were fetched | 6.0b |
 | (memory) | The lesson being played; the break-nudge timer | 2.3, 4.5 |
 | (app bundle) | Content packs, read-only | 2.1 |
 
@@ -208,8 +217,8 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | GET | `/health` (outside `/api/v1`) | Status and DB connection | 1.1 |
 | GET | `/` | API name and version | 1.1 |
 | POST | `/installs/:installId/lesson-results` | Store a finished lesson (below) | 6.0a |
-| GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected | 6.0b |
-| GET | group numbers (to be specified in 6.0b) | Crystal and world counts for the game | 6.0b |
+| GET | `/stats` | Group numbers for the game (§7.4) | 6.0b |
+| GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected (§7.5) | 6.0b |
 
 ### 7.3 `POST /installs/:installId/lesson-results`
 
@@ -232,13 +241,31 @@ Server rules:
 6. Accept results up to 90 days old (for offline play); reject `finishedAt` in the future.
 7. **Rate limits:** 300 requests / 15 min per network (IP) on `/api/v1`, and 60 lesson results / 15 min per install. Counts are kept in server memory (one instance).
 
+### 7.4 `GET /stats` (group numbers)
+
+```json
+{ "minimum": 10,
+  "worlds": { "numeria": 312, "letterwood": 204 },
+  "lessons": { "numeria.l01": 298, "numeria.l02": 251 },
+  "updatedAt": "…" }
+```
+- A world counts installs that finished at least one of its lessons ("explore"); a lesson counts installs that finished it ("have lit this crystal"). Replays don't count again. Kept totals of deleted installs are included.
+- **A count under 10 is never sent**, so a small number can't point at one child; the app checks again. The answer is worked out at most every 10 minutes and may be cached for 10.
+- The app fetches it at start-up and when it comes back to the front, at most once an hour, and keeps the last answer in `bq.stats`. It shows the numbers on the world cards (G1) and lesson intros (G3); with no saved answer, nothing shows. Nothing is sent to get them.
+
+### 7.5 `GET /dashboard` (owner)
+
+- One HTML page made by the server, no JavaScript: totals (installs, active in 7 and 30 days, lessons finished, crystals lit), lessons finished per day for 30 days (by the phone's `localDate`), each world and lesson (players, finishes, average best stars, first-try accuracy, average minutes), the 10 hardest activities (lowest first-try accuracy, at least 5 answers), quests and badges per install count, app versions.
+- **Sign-in:** HTTP Basic (the browser's password box) over HTTPS; any user name, the password is `DASHBOARD_PASSWORD` (at least 12 characters) in the server's environment, compared as SHA-256 hashes in constant time. Without it set, `/dashboard` is 404. Wrong passwords: 10 per 15 min per network, then 429. Answers `Cache-Control: no-store` and `X-Robots-Tag: noindex`.
+- Shows counts and averages over installs only, never an install ID or anything about one install.
+
 ---
 
 ## 8. Security
 
 - No accounts, passwords or tokens anywhere.
 - The API only stores what passes the checks in §7.3, so fake uploads can't add impossible scores or unknown lessons, and can't count one install twice for a crystal.
-- The owner's dashboard password lives in the server's environment (Render), never in code (6.0b).
+- The owner's dashboard password lives in the server's environment (Render), never in code, and is rate-limited (§7.5).
 - HTTPS only. MongoDB Atlas with encryption at rest and IP access lists. `helmet`, CORS limited to known origins, secrets in env vars.
 
 ---
@@ -259,7 +286,7 @@ We do **not** collect: names, avatars, emails, accounts, birth dates, photos, vo
 
 - No third-party SDKs that send data from the app. The app talks only to our own API. Crash reporting is decided in Phase 5.3.
 - Logs contain routes (with install IDs masked), status codes and durations, and a lesson ID with its stars: never request bodies, names or install IDs.
-- Players see **group numbers only** (6.0b), never anything about one player, and no rankings.
+- Players see **group numbers only** (§7.4), from 10 installs, never anything about one player, and no rankings.
 - The install ID is used only to count each phone once and to keep its results together (internal operations). It is never linked to a person. The privacy note in Phase 5.2 explains this.
 
 ---

@@ -36,6 +36,15 @@ const buildSchema = (isTest) =>
     RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(300),
     // Lesson results per 15 minutes per install.
     INSTALL_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(60),
+    // The owner's dashboard password (Phase 6.0b). Unset = no dashboard.
+    DASHBOARD_PASSWORD: z
+      .union([
+        z.literal('').transform(() => undefined),
+        z.string().min(12, 'DASHBOARD_PASSWORD must be at least 12 characters.'),
+      ])
+      .optional(),
+    // Wrong dashboard passwords per 15 minutes per network.
+    DASHBOARD_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
   });
 
 function loadConfig(env = process.env) {
@@ -63,6 +72,8 @@ function loadConfig(env = process.env) {
     trustProxy: c.TRUST_PROXY,
     rateLimitMax: c.RATE_LIMIT_MAX,
     installRateLimitMax: c.INSTALL_RATE_LIMIT_MAX,
+    dashboardPassword: c.DASHBOARD_PASSWORD,
+    dashboardRateLimitMax: c.DASHBOARD_RATE_LIMIT_MAX,
   };
 }
 

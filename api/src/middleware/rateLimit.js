@@ -8,13 +8,20 @@ const FIFTEEN_MINUTES = 15 * 60 * 1000;
  * Creates a rate limiter that answers in the standard error shape (429 RATE_LIMITED).
  * Each limiter keeps its own in-memory counts (fine for one server; see phase 1.3 notes).
  */
-function createRateLimiter({ windowMs = FIFTEEN_MINUTES, max, keyGenerator, skip }) {
+function createRateLimiter({
+  windowMs = FIFTEEN_MINUTES,
+  max,
+  keyGenerator = (req) => `ip:${ipKeyGenerator(req.ip)}`,
+  skip,
+  skipSuccessfulRequests = false,
+}) {
   return rateLimit({
     windowMs,
     limit: max,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    ...(keyGenerator && { keyGenerator }),
+    keyGenerator,
+    skipSuccessfulRequests,
     ...(skip && { skip }),
     handler: (req, res, next) => {
       next(

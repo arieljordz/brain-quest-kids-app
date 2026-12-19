@@ -7,7 +7,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | # | Phase | Estimate | Summary | Depends on |
 |---|---|---|---|---|
 | 6.0a | [Simplify](6.0a-simplify.md) | 1–2 weeks | No accounts or parent area: the app opens on "Choose a world" for one player per phone. Progress in SQLite on the phone. No coins, shop or outfits. Anonymous play results go to our API. | 4.5 |
-| 6.0b | Owner dashboard and group numbers | 1 week | A password-protected `/dashboard` page on the API with installs, active players, lessons per world and day, finishes and stars per lesson, the hardest activities, quests and badges, and app versions. Group numbers in the game ("1,240 Questers have lit this crystal"), never individuals or rankings. Data from installs unplayed for 12 months is deleted; only totals stay. | 6.0a |
+| 6.0b | [Owner dashboard and group numbers](6.0b-dashboard.md) | 1 week | A password-protected `/dashboard` page on the API with installs, active players, lessons per world and day, finishes and stars per lesson, the hardest activities, quests and badges, and app versions. Group numbers in the game ("1,240 Questers have lit this crystal"), never individuals or rankings. Data from installs unplayed for 12 months is deleted; only totals stay. | 6.0a |
 | 6.1 | [Science World](6.1-science-world.md): Sproutspire | 1–2 weeks | Grades 1–2: living things, weather, materials, senses, simple forces. New world art and quests. | 4.5 |
 | 6.2 | Geography & History World | 1–2 weeks | Grades 1–2: maps, continents, communities, landmarks, then-and-now. | 4.5 |
 | 6.3 | Grades 3–4 content | 2–3 weeks | Extend Math and English (and any new worlds) to grades 3–4. Grade-based world sections or difficulty bands. | 4.5 |

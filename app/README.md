@@ -104,6 +104,7 @@ app/
     components/       Button, Card, Screen, Text, Hud, ...
     stores/           Zustand stores, saved in SQLite (storage.js)
     sync/             The anonymous upload queue
+    stats/            Group numbers from the server, saved on the phone
     api/              API client
     theme/            Colors, spacing, type sizes, touch sizes
     strings.js        All user-facing text

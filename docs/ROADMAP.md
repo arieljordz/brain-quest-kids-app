@@ -70,7 +70,7 @@ testers, on the staging server.
 See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** the simpler game (6.0a, 6.0b), then the new worlds.
 
 - [x] ✅ [6.0a Simplify: no accounts, progress on the phone](phases/6.0a-simplify.md)
-- [ ] ⬜ 6.0b Owner dashboard and group numbers
+- [ ] 🟨 [6.0b Owner dashboard and group numbers](phases/6.0b-dashboard.md)
 - [ ] 🟨 [6.1 Science World](phases/6.1-science-world.md)
 - [ ] ⬜ 6.2 Geography & History World
 - [ ] ⬜ 6.3 Grades 3–4 content for existing worlds

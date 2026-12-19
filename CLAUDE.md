@@ -18,7 +18,7 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 | Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, Reanimated |
 | Players | One player per phone, no accounts or log-in. The name and avatar stay on the phone |
 | Local storage | expo-sqlite (key-value store under the Zustand stores): the phone keeps all progress and the game works offline |
-| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results only (Phase 6.0a); the owner's dashboard comes in 6.0b |
+| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results (Phase 6.0a), serves group numbers and the owner's password-protected dashboard (Phase 6.0b) |
 | Content | Versioned JSON content packs in `content/`, bundled with the app |
 
 ## Repository layout

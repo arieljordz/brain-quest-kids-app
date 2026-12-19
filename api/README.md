@@ -2,7 +2,7 @@
 
 Node.js · Express 5 · MongoDB Atlas via Mongoose 9 · Zod validation · Jest + Supertest
 
-The API receives **anonymous play results** from the game: a random install ID, finished lessons, level, quests, badges and the app version. Never a name, avatar, email or account (there are none). The game never waits for it: the phone keeps all progress and sends results when it can. The owner's dashboard comes in Phase 6.0b.
+The API receives **anonymous play results** from the game: a random install ID, finished lessons, level, quests, badges and the app version. Never a name, avatar, email or account (there are none). The game never waits for it: the phone keeps all progress and sends results when it can. It also serves the group numbers the game shows and the owner's password-protected dashboard (Phase 6.0b).
 
 ## First-time setup
 
@@ -62,6 +62,8 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 | Method | Path                                         | Purpose                                                                                                                                                                                                                                                         |
 | ------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/health`                                    | `200 {"status":"ok","db":"connected"}`, or `503` with `"degraded"` when the database is unreachable                                                                                                                                                             |
+| GET    | `/dashboard`                                 | The owner's dashboard: one HTML page, behind the browser's password box (below)                                                                                                                                                                                 |
+| GET    | `/api/v1/stats`                              | Group numbers: `{ minimum: 10, worlds: { numeria: 312 }, lessons: { "numeria.l01": 298 }, updatedAt }`. Only counts of 10 or more installs are sent; worked out at most every 10 minutes                                                                        |
 | GET    | `/api/v1`                                    | API name and version                                                                                                                                                                                                                                            |
 | POST   | `/api/v1/installs/:installId/lesson-results` | A finished lesson `{ clientResultId, lessonId, contentVersion, appVersion, startedAt, finishedAt, localDate, activities, level, quests, badges }` → `201 { saved: true }`; the same `clientResultId` sent again changes nothing and gets `200 { saved: false }` |
 
@@ -70,6 +72,16 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 **Stored** in two collections: `installs` (one per install: first and last played, app version, level, best stars and completions per lesson, quests, badges) and `lessonresults` (one per finished lesson). Each install counts once per crystal, however often it replays.
 
 **Rate limits:** 300 requests per 15 minutes per network (IP) on `/api/v1`, and 60 lesson results per 15 minutes per install.
+
+**Clean-up:** an install not played for 12 months is deleted with its lesson results, when the server starts and then daily. Its counts go into the `totals` collection first, so group numbers and the dashboard never drop.
+
+## The owner's dashboard
+
+1. Choose a password of at least 12 characters (e.g. `node -e "console.log(require('crypto').randomBytes(12).toString('hex'))"`).
+2. Locally, put it in `api/.env` as `DASHBOARD_PASSWORD`. On Render: **your service → Environment → Add Environment Variable**, key `DASHBOARD_PASSWORD`. Render restarts the API.
+3. Open `/dashboard` (e.g. `https://<service>.onrender.com/dashboard`). The browser asks for a user name and password: any user name, and your password. Close the browser to sign out.
+
+Without `DASHBOARD_PASSWORD` the dashboard is off (404). After 10 wrong passwords in 15 minutes from one network, it answers 429 for a while. The page shows counts and averages only, never anything about one install.
 
 ## Conventions
 
@@ -89,8 +101,9 @@ api/
     config/           Environment config (zod-checked), MongoDB connection, content packs
     routes/           URL → controller wiring, under /api/v1
     controllers/      Request handlers
-    services/         Business logic (checking and storing lesson results)
-    models/           Mongoose models (Install, LessonResult)
+    services/         Business logic (lesson results, group numbers, dashboard numbers, clean-up)
+    models/           Mongoose models (Install, LessonResult, Total)
+    views/            The dashboard page
     validators/       zod request schemas
     middleware/       Errors, 404, validation, rate limiting, request IDs/logging
     utils/            ApiError, logger

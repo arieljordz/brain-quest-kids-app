@@ -64,6 +64,8 @@ const strings = {
   lesson: {
     about: (count, minutes) => `${count} activities · about ${minutes} minutes`,
     guideSays: (name) => `${name} says:`,
+    // Group number (6.0b): never about one player.
+    litBy: (count) => `👥 ${count} Questers have lit this crystal`,
     progress: (n, total) => `${n} of ${total}`,
     progressLabel: (n, total) => `Activity ${n} of ${total}`,
     leave: 'Leave lesson',
@@ -111,6 +113,8 @@ const strings = {
     worldCard: (name, subject) => `Go to ${name}, the ${subject} world`,
     worldStars: (stars, max) => `⭐ ${stars} / ${max}`,
     worldLit: (lit, total) => `${lit} of ${total} crystals lit`,
+    // Group numbers (6.0b): never about one player.
+    worldPlayers: (count, name) => `👥 ${count} Questers explore ${name}`,
     subjects: {
       math: 'Math',
       english: 'English',

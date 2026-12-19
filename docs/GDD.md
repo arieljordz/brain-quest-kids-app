@@ -298,7 +298,7 @@ These are rules for every phase, not features.
 - No accounts: nobody signs up or logs in. The only personal thing a player enters is a name or nickname, and it never leaves the phone.
 - The phone keeps all progress and the game works fully offline.
 - In the background, the app sends **anonymous play results** to our own server, for the owner's statistics: a random install ID, lesson results (lesson, stars, first-try answers, time, date), level, quests, badges and the app version. Never the name, avatar, email, account or device details. Play never waits for the server.
-- Players may see **group numbers** ("1,240 Questers have lit this crystal"), never anything about one player (Phase 6.0b).
+- Players see **group numbers** on the world cards and lesson intros ("1,240 Questers have lit this crystal"), only from 10 players, never anything about one player (Phase 6.0b).
 - Nothing in the app leaves it (no links out, no purchases), so no parental gate is needed.
 
 ## 14. Decisions log

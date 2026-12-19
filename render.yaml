@@ -30,3 +30,6 @@ services:
       # Your Atlas connection string. Staging shares the dev database (decision of 2026-12-18).
       - key: MONGODB_URI
         sync: false
+      # The owner's dashboard password (Phase 6.0b), at least 12 characters. Set it in Render.
+      - key: DASHBOARD_PASSWORD
+        sync: false
