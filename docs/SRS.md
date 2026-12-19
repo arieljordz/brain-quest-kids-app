@@ -163,7 +163,7 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 
 Unlocks are **not stored** anywhere: node N is unlocked if node N−1 has at least 1 star (GDD §7).
 
-The collections of the account era (`parents`, `refreshtokens`, `childprofiles`, `playerstats`, `inventories`, `attempts`, `learningprogresses`, `questprogresses`, `achievements`) are no longer used. They are deleted from Atlas after 6.0a is live, with the owner's confirmation.
+The collections of the account era (`parents`, `refreshtokens`, `childprofiles`, `playerstats`, `inventories`, `attempts`, `learningprogresses`, `questprogresses`, `achievements`) are no longer used. They were deleted from Atlas on 2026-12-19.
 
 ---
 
