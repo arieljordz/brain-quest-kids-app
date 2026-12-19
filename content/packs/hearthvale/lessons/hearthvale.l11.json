@@ -1,0 +1,232 @@
+{
+  "id": "hearthvale.l11",
+  "worldId": "hearthvale",
+  "title": "Mixed Feelings and Empathy",
+  "goal": "Sometimes we feel two things at once, and other people have feelings too. Let us explore them!",
+  "grade": 3,
+  "skillTags": ["life.empathy"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l11.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does empathy mean?" },
+      "choices": [
+        {
+          "id": "c-understanding-how-someone-else-feels",
+          "text": "understanding how someone else feels"
+        },
+        {
+          "id": "c-being-the-fastest-in-a-race",
+          "text": "being the fastest in a race"
+        },
+        {
+          "id": "c-forgetting-your-own-feelings",
+          "text": "forgetting your own feelings"
+        }
+      ],
+      "answer": "c-understanding-how-someone-else-feels",
+      "hint": "It is about other people's feelings.",
+      "explanation": "Empathy means understanding how someone else feels.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l11.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Can you feel two feelings at the same time?" },
+      "choices": [
+        {
+          "id": "c-yes-like-happy-and-nervous-together",
+          "text": "Yes, like happy and nervous together."
+        },
+        { "id": "c-no-only-one-at-a-time", "text": "No, only one at a time." }
+      ],
+      "answer": "c-yes-like-happy-and-nervous-together",
+      "hint": "Think of the first day at something new.",
+      "explanation": "Yes! You can feel happy and nervous at the same time.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l11.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Zara is starting a new club. She feels excited and nervous. These are..."
+      },
+      "choices": [
+        { "id": "c-mixed-feelings", "text": "mixed feelings" },
+        { "id": "c-no-feelings", "text": "no feelings" },
+        { "id": "c-the-same-feeling", "text": "the same feeling" }
+      ],
+      "answer": "c-mixed-feelings",
+      "hint": "Two different feelings together.",
+      "explanation": "Feeling two different things at once is called mixed feelings.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l11.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Your friend's pet is unwell, and your friend looks upset. What could you say?"
+      },
+      "choices": [
+        {
+          "id": "c-that-sounds-hard-do-you-want-to-talk",
+          "text": "\"That sounds hard. Do you want to talk?\""
+        },
+        { "id": "c-stop-being-upset", "text": "\"Stop being upset.\"" },
+        {
+          "id": "c-let-us-talk-about-me-instead",
+          "text": "\"Let us talk about me instead.\""
+        }
+      ],
+      "answer": "c-that-sounds-hard-do-you-want-to-talk",
+      "hint": "Show that you care about how they feel.",
+      "explanation": "Saying \"That sounds hard\" shows empathy, and offering to talk shows you care.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l11.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each clue to the feeling it might show." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "slumped shoulders and a quiet voice" },
+          "right": { "text": "sad" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "a big grin and jumping up and down" },
+          "right": { "text": "excited" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "clenched fists and a red face" },
+          "right": { "text": "angry" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "biting nails and a worried look" },
+          "right": { "text": "nervous" }
+        }
+      ],
+      "hint": "Bodies show feelings too.",
+      "explanation": "Slumped shoulders can mean sad, jumping can mean excited, clenched fists can mean angry and biting nails can mean nervous.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l11.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it show empathy?" },
+      "targets": [
+        { "id": "yes", "text": "Shows empathy" },
+        { "id": "no", "text": "Does not" }
+      ],
+      "items": [
+        { "id": "i1", "text": "asking \"Are you OK?\"", "target": "yes" },
+        { "id": "i2", "text": "listening carefully", "target": "yes" },
+        {
+          "id": "i3",
+          "text": "sharing with someone who has none",
+          "target": "yes"
+        },
+        { "id": "i4", "text": "laughing when someone falls", "target": "no" },
+        {
+          "id": "i5",
+          "text": "ignoring someone who is crying",
+          "target": "no"
+        },
+        { "id": "i6", "text": "interrupting a sad friend", "target": "no" }
+      ],
+      "hint": "Empathy means caring how others feel.",
+      "explanation": "Asking if someone is OK, listening and sharing show empathy. Laughing, ignoring and interrupting do not.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l11.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Kai won a prize, but his best friend did not. Kai feels happy, and also..."
+      },
+      "choices": [
+        {
+          "id": "c-a-little-sorry-for-his-friend",
+          "text": "a little sorry for his friend"
+        },
+        { "id": "c-angry-at-the-prize", "text": "angry at the prize" },
+        { "id": "c-very-sleepy", "text": "very sleepy" }
+      ],
+      "answer": "c-a-little-sorry-for-his-friend",
+      "hint": "He cares about his friend.",
+      "explanation": "Kai can feel happy for himself and sorry for his friend at the same time.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l11.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why is it helpful to name your feelings?" },
+      "choices": [
+        {
+          "id": "c-it-helps-you-understand-them-and-ask-for-the-right-help",
+          "text": "It helps you understand them and ask for the right help."
+        },
+        {
+          "id": "c-it-makes-feelings-disappear-forever",
+          "text": "It makes feelings disappear forever."
+        },
+        { "id": "c-it-is-a-spelling-test", "text": "It is a spelling test." }
+      ],
+      "answer": "c-it-helps-you-understand-them-and-ask-for-the-right-help",
+      "hint": "Knowing what you feel is the first step.",
+      "explanation": "Naming a feeling helps you understand it and get the right help.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l11.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "\"Putting yourself in someone else's shoes\" means..."
+      },
+      "choices": [
+        {
+          "id": "c-imagining-how-they-feel",
+          "text": "imagining how they feel"
+        },
+        { "id": "c-borrowing-their-shoes", "text": "borrowing their shoes" },
+        {
+          "id": "c-walking-faster-than-them",
+          "text": "walking faster than them"
+        }
+      ],
+      "answer": "c-imagining-how-they-feel",
+      "hint": "It is a saying, not about real shoes.",
+      "explanation": "It means imagining how another person feels.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l11.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Understanding how someone else feels is e___.",
+        "speech": "Understanding how someone else feels is... what? It starts with e."
+      },
+      "answer": "empathy",
+      "maxLength": 9,
+      "hint": "E-m-p-a-t-h-y.",
+      "explanation": "Understanding how others feel is empathy.",
+      "skillTags": ["life.empathy"],
+      "difficulty": 3
+    }
+  ]
+}

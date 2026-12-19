@@ -1,0 +1,216 @@
+{
+  "id": "hearthvale.l16",
+  "worldId": "hearthvale",
+  "title": "Healthy Habits",
+  "goal": "Little things we do every day keep us healthy. Let us build good habits!",
+  "grade": 3,
+  "skillTags": ["life.healthy-habits"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l16.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is a healthy habit?" },
+      "choices": [
+        {
+          "id": "c-going-to-bed-at-the-same-time-each-night",
+          "text": "going to bed at the same time each night"
+        },
+        { "id": "c-staying-up-very-late", "text": "staying up very late" },
+        { "id": "c-skipping-breakfast", "text": "skipping breakfast" }
+      ],
+      "answer": "c-going-to-bed-at-the-same-time-each-night",
+      "hint": "Your body likes a regular bedtime.",
+      "explanation": "Going to bed at the same time each night is a healthy habit.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l16.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What helps you balance screen time with other things?"
+      },
+      "choices": [
+        {
+          "id": "c-set-a-time-limit-and-play-outside-too",
+          "text": "set a time limit and play outside too"
+        },
+        { "id": "c-use-screens-all-day", "text": "use screens all day" },
+        { "id": "c-use-screens-in-bed", "text": "use screens in bed" }
+      ],
+      "answer": "c-set-a-time-limit-and-play-outside-too",
+      "hint": "Balance means some of each.",
+      "explanation": "A time limit and outdoor play keep screen time balanced.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l16.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A habit is..." },
+      "choices": [
+        {
+          "id": "c-something-you-do-so-often-you-do-it-without-thinking",
+          "text": "something you do so often you do it without thinking"
+        },
+        { "id": "c-a-type-of-hat", "text": "a type of hat" },
+        {
+          "id": "c-something-you-only-do-once",
+          "text": "something you only do once"
+        }
+      ],
+      "answer": "c-something-you-do-so-often-you-do-it-without-thinking",
+      "hint": "Like brushing your teeth every night.",
+      "explanation": "A habit is something you do so often you do it without thinking.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l16.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it help your body or not?" },
+      "targets": [
+        { "id": "helps", "text": "Helps" },
+        { "id": "not", "text": "Does not help" }
+      ],
+      "items": [
+        { "id": "i1", "text": "drinking water", "target": "helps" },
+        { "id": "i2", "text": "playing outside", "target": "helps" },
+        { "id": "i3", "text": "eating vegetables", "target": "helps" },
+        { "id": "i4", "text": "sitting all day", "target": "not" },
+        { "id": "i5", "text": "skipping sleep", "target": "not" },
+        { "id": "i6", "text": "eating lots of sweets", "target": "not" }
+      ],
+      "hint": "Healthy habits give you energy.",
+      "explanation": "Water, outdoor play and vegetables help. Sitting all day, skipping sleep and lots of sweets do not.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l16.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "How can exercise help your mood?" },
+      "choices": [
+        {
+          "id": "c-it-can-help-you-feel-happier-and-calmer",
+          "text": "It can help you feel happier and calmer."
+        },
+        { "id": "c-it-makes-you-grumpy", "text": "It makes you grumpy." },
+        { "id": "c-it-does-nothing-at-all", "text": "It does nothing at all." }
+      ],
+      "answer": "c-it-can-help-you-feel-happier-and-calmer",
+      "hint": "Think how you feel after a fun game outside.",
+      "explanation": "Exercise can help you feel happier and calmer.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l16.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "When should you drink water?" },
+      "choices": [
+        {
+          "id": "c-through-the-day-especially-when-active",
+          "text": "through the day, especially when active"
+        },
+        { "id": "c-once-a-week", "text": "once a week" },
+        { "id": "c-never", "text": "never" }
+      ],
+      "answer": "c-through-the-day-especially-when-active",
+      "hint": "Your body needs it often.",
+      "explanation": "Drink water through the day, especially when you are active.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l16.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the parts of exercise in order." },
+      "items": [
+        { "id": "i1-warm-up", "text": "warm up" },
+        { "id": "i2-exercise", "text": "exercise" },
+        { "id": "i3-cool-down", "text": "cool down" }
+      ],
+      "hint": "Get your body ready first.",
+      "explanation": "Warm up, exercise, then cool down.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l16.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each healthy habit to how it helps." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "sleep" },
+          "right": { "text": "helps your brain remember" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "exercise" },
+          "right": { "text": "makes your heart and muscles strong" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "drinking water" },
+          "right": { "text": "keeps your body working well" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "washing hands" },
+          "right": { "text": "stops germs spreading" }
+        }
+      ],
+      "hint": "Washing hands is about germs.",
+      "explanation": "Sleep helps memory, exercise makes you strong, water keeps your body working and washing hands stops germs.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l16.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why is it good to switch screens off an hour before bed?"
+      },
+      "choices": [
+        {
+          "id": "c-bright-screens-can-keep-your-brain-awake",
+          "text": "Bright screens can keep your brain awake."
+        },
+        {
+          "id": "c-screens-get-tired-at-night",
+          "text": "Screens get tired at night."
+        },
+        {
+          "id": "c-it-makes-the-morning-come-sooner",
+          "text": "It makes the morning come sooner."
+        }
+      ],
+      "answer": "c-bright-screens-can-keep-your-brain-awake",
+      "hint": "Screens shine bright light.",
+      "explanation": "Bright screens can keep your brain awake, so switching off helps you sleep.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l16.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Something you do often without thinking is a h___.",
+        "speech": "Something you do often without thinking is a... what? It starts with h."
+      },
+      "answer": "habit",
+      "accept": ["habits"],
+      "maxLength": 8,
+      "hint": "H-a-b-i-t.",
+      "explanation": "Something you do often without thinking is a habit.",
+      "skillTags": ["life.healthy-habits"],
+      "difficulty": 3
+    }
+  ]
+}

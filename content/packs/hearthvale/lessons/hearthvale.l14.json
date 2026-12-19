@@ -1,0 +1,227 @@
+{
+  "id": "hearthvale.l14",
+  "worldId": "hearthvale",
+  "title": "Teamwork and Respect",
+  "goal": "Everyone is different, and together we are strong. Let us practice teamwork!",
+  "grade": 3,
+  "skillTags": ["life.teamwork"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l14.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is teamwork?" },
+      "choices": [
+        {
+          "id": "c-working-together-toward-the-same-goal",
+          "text": "working together toward the same goal"
+        },
+        { "id": "c-doing-everything-alone", "text": "doing everything alone" },
+        { "id": "c-winning-by-cheating", "text": "winning by cheating" }
+      ],
+      "answer": "c-working-together-toward-the-same-goal",
+      "hint": "A team shares one goal.",
+      "explanation": "Teamwork is working together toward the same goal.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l14.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Everyone is different. This means..." },
+      "choices": [
+        {
+          "id": "c-we-all-have-different-looks-ideas-and-talents",
+          "text": "we all have different looks, ideas and talents"
+        },
+        {
+          "id": "c-some-people-do-not-matter",
+          "text": "some people do not matter"
+        },
+        {
+          "id": "c-everyone-must-be-the-same",
+          "text": "everyone must be the same"
+        }
+      ],
+      "answer": "c-we-all-have-different-looks-ideas-and-talents",
+      "hint": "Differences make the world interesting.",
+      "explanation": "We all have different looks, ideas and talents, and everyone matters.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l14.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A new classmate speaks a different language. What can you do?"
+      },
+      "choices": [
+        {
+          "id": "c-smile-and-help-them-join-in",
+          "text": "smile and help them join in"
+        },
+        { "id": "c-ignore-them", "text": "ignore them" },
+        { "id": "c-laugh-at-how-they-talk", "text": "laugh at how they talk" }
+      ],
+      "answer": "c-smile-and-help-them-join-in",
+      "hint": "A smile means the same everywhere.",
+      "explanation": "A smile and help joining in make a new classmate feel welcome.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l14.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it show respect?" },
+      "targets": [
+        { "id": "yes", "text": "Respectful" },
+        { "id": "no", "text": "Not respectful" }
+      ],
+      "items": [
+        { "id": "i1", "text": "listening to others' ideas", "target": "yes" },
+        { "id": "i2", "text": "waiting your turn", "target": "yes" },
+        { "id": "i3", "text": "asking before borrowing", "target": "yes" },
+        { "id": "i4", "text": "taking things without asking", "target": "no" },
+        { "id": "i5", "text": "talking over people", "target": "no" },
+        { "id": "i6", "text": "making fun of differences", "target": "no" }
+      ],
+      "hint": "Respect means treating others kindly and fairly.",
+      "explanation": "Listening, waiting your turn and asking first are respectful. Taking without asking, talking over people and making fun are not.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l14.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In a team project, one person does all the work. What would be fairer?"
+      },
+      "choices": [
+        {
+          "id": "c-share-the-jobs-so-everyone-helps",
+          "text": "share the jobs so everyone helps"
+        },
+        {
+          "id": "c-let-one-person-do-everything",
+          "text": "let one person do everything"
+        },
+        { "id": "c-give-up-on-the-project", "text": "give up on the project" }
+      ],
+      "answer": "c-share-the-jobs-so-everyone-helps",
+      "hint": "A team means everyone helps.",
+      "explanation": "Sharing the jobs is fair, and everyone gets to help.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l14.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each team job to what it does." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "leader" },
+          "right": { "text": "helps the team make a plan" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "timekeeper" },
+          "right": { "text": "watches the clock" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "note-taker" },
+          "right": { "text": "writes down the ideas" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "encourager" },
+          "right": { "text": "cheers the team on" }
+        }
+      ],
+      "hint": "A timekeeper keeps track of time.",
+      "explanation": "The leader helps plan, the timekeeper watches the clock, the note-taker writes ideas and the encourager cheers.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l14.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps of a team project in order." },
+      "items": [
+        { "id": "i1-agree-on-a-goal", "text": "Agree on a goal." },
+        { "id": "i2-share-out-the-jobs", "text": "Share out the jobs." },
+        { "id": "i3-work-on-your-part", "text": "Work on your part." },
+        {
+          "id": "i4-check-the-work-together",
+          "text": "Check the work together."
+        }
+      ],
+      "hint": "First, agree what you are making.",
+      "explanation": "Agree on a goal, share the jobs, work on your part, then check it together.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l14.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Your team lost a game. What is a good thing to say?"
+      },
+      "choices": [
+        {
+          "id": "c-good-game-well-played",
+          "text": "\"Good game, well played!\""
+        },
+        {
+          "id": "c-it-was-all-your-fault",
+          "text": "\"It was all your fault!\""
+        },
+        { "id": "c-that-game-was-unfair", "text": "\"That game was unfair!\"" }
+      ],
+      "answer": "c-good-game-well-played",
+      "hint": "Be a good sport.",
+      "explanation": "\"Good game, well played!\" shows good sportsmanship.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l14.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are different ideas good for a team?" },
+      "choices": [
+        {
+          "id": "c-more-ideas-help-the-team-find-better-answers",
+          "text": "More ideas help the team find better answers."
+        },
+        {
+          "id": "c-they-make-the-team-slower-forever",
+          "text": "They make the team slower forever."
+        },
+        { "id": "c-they-are-never-good", "text": "They are never good." }
+      ],
+      "answer": "c-more-ideas-help-the-team-find-better-answers",
+      "hint": "Two heads are better than one.",
+      "explanation": "Different ideas help a team find better answers.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l14.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Treating people kindly and fairly shows r___.",
+        "speech": "Treating people kindly and fairly shows... what? It starts with r."
+      },
+      "answer": "respect",
+      "maxLength": 9,
+      "hint": "R-e-s-p-e-c-t.",
+      "explanation": "Treating people kindly and fairly shows respect.",
+      "skillTags": ["life.teamwork"],
+      "difficulty": 3
+    }
+  ]
+}

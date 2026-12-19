@@ -13,7 +13,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.3a | [Grades 3–4 for Numeria and Letterwood](6.3a-grades-3-4-math-english.md) | 1–2 weeks | A second path of 10 grade 3–4 lessons in each world, shown as map tabs next to grades 1–2, both open from the start. New quests and a Champion badge per world. | 6.2 |
 | 6.3b | [Grades 3–4 for Sproutspire and Atlas Isles](6.3b-grades-3-4-science-geography.md) | 1–2 weeks | The same for Science and Geography & History. | 6.3a |
 | 6.4 | [Life Skills World](6.4-life-skills-world.md) | 1–2 weeks | Grades 1–2: feelings, friends, healthy habits, safety, needs and wants, routines. Hearthvale with Clover the badger. | 6.2 |
-| 6.4b | Grades 3–4 for Hearthvale | 1 week | A Grades 3–4 path for Hearthvale, like 6.3a and 6.3b. | 6.4 |
+| 6.4b | [Grades 3–4 for Hearthvale](6.4b-hearthvale-grades-3-4.md) | 1 week | A Grades 3–4 path for Hearthvale, like 6.3a and 6.3b. | 6.4 |
 | 6.5 | Grades 5–6 content | 2–3 weeks | Extend all worlds to grades 5–6, likely with harder activity types (multi-step, word problems). | 6.3b |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.

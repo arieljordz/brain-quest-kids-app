@@ -1,6 +1,6 @@
 {
   "id": "hearthvale",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "Hearthvale",
   "subject": "life-skills",
   "description": "A cozy village of round-door cottages, gardens and a clock tower.",
@@ -22,5 +22,24 @@
     { "id": "hearthvale.l08", "x": 0.72, "y": 0.32 },
     { "id": "hearthvale.l09", "x": 0.38, "y": 0.22 },
     { "id": "hearthvale.l10", "x": 0.5, "y": 0.06 }
+  ],
+  "paths": [
+    {
+      "id": "grades-3-4",
+      "name": "Grades 3–4",
+      "grades": [3, 4],
+      "lessons": [
+        { "id": "hearthvale.l11", "x": 0.68, "y": 0.95 },
+        { "id": "hearthvale.l12", "x": 0.3, "y": 0.86 },
+        { "id": "hearthvale.l13", "x": 0.64, "y": 0.77 },
+        { "id": "hearthvale.l14", "x": 0.28, "y": 0.68 },
+        { "id": "hearthvale.l15", "x": 0.7, "y": 0.59 },
+        { "id": "hearthvale.l16", "x": 0.32, "y": 0.5 },
+        { "id": "hearthvale.l17", "x": 0.66, "y": 0.41 },
+        { "id": "hearthvale.l18", "x": 0.28, "y": 0.32 },
+        { "id": "hearthvale.l19", "x": 0.62, "y": 0.22 },
+        { "id": "hearthvale.l20", "x": 0.5, "y": 0.06 }
+      ]
+    }
   ]
 }

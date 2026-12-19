@@ -1,0 +1,220 @@
+{
+  "id": "hearthvale.l13",
+  "worldId": "hearthvale",
+  "title": "Solving Disagreements",
+  "goal": "Friends do not always agree, and that is OK. Let us learn to sort things out fairly!",
+  "grade": 3,
+  "skillTags": ["life.solving-disagreements"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l13.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a disagreement?" },
+      "choices": [
+        {
+          "id": "c-when-people-want-or-think-different-things",
+          "text": "when people want or think different things"
+        },
+        { "id": "c-a-kind-of-board-game", "text": "a kind of board game" },
+        { "id": "c-a-type-of-food", "text": "a type of food" }
+      ],
+      "answer": "c-when-people-want-or-think-different-things",
+      "hint": "Two people, two different ideas.",
+      "explanation": "A disagreement is when people want or think different things.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l13.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is an \"I feel\" sentence?" },
+      "choices": [
+        {
+          "id": "c-i-feel-upset-when-i-am-left-out",
+          "text": "\"I feel upset when I am left out.\""
+        },
+        {
+          "id": "c-you-always-ruin-everything",
+          "text": "\"You always ruin everything!\""
+        },
+        { "id": "c-go-away", "text": "\"Go away.\"" }
+      ],
+      "answer": "c-i-feel-upset-when-i-am-left-out",
+      "hint": "It starts with \"I feel\".",
+      "explanation": "\"I feel upset when I am left out\" says how you feel without blaming.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l13.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a compromise?" },
+      "choices": [
+        {
+          "id": "c-each-person-gives-a-little-so-both-are-ok",
+          "text": "each person gives a little so both are OK"
+        },
+        {
+          "id": "c-one-person-gets-everything",
+          "text": "one person gets everything"
+        },
+        { "id": "c-nobody-talks-at-all", "text": "nobody talks at all" }
+      ],
+      "answer": "c-each-person-gives-a-little-so-both-are-ok",
+      "hint": "Meeting in the middle.",
+      "explanation": "In a compromise, each person gives a little so both are OK.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l13.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the steps for solving a disagreement in order."
+      },
+      "items": [
+        { "id": "i1-calm-down", "text": "Calm down." },
+        {
+          "id": "i2-take-turns-to-talk-and-listen",
+          "text": "Take turns to talk and listen."
+        },
+        {
+          "id": "i3-think-of-ideas-together",
+          "text": "Think of ideas together."
+        },
+        { "id": "i4-choose-a-fair-idea", "text": "Choose a fair idea." }
+      ],
+      "hint": "First, calm down.",
+      "explanation": "Calm down, take turns to talk and listen, think of ideas, then choose a fair one.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l13.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Two friends both want the red pencil. Which is a fair idea?"
+      },
+      "choices": [
+        { "id": "c-take-turns-using-it", "text": "take turns using it" },
+        { "id": "c-snap-it-in-half", "text": "snap it in half" },
+        { "id": "c-throw-it-away", "text": "throw it away" }
+      ],
+      "answer": "c-take-turns-using-it",
+      "hint": "Both friends get to use it.",
+      "explanation": "Taking turns is fair: both friends get to use the pencil.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l13.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it help solve a disagreement?" },
+      "targets": [
+        { "id": "helps", "text": "Helps" },
+        { "id": "worse", "text": "Makes it worse" }
+      ],
+      "items": [
+        { "id": "i1", "text": "listening", "target": "helps" },
+        { "id": "i2", "text": "using a calm voice", "target": "helps" },
+        { "id": "i3", "text": "saying sorry", "target": "helps" },
+        { "id": "i4", "text": "shouting", "target": "worse" },
+        { "id": "i5", "text": "name-calling", "target": "worse" },
+        { "id": "i6", "text": "storming off", "target": "worse" }
+      ],
+      "hint": "Calm and kind things help.",
+      "explanation": "Listening, a calm voice and saying sorry help. Shouting, name-calling and storming off make it worse.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l13.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "While your friend explains their side, you should..."
+      },
+      "choices": [
+        {
+          "id": "c-listen-without-interrupting",
+          "text": "listen without interrupting"
+        },
+        { "id": "c-cover-your-ears", "text": "cover your ears" },
+        { "id": "c-talk-louder", "text": "talk louder" }
+      ],
+      "answer": "c-listen-without-interrupting",
+      "hint": "You will get your turn too.",
+      "explanation": "Listen without interrupting, then it is your turn.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l13.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "compromise" },
+          "right": { "text": "meet in the middle" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "apologize" },
+          "right": { "text": "say sorry" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "listen" },
+          "right": { "text": "pay attention to someone" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "take turns" },
+          "right": { "text": "one goes, then the other" }
+        }
+      ],
+      "hint": "Apologize means saying sorry.",
+      "explanation": "Compromise means meeting in the middle, apologize means saying sorry, listen means paying attention and taking turns means one then the other.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l13.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "When should you ask a grown-up to help with a disagreement?"
+      },
+      "choices": [
+        {
+          "id": "c-when-someone-could-get-hurt-or-you-cannot-fix-it",
+          "text": "when someone could get hurt or you cannot fix it"
+        },
+        { "id": "c-never", "text": "never" },
+        { "id": "c-every-time-anyone-talks", "text": "every time anyone talks" }
+      ],
+      "answer": "c-when-someone-could-get-hurt-or-you-cannot-fix-it",
+      "hint": "Grown-ups help with big problems.",
+      "explanation": "Ask a grown-up when someone could get hurt or you cannot sort it out yourselves.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l13.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When both sides give a little, it is a c___.",
+        "speech": "When both sides give a little, it is a... what? It starts with c."
+      },
+      "answer": "compromise",
+      "maxLength": 12,
+      "hint": "C-o-m-p-r-o-m-i-s-e.",
+      "explanation": "When both sides give a little, it is a compromise.",
+      "skillTags": ["life.solving-disagreements"],
+      "difficulty": 3
+    }
+  ]
+}

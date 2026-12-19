@@ -211,5 +211,17 @@
       "type": "world_completed",
       "worldId": "hearthvale"
     }
+  },
+  {
+    "id": "ach.hearthvale-champion",
+    "name": "Hearthvale Champion",
+    "description": "You lit every crystal on the Grades 3–4 path in Hearthvale!",
+    "hint": "Finish every Grades 3–4 lesson in Hearthvale.",
+    "emoji": "🏅",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "hearthvale",
+      "pathId": "grades-3-4"
+    }
   }
 ]

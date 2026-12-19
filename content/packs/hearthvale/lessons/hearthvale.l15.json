@@ -1,0 +1,203 @@
+{
+  "id": "hearthvale.l15",
+  "worldId": "hearthvale",
+  "title": "Balanced Meals",
+  "goal": "A balanced plate gives your body everything it needs. Let us build one!",
+  "grade": 3,
+  "skillTags": ["life.balanced-meals"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l15.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "A balanced meal has..." },
+      "choices": [
+        {
+          "id": "c-foods-from-different-food-groups",
+          "text": "foods from different food groups"
+        },
+        { "id": "c-only-sweets", "text": "only sweets" },
+        { "id": "c-only-one-food", "text": "only one food" }
+      ],
+      "answer": "c-foods-from-different-food-groups",
+      "hint": "A bit of this and a bit of that.",
+      "explanation": "A balanced meal has foods from different food groups.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l15.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which food group gives us lots of energy, like rice and bread?"
+      },
+      "choices": [
+        { "id": "c-grains", "text": "grains" },
+        { "id": "c-dairy", "text": "dairy" },
+        { "id": "c-fruit", "text": "fruit" }
+      ],
+      "answer": "c-grains",
+      "hint": "Rice and bread come from plants like wheat.",
+      "explanation": "Grains like rice and bread give us lots of energy.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l15.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which foods help build strong muscles?" },
+      "choices": [
+        { "id": "c-beans-eggs-or-fish", "text": "beans, eggs or fish" },
+        { "id": "c-candy", "text": "candy" },
+        { "id": "c-fizzy-drinks", "text": "fizzy drinks" }
+      ],
+      "answer": "c-beans-eggs-or-fish",
+      "hint": "These foods have lots of protein.",
+      "explanation": "Beans, eggs and fish have protein, which builds muscles.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l15.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each food to its food group." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "beans" },
+          "right": { "text": "protein" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "yogurt" },
+          "right": { "text": "dairy" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "rice" },
+          "right": { "text": "grains" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "spinach" },
+          "right": { "text": "vegetables" }
+        }
+      ],
+      "hint": "Yogurt is made from milk.",
+      "explanation": "Beans are protein, yogurt is dairy, rice is a grain and spinach is a vegetable.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l15.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which drink has the most sugar?" },
+      "choices": [
+        { "id": "c-a-fizzy-drink", "text": "a fizzy drink" },
+        { "id": "c-water", "text": "water" },
+        { "id": "c-plain-milk", "text": "plain milk" }
+      ],
+      "answer": "c-a-fizzy-drink",
+      "hint": "Water has none at all.",
+      "explanation": "Fizzy drinks have lots of added sugar.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l15.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it an everyday food or a treat?" },
+      "targets": [
+        { "id": "everyday", "text": "Everyday" },
+        { "id": "treat", "text": "Treat" }
+      ],
+      "items": [
+        { "id": "i1", "text": "whole-grain bread", "target": "everyday" },
+        { "id": "i2", "text": "carrots", "target": "everyday" },
+        { "id": "i3", "text": "eggs", "target": "everyday" },
+        { "id": "i4", "text": "candy", "target": "treat" },
+        { "id": "i5", "text": "fizzy drinks", "target": "treat" },
+        { "id": "i6", "text": "doughnuts", "target": "treat" }
+      ],
+      "hint": "Treats have lots of sugar.",
+      "explanation": "Whole-grain bread, carrots and eggs are everyday foods. Candy, fizzy drinks and doughnuts are treats.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l15.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "About how much of your plate should be fruit and vegetables?"
+      },
+      "choices": [
+        { "id": "c-about-half", "text": "about half" },
+        { "id": "c-none", "text": "none" },
+        { "id": "c-just-a-tiny-bit", "text": "just a tiny bit" }
+      ],
+      "answer": "c-about-half",
+      "hint": "It is a big part of the plate.",
+      "explanation": "About half your plate should be fruit and vegetables.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l15.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why is breakfast important?" },
+      "choices": [
+        {
+          "id": "c-it-gives-you-energy-for-the-morning",
+          "text": "It gives you energy for the morning."
+        },
+        {
+          "id": "c-it-makes-you-sleepy-all-day",
+          "text": "It makes you sleepy all day."
+        },
+        { "id": "c-it-is-not-important", "text": "It is not important." }
+      ],
+      "answer": "c-it-gives-you-energy-for-the-morning",
+      "hint": "Your body has not eaten all night.",
+      "explanation": "Breakfast gives you energy for the morning.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l15.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why should we eat only a little sugar?" },
+      "choices": [
+        {
+          "id": "c-too-much-sugar-is-bad-for-teeth-and-health",
+          "text": "Too much sugar is bad for teeth and health."
+        },
+        {
+          "id": "c-sugar-makes-teeth-stronger",
+          "text": "Sugar makes teeth stronger."
+        },
+        { "id": "c-sugar-is-a-vegetable", "text": "Sugar is a vegetable." }
+      ],
+      "answer": "c-too-much-sugar-is-bad-for-teeth-and-health",
+      "hint": "Think of your teeth.",
+      "explanation": "Too much sugar is bad for your teeth and your health.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l15.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Beans, eggs and fish give us p___.",
+        "speech": "Beans, eggs and fish give us... what? It starts with p."
+      },
+      "answer": "protein",
+      "maxLength": 9,
+      "hint": "P-r-o-t-e-i-n.",
+      "explanation": "Beans, eggs and fish give us protein.",
+      "skillTags": ["life.balanced-meals"],
+      "difficulty": 3
+    }
+  ]
+}

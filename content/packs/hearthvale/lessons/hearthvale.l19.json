@@ -1,0 +1,205 @@
+{
+  "id": "hearthvale.l19",
+  "worldId": "hearthvale",
+  "title": "Money Choices",
+  "goal": "Earning, saving and spending all take good choices. Let us make a plan!",
+  "grade": 4,
+  "skillTags": ["life.money-choices"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l19.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a budget?" },
+      "choices": [
+        {
+          "id": "c-a-plan-for-how-to-use-money",
+          "text": "a plan for how to use money"
+        },
+        { "id": "c-a-kind-of-bank", "text": "a kind of bank" },
+        { "id": "c-a-toy-shop", "text": "a toy shop" }
+      ],
+      "answer": "c-a-plan-for-how-to-use-money",
+      "hint": "It helps you decide before you spend.",
+      "explanation": "A budget is a plan for how to use money.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l19.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is a way people earn money?" },
+      "choices": [
+        { "id": "c-doing-a-job", "text": "doing a job" },
+        { "id": "c-wishing-very-hard", "text": "wishing very hard" },
+        { "id": "c-picking-it-from-trees", "text": "picking it from trees" }
+      ],
+      "answer": "c-doing-a-job",
+      "hint": "People are paid for work.",
+      "explanation": "People earn money by doing a job.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l19.a03",
+      "type": "matching",
+      "prompt": { "text": "Match each money word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "earn" },
+          "right": { "text": "get money for doing work" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "spend" },
+          "right": { "text": "use money to buy things" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "save" },
+          "right": { "text": "keep money for later" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "donate" },
+          "right": { "text": "give to help others" }
+        }
+      ],
+      "hint": "Donate means giving.",
+      "explanation": "Earn means get paid, spend means buy, save means keep for later and donate means give to help others.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l19.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A book costs 8 and a game costs 12. Mo has 10 to spend. What can Mo buy?"
+      },
+      "choices": [
+        { "id": "c-the-book", "text": "the book" },
+        { "id": "c-the-game", "text": "the game" },
+        { "id": "c-both", "text": "both" }
+      ],
+      "answer": "c-the-book",
+      "hint": "Which one costs 10 or less?",
+      "explanation": "The book costs 8, which is less than 10. The game costs 12, which is too much.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l19.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Lin saves 5 each week. How much has she saved after 4 weeks?"
+      },
+      "choices": [
+        { "id": "c-20", "text": "20" },
+        { "id": "c-9", "text": "9" },
+        { "id": "c-5", "text": "5" }
+      ],
+      "answer": "c-20",
+      "hint": "Count in fives four times.",
+      "explanation": "5 + 5 + 5 + 5 = 20.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l19.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a need or a want?" },
+      "targets": [
+        { "id": "need", "text": "Need" },
+        { "id": "want", "text": "Want" }
+      ],
+      "items": [
+        { "id": "i1", "text": "shoes that fit", "target": "need" },
+        { "id": "i2", "text": "a warm coat in winter", "target": "need" },
+        { "id": "i3", "text": "healthy food", "target": "need" },
+        { "id": "i4", "text": "a second video game", "target": "want" },
+        { "id": "i5", "text": "a sparkly phone case", "target": "want" },
+        { "id": "i6", "text": "the newest toy", "target": "want" }
+      ],
+      "hint": "Needs keep you healthy and safe.",
+      "explanation": "Shoes that fit, a warm coat and healthy food are needs. A second game, a sparkly case and the newest toy are wants.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l19.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Two bags of apples cost the same. One has 6 apples and one has 8. Which is the better buy?"
+      },
+      "choices": [
+        { "id": "c-the-bag-with-8-apples", "text": "the bag with 8 apples" },
+        { "id": "c-the-bag-with-6-apples", "text": "the bag with 6 apples" }
+      ],
+      "answer": "c-the-bag-with-8-apples",
+      "hint": "Same price, more apples.",
+      "explanation": "The bag with 8 apples gives you more for the same price.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l19.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps of making a budget in order." },
+      "items": [
+        {
+          "id": "i1-count-the-money-you-have",
+          "text": "count the money you have"
+        },
+        { "id": "i2-list-what-you-need", "text": "list what you need" },
+        { "id": "i3-list-what-you-want", "text": "list what you want" },
+        {
+          "id": "i4-decide-how-much-to-save-and-spend",
+          "text": "decide how much to save and spend"
+        }
+      ],
+      "hint": "First, find out how much you have.",
+      "explanation": "Count your money, list needs, then wants, then decide how much to save and spend.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l19.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why is it smart to save some money?" },
+      "choices": [
+        {
+          "id": "c-so-there-is-some-for-later-or-for-a-bigger-goal",
+          "text": "so there is some for later or for a bigger goal"
+        },
+        {
+          "id": "c-so-it-can-be-thrown-away",
+          "text": "so it can be thrown away"
+        },
+        { "id": "c-it-is-never-smart", "text": "it is never smart" }
+      ],
+      "answer": "c-so-there-is-some-for-later-or-for-a-bigger-goal",
+      "hint": "Saving helps with bigger plans.",
+      "explanation": "Saving means you have money for later or for a bigger goal.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l19.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A plan for using money is a b___.",
+        "speech": "A plan for using money is a... what? It starts with b."
+      },
+      "answer": "budget",
+      "maxLength": 8,
+      "hint": "B-u-d-g-e-t.",
+      "explanation": "A plan for using money is a budget.",
+      "skillTags": ["life.money-choices"],
+      "difficulty": 3
+    }
+  ]
+}

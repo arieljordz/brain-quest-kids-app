@@ -102,6 +102,16 @@ export const lessons = {
   "hearthvale.l08": require('../../../content/packs/hearthvale/lessons/hearthvale.l08.json'),
   "hearthvale.l09": require('../../../content/packs/hearthvale/lessons/hearthvale.l09.json'),
   "hearthvale.l10": require('../../../content/packs/hearthvale/lessons/hearthvale.l10.json'),
+  "hearthvale.l11": require('../../../content/packs/hearthvale/lessons/hearthvale.l11.json'),
+  "hearthvale.l12": require('../../../content/packs/hearthvale/lessons/hearthvale.l12.json'),
+  "hearthvale.l13": require('../../../content/packs/hearthvale/lessons/hearthvale.l13.json'),
+  "hearthvale.l14": require('../../../content/packs/hearthvale/lessons/hearthvale.l14.json'),
+  "hearthvale.l15": require('../../../content/packs/hearthvale/lessons/hearthvale.l15.json'),
+  "hearthvale.l16": require('../../../content/packs/hearthvale/lessons/hearthvale.l16.json'),
+  "hearthvale.l17": require('../../../content/packs/hearthvale/lessons/hearthvale.l17.json'),
+  "hearthvale.l18": require('../../../content/packs/hearthvale/lessons/hearthvale.l18.json'),
+  "hearthvale.l19": require('../../../content/packs/hearthvale/lessons/hearthvale.l19.json'),
+  "hearthvale.l20": require('../../../content/packs/hearthvale/lessons/hearthvale.l20.json'),
 };
 
 export const quests = {

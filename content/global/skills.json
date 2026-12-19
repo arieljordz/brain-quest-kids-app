@@ -116,5 +116,15 @@
   { "tag": "life.safety", "name": "Staying safe" },
   { "tag": "life.asking-for-help", "name": "Asking for help" },
   { "tag": "life.needs-and-wants", "name": "Needs, wants and saving" },
-  { "tag": "life.routines", "name": "Routines and time" }
+  { "tag": "life.routines", "name": "Routines and time" },
+  { "tag": "life.empathy", "name": "Mixed feelings and empathy" },
+  { "tag": "life.handling-feelings", "name": "Handling worry and frustration" },
+  { "tag": "life.solving-disagreements", "name": "Solving disagreements" },
+  { "tag": "life.teamwork", "name": "Teamwork and respect" },
+  { "tag": "life.balanced-meals", "name": "Balanced meals" },
+  { "tag": "life.healthy-habits", "name": "Healthy habits" },
+  { "tag": "life.home-safety", "name": "Safety at home and outside" },
+  { "tag": "life.online-safety", "name": "Being safe online" },
+  { "tag": "life.money-choices", "name": "Money choices" },
+  { "tag": "life.planning-time", "name": "Planning my time" }
 ]
