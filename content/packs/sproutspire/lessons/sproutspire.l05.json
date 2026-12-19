@@ -1,0 +1,210 @@
+{
+  "id": "sproutspire.l05",
+  "worldId": "sproutspire",
+  "title": "Super Senses",
+  "goal": "You have five super senses. Let us try them all!",
+  "grade": 1,
+  "skillTags": ["science.senses"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "sproutspire.l05.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do you see with?" },
+      "choices": [
+        { "id": "c-eyes", "text": "👀", "speech": "eyes" },
+        { "id": "c-ears", "text": "👂", "speech": "ears" },
+        { "id": "c-nose", "text": "👃", "speech": "nose" }
+      ],
+      "answer": "c-eyes",
+      "hint": "You close them when you sleep.",
+      "explanation": "You see with your eyes.",
+      "skillTags": ["science.senses"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l05.a02",
+      "type": "matching",
+      "prompt": { "text": "Match each sense to the body part it uses." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "see" },
+          "right": { "text": "👀", "speech": "eyes" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "hear" },
+          "right": { "text": "👂", "speech": "ears" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "smell" },
+          "right": { "text": "👃", "speech": "nose" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "taste" },
+          "right": { "text": "👅", "speech": "tongue" }
+        },
+        {
+          "id": "p5",
+          "left": { "text": "touch" },
+          "right": { "text": "✋", "speech": "hand" }
+        }
+      ],
+      "hint": "Point to the part you would use for each one.",
+      "explanation": "Eyes see, ears hear, the nose smells, the tongue tastes and hands touch.",
+      "skillTags": ["science.senses"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l05.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "You hear a bell ring. Which sense did you use?" },
+      "stimulus": { "text": "🔔", "speech": "bell" },
+      "choices": [
+        { "id": "c-hearing", "text": "hearing" },
+        { "id": "c-sight", "text": "sight" },
+        { "id": "c-taste", "text": "taste" }
+      ],
+      "answer": "c-hearing",
+      "hint": "You used your ears.",
+      "explanation": "You used your sense of hearing.",
+      "skillTags": ["science.senses"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l05.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sense tells you a lemon is sour?" },
+      "stimulus": { "text": "🍋", "speech": "lemon" },
+      "choices": [
+        { "id": "c-taste", "text": "taste" },
+        { "id": "c-hearing", "text": "hearing" },
+        { "id": "c-sight", "text": "sight" }
+      ],
+      "answer": "c-taste",
+      "hint": "Sour is something your tongue tells you.",
+      "explanation": "Your sense of taste tells you a lemon is sour.",
+      "skillTags": ["science.senses"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l05.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Would you hear it or smell it?" },
+      "targets": [
+        { "id": "hear", "text": "Hear it 👂" },
+        { "id": "smell", "text": "Smell it 👃" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🥁", "speech": "drum", "target": "hear" },
+        { "id": "i2", "text": "🎺", "speech": "trumpet", "target": "hear" },
+        { "id": "i3", "text": "🔔", "speech": "bell", "target": "hear" },
+        { "id": "i4", "text": "🌹", "speech": "rose", "target": "smell" },
+        { "id": "i5", "text": "🍞", "speech": "fresh bread", "target": "smell" },
+        { "id": "i6", "text": "🧅", "speech": "onion", "target": "smell" }
+      ],
+      "hint": "Things that make sounds, you hear. Things with a scent, you smell.",
+      "explanation": "You hear the drum, trumpet and bell. You smell the rose, bread and onion.",
+      "skillTags": ["science.senses"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l05.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sense tells you that ice is cold?" },
+      "stimulus": { "text": "🧊", "speech": "ice" },
+      "choices": [
+        { "id": "c-touch", "text": "touch" },
+        { "id": "c-smell", "text": "smell" },
+        { "id": "c-hearing", "text": "hearing" }
+      ],
+      "answer": "c-touch",
+      "hint": "You feel cold with your skin.",
+      "explanation": "Your sense of touch tells you ice is cold.",
+      "skillTags": ["science.senses"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l05.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "How many senses do people have?" },
+      "choices": [
+        { "id": "c-5", "text": "5" },
+        { "id": "c-3", "text": "3" },
+        { "id": "c-10", "text": "10" }
+      ],
+      "answer": "c-5",
+      "hint": "See, hear, smell, taste and touch. Count them!",
+      "explanation": "People have 5 senses.",
+      "skillTags": ["science.senses"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l05.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each thing to the sense you would use most." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🌈", "speech": "rainbow" },
+          "right": { "text": "sight" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🎵", "speech": "music" },
+          "right": { "text": "hearing" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🍦", "speech": "ice cream" },
+          "right": { "text": "taste" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "🧸", "speech": "soft teddy bear" },
+          "right": { "text": "touch" }
+        }
+      ],
+      "hint": "You look at a rainbow and listen to music.",
+      "explanation": "Sight for a rainbow, hearing for music, taste for ice cream and touch for a soft teddy.",
+      "skillTags": ["science.senses"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l05.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sense can warn you that milk has gone bad, before you drink it?" },
+      "choices": [
+        { "id": "c-smell", "text": "smell" },
+        { "id": "c-hearing", "text": "hearing" },
+        { "id": "c-touch", "text": "touch" }
+      ],
+      "answer": "c-smell",
+      "hint": "Bad milk has a yucky scent.",
+      "explanation": "Your nose can smell that milk has gone bad.",
+      "skillTags": ["science.senses"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l05.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "You taste with your t___.",
+        "speech": "You taste with your... what? It starts with t."
+      },
+      "stimulus": { "text": "👅", "speech": "tongue" },
+      "answer": "tongue",
+      "accept": ["tounge", "tung"],
+      "maxLength": 8,
+      "hint": "It is pink and inside your mouth: t-o-n-g-u-e.",
+      "explanation": "You taste with your tongue.",
+      "skillTags": ["science.senses"],
+      "difficulty": 3
+    }
+  ]
+}

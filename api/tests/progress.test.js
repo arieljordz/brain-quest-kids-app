@@ -328,6 +328,23 @@ describe('POST /children/:id/lesson-results', () => {
     expect(last.body.progress.stats).toMatchObject({ totalStars: 30, xp: 10 * 120 + 3 * 50 });
   });
 
+  it("takes Sproutspire's lessons: Bramble's quests, his magnifying glass and the hero badge", async () => {
+    const sproutspire = getWorld('sproutspire');
+    expect(sproutspire.lessonIds).toHaveLength(10);
+    const p = await newParentWithChild();
+    const done = [];
+    let last;
+    for (const lessonId of sproutspire.lessonIds) {
+      last = await p.send(resultFor(lessonId)).expect(200);
+      done.push(...last.body.questsCompleted.map((q) => q.questId));
+    }
+    expect(done).toEqual(['sproutspire.q1', 'sproutspire.q2', 'sproutspire.q3']);
+    expect(last.body.questsCompleted[0].itemId).toBe('item.accessory.brambles-magnifier');
+    expect(last.body.progress.inventory.owned).toEqual(['item.accessory.brambles-magnifier']);
+    expect(last.body.achievementsUnlocked).toContain('ach.sproutspire-hero');
+    expect(last.body.progress.stats).toMatchObject({ totalStars: 30, xp: 10 * 120 + 3 * 50 });
+  });
+
   it('rejects a lesson whose world is not open yet', async () => {
     WORLDS_NOT_OPEN.add('letterwood');
     try {

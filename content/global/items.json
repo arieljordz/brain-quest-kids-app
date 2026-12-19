@@ -20,5 +20,6 @@
   { "id": "item.pet.baby-dragon", "name": "Baby Dragon", "slot": "pet", "source": "shop", "price": 150, "levelRequired": 10, "emoji": "🐉" },
   { "id": "item.hat.royal-crown", "name": "Royal Crown", "slot": "hat", "source": "shop", "price": 140, "levelRequired": 10, "emoji": "👑" },
   { "id": "item.accessory.hoots-spectacles", "name": "Hoot's Spectacles", "slot": "accessory", "source": "quest", "levelRequired": 1, "emoji": "👓" },
-  { "id": "item.accessory.scribbles-quill", "name": "Scribble's Quill", "slot": "accessory", "source": "quest", "levelRequired": 1, "emoji": "🪶" }
+  { "id": "item.accessory.scribbles-quill", "name": "Scribble's Quill", "slot": "accessory", "source": "quest", "levelRequired": 1, "emoji": "🪶" },
+  { "id": "item.accessory.brambles-magnifier", "name": "Bramble's Magnifying Glass", "slot": "accessory", "source": "quest", "levelRequired": 1, "emoji": "🔍" }
 ]

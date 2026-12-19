@@ -72,7 +72,7 @@
   {
     "id": "ach.explorer",
     "name": "Explorer",
-    "description": "You visited both worlds!",
+    "description": "You visited two worlds!",
     "hint": "Finish a lesson in two different worlds.",
     "emoji": "🧭",
     "rule": {
@@ -162,6 +162,20 @@
     "rule": {
       "type": "world_completed",
       "worldId": "letterwood"
+    },
+    "rewards": {
+      "coins": 25
+    }
+  },
+  {
+    "id": "ach.sproutspire-hero",
+    "name": "Sproutspire Hero",
+    "description": "You lit every crystal in Sproutspire!",
+    "hint": "Finish every lesson in Sproutspire.",
+    "emoji": "🌱",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "sproutspire"
     },
     "rewards": {
       "coins": 25

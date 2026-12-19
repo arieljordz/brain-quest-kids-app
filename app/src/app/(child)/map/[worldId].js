@@ -45,7 +45,7 @@ export default function WorldMapScreen() {
         <Text variant="title" color={theme.ink ?? theme.primary} style={styles.title}>
           {world.name}
         </Text>
-        <QuestGiver world={world} childId={child?.id} color={theme.primary} />
+        <QuestGiver world={world} childId={child?.id} color={theme.ink ?? theme.primary} />
       </View>
 
       <WorldMap

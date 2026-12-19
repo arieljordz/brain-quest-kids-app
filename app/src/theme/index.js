@@ -23,6 +23,7 @@ export const colors = {
 export const worldColors = {
   numeria: { primary: '#2BB3A3', secondary: '#7B4FD6', ink: '#13796E' },
   letterwood: { primary: '#3F9B4A', secondary: '#E8B04B', ink: '#2B7A37' },
+  sproutspire: { primary: '#3A8DDE', secondary: '#8BC34A', ink: '#2563A8' },
 };
 
 // Stand-in world art until the illustrated maps come in Phase 4.5: the world card's emoji and
@@ -30,6 +31,7 @@ export const worldColors = {
 export const worldArt = {
   numeria: { emoji: '🔢', decor: ['🌲', '💠', '🍄', '✨', '🌿', '🌲'] },
   letterwood: { emoji: '📚', decor: ['🌳', '📖', '🌼', '🍃', '🦋', '🌳'] },
+  sproutspire: { emoji: '🔬', decor: ['🌱', '🌻', '🐞', '☁️', '🍄', '🌿'] },
 };
 
 export const spacing = {

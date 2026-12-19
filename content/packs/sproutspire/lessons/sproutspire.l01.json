@@ -1,0 +1,187 @@
+{
+  "id": "sproutspire.l01",
+  "worldId": "sproutspire",
+  "title": "Alive or Not?",
+  "goal": "Some things are alive and some are not. Let us find out which is which!",
+  "grade": 1,
+  "skillTags": ["science.living-things"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "sproutspire.l01.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is alive?" },
+      "choices": [
+        { "id": "c-dog", "text": "🐶", "speech": "dog" },
+        { "id": "c-balloon", "text": "🎈", "speech": "balloon" },
+        { "id": "c-car", "text": "🚗", "speech": "car" }
+      ],
+      "answer": "c-dog",
+      "hint": "Living things eat, grow and breathe.",
+      "explanation": "A dog is alive. It eats, grows and breathes.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l01.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is NOT alive?" },
+      "choices": [
+        { "id": "c-sunflower", "text": "🌻", "speech": "sunflower" },
+        { "id": "c-bird", "text": "🐦", "speech": "bird" },
+        { "id": "c-teddy-bear", "text": "🧸", "speech": "teddy bear" }
+      ],
+      "answer": "c-teddy-bear",
+      "hint": "Which one never eats or grows?",
+      "explanation": "A teddy bear is not alive. It does not eat or grow.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l01.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Sort them: alive or not alive?" },
+      "targets": [
+        { "id": "alive", "text": "Alive" },
+        { "id": "not-alive", "text": "Not alive" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🐱", "speech": "cat", "target": "alive" },
+        { "id": "i2", "text": "🌳", "speech": "tree", "target": "alive" },
+        { "id": "i3", "text": "🐟", "speech": "fish", "target": "alive" },
+        { "id": "i4", "text": "⚽", "speech": "ball", "target": "not-alive" },
+        { "id": "i5", "text": "🪑", "speech": "chair", "target": "not-alive" },
+        { "id": "i6", "text": "📱", "speech": "phone", "target": "not-alive" }
+      ],
+      "hint": "Does it eat and grow? Then it is alive.",
+      "explanation": "The cat, tree and fish are alive. The ball, chair and phone are not.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l01.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Living things grow. Which one will grow bigger?" },
+      "choices": [
+        { "id": "c-chick", "text": "🐣", "speech": "chick" },
+        { "id": "c-shoe", "text": "👟", "speech": "shoe" },
+        { "id": "c-pencil", "text": "✏️", "speech": "pencil" }
+      ],
+      "answer": "c-chick",
+      "hint": "Which one is a baby animal?",
+      "explanation": "A chick grows into a hen.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l01.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Is a tree alive?" },
+      "stimulus": { "text": "🌳", "speech": "tree" },
+      "choices": [
+        { "id": "c-yes", "text": "Yes" },
+        { "id": "c-no", "text": "No" }
+      ],
+      "answer": "c-yes",
+      "hint": "A tree drinks water, grows and makes seeds.",
+      "explanation": "Yes! Plants are living things too.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l01.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do all living things need?" },
+      "choices": [
+        { "id": "c-water", "text": "💧", "speech": "water" },
+        { "id": "c-toys", "text": "🧸", "speech": "toys" },
+        { "id": "c-tv", "text": "📺", "speech": "TV" }
+      ],
+      "answer": "c-water",
+      "hint": "Plants and animals both drink it.",
+      "explanation": "All living things need water.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l01.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each baby to its grown-up." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🐣", "speech": "chick" },
+          "right": { "text": "🐔", "speech": "hen" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🐛", "speech": "caterpillar" },
+          "right": { "text": "🦋", "speech": "butterfly" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🌱", "speech": "sprout" },
+          "right": { "text": "🌳", "speech": "tree" }
+        }
+      ],
+      "hint": "Living things grow and change. What does each baby become?",
+      "explanation": "A chick becomes a hen, a caterpillar becomes a butterfly and a sprout becomes a tree.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l01.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "A robot can move. Is it alive?" },
+      "stimulus": { "text": "🤖", "speech": "robot" },
+      "choices": [
+        { "id": "c-yes", "text": "Yes" },
+        { "id": "c-no", "text": "No" }
+      ],
+      "answer": "c-no",
+      "hint": "Does a robot eat, grow or have babies?",
+      "explanation": "No. A robot moves, but it does not eat, grow or have babies.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l01.a09",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "These are all alive. Is each one a plant or an animal?" },
+      "targets": [
+        { "id": "plant", "text": "Plant" },
+        { "id": "animal", "text": "Animal" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🌵", "speech": "cactus", "target": "plant" },
+        { "id": "i2", "text": "🌷", "speech": "tulip", "target": "plant" },
+        { "id": "i3", "text": "🌲", "speech": "pine tree", "target": "plant" },
+        { "id": "i4", "text": "🐸", "speech": "frog", "target": "animal" },
+        { "id": "i5", "text": "🐝", "speech": "bee", "target": "animal" },
+        { "id": "i6", "text": "🐘", "speech": "elephant", "target": "animal" }
+      ],
+      "hint": "Plants grow in the ground. Animals can move about.",
+      "explanation": "The cactus, tulip and pine tree are plants. The frog, bee and elephant are animals.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l01.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Fill in the word: living things eat, breathe and g___.",
+        "speech": "Living things eat, breathe and... what? It starts with g."
+      },
+      "answer": "grow",
+      "accept": ["grows"],
+      "maxLength": 7,
+      "hint": "Puppies get bigger and bigger. They g-r-o-w.",
+      "explanation": "Living things grow.",
+      "skillTags": ["science.living-things"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "sproutspire.l10",
+  "worldId": "sproutspire",
+  "title": "Day and Night Sky",
+  "goal": "From the top of my tower I see the whole sky. Let us explore it!",
+  "grade": 2,
+  "skillTags": ["science.sky"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l10.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "When can we see the stars best?" },
+      "choices": [
+        { "id": "c-at-night", "text": "at night" },
+        { "id": "c-at-noon", "text": "at noon" },
+        { "id": "c-in-the-morning", "text": "in the morning" }
+      ],
+      "answer": "c-at-night",
+      "hint": "Stars shine when the sky is dark.",
+      "explanation": "We see stars best at night.",
+      "skillTags": ["science.sky"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l10.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What gives us light and warmth in the day?" },
+      "choices": [
+        { "id": "c-the-sun", "text": "☀️", "speech": "the Sun" },
+        { "id": "c-the-moon", "text": "🌙", "speech": "the Moon" },
+        { "id": "c-the-clouds", "text": "☁️", "speech": "the clouds" }
+      ],
+      "answer": "c-the-sun",
+      "hint": "It is big, bright and hot.",
+      "explanation": "The Sun gives us light and warmth.",
+      "skillTags": ["science.sky"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l10.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Does it happen in the day or at night?" },
+      "targets": [
+        { "id": "day", "text": "Day" },
+        { "id": "night", "text": "Night" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "eating breakfast 🍳",
+          "speech": "eating breakfast",
+          "target": "day"
+        },
+        { "id": "i2", "text": "going to school 🏫", "speech": "going to school", "target": "day" },
+        {
+          "id": "i3",
+          "text": "playing in the sun ☀️",
+          "speech": "playing in the sun",
+          "target": "day"
+        },
+        { "id": "i4", "text": "stars shining ✨", "speech": "stars shining", "target": "night" },
+        { "id": "i5", "text": "owls hooting 🦉", "speech": "owls hooting", "target": "night" },
+        { "id": "i6", "text": "going to bed 🛏️", "speech": "going to bed", "target": "night" }
+      ],
+      "hint": "Is the sky light or dark?",
+      "explanation": "Breakfast, school and playing in the sun happen in the day. Stars, owls and bedtime come at night.",
+      "skillTags": ["science.sky"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l10.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the parts of the day in order." },
+      "items": [
+        { "id": "i1-morning", "text": "morning 🌅", "speech": "morning" },
+        { "id": "i2-noon", "text": "noon ☀️", "speech": "noon" },
+        { "id": "i3-evening", "text": "evening 🌇", "speech": "evening" },
+        { "id": "i4-night", "text": "night 🌙", "speech": "night" }
+      ],
+      "hint": "The day starts when the Sun comes up.",
+      "explanation": "Morning, noon, evening, night.",
+      "skillTags": ["science.sky"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l10.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Sun is a..." },
+      "choices": [
+        { "id": "c-star", "text": "star" },
+        { "id": "c-planet", "text": "planet" },
+        { "id": "c-moon", "text": "moon" }
+      ],
+      "answer": "c-star",
+      "hint": "It is like the stars at night, but very close to us.",
+      "explanation": "The Sun is a star, the closest one to Earth.",
+      "skillTags": ["science.sky"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l10.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is closest to Earth?" },
+      "choices": [
+        { "id": "c-the-moon", "text": "🌙", "speech": "the Moon" },
+        { "id": "c-the-sun", "text": "☀️", "speech": "the Sun" },
+        { "id": "c-the-stars", "text": "⭐", "speech": "the stars" }
+      ],
+      "answer": "c-the-moon",
+      "hint": "It goes around the Earth.",
+      "explanation": "The Moon is the closest to Earth.",
+      "skillTags": ["science.sky"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l10.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each one to what it is." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "☀️", "speech": "the Sun" },
+          "right": { "text": "a star" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🌍", "speech": "the Earth" },
+          "right": { "text": "our planet" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🌙", "speech": "the Moon" },
+          "right": { "text": "goes around the Earth" }
+        }
+      ],
+      "hint": "We live on a planet.",
+      "explanation": "The Sun is a star, the Earth is our planet and the Moon goes around the Earth.",
+      "skillTags": ["science.sky"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l10.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do we have day and night?" },
+      "choices": [
+        { "id": "c-the-earth-spins-around", "text": "The Earth spins around." },
+        { "id": "c-the-sun-turns-off-at-night", "text": "The Sun turns off at night." },
+        { "id": "c-clouds-hide-the-sun", "text": "Clouds hide the Sun." }
+      ],
+      "answer": "c-the-earth-spins-around",
+      "hint": "The Sun is always shining. Something else moves.",
+      "explanation": "The Earth spins. When our side faces the Sun it is day, and when it faces away it is night.",
+      "skillTags": ["science.sky"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l10.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Does the Moon make its own light?" },
+      "stimulus": { "text": "🌕", "speech": "full moon" },
+      "choices": [
+        {
+          "id": "c-no-it-shines-with-light-from-the-sun",
+          "text": "No, it shines with light from the Sun."
+        },
+        { "id": "c-yes-like-a-lamp", "text": "Yes, like a lamp." }
+      ],
+      "answer": "c-no-it-shines-with-light-from-the-sun",
+      "hint": "The Moon is a big rock in space.",
+      "explanation": "The Moon shines because sunlight bounces off it.",
+      "skillTags": ["science.sky"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l10.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "We live on the planet E___.",
+        "speech": "We live on which planet? It starts with E."
+      },
+      "stimulus": { "text": "🌍", "speech": "our planet" },
+      "answer": "Earth",
+      "maxLength": 7,
+      "hint": "E-a-r-t-h.",
+      "explanation": "We live on planet Earth.",
+      "skillTags": ["science.sky"],
+      "difficulty": 3
+    }
+  ]
+}

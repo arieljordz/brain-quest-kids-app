@@ -1,0 +1,191 @@
+{
+  "id": "sproutspire.l04",
+  "worldId": "sproutspire",
+  "title": "Animal Groups",
+  "goal": "Scientists sort animals into groups. Let us sort them like scientists!",
+  "grade": 2,
+  "skillTags": ["science.animal-groups"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l04.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which animal has feathers?" },
+      "choices": [
+        { "id": "c-parrot", "text": "🦜", "speech": "parrot" },
+        { "id": "c-dog", "text": "🐕", "speech": "dog" },
+        { "id": "c-fish", "text": "🐟", "speech": "fish" }
+      ],
+      "answer": "c-parrot",
+      "hint": "Birds have feathers.",
+      "explanation": "A parrot is a bird, and birds have feathers.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l04.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "How many legs does an insect have?" },
+      "choices": [
+        { "id": "c-6", "text": "6" },
+        { "id": "c-4", "text": "4" },
+        { "id": "c-8", "text": "8" }
+      ],
+      "answer": "c-6",
+      "hint": "Count the legs on an ant: three on each side.",
+      "explanation": "Insects have 6 legs.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l04.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Mammal babies drink milk from their mother. Which baby drinks milk?" },
+      "choices": [
+        { "id": "c-puppy", "text": "🐶", "speech": "puppy" },
+        { "id": "c-chick", "text": "🐣", "speech": "chick" },
+        { "id": "c-frog", "text": "🐸", "speech": "frog" }
+      ],
+      "answer": "c-puppy",
+      "hint": "Dogs are mammals.",
+      "explanation": "A puppy drinks milk from its mother.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l04.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Sort the animals into mammals, birds and fish." },
+      "targets": [
+        { "id": "mammal", "text": "Mammal" },
+        { "id": "bird", "text": "Bird" },
+        { "id": "fish", "text": "Fish" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🐄", "speech": "cow", "target": "mammal" },
+        { "id": "i2", "text": "🐒", "speech": "monkey", "target": "mammal" },
+        { "id": "i3", "text": "🦅", "speech": "eagle", "target": "bird" },
+        { "id": "i4", "text": "🐧", "speech": "penguin", "target": "bird" },
+        { "id": "i5", "text": "🐠", "speech": "clownfish", "target": "fish" },
+        { "id": "i6", "text": "🦈", "speech": "shark", "target": "fish" }
+      ],
+      "hint": "Mammals have fur, birds have feathers, fish have fins.",
+      "explanation": "Cow and monkey are mammals, eagle and penguin are birds, clownfish and shark are fish.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l04.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is an insect?" },
+      "choices": [
+        { "id": "c-ladybug", "text": "🐞", "speech": "ladybug" },
+        { "id": "c-spider", "text": "🕷️", "speech": "spider" },
+        { "id": "c-snail", "text": "🐌", "speech": "snail" }
+      ],
+      "answer": "c-ladybug",
+      "hint": "Insects have 6 legs. Spiders have 8.",
+      "explanation": "A ladybug is an insect with 6 legs.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l04.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each group to what it has." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "bird" },
+          "right": { "text": "feathers" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "fish" },
+          "right": { "text": "fins and scales" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "mammal" },
+          "right": { "text": "fur or hair" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "insect" },
+          "right": { "text": "six legs" }
+        }
+      ],
+      "hint": "Think of a parrot, a goldfish, a dog and an ant.",
+      "explanation": "Birds have feathers, fish have fins and scales, mammals have fur or hair and insects have six legs.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l04.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which bird cannot fly?" },
+      "choices": [
+        { "id": "c-penguin", "text": "🐧", "speech": "penguin" },
+        { "id": "c-eagle", "text": "🦅", "speech": "eagle" },
+        { "id": "c-parrot", "text": "🦜", "speech": "parrot" }
+      ],
+      "answer": "c-penguin",
+      "hint": "This bird swims instead.",
+      "explanation": "Penguins are birds, but they swim instead of flying.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l04.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "A whale lives in the ocean, but it is not a fish. What is it?" },
+      "stimulus": { "text": "🐳", "speech": "whale" },
+      "choices": [
+        { "id": "c-a-mammal", "text": "a mammal" },
+        { "id": "c-a-bird", "text": "a bird" },
+        { "id": "c-an-insect", "text": "an insect" }
+      ],
+      "answer": "c-a-mammal",
+      "hint": "Whales breathe air and feed their babies milk.",
+      "explanation": "A whale is a mammal. It breathes air and feeds its babies milk.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l04.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "How many legs does a spider have?" },
+      "stimulus": { "text": "🕷️", "speech": "spider" },
+      "answer": "8",
+      "maxLength": 3,
+      "hint": "A spider has 2 more legs than an insect.",
+      "explanation": "A spider has 8 legs, so it is not an insect.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l04.a10",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it an insect or not?" },
+      "targets": [
+        { "id": "insect", "text": "Insect" },
+        { "id": "not", "text": "Not an insect" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🐝", "speech": "bee", "target": "insect" },
+        { "id": "i2", "text": "🐜", "speech": "ant", "target": "insect" },
+        { "id": "i3", "text": "🦋", "speech": "butterfly", "target": "insect" },
+        { "id": "i4", "text": "🕷️", "speech": "spider", "target": "not" },
+        { "id": "i5", "text": "🐌", "speech": "snail", "target": "not" },
+        { "id": "i6", "text": "🐦", "speech": "bird", "target": "not" }
+      ],
+      "hint": "Count the legs. Insects have exactly 6.",
+      "explanation": "The bee, ant and butterfly are insects. The spider, snail and bird are not.",
+      "skillTags": ["science.animal-groups"],
+      "difficulty": 3
+    }
+  ]
+}

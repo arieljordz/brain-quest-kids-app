@@ -97,11 +97,12 @@ describe('GET /children/:id/report', () => {
       firstTryAccuracy: null,
       answered: 0,
     });
-    expect(res.body.worlds).toHaveLength(2);
+    expect(res.body.worlds).toHaveLength(3);
     expect(res.body.worlds).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ worldId: 'numeria', lessonsCompleted: 0, lessonsTotal: 10 }),
         expect.objectContaining({ worldId: 'letterwood', lessonsCompleted: 0, lessonsTotal: 10 }),
+        expect.objectContaining({ worldId: 'sproutspire', lessonsCompleted: 0, lessonsTotal: 10 }),
       ]),
     );
     expect(res.body.skills).toEqual({ strongest: [], needsPractice: [] });

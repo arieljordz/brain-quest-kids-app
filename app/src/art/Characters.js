@@ -23,8 +23,8 @@ import Svg, {
 } from 'react-native-svg';
 
 /**
- * The characters, drawn in code (GDD §3–4): Pip the lantern sprite, Professor Hoot (Numeria) and
- * Scribble (Letterwood). All are 100×100 drawings scaled to `size`, and decorative for screen
+ * The characters, drawn in code (GDD §3–4): Pip the lantern sprite, Professor Hoot (Numeria),
+ * Scribble (Letterwood) and Bramble (Sproutspire). All are 100×100 drawings scaled to `size`, and decorative for screen
  * readers: the screen around them says who is talking. Pass `bob` for a gentle float.
  */
 
@@ -171,7 +171,45 @@ export function Scribble({ size = 64, bob = false }) {
   );
 }
 
-const GUIDES = { 'professor-hoot': ProfessorHoot, scribble: Scribble };
+/** Bramble: a curious hedgehog scientist with goggles on his forehead. */
+export function Bramble({ size = 64, bob = false }) {
+  return (
+    <Bob on={bob} size={size}>
+      <Drawing size={size}>
+        <Polygon
+          points="4,70 4.4,51.1 20.9,46.5 12.6,32.1 29.5,35.2 29.0,18.8 42.6,28.8 50.0,14.0 57.4,28.8 71.0,18.8 70.5,35.2 87.4,32.1 79.1,46.5 95.6,51.1 96,70"
+          fill="#6B4423"
+        />
+        <Ellipse cx={50} cy={58} rx={36} ry={32} fill="#8B5A2B" />
+        <Ellipse cx={50} cy={68} rx={26} ry={24} fill="#F5DEB3" />
+        <Rect x={16} y={32} width={68} height={7} rx={3.5} fill="#2563A8" />
+        <Circle cx={37} cy={36} r={10} fill="#2563A8" />
+        <Circle cx={63} cy={36} r={10} fill="#2563A8" />
+        <Circle cx={37} cy={36} r={7} fill="#BFE3FF" />
+        <Circle cx={63} cy={36} r={7} fill="#BFE3FF" />
+        <Circle cx={34.5} cy={33.5} r={2} fill="#FFFFFF" />
+        <Circle cx={60.5} cy={33.5} r={2} fill="#FFFFFF" />
+        <Circle cx={40} cy={58} r={4.5} fill={INK} />
+        <Circle cx={60} cy={58} r={4.5} fill={INK} />
+        <Circle cx={41.3} cy={56.6} r={1.5} fill="#FFFFFF" />
+        <Circle cx={61.3} cy={56.6} r={1.5} fill="#FFFFFF" />
+        <Ellipse cx={30} cy={68} rx={5} ry={3} fill="#F4A3A3" opacity={0.7} />
+        <Ellipse cx={70} cy={68} rx={5} ry={3} fill="#F4A3A3" opacity={0.7} />
+        <Ellipse cx={50} cy={70} rx={6} ry={4.5} fill={INK} />
+        <Path
+          d="M44 78 Q50 83 56 78"
+          stroke={INK}
+          strokeWidth={2}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <Path d="M30 90 Q50 98 70 90 L70 100 L30 100 Z" fill="#8BC34A" />
+      </Drawing>
+    </Bob>
+  );
+}
+
+const GUIDES = { 'professor-hoot': ProfessorHoot, scribble: Scribble, bramble: Bramble };
 
 /** A world's guide by its content ID; Pip if the world has none drawn yet. */
 export function Guide({ id, size, bob }) {

@@ -22,6 +22,7 @@ const SOUNDS = {
 const MUSIC = {
   numeria: require('../../assets/music/numeria.wav'),
   letterwood: require('../../assets/music/letterwood.wav'),
+  sproutspire: require('../../assets/music/sproutspire.wav'),
 };
 
 // Quiet enough not to distract (GDD §12).

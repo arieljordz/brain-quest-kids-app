@@ -33,5 +33,16 @@
   { "tag": "english.nouns", "name": "Naming words (nouns)" },
   { "tag": "english.verbs", "name": "Doing words (verbs)" },
   { "tag": "english.reading-comprehension", "name": "Understanding stories" },
-  { "tag": "english.sequencing", "name": "Story order" }
+  { "tag": "english.sequencing", "name": "Story order" },
+  { "tag": "science.living-things", "name": "Living and non-living things" },
+  { "tag": "science.plants", "name": "How plants grow" },
+  { "tag": "science.animal-habitats", "name": "Where animals live" },
+  { "tag": "science.animal-groups", "name": "Animal groups" },
+  { "tag": "science.senses", "name": "The five senses" },
+  { "tag": "science.materials", "name": "Materials" },
+  { "tag": "science.states-of-matter", "name": "Solids, liquids and gases" },
+  { "tag": "science.weather", "name": "Weather" },
+  { "tag": "science.seasons", "name": "Seasons" },
+  { "tag": "science.forces", "name": "Pushes and pulls" },
+  { "tag": "science.sky", "name": "Day, night and the sky" }
 ]

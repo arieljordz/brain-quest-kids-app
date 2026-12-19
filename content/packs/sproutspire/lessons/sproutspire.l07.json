@@ -1,0 +1,185 @@
+{
+  "id": "sproutspire.l07",
+  "worldId": "sproutspire",
+  "title": "Ice, Water, Steam",
+  "goal": "Water can be a solid, a liquid or a gas. Let us watch it change!",
+  "grade": 2,
+  "skillTags": ["science.states-of-matter"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l07.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Ice is hard and keeps its shape. What is it?" },
+      "stimulus": { "text": "🧊", "speech": "ice" },
+      "choices": [
+        { "id": "c-a-solid", "text": "a solid" },
+        { "id": "c-a-liquid", "text": "a liquid" },
+        { "id": "c-a-gas", "text": "a gas" }
+      ],
+      "answer": "c-a-solid",
+      "hint": "Solids keep their shape.",
+      "explanation": "Ice is a solid.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l07.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What happens to ice when it gets warm?" },
+      "choices": [
+        { "id": "c-it-melts-into-water", "text": "It melts into water." },
+        { "id": "c-it-turns-into-a-rock", "text": "It turns into a rock." },
+        { "id": "c-it-gets-bigger", "text": "It gets bigger." }
+      ],
+      "answer": "c-it-melts-into-water",
+      "hint": "Think of an ice pop on a hot day.",
+      "explanation": "Warm ice melts into water.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l07.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a solid or a liquid?" },
+      "targets": [
+        { "id": "solid", "text": "Solid" },
+        { "id": "liquid", "text": "Liquid" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🧊", "speech": "ice", "target": "solid" },
+        { "id": "i2", "text": "rock", "target": "solid" },
+        { "id": "i3", "text": "🔑", "speech": "key", "target": "solid" },
+        { "id": "i4", "text": "🥛", "speech": "milk", "target": "liquid" },
+        { "id": "i5", "text": "🧃", "speech": "juice", "target": "liquid" },
+        { "id": "i6", "text": "💧", "speech": "water", "target": "liquid" }
+      ],
+      "hint": "Liquids can be poured. Solids keep their shape.",
+      "explanation": "Ice, a rock and a key are solids. Milk, juice and water are liquids.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l07.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "You put water in the freezer. What will it become?" },
+      "choices": [
+        { "id": "c-ice", "text": "ice" },
+        { "id": "c-steam", "text": "steam" },
+        { "id": "c-milk", "text": "milk" }
+      ],
+      "answer": "c-ice",
+      "hint": "A freezer is very cold.",
+      "explanation": "Water freezes into ice.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l07.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Water gets hotter and hotter. Put it in order." },
+      "items": [
+        { "id": "i1-ice", "text": "ice 🧊", "speech": "ice" },
+        { "id": "i2-water", "text": "water 💧", "speech": "water" },
+        { "id": "i3-steam", "text": "steam ♨️", "speech": "steam" }
+      ],
+      "hint": "Start with the coldest one.",
+      "explanation": "Ice melts into water, and hot water turns into steam.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l07.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each one to its state." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "ice 🧊", "speech": "ice" },
+          "right": { "text": "solid" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "water 💧", "speech": "water" },
+          "right": { "text": "liquid" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "steam ♨️", "speech": "steam" },
+          "right": { "text": "gas" }
+        }
+      ],
+      "hint": "Solids keep their shape, liquids pour and gases float away.",
+      "explanation": "Ice is a solid, water is a liquid and steam is a gas.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l07.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is a gas?" },
+      "choices": [
+        {
+          "id": "c-the-air-in-a-balloon",
+          "text": "the air in a balloon 🎈",
+          "speech": "the air in a balloon"
+        },
+        { "id": "c-a-wooden-block", "text": "a wooden block" },
+        { "id": "c-a-glass-of-milk", "text": "a glass of milk 🥛", "speech": "a glass of milk" }
+      ],
+      "answer": "c-the-air-in-a-balloon",
+      "hint": "A gas spreads out to fill its space.",
+      "explanation": "Air is a gas.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l07.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "A puddle dries up on a sunny day. Where did the water go?" },
+      "choices": [
+        { "id": "c-into-the-air", "text": "into the air" },
+        { "id": "c-into-ice", "text": "into ice" },
+        { "id": "c-into-stones", "text": "into stones" }
+      ],
+      "answer": "c-into-the-air",
+      "hint": "The sun warms the water until it turns into a gas.",
+      "explanation": "The sun turned the water into a gas that went into the air.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l07.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one takes the shape of any cup you pour it into?" },
+      "choices": [
+        { "id": "c-juice", "text": "🧃", "speech": "juice" },
+        { "id": "c-crayon", "text": "🖍️", "speech": "crayon" },
+        { "id": "c-key", "text": "🔑", "speech": "key" }
+      ],
+      "answer": "c-juice",
+      "hint": "Liquids flow and fill their container.",
+      "explanation": "Juice is a liquid, so it takes the shape of its cup.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l07.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When water gets very cold, it f___.",
+        "speech": "When water gets very cold, it... what? It starts with f."
+      },
+      "answer": "freezes",
+      "accept": ["freeze", "freezes into ice"],
+      "maxLength": 18,
+      "hint": "It turns to ice: f-r-e-e-z-e-s.",
+      "explanation": "Very cold water freezes into ice.",
+      "skillTags": ["science.states-of-matter"],
+      "difficulty": 3
+    }
+  ]
+}

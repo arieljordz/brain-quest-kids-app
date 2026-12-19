@@ -1,0 +1,199 @@
+{
+  "id": "sproutspire.l06",
+  "worldId": "sproutspire",
+  "title": "What Is It Made Of?",
+  "goal": "Everything is made of something. Let us test some materials!",
+  "grade": 2,
+  "skillTags": ["science.materials"],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "sproutspire.l06.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a window made of?" },
+      "choices": [
+        { "id": "c-glass", "text": "glass" },
+        { "id": "c-wood", "text": "wood" },
+        { "id": "c-wool", "text": "wool" }
+      ],
+      "answer": "c-glass",
+      "hint": "You can see through it.",
+      "explanation": "Windows are made of glass, so we can see through them.",
+      "skillTags": ["science.materials"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l06.a02",
+      "type": "matching",
+      "prompt": { "text": "Match each thing to what it is made of." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "🪑", "speech": "chair" },
+          "right": { "text": "wood" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🔑", "speech": "key" },
+          "right": { "text": "metal" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "🧣", "speech": "scarf" },
+          "right": { "text": "wool" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "📖", "speech": "book" },
+          "right": { "text": "paper" }
+        }
+      ],
+      "hint": "A scarf is soft and warm. A key is hard and shiny.",
+      "explanation": "The chair is wood, the key is metal, the scarf is wool and the book is paper.",
+      "skillTags": ["science.materials"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l06.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which material can you see through?" },
+      "choices": [
+        { "id": "c-glass", "text": "glass" },
+        { "id": "c-wood", "text": "wood" },
+        { "id": "c-metal", "text": "metal" }
+      ],
+      "answer": "c-glass",
+      "hint": "Windows are made of it.",
+      "explanation": "You can see through glass.",
+      "skillTags": ["science.materials"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l06.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it hard or soft?" },
+      "targets": [
+        { "id": "hard", "text": "Hard" },
+        { "id": "soft", "text": "Soft" }
+      ],
+      "items": [
+        { "id": "i1", "text": "rock", "target": "hard" },
+        { "id": "i2", "text": "brick 🧱", "speech": "brick", "target": "hard" },
+        { "id": "i3", "text": "🔑", "speech": "key", "target": "hard" },
+        { "id": "i4", "text": "🧸", "speech": "teddy bear", "target": "soft" },
+        { "id": "i5", "text": "🧽", "speech": "sponge", "target": "soft" },
+        { "id": "i6", "text": "🧶", "speech": "yarn", "target": "soft" }
+      ],
+      "hint": "Soft things squish when you press them.",
+      "explanation": "The rock, brick and key are hard. The teddy, sponge and yarn are soft.",
+      "skillTags": ["science.materials"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l06.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which material comes from trees?" },
+      "choices": [
+        { "id": "c-wood", "text": "wood" },
+        { "id": "c-glass", "text": "glass" },
+        { "id": "c-metal", "text": "metal" }
+      ],
+      "answer": "c-wood",
+      "hint": "Tree trunks are made of it.",
+      "explanation": "Wood comes from trees.",
+      "skillTags": ["science.materials"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l06.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which material would make the best raincoat?" },
+      "stimulus": { "text": "🌧️", "speech": "rain" },
+      "choices": [
+        { "id": "c-plastic", "text": "plastic" },
+        { "id": "c-paper", "text": "paper" },
+        { "id": "c-wool", "text": "wool" }
+      ],
+      "answer": "c-plastic",
+      "hint": "A raincoat must keep water out.",
+      "explanation": "Plastic is waterproof, so it keeps the rain out.",
+      "skillTags": ["science.materials"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l06.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Can it bend, or is it stiff?" },
+      "targets": [
+        { "id": "bendy", "text": "Bendy" },
+        { "id": "stiff", "text": "Stiff" }
+      ],
+      "items": [
+        { "id": "i1", "text": "📄", "speech": "paper", "target": "bendy" },
+        { "id": "i2", "text": "🧣", "speech": "scarf", "target": "bendy" },
+        { "id": "i3", "text": "🧦", "speech": "sock", "target": "bendy" },
+        { "id": "i4", "text": "brick 🧱", "speech": "brick", "target": "stiff" },
+        { "id": "i5", "text": "rock", "target": "stiff" },
+        { "id": "i6", "text": "🔑", "speech": "key", "target": "stiff" }
+      ],
+      "hint": "Bendy things fold without breaking.",
+      "explanation": "Paper, a scarf and a sock bend. A brick, a rock and a key are stiff.",
+      "skillTags": ["science.materials"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l06.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are cooking pots made of metal?" },
+      "stimulus": { "text": "🍳", "speech": "frying pan" },
+      "choices": [
+        {
+          "id": "c-metal-is-strong-and-does-not-burn-on-the-stove",
+          "text": "Metal is strong and does not burn on the stove."
+        },
+        { "id": "c-metal-is-soft-and-squishy", "text": "Metal is soft and squishy." },
+        { "id": "c-metal-is-see-through", "text": "Metal is see-through." }
+      ],
+      "answer": "c-metal-is-strong-and-does-not-burn-on-the-stove",
+      "hint": "A pot sits on a hot stove.",
+      "explanation": "Metal is strong and does not burn, so it is good for pots.",
+      "skillTags": ["science.materials"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l06.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one will a magnet pick up?" },
+      "stimulus": { "text": "🧲", "speech": "magnet" },
+      "choices": [
+        { "id": "c-paper-clip", "text": "📎", "speech": "paper clip" },
+        { "id": "c-wood", "text": "wood" },
+        { "id": "c-teddy-bear", "text": "🧸", "speech": "teddy bear" }
+      ],
+      "answer": "c-paper-clip",
+      "hint": "Magnets pull on some metals, like iron and steel.",
+      "explanation": "A steel paper clip sticks to a magnet.",
+      "skillTags": ["science.materials"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l06.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Paper is made from w___.",
+        "speech": "Paper is made from... what? It starts with w."
+      },
+      "stimulus": { "text": "📄", "speech": "paper" },
+      "answer": "wood",
+      "accept": ["trees", "tree"],
+      "maxLength": 7,
+      "hint": "It comes from trees: w-o-o-d.",
+      "explanation": "Paper is made from wood.",
+      "skillTags": ["science.materials"],
+      "difficulty": 3
+    }
+  ]
+}

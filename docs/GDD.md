@@ -44,21 +44,23 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 
 ## 4. Worlds (MVP)
 
-| | Math World | English World |
-|---|---|---|
-| Name | **Numeria** | **Letterwood** |
-| Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers |
-| Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill |
-| Lessons | 10 (grades 1–2) | 10 (grades 1–2) |
-| Quests | 3 | 3 |
+| | Math World | English World | Science World (Phase 6.1) |
+|---|---|---|---|
+| Name | **Numeria** | **Letterwood** | **Sproutspire** |
+| Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets |
+| Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles |
+| Lessons | 10 (grades 1–2) | 10 (grades 1–2) | 10 (grades 1–2) |
+| Quests | 3 | 3 | 3 |
 
-Both worlds are open from the start. The child chooses where to go.
+All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1.
 
 ### Lesson topics
 
 **Numeria (Math):** counting to 20 · counting to 100 · comparing numbers · addition within 10 · subtraction within 10 · addition within 20 · subtraction within 20 · shapes · telling time (hours and half hours) · money basics
 
 **Letterwood (English):** letter recognition · letter sounds (as the first sounds of words) · CVC words · sight words 1 · sight words 2 · rhyming words · simple sentences · nouns and verbs · short reading comprehension · spelling simple words
+
+**Sproutspire (Science):** living and non-living things · what plants need · animal homes · animal groups · the five senses · materials · solids, liquids and gases · weather and seasons · pushes and pulls · day, night and the sky
 
 Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 
@@ -248,7 +250,12 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 2. *Scribble's Perfect Pages* — get 3 stars on 3 Letterwood lessons.
 3. *Keeper of Letterwood* — complete all 10 Letterwood lessons.
 
-Each quest gives 50 XP and 30 coins, and the final quest of each world also gives a unique item (e.g. Hoot's Spectacles, Scribble's Quill).
+**Sproutspire** (Phase 6.1)
+1. *Wake the Greenhouse* — complete the first 3 lessons.
+2. *Bramble's Lab Notes* — get 3 stars on 3 Sproutspire lessons.
+3. *Keeper of Sproutspire* — complete all 10 Sproutspire lessons.
+
+Each quest gives 50 XP and 30 coins, and the final quest of each world also gives a unique item (Hoot's Spectacles, Scribble's Quill, Bramble's Magnifying Glass).
 
 ## 11. Achievements (MVP)
 
@@ -259,13 +266,14 @@ Each quest gives 50 XP and 30 coins, and the final quest of each world also give
 | 3 | Star Collector | Earn 25 stars in total |
 | 4 | Star Hoarder | Earn 50 stars in total |
 | 5 | Never Give Up | Get a question right after 2 wrong tries |
-| 6 | Explorer | Play a lesson in both worlds |
+| 6 | Explorer | Play a lesson in two different worlds |
 | 7 | Level 5 | Reach level 5 |
 | 8 | Level 10 | Reach level 10 |
 | 9 | Perfect Five | Get 3 stars on 5 lessons |
 | 10 | Three-Day Quester | Play on 3 different days |
 | 11 | Numeria Hero | Complete all Numeria lessons |
 | 12 | Letterwood Hero | Complete all Letterwood lessons |
+| 14 | Sproutspire Hero | Complete all Sproutspire lessons (Phase 6.1) |
 | 13 | First Treasure | Buy your first item |
 
 Locked badges show as silhouettes with a hint about how to earn them, and a progress bar where there is a count ("12 / 25"). Each badge gives 25 coins once. A new badge pops up full screen with confetti (after quests, before a level-up). Until the drawn art in 4.5, each badge is an emoji on a gold medal. Badges are checked against everything done so far, so one earned before badges existed unlocks on the next lesson. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
@@ -322,6 +330,7 @@ These are rules for every phase, not features.
 | 6 | Break nudge | Keep Pip's suggestion after about 20 minutes | 2026-12-17 |
 | 7 | Language | English only for the MVP | 2026-12-17 |
 | 8 | Letter sounds | Taught through the first sounds of whole words, with text-to-speech; no recorded audio | 2026-12-18 |
+| 9 | Science World | *Sproutspire* with *Bramble* the hedgehog; 10 grade 1–2 topics; a hero badge, and Explorer's rule stays at two worlds | 2026-12-19 |
 
 ## Appendix A: Full vision (post-MVP)
 
@@ -329,7 +338,7 @@ These are rules for every phase, not features.
 |---|---|---|---|
 | Math | Numeria | 1–6 | 3.3 (1–2), 6.3, 6.8 |
 | English & Reading | Letterwood | 1–6 | 4.1 (1–2), 6.3, 6.8 |
-| Science | *e.g. Sproutspire* | 1–6 | 6.1 |
+| Science | Sproutspire | 1–6 | 6.1 (1–2), 6.3, 6.8 |
 | Geography & History | *e.g. Atlas Isles* | 1–6 | 6.2 |
 | Coding | *e.g. Gearworks* | 1–6 | 6.6 |
 | Life Skills | *e.g. Hearthvale* | 1–6 | 6.7 |

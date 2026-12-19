@@ -1,0 +1,182 @@
+{
+  "id": "sproutspire.l08",
+  "worldId": "sproutspire",
+  "title": "Weather Watch",
+  "goal": "My weather vane is spinning! Let us learn about weather and seasons.",
+  "grade": 1,
+  "skillTags": ["science.weather", "science.seasons"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "sproutspire.l08.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is the weather like?" },
+      "stimulus": { "text": "🌧️", "speech": "Take a look." },
+      "choices": [
+        { "id": "c-rainy", "text": "rainy" },
+        { "id": "c-sunny", "text": "sunny" },
+        { "id": "c-snowy", "text": "snowy" }
+      ],
+      "answer": "c-rainy",
+      "hint": "Look at the drops falling from the cloud.",
+      "explanation": "It is rainy.",
+      "skillTags": ["science.weather"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l08.a02",
+      "type": "matching",
+      "prompt": { "text": "Match the weather to what you need." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "☀️", "speech": "sunny" },
+          "right": { "text": "🧢", "speech": "a cap" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "🌧️", "speech": "rainy" },
+          "right": { "text": "☂️", "speech": "an umbrella" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "❄️", "speech": "snowy" },
+          "right": { "text": "🧤", "speech": "gloves" }
+        }
+      ],
+      "hint": "What keeps you dry? What keeps your hands warm?",
+      "explanation": "A cap for the sun, an umbrella for rain and gloves for snow.",
+      "skillTags": ["science.weather"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l08.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What falls from the clouds when it rains?" },
+      "choices": [
+        { "id": "c-water-drops", "text": "💧", "speech": "water drops" },
+        { "id": "c-candy", "text": "🍬", "speech": "candy" },
+        { "id": "c-balls", "text": "⚽", "speech": "balls" }
+      ],
+      "answer": "c-water-drops",
+      "hint": "Rain makes puddles.",
+      "explanation": "Rain is drops of water.",
+      "skillTags": ["science.weather"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l08.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which season is the coldest?" },
+      "choices": [
+        { "id": "c-winter", "text": "winter" },
+        { "id": "c-summer", "text": "summer" },
+        { "id": "c-spring", "text": "spring" }
+      ],
+      "answer": "c-winter",
+      "hint": "Snow falls in this season in many places.",
+      "explanation": "Winter is the coldest season.",
+      "skillTags": ["science.seasons"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l08.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the seasons in order, starting with spring." },
+      "items": [
+        { "id": "i1-spring", "text": "spring 🌷", "speech": "spring" },
+        { "id": "i2-summer", "text": "summer ☀️", "speech": "summer" },
+        { "id": "i3-fall", "text": "fall 🍂", "speech": "fall" },
+        { "id": "i4-winter", "text": "winter ⛄", "speech": "winter" }
+      ],
+      "hint": "After spring flowers comes hot summer.",
+      "explanation": "Spring, summer, fall, winter. Fall is also called autumn.",
+      "skillTags": ["science.seasons"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l08.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "What would you use on a hot day, and on a cold day?" },
+      "targets": [
+        { "id": "hot", "text": "Hot day" },
+        { "id": "cold", "text": "Cold day" }
+      ],
+      "items": [
+        { "id": "i1", "text": "🩳", "speech": "shorts", "target": "hot" },
+        { "id": "i2", "text": "🕶️", "speech": "sunglasses", "target": "hot" },
+        { "id": "i3", "text": "🍉", "speech": "watermelon", "target": "hot" },
+        { "id": "i4", "text": "🧣", "speech": "scarf", "target": "cold" },
+        { "id": "i5", "text": "🧤", "speech": "gloves", "target": "cold" },
+        { "id": "i6", "text": "🧥", "speech": "coat", "target": "cold" }
+      ],
+      "hint": "On cold days we wrap up warm.",
+      "explanation": "Shorts, sunglasses and watermelon for hot days. A scarf, gloves and a coat for cold days.",
+      "skillTags": ["science.weather"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l08.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which tool tells us how hot or cold it is?" },
+      "choices": [
+        { "id": "c-thermometer", "text": "🌡️", "speech": "thermometer" },
+        { "id": "c-flashlight", "text": "🔦", "speech": "flashlight" },
+        { "id": "c-clock", "text": "⏰", "speech": "clock" }
+      ],
+      "answer": "c-thermometer",
+      "hint": "It has numbers that go up when it is hot.",
+      "explanation": "A thermometer tells us how hot or cold it is.",
+      "skillTags": ["science.weather"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l08.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "What makes a kite fly?" },
+      "stimulus": { "text": "🪁", "speech": "kite" },
+      "choices": [
+        { "id": "c-wind", "text": "wind" },
+        { "id": "c-rain", "text": "rain" },
+        { "id": "c-snow", "text": "snow" }
+      ],
+      "answer": "c-wind",
+      "hint": "You cannot see it, but you can feel it blow.",
+      "explanation": "The wind lifts the kite.",
+      "skillTags": ["science.weather"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l08.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Dark gray clouds fill the sky. What weather might come next?" },
+      "choices": [
+        { "id": "c-rain", "text": "🌧️", "speech": "rain" },
+        { "id": "c-a-hot-sunny-day", "text": "☀️", "speech": "a hot sunny day" },
+        { "id": "c-a-rainbow-with-no-rain", "text": "🌈", "speech": "a rainbow with no rain" }
+      ],
+      "answer": "c-rain",
+      "hint": "Dark clouds are full of water.",
+      "explanation": "Dark gray clouds often bring rain.",
+      "skillTags": ["science.weather"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l08.a10",
+      "type": "multiple_choice",
+      "prompt": { "text": "In which season do many trees lose their leaves?" },
+      "choices": [
+        { "id": "c-fall", "text": "fall" },
+        { "id": "c-summer", "text": "summer" },
+        { "id": "c-spring", "text": "spring" }
+      ],
+      "answer": "c-fall",
+      "hint": "The leaves turn orange and red first.",
+      "explanation": "Many trees lose their leaves in fall, also called autumn.",
+      "skillTags": ["science.seasons"],
+      "difficulty": 3
+    }
+  ]
+}

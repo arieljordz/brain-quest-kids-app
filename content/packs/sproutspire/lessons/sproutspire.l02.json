@@ -1,0 +1,191 @@
+{
+  "id": "sproutspire.l02",
+  "worldId": "sproutspire",
+  "title": "Growing Plants",
+  "goal": "My greenhouse is full of seeds. Let us learn what plants need to grow!",
+  "grade": 1,
+  "skillTags": ["science.plants"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "sproutspire.l02.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does a plant need to grow?" },
+      "choices": [
+        { "id": "c-sunlight", "text": "☀️", "speech": "sunlight" },
+        { "id": "c-chocolate", "text": "🍫", "speech": "chocolate" },
+        { "id": "c-socks", "text": "🧦", "speech": "socks" }
+      ],
+      "answer": "c-sunlight",
+      "hint": "Plants turn toward it on a bright day.",
+      "explanation": "Plants need sunlight to grow.",
+      "skillTags": ["science.plants"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l02.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which part of a plant drinks water from the soil?" },
+      "choices": [
+        { "id": "c-roots", "text": "roots" },
+        { "id": "c-flower", "text": "flower" },
+        { "id": "c-leaf", "text": "leaf" }
+      ],
+      "answer": "c-roots",
+      "hint": "This part is under the ground.",
+      "explanation": "The roots drink water from the soil.",
+      "skillTags": ["science.plants"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l02.a03",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the plant's life in order.",
+        "speech": "Put the plant's life in order, from first to last."
+      },
+      "items": [
+        { "id": "i1-seed", "text": "seed" },
+        { "id": "i2-sprout", "text": "sprout 🌱", "speech": "sprout" },
+        { "id": "i3-plant", "text": "plant 🌿", "speech": "plant" },
+        { "id": "i4-flower", "text": "flower 🌼", "speech": "flower" }
+      ],
+      "hint": "Everything starts small, as a seed.",
+      "explanation": "A seed grows a sprout, then a plant, then a flower.",
+      "skillTags": ["science.plants"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l02.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where will a seed grow best?" },
+      "choices": [
+        { "id": "c-in-wet-soil", "text": "in wet soil" },
+        { "id": "c-in-a-dry-box", "text": "in a dry box" },
+        { "id": "c-in-the-freezer", "text": "in the freezer" }
+      ],
+      "answer": "c-in-wet-soil",
+      "hint": "Seeds need water and warmth.",
+      "explanation": "Seeds grow best in soil with water.",
+      "skillTags": ["science.plants"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l02.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "What do plants need?" },
+      "targets": [
+        { "id": "need", "text": "Plants need" },
+        { "id": "dont", "text": "Plants do not need" }
+      ],
+      "items": [
+        { "id": "i1", "text": "💧", "speech": "water", "target": "need" },
+        { "id": "i2", "text": "☀️", "speech": "sunlight", "target": "need" },
+        { "id": "i3", "text": "💨", "speech": "air", "target": "need" },
+        { "id": "i4", "text": "🍕", "speech": "pizza", "target": "dont" },
+        { "id": "i5", "text": "👕", "speech": "T-shirt", "target": "dont" },
+        { "id": "i6", "text": "🎮", "speech": "video game", "target": "dont" }
+      ],
+      "hint": "Plants need water, sunlight and air.",
+      "explanation": "Plants need water, sunlight and air.",
+      "skillTags": ["science.plants"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l02.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each part of a plant to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "roots" },
+          "right": { "text": "drink water" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "leaves" },
+          "right": { "text": "catch sunlight" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "stem" },
+          "right": { "text": "hold the plant up" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "flower" },
+          "right": { "text": "make seeds" }
+        }
+      ],
+      "hint": "Roots are underground. Leaves face the sun.",
+      "explanation": "Roots drink water, leaves catch sunlight, the stem holds the plant up and the flower makes seeds.",
+      "skillTags": ["science.plants"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l02.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Plant A is in the sun. Plant B is in a dark cupboard. Which one will grow better?"
+      },
+      "choices": [
+        { "id": "c-plant-a", "text": "Plant A" },
+        { "id": "c-plant-b", "text": "Plant B" }
+      ],
+      "answer": "c-plant-a",
+      "hint": "Plants need light to make their food.",
+      "explanation": "Plant A in the sun will grow better.",
+      "skillTags": ["science.plants"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l02.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which part of the carrot plant do we eat?" },
+      "stimulus": { "text": "🥕", "speech": "carrot" },
+      "choices": [
+        { "id": "c-the-root", "text": "the root" },
+        { "id": "c-the-flower", "text": "the flower" },
+        { "id": "c-the-seed", "text": "the seed" }
+      ],
+      "answer": "c-the-root",
+      "hint": "Carrots grow under the ground.",
+      "explanation": "The carrot we eat is the root.",
+      "skillTags": ["science.plants"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l02.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "You plant an apple seed. What will it grow into?" },
+      "choices": [
+        { "id": "c-an-apple-tree", "text": "🌳", "speech": "an apple tree" },
+        { "id": "c-a-sunflower", "text": "🌻", "speech": "a sunflower" },
+        { "id": "c-a-cactus", "text": "🌵", "speech": "a cactus" }
+      ],
+      "answer": "c-an-apple-tree",
+      "hint": "A seed grows into the same kind of plant it came from.",
+      "explanation": "An apple seed grows into an apple tree.",
+      "skillTags": ["science.plants"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l02.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Plants make their food in their flat, green l___.",
+        "speech": "Plants make their food in their flat green... what? It starts with l."
+      },
+      "answer": "leaves",
+      "accept": ["leaf"],
+      "maxLength": 8,
+      "hint": "They look like this: 🍃",
+      "explanation": "Leaves use sunlight to make food for the plant.",
+      "skillTags": ["science.plants"],
+      "difficulty": 3
+    }
+  ]
+}

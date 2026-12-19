@@ -287,7 +287,14 @@ const strings = {
     worldCard: (name, subject) => `Go to ${name}, the ${subject} world`,
     worldStars: (stars, max) => `⭐ ${stars} / ${max}`,
     worldLit: (lit, total) => `${lit} of ${total} crystals lit`,
-    subjects: { math: 'Math', english: 'English' },
+    subjects: {
+      math: 'Math',
+      english: 'English',
+      science: 'Science',
+      'geography-history': 'Geography & History',
+      coding: 'Coding',
+      'life-skills': 'Life Skills',
+    },
     comingSoon: 'Coming soon',
   },
   keypad: {

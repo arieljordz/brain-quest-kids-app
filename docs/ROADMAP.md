@@ -76,7 +76,7 @@ testers, on the staging server.
 
 See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** the new worlds, starting with 6.1.
 
-- [ ] ⬜ 6.1 Science World
+- [ ] 🟨 [6.1 Science World](phases/6.1-science-world.md)
 - [ ] ⬜ 6.2 Geography & History World
 - [ ] ⬜ 6.3 Grades 3–4 content for existing worlds
 - [ ] ⬜ 6.4 Admin portal: content editor

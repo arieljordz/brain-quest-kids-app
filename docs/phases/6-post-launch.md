@@ -6,7 +6,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 
 | # | Phase | Estimate | Summary | Depends on |
 |---|---|---|---|---|
-| 6.1 | Science World | 1–2 weeks | Grades 1–2: living things, weather, materials, senses, simple forces. New world art and quests. | 4.5 |
+| 6.1 | [Science World](6.1-science-world.md): Sproutspire | 1–2 weeks | Grades 1–2: living things, weather, materials, senses, simple forces. New world art and quests. | 4.5 |
 | 6.2 | Geography & History World | 1–2 weeks | Grades 1–2: maps, continents, communities, landmarks, then-and-now. | 4.5 |
 | 6.3 | Grades 3–4 content | 2–3 weeks | Extend Math and English (and any new worlds) to grades 3–4. Grade-based world sections or difficulty bands. | 4.5 |
 | 6.4 | Admin portal: content editor | 2–3 weeks | Web app to manage worlds, lessons, activities and quests. Content moves to MongoDB (`contentPacks`); the app downloads updated packs, so new lessons don't need a store release. | 4.5 |

@@ -301,6 +301,21 @@ const music = {
       ],
       scale: ['C4', 'D4', 'F4', 'G4', 'A4', 'C5', 'D5', 'F5'],
     }),
+  // Sproutspire: bright, curious marimba-like triangles in G major.
+  sproutspire: () =>
+    song({
+      bpm: 88,
+      seed: 42,
+      melodyVoice: 'triangle',
+      melodyGain: 0.3,
+      chords: [
+        ['G3', 'B3', 'D4'],
+        ['E3', 'G3', 'B3'],
+        ['C4', 'E4', 'G4'],
+        ['D4', 'F#4', 'A4'],
+      ],
+      scale: ['D4', 'E4', 'G4', 'A4', 'B4', 'D5', 'E5', 'G5'],
+    }),
 };
 
 for (const [name, make] of Object.entries(effects))

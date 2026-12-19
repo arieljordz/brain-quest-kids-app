@@ -1,0 +1,26 @@
+{
+  "id": "sproutspire",
+  "version": "0.1.0",
+  "name": "Sproutspire",
+  "subject": "science",
+  "description": "A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets.",
+  "grades": [1, 2],
+  "guide": {
+    "id": "bramble",
+    "name": "Bramble",
+    "description": "A curious hedgehog scientist with goggles."
+  },
+  "theme": { "primaryColor": "#3A8DDE", "secondaryColor": "#8BC34A" },
+  "lessons": [
+    { "id": "sproutspire.l01", "x": 0.5, "y": 0.95 },
+    { "id": "sproutspire.l02", "x": 0.8, "y": 0.86 },
+    { "id": "sproutspire.l03", "x": 0.5, "y": 0.77 },
+    { "id": "sproutspire.l04", "x": 0.2, "y": 0.68 },
+    { "id": "sproutspire.l05", "x": 0.5, "y": 0.59 },
+    { "id": "sproutspire.l06", "x": 0.8, "y": 0.5 },
+    { "id": "sproutspire.l07", "x": 0.5, "y": 0.41 },
+    { "id": "sproutspire.l08", "x": 0.2, "y": 0.32 },
+    { "id": "sproutspire.l09", "x": 0.5, "y": 0.22 },
+    { "id": "sproutspire.l10", "x": 0.5, "y": 0.05 }
+  ]
+}

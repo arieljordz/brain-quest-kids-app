@@ -6,6 +6,7 @@ export const manifest = require('../../../content/manifest.json');
 export const worlds = {
   "numeria": require('../../../content/packs/numeria/world.json'),
   "letterwood": require('../../../content/packs/letterwood/world.json'),
+  "sproutspire": require('../../../content/packs/sproutspire/world.json'),
 };
 
 export const lessons = {
@@ -29,11 +30,22 @@ export const lessons = {
   "letterwood.l08": require('../../../content/packs/letterwood/lessons/letterwood.l08.json'),
   "letterwood.l09": require('../../../content/packs/letterwood/lessons/letterwood.l09.json'),
   "letterwood.l10": require('../../../content/packs/letterwood/lessons/letterwood.l10.json'),
+  "sproutspire.l01": require('../../../content/packs/sproutspire/lessons/sproutspire.l01.json'),
+  "sproutspire.l02": require('../../../content/packs/sproutspire/lessons/sproutspire.l02.json'),
+  "sproutspire.l03": require('../../../content/packs/sproutspire/lessons/sproutspire.l03.json'),
+  "sproutspire.l04": require('../../../content/packs/sproutspire/lessons/sproutspire.l04.json'),
+  "sproutspire.l05": require('../../../content/packs/sproutspire/lessons/sproutspire.l05.json'),
+  "sproutspire.l06": require('../../../content/packs/sproutspire/lessons/sproutspire.l06.json'),
+  "sproutspire.l07": require('../../../content/packs/sproutspire/lessons/sproutspire.l07.json'),
+  "sproutspire.l08": require('../../../content/packs/sproutspire/lessons/sproutspire.l08.json'),
+  "sproutspire.l09": require('../../../content/packs/sproutspire/lessons/sproutspire.l09.json'),
+  "sproutspire.l10": require('../../../content/packs/sproutspire/lessons/sproutspire.l10.json'),
 };
 
 export const quests = {
   "numeria": require('../../../content/packs/numeria/quests.json'),
   "letterwood": require('../../../content/packs/letterwood/quests.json'),
+  "sproutspire": require('../../../content/packs/sproutspire/quests.json'),
 };
 
 export const assets = {
