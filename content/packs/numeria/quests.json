@@ -22,7 +22,7 @@
     "worldId": "numeria",
     "title": "Master of Numeria",
     "story": "Only a true Quester can relight every crystal in Numeria. Are you ready?",
-    "completeText": "Every crystal is shining! Please take my spectacles, Master of Numeria.",
+    "completeText": "Every crystal is shining! You are the Master of Numeria.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
   }

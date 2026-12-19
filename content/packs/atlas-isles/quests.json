@@ -1,0 +1,43 @@
+[
+  {
+    "id": "atlas-isles.q1",
+    "worldId": "atlas-isles",
+    "title": "Light the Lighthouse",
+    "story": "Ahoy, Quester! The Fog of Forgetting rolled over my islands and the lighthouse went dark. Finish three lessons to light it again!",
+    "completeText": "The lighthouse is shining! Now the boats can find their way home. Thank you, Quester!",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "atlas-isles.q2",
+    "worldId": "atlas-isles",
+    "title": "Pebble's Map Book",
+    "story": "I draw a map of every island I visit. Can you earn three stars on three lessons to fill my map book?",
+    "completeText": "Three perfect maps! You are a careful explorer, just like me.",
+    "goal": {
+      "type": "perfect_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "atlas-isles.q3",
+    "worldId": "atlas-isles",
+    "title": "Keeper of Atlas Isles",
+    "story": "Every island is waiting for its light. Light every crystal in Atlas Isles!",
+    "completeText": "Every island is glowing, from shore to shore! You are the Keeper of Atlas Isles.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  }
+]

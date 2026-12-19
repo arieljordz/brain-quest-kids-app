@@ -1,0 +1,347 @@
+{
+  "id": "atlas-isles.l03",
+  "worldId": "atlas-isles",
+  "title": "Land and Water",
+  "goal": "My islands have mountains, rivers and beaches. Let us explore the land and water!",
+  "grade": 1,
+  "skillTags": [
+    "geography.landforms"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "atlas-isles.l03.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a mountain?"
+      },
+      "choices": [
+        {
+          "id": "c-mountain",
+          "text": "⛰️",
+          "speech": "mountain"
+        },
+        {
+          "id": "c-island",
+          "text": "🏝️",
+          "speech": "island"
+        },
+        {
+          "id": "c-desert",
+          "text": "🏜️",
+          "speech": "desert"
+        }
+      ],
+      "answer": "c-mountain",
+      "hint": "It is very tall, with a pointy top.",
+      "explanation": "A mountain is very high land.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l03.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "An island is land with ___ all around it.",
+        "speech": "An island is land with what all around it?"
+      },
+      "stimulus": {
+        "text": "🏝️",
+        "speech": "island"
+      },
+      "choices": [
+        {
+          "id": "c-water",
+          "text": "water"
+        },
+        {
+          "id": "c-trees",
+          "text": "trees"
+        },
+        {
+          "id": "c-snow",
+          "text": "snow"
+        }
+      ],
+      "answer": "c-water",
+      "hint": "You need a boat to get there.",
+      "explanation": "An island has water all around it.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l03.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it land or water?"
+      },
+      "targets": [
+        {
+          "id": "land",
+          "text": "Land"
+        },
+        {
+          "id": "water",
+          "text": "Water"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "⛰️",
+          "speech": "mountain",
+          "target": "land"
+        },
+        {
+          "id": "i2",
+          "text": "🏜️",
+          "speech": "desert",
+          "target": "land"
+        },
+        {
+          "id": "i3",
+          "text": "valley",
+          "target": "land"
+        },
+        {
+          "id": "i4",
+          "text": "🌊",
+          "speech": "ocean",
+          "target": "water"
+        },
+        {
+          "id": "i5",
+          "text": "lake",
+          "target": "water"
+        },
+        {
+          "id": "i6",
+          "text": "river",
+          "target": "water"
+        }
+      ],
+      "hint": "Can you walk on it, or do you need a boat?",
+      "explanation": "Mountains, deserts and valleys are land. Oceans, lakes and rivers are water.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l03.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the biggest kind of water?"
+      },
+      "choices": [
+        {
+          "id": "c-an-ocean",
+          "text": "an ocean"
+        },
+        {
+          "id": "c-a-lake",
+          "text": "a lake"
+        },
+        {
+          "id": "c-a-pond",
+          "text": "a pond"
+        }
+      ],
+      "answer": "c-an-ocean",
+      "hint": "Whales swim in it.",
+      "explanation": "Oceans are the biggest kind of water.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l03.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Is ocean water salty or fresh?"
+      },
+      "choices": [
+        {
+          "id": "c-salty",
+          "text": "salty"
+        },
+        {
+          "id": "c-fresh",
+          "text": "fresh"
+        }
+      ],
+      "answer": "c-salty",
+      "hint": "Have you ever tasted the sea at the beach?",
+      "explanation": "Ocean water is salty.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l03.a06",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to what it means."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "island"
+          },
+          "right": {
+            "text": "land with water all around"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "lake"
+          },
+          "right": {
+            "text": "water with land all around"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "mountain"
+          },
+          "right": {
+            "text": "very high land"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "river"
+          },
+          "right": {
+            "text": "a long stream of moving water"
+          }
+        }
+      ],
+      "hint": "An island and a lake are opposites.",
+      "explanation": "An island is land with water all around. A lake is water with land all around.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l03.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A volcano is a mountain that can..."
+      },
+      "stimulus": {
+        "text": "🌋",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-let-out-hot-melted-rock",
+          "text": "let out hot, melted rock"
+        },
+        {
+          "id": "c-grow-apples",
+          "text": "grow apples"
+        },
+        {
+          "id": "c-sing-songs",
+          "text": "sing songs"
+        }
+      ],
+      "answer": "c-let-out-hot-melted-rock",
+      "hint": "Look at the top of the picture.",
+      "explanation": "A volcano can let out hot, melted rock called lava.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l03.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which place is hot and dry, with very little rain?"
+      },
+      "choices": [
+        {
+          "id": "c-a-desert",
+          "text": "a desert"
+        },
+        {
+          "id": "c-a-rainforest",
+          "text": "a rainforest"
+        },
+        {
+          "id": "c-an-ocean",
+          "text": "an ocean"
+        }
+      ],
+      "answer": "c-a-desert",
+      "hint": "Camels live there.",
+      "explanation": "A desert is hot and dry.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l03.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where does a river end up?"
+      },
+      "choices": [
+        {
+          "id": "c-in-a-lake-or-the-sea",
+          "text": "in a lake or the sea"
+        },
+        {
+          "id": "c-on-top-of-a-mountain",
+          "text": "on top of a mountain"
+        },
+        {
+          "id": "c-in-the-clouds",
+          "text": "in the clouds"
+        }
+      ],
+      "answer": "c-in-a-lake-or-the-sea",
+      "hint": "Water flows downhill.",
+      "explanation": "A river flows downhill until it reaches a lake or the sea.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l03.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Very, very high land is a m___.",
+        "speech": "Very, very high land is a... what? It starts with m."
+      },
+      "answer": "mountain",
+      "accept": [
+        "mountains"
+      ],
+      "maxLength": 11,
+      "hint": "Climbers go all the way to the top: m-o-u-n-t-a-i-n.",
+      "explanation": "Very high land is a mountain.",
+      "skillTags": [
+        "geography.landforms"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

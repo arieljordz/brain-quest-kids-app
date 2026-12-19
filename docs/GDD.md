@@ -44,15 +44,15 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 
 ## 4. Worlds (MVP)
 
-| | Math World | English World | Science World (Phase 6.1) |
-|---|---|---|---|
-| Name | **Numeria** | **Letterwood** | **Sproutspire** |
-| Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets |
-| Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles |
-| Lessons | 10 (grades 1–2) | 10 (grades 1–2) | 10 (grades 1–2) |
-| Quests | 3 | 3 | 3 |
+| | Math World | English World | Science World (Phase 6.1) | Geography & History World (Phase 6.2) |
+|---|---|---|---|---|
+| Name | **Numeria** | **Letterwood** | **Sproutspire** | **Atlas Isles** |
+| Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets | A ring of little islands, each a different land, joined by rope bridges and boats |
+| Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles | **Pebble**, an old sea turtle explorer with a map and a spyglass, who has seen the whole world and remembers long ago |
+| Lessons | 10 (grades 1–2) | 10 (grades 1–2) | 10 (grades 1–2) | 10 (grades 1–2) |
+| Quests | 3 | 3 | 3 | 3 |
 
-All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1.
+All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1, and Atlas Isles in Phase 6.2.
 
 ### Who plays
 
@@ -65,6 +65,10 @@ One player per phone. The app opens straight on **Choose a world**: there is no 
 **Letterwood (English):** letter recognition · letter sounds (as the first sounds of words) · CVC words · sight words 1 · sight words 2 · rhyming words · simple sentences · nouns and verbs · short reading comprehension · spelling simple words
 
 **Sproutspire (Science):** living and non-living things · what plants need · animal homes · animal groups · the five senses · materials · solids, liquids and gases · weather and seasons · pushes and pulls · day, night and the sky
+
+**Atlas Isles (Geography & History):** reading maps · directions · land and water · continents and oceans · where people live · community helpers · famous places · then and now · long ago and today (days, past and future) · around the world (greetings, foods, clothes)
+
+Atlas Isles uses a worldwide mix of examples: landmarks from every continent, and no country-specific holidays, money, emergency numbers, politics, wars or religion (confirmed 2026-12-19).
 
 Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 
@@ -191,17 +195,17 @@ Badges give no XP: the badge is the reward.
 - Lesson completed = 20 XP
 - **Total: 120 XP**
 
-### What the three worlds give in total
+### What the four worlds give in total
 
 | Source | XP |
 |---|---|
-| 30 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 3,300 |
-| 30 lessons, perfect (120 XP each) | 3,600 |
-| 9 quests | 450 |
-| **Total, average play with no replays** | **3,750 (level 11)** |
-| **Total, perfect play with no replays** | **4,050 (level 12)** |
+| 40 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 4,400 |
+| 40 lessons, perfect (120 XP each) | 4,800 |
+| 12 quests | 600 |
+| **Total, average play with no replays** | **5,000 (level 13)** |
+| **Total, perfect play with no replays** | **5,400 (level 14)** |
 
-So finishing all three worlds puts a player at about **level 11–12**, with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
+So finishing all four worlds puts a player at about **level 13–14**, with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
 
 ## 9. Character
 
@@ -236,6 +240,11 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 2. *Bramble's Lab Notes* — get 3 stars on 3 Sproutspire lessons.
 3. *Keeper of Sproutspire* — complete all 10 Sproutspire lessons.
 
+**Atlas Isles** (Phase 6.2)
+1. *Light the Lighthouse* — complete the first 3 lessons.
+2. *Pebble's Map Book* — get 3 stars on 3 Atlas Isles lessons.
+3. *Keeper of Atlas Isles* — complete all 10 Atlas Isles lessons.
+
 Each quest gives 50 XP.
 
 ## 11. Achievements (MVP)
@@ -255,6 +264,7 @@ Each quest gives 50 XP.
 | 11 | Numeria Hero | Complete all Numeria lessons |
 | 12 | Letterwood Hero | Complete all Letterwood lessons |
 | 13 | Sproutspire Hero | Complete all Sproutspire lessons (Phase 6.1) |
+| 14 | Atlas Isles Hero | Complete all Atlas Isles lessons (Phase 6.2) |
 
 Locked badges show as silhouettes with a hint about how to earn them, and a progress bar where there is a count ("12 / 25"). A new badge pops up full screen with confetti (after quests, before a level-up). Until the drawn art in 4.5, each badge is an emoji on a gold medal. Badges are checked against everything done so far, so a badge added in a new version unlocks on the next lesson. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
 
@@ -315,6 +325,7 @@ These are rules for every phase, not features.
 | 8 | Letter sounds | Taught through the first sounds of whole words, with text-to-speech; no recorded audio | 2026-12-18 |
 | 9 | Science World | *Sproutspire* with *Bramble* the hedgehog; 10 grade 1–2 topics; a hero badge, and Explorer's rule stays at two worlds | 2026-12-19 |
 | 10 | A simpler game | No parents, accounts or profiles: one player per phone, opening on Choose a world, with the name and avatar in Settings. No coins, shop, outfits or quest items; XP, levels, stars, quests (XP only) and badges (no reward) stay. Progress lives on the phone (SQLite). Anonymous play results go to our API and MongoDB Atlas for the owner's dashboard; players see group numbers only. Everyone starts fresh (Phase 6.0a) | 2026-12-19 |
+| 11 | Geography & History World | *Atlas Isles* with *Pebble* the sea turtle; 10 grade 1–2 topics with worldwide examples; a hero badge | 2026-12-19 |
 
 ## Appendix A: Full vision (post-MVP)
 
@@ -323,7 +334,7 @@ These are rules for every phase, not features.
 | Math | Numeria | 1–6 | 3.3 (1–2), 6.3, 6.8 |
 | English & Reading | Letterwood | 1–6 | 4.1 (1–2), 6.3, 6.8 |
 | Science | Sproutspire | 1–6 | 6.1 (1–2), 6.3, 6.8 |
-| Geography & History | *e.g. Atlas Isles* | 1–6 | 6.2 |
+| Geography & History | Atlas Isles | 1–6 | 6.2 (1–2) |
 | Coding | *e.g. Gearworks* | 1–6 | 6.6 |
 | Life Skills | *e.g. Hearthvale* | 1–6 | 6.7 |
 

@@ -7,6 +7,7 @@ export const worlds = {
   "numeria": require('../../../content/packs/numeria/world.json'),
   "letterwood": require('../../../content/packs/letterwood/world.json'),
   "sproutspire": require('../../../content/packs/sproutspire/world.json'),
+  "atlas-isles": require('../../../content/packs/atlas-isles/world.json'),
 };
 
 export const lessons = {
@@ -40,12 +41,23 @@ export const lessons = {
   "sproutspire.l08": require('../../../content/packs/sproutspire/lessons/sproutspire.l08.json'),
   "sproutspire.l09": require('../../../content/packs/sproutspire/lessons/sproutspire.l09.json'),
   "sproutspire.l10": require('../../../content/packs/sproutspire/lessons/sproutspire.l10.json'),
+  "atlas-isles.l01": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l01.json'),
+  "atlas-isles.l02": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l02.json'),
+  "atlas-isles.l03": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l03.json'),
+  "atlas-isles.l04": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l04.json'),
+  "atlas-isles.l05": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l05.json'),
+  "atlas-isles.l06": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l06.json'),
+  "atlas-isles.l07": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l07.json'),
+  "atlas-isles.l08": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l08.json'),
+  "atlas-isles.l09": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l09.json'),
+  "atlas-isles.l10": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l10.json'),
 };
 
 export const quests = {
   "numeria": require('../../../content/packs/numeria/quests.json'),
   "letterwood": require('../../../content/packs/letterwood/quests.json'),
   "sproutspire": require('../../../content/packs/sproutspire/quests.json'),
+  "atlas-isles": require('../../../content/packs/atlas-isles/quests.json'),
 };
 
 export const assets = {

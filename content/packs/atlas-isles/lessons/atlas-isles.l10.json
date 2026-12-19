@@ -1,0 +1,341 @@
+{
+  "id": "atlas-isles.l10",
+  "worldId": "atlas-isles",
+  "title": "Around the World",
+  "goal": "People all around the world say hello in different ways. Let us meet them!",
+  "grade": 2,
+  "skillTags": [
+    "geography.cultures"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l10.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "People around the world speak many different..."
+      },
+      "choices": [
+        {
+          "id": "c-languages",
+          "text": "languages"
+        },
+        {
+          "id": "c-planets",
+          "text": "planets"
+        },
+        {
+          "id": "c-oceans",
+          "text": "oceans"
+        }
+      ],
+      "answer": "c-languages",
+      "hint": "English is one of them.",
+      "explanation": "People around the world speak many different languages.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l10.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Children all around the world..."
+      },
+      "choices": [
+        {
+          "id": "c-like-to-play-and-learn",
+          "text": "like to play and learn"
+        },
+        {
+          "id": "c-all-eat-the-same-food",
+          "text": "all eat the same food"
+        },
+        {
+          "id": "c-all-speak-the-same-language",
+          "text": "all speak the same language"
+        }
+      ],
+      "answer": "c-like-to-play-and-learn",
+      "hint": "What do you like to do?",
+      "explanation": "Children everywhere like to play and learn.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l10.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In Spanish, \"hola\" means...",
+        "speech": "In Spanish, hola means..."
+      },
+      "choices": [
+        {
+          "id": "c-hello",
+          "text": "hello"
+        },
+        {
+          "id": "c-goodbye",
+          "text": "goodbye"
+        },
+        {
+          "id": "c-thank-you",
+          "text": "thank you"
+        }
+      ],
+      "answer": "c-hello",
+      "hint": "You say it when you meet someone.",
+      "explanation": "Hola means hello in Spanish.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l10.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "People in very cold places wear..."
+      },
+      "choices": [
+        {
+          "id": "c-thick-warm-coats",
+          "text": "thick, warm coats"
+        },
+        {
+          "id": "c-swimsuits",
+          "text": "swimsuits"
+        },
+        {
+          "id": "c-only-sandals",
+          "text": "only sandals"
+        }
+      ],
+      "answer": "c-thick-warm-coats",
+      "hint": "How do you stay warm?",
+      "explanation": "In cold places people wear thick, warm coats.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l10.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each way of saying hello to its language."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "Hola"
+          },
+          "right": {
+            "text": "Spanish"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "Bonjour"
+          },
+          "right": {
+            "text": "French"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "Konnichiwa"
+          },
+          "right": {
+            "text": "Japanese"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "Jambo"
+          },
+          "right": {
+            "text": "Swahili"
+          }
+        }
+      ],
+      "hint": "Bonjour is French.",
+      "explanation": "Hola is Spanish, Bonjour is French, Konnichiwa is Japanese and Jambo is Swahili.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l10.a06",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each food to the country where it was first made."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "🍕",
+            "speech": "pizza"
+          },
+          "right": {
+            "text": "Italy"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "🍣",
+            "speech": "sushi"
+          },
+          "right": {
+            "text": "Japan"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "🌮",
+            "speech": "taco"
+          },
+          "right": {
+            "text": "Mexico"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "🥖",
+            "speech": "baguette"
+          },
+          "right": {
+            "text": "France"
+          }
+        }
+      ],
+      "hint": "Pizza comes from Italy.",
+      "explanation": "Pizza was first made in Italy, sushi in Japan, tacos in Mexico and baguettes in France.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l10.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A kimono is a robe first worn in which country?"
+      },
+      "stimulus": {
+        "text": "👘",
+        "speech": "kimono"
+      },
+      "choices": [
+        {
+          "id": "c-japan",
+          "text": "Japan"
+        },
+        {
+          "id": "c-brazil",
+          "text": "Brazil"
+        },
+        {
+          "id": "c-canada",
+          "text": "Canada"
+        }
+      ],
+      "answer": "c-japan",
+      "hint": "Konnichiwa is hello in this country.",
+      "explanation": "The kimono comes from Japan.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l10.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do people greet each other around the world?"
+      },
+      "choices": [
+        {
+          "id": "c-by-shaking-hands-bowing-or-waving",
+          "text": "by shaking hands, bowing or waving"
+        },
+        {
+          "id": "c-by-shouting",
+          "text": "by shouting"
+        },
+        {
+          "id": "c-by-turning-away",
+          "text": "by turning away"
+        }
+      ],
+      "answer": "c-by-shaking-hands-bowing-or-waving",
+      "hint": "Greetings are friendly.",
+      "explanation": "People shake hands, bow or wave to say hello.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l10.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why do people in different places eat different foods?"
+      },
+      "choices": [
+        {
+          "id": "c-different-foods-grow-in-different-places",
+          "text": "Different foods grow in different places."
+        },
+        {
+          "id": "c-food-is-the-same-everywhere",
+          "text": "Food is the same everywhere."
+        },
+        {
+          "id": "c-people-only-eat-sweets",
+          "text": "People only eat sweets."
+        }
+      ],
+      "answer": "c-different-foods-grow-in-different-places",
+      "hint": "Rice grows in wet fields. Wheat grows in dry fields.",
+      "explanation": "Different foods grow in different places, so people cook different meals.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l10.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Pizza was first made in I___.",
+        "speech": "Pizza was first made in which country? It starts with I."
+      },
+      "stimulus": {
+        "text": "🍕",
+        "speech": "pizza"
+      },
+      "answer": "Italy",
+      "maxLength": 7,
+      "hint": "I-t-a-l-y.",
+      "explanation": "Pizza was first made in Italy.",
+      "skillTags": [
+        "geography.cultures"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

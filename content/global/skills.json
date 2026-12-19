@@ -44,5 +44,15 @@
   { "tag": "science.weather", "name": "Weather" },
   { "tag": "science.seasons", "name": "Seasons" },
   { "tag": "science.forces", "name": "Pushes and pulls" },
-  { "tag": "science.sky", "name": "Day, night and the sky" }
+  { "tag": "science.sky", "name": "Day, night and the sky" },
+  { "tag": "geography.maps", "name": "Reading maps" },
+  { "tag": "geography.directions", "name": "Directions" },
+  { "tag": "geography.landforms", "name": "Land and water" },
+  { "tag": "geography.continents", "name": "Continents and oceans" },
+  { "tag": "geography.communities", "name": "Where people live" },
+  { "tag": "geography.community-helpers", "name": "Community helpers" },
+  { "tag": "geography.landmarks", "name": "Famous places" },
+  { "tag": "geography.cultures", "name": "Around the world" },
+  { "tag": "history.then-and-now", "name": "Then and now" },
+  { "tag": "history.time", "name": "Past, present and future" }
 ]

@@ -1,0 +1,349 @@
+{
+  "id": "atlas-isles.l06",
+  "worldId": "atlas-isles",
+  "title": "Community Helpers",
+  "goal": "Every island has helpers who keep it safe and happy. Let us meet them!",
+  "grade": 1,
+  "skillTags": [
+    "geography.community-helpers"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "atlas-isles.l06.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who puts out fires?"
+      },
+      "choices": [
+        {
+          "id": "c-a-firefighter",
+          "text": "👩‍🚒",
+          "speech": "a firefighter"
+        },
+        {
+          "id": "c-a-cook",
+          "text": "👩‍🍳",
+          "speech": "a cook"
+        },
+        {
+          "id": "c-a-teacher",
+          "text": "👩‍🏫",
+          "speech": "a teacher"
+        }
+      ],
+      "answer": "c-a-firefighter",
+      "hint": "This helper drives a big red truck.",
+      "explanation": "Firefighters put out fires.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l06.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who helps you when you are sick?"
+      },
+      "choices": [
+        {
+          "id": "c-a-doctor",
+          "text": "👨‍⚕️",
+          "speech": "a doctor"
+        },
+        {
+          "id": "c-a-farmer",
+          "text": "👨‍🌾",
+          "speech": "a farmer"
+        },
+        {
+          "id": "c-a-builder",
+          "text": "👷",
+          "speech": "a builder"
+        }
+      ],
+      "answer": "c-a-doctor",
+      "hint": "You visit this helper at a clinic or hospital.",
+      "explanation": "Doctors help us when we are sick.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l06.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who grows food for us?"
+      },
+      "choices": [
+        {
+          "id": "c-a-farmer",
+          "text": "👨‍🌾",
+          "speech": "a farmer"
+        },
+        {
+          "id": "c-a-police-officer",
+          "text": "👮",
+          "speech": "a police officer"
+        },
+        {
+          "id": "c-a-firefighter",
+          "text": "👩‍🚒",
+          "speech": "a firefighter"
+        }
+      ],
+      "answer": "c-a-farmer",
+      "hint": "This helper works in the fields.",
+      "explanation": "Farmers grow food for us.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l06.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who brings letters and packages to your home?"
+      },
+      "choices": [
+        {
+          "id": "c-a-mail-carrier",
+          "text": "a mail carrier"
+        },
+        {
+          "id": "c-a-pilot",
+          "text": "a pilot"
+        },
+        {
+          "id": "c-a-dentist",
+          "text": "a dentist"
+        }
+      ],
+      "answer": "c-a-mail-carrier",
+      "hint": "Letters are also called mail.",
+      "explanation": "A mail carrier brings letters and packages.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l06.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each helper to something they use."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "teacher"
+          },
+          "right": {
+            "text": "📚",
+            "speech": "books"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "cook"
+          },
+          "right": {
+            "text": "🍳",
+            "speech": "frying pan"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "farmer"
+          },
+          "right": {
+            "text": "🚜",
+            "speech": "tractor"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "mail carrier"
+          },
+          "right": {
+            "text": "✉️",
+            "speech": "letters"
+          }
+        }
+      ],
+      "hint": "What does a cook use in the kitchen?",
+      "explanation": "A teacher uses books, a cook a frying pan, a farmer a tractor and a mail carrier letters.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l06.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who takes care of sick pets?"
+      },
+      "choices": [
+        {
+          "id": "c-a-vet",
+          "text": "a vet"
+        },
+        {
+          "id": "c-a-baker",
+          "text": "a baker"
+        },
+        {
+          "id": "c-a-bus-driver",
+          "text": "a bus driver"
+        }
+      ],
+      "answer": "c-a-vet",
+      "hint": "It is a doctor for animals.",
+      "explanation": "A vet is a doctor for animals.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l06.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Who helps keep our teeth healthy?"
+      },
+      "choices": [
+        {
+          "id": "c-a-dentist",
+          "text": "a dentist"
+        },
+        {
+          "id": "c-a-pilot",
+          "text": "a pilot"
+        },
+        {
+          "id": "c-a-farmer",
+          "text": "a farmer"
+        }
+      ],
+      "answer": "c-a-dentist",
+      "hint": "You visit this helper for a checkup of your smile.",
+      "explanation": "A dentist helps keep our teeth healthy.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l06.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Does this helper keep us safe or keep us healthy?"
+      },
+      "targets": [
+        {
+          "id": "safe",
+          "text": "Keeps us safe"
+        },
+        {
+          "id": "healthy",
+          "text": "Keeps us healthy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "firefighter",
+          "target": "safe"
+        },
+        {
+          "id": "i2",
+          "text": "police officer",
+          "target": "safe"
+        },
+        {
+          "id": "i3",
+          "text": "lifeguard",
+          "target": "safe"
+        },
+        {
+          "id": "i4",
+          "text": "doctor",
+          "target": "healthy"
+        },
+        {
+          "id": "i5",
+          "text": "nurse",
+          "target": "healthy"
+        },
+        {
+          "id": "i6",
+          "text": "dentist",
+          "target": "healthy"
+        }
+      ],
+      "hint": "Who do you visit when you feel ill?",
+      "explanation": "Firefighters, police officers and lifeguards keep us safe. Doctors, nurses and dentists keep us healthy.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l06.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why do we need community helpers?"
+      },
+      "choices": [
+        {
+          "id": "c-they-help-keep-us-safe-healthy-and-happy",
+          "text": "They help keep us safe, healthy and happy."
+        },
+        {
+          "id": "c-they-make-the-weather",
+          "text": "They make the weather."
+        },
+        {
+          "id": "c-they-paint-the-sky",
+          "text": "They paint the sky."
+        }
+      ],
+      "answer": "c-they-help-keep-us-safe-healthy-and-happy",
+      "hint": "Think of all the helpers you met.",
+      "explanation": "Community helpers keep us safe, healthy and happy.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l06.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A person who teaches at school is a t___.",
+        "speech": "A person who teaches at school is a... what? It starts with t."
+      },
+      "answer": "teacher",
+      "accept": [
+        "a teacher"
+      ],
+      "maxLength": 11,
+      "hint": "Teach plus er: t-e-a-c-h-e-r.",
+      "explanation": "A teacher teaches at school.",
+      "skillTags": [
+        "geography.community-helpers"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

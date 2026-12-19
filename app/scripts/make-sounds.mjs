@@ -316,6 +316,21 @@ const music = {
       ],
       scale: ['D4', 'E4', 'G4', 'A4', 'B4', 'D5', 'E5', 'G5'],
     }),
+  // Atlas Isles: an easy-going sea song of bells in D major, rocking like a boat.
+  'atlas-isles': () =>
+    song({
+      bpm: 80,
+      seed: 63,
+      melodyVoice: 'bell',
+      melodyGain: 0.3,
+      chords: [
+        ['D3', 'F#3', 'A3'],
+        ['G3', 'B3', 'D4'],
+        ['B3', 'D4', 'F#4'],
+        ['A3', 'C#4', 'E4'],
+      ],
+      scale: ['A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6'],
+    }),
 };
 
 for (const [name, make] of Object.entries(effects))

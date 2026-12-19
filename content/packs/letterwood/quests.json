@@ -22,7 +22,7 @@
     "worldId": "letterwood",
     "title": "Keeper of Letterwood",
     "story": "The whole forest is waiting. Light every crystal in Letterwood!",
-    "completeText": "Letterwood is shining! Please keep my spare quill, Keeper of Letterwood.",
+    "completeText": "Letterwood is shining! You are the Keeper of Letterwood.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
   }

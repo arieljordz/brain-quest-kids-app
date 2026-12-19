@@ -1,0 +1,348 @@
+{
+  "id": "atlas-isles.l08",
+  "worldId": "atlas-isles",
+  "title": "Then and Now",
+  "goal": "I am a very old turtle. Let me show you how things were long ago!",
+  "grade": 2,
+  "skillTags": [
+    "history.then-and-now"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l08.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Long ago, before electric lights, what did people use to see at night?"
+      },
+      "choices": [
+        {
+          "id": "c-candles",
+          "text": "🕯️",
+          "speech": "candles"
+        },
+        {
+          "id": "c-light-bulbs",
+          "text": "💡",
+          "speech": "light bulbs"
+        },
+        {
+          "id": "c-phones",
+          "text": "📱",
+          "speech": "phones"
+        }
+      ],
+      "answer": "c-candles",
+      "hint": "It has a little flame.",
+      "explanation": "Long ago, people used candles and oil lamps.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l08.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Long ago, before cars, how did people travel on land?"
+      },
+      "choices": [
+        {
+          "id": "c-on-horses",
+          "text": "🐎",
+          "speech": "on horses"
+        },
+        {
+          "id": "c-in-airplanes",
+          "text": "✈️",
+          "speech": "in airplanes"
+        },
+        {
+          "id": "c-in-rockets",
+          "text": "🚀",
+          "speech": "in rockets"
+        }
+      ],
+      "answer": "c-on-horses",
+      "hint": "It is an animal.",
+      "explanation": "Long ago, people walked or rode horses.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l08.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which toy could a child long ago have played with?"
+      },
+      "choices": [
+        {
+          "id": "c-a-wooden-spinning-top",
+          "text": "a wooden spinning top"
+        },
+        {
+          "id": "c-a-video-game",
+          "text": "a video game"
+        },
+        {
+          "id": "c-a-tablet",
+          "text": "a tablet"
+        }
+      ],
+      "answer": "c-a-wooden-spinning-top",
+      "hint": "It does not need electricity.",
+      "explanation": "Children long ago played with toys like wooden spinning tops.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l08.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which phone is newer?"
+      },
+      "choices": [
+        {
+          "id": "c-a-mobile-phone",
+          "text": "📱",
+          "speech": "a mobile phone"
+        },
+        {
+          "id": "c-a-phone-with-a-cord",
+          "text": "☎️",
+          "speech": "a phone with a cord"
+        }
+      ],
+      "answer": "c-a-mobile-phone",
+      "hint": "Which one can you carry in your pocket?",
+      "explanation": "The mobile phone is newer.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l08.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each old thing to the new thing that does the same job."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "🕯️",
+            "speech": "candle"
+          },
+          "right": {
+            "text": "💡",
+            "speech": "light bulb"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "🐎",
+            "speech": "horse"
+          },
+          "right": {
+            "text": "🚗",
+            "speech": "car"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "washboard"
+          },
+          "right": {
+            "text": "washing machine"
+          }
+        }
+      ],
+      "hint": "What gives light today?",
+      "explanation": "Light bulbs took the place of candles, cars of horses and washing machines of washboards.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l08.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Long ago or today?"
+      },
+      "targets": [
+        {
+          "id": "then",
+          "text": "Long ago"
+        },
+        {
+          "id": "now",
+          "text": "Today"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "reading by candlelight 🕯️",
+          "speech": "reading by candlelight",
+          "target": "then"
+        },
+        {
+          "id": "i2",
+          "text": "riding in a horse cart 🐎",
+          "speech": "riding in a horse cart",
+          "target": "then"
+        },
+        {
+          "id": "i3",
+          "text": "washing clothes by hand on a washboard",
+          "target": "then"
+        },
+        {
+          "id": "i4",
+          "text": "reading by a lamp 💡",
+          "speech": "reading by a lamp",
+          "target": "now"
+        },
+        {
+          "id": "i5",
+          "text": "riding in a car 🚗",
+          "speech": "riding in a car",
+          "target": "now"
+        },
+        {
+          "id": "i6",
+          "text": "washing clothes in a machine",
+          "target": "now"
+        }
+      ],
+      "hint": "Which ones need electricity or an engine?",
+      "explanation": "Candlelight, horse carts and washboards are from long ago. Lamps, cars and washing machines are from today.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l08.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put these ways to travel from oldest to newest."
+      },
+      "items": [
+        {
+          "id": "i1-horse",
+          "text": "horse 🐎",
+          "speech": "horse"
+        },
+        {
+          "id": "i2-steam-train",
+          "text": "steam train 🚂",
+          "speech": "steam train"
+        },
+        {
+          "id": "i3-car",
+          "text": "car 🚗",
+          "speech": "car"
+        },
+        {
+          "id": "i4-airplane",
+          "text": "airplane ✈️",
+          "speech": "airplane"
+        }
+      ],
+      "hint": "People rode horses for thousands of years. Airplanes are the newest.",
+      "explanation": "Horses came first, then steam trains, then cars, then airplanes.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l08.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How do we learn what life was like long ago?"
+      },
+      "choices": [
+        {
+          "id": "c-from-old-photos-books-and-museums",
+          "text": "from old photos, books and museums"
+        },
+        {
+          "id": "c-by-guessing",
+          "text": "by guessing"
+        },
+        {
+          "id": "c-from-cartoons",
+          "text": "from cartoons"
+        }
+      ],
+      "answer": "c-from-old-photos-books-and-museums",
+      "hint": "Where are old things kept for us to look at?",
+      "explanation": "Old photos, books and museums show us life long ago.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l08.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is the SAME long ago and today?",
+        "speech": "What is the same long ago and today?"
+      },
+      "choices": [
+        {
+          "id": "c-children-love-to-play",
+          "text": "Children love to play."
+        },
+        {
+          "id": "c-everyone-has-a-phone",
+          "text": "Everyone has a phone."
+        },
+        {
+          "id": "c-people-drive-cars",
+          "text": "People drive cars."
+        }
+      ],
+      "answer": "c-children-love-to-play",
+      "hint": "Long ago there were no phones or cars.",
+      "explanation": "Children long ago loved to play, just like you!",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l08.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Long ago, people wrote l___ to talk to friends far away.",
+        "speech": "Long ago, people wrote... what... to talk to friends far away? It starts with l."
+      },
+      "answer": "letters",
+      "accept": [
+        "letter"
+      ],
+      "maxLength": 9,
+      "hint": "You put them in an envelope: l-e-t-t-e-r-s.",
+      "explanation": "People wrote letters to friends far away.",
+      "skillTags": [
+        "history.then-and-now"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

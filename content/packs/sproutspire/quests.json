@@ -22,7 +22,7 @@
     "worldId": "sproutspire",
     "title": "Keeper of Sproutspire",
     "story": "The whole tower is waiting. Light every crystal in Sproutspire!",
-    "completeText": "Sproutspire is glowing from root to tip! Please keep my magnifying glass, Keeper of Sproutspire.",
+    "completeText": "Sproutspire is glowing from root to tip! You are the Keeper of Sproutspire.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
   }

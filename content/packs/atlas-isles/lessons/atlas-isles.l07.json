@@ -1,0 +1,347 @@
+{
+  "id": "atlas-isles.l07",
+  "worldId": "atlas-isles",
+  "title": "Famous Places",
+  "goal": "I have visited the most amazing places on Earth. Come and see them with me!",
+  "grade": 2,
+  "skillTags": [
+    "geography.landmarks"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "atlas-isles.l07.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which famous place is a very, very long wall in China?"
+      },
+      "choices": [
+        {
+          "id": "c-the-great-wall",
+          "text": "the Great Wall"
+        },
+        {
+          "id": "c-the-eiffel-tower",
+          "text": "the Eiffel Tower"
+        },
+        {
+          "id": "c-the-statue-of-liberty",
+          "text": "the Statue of Liberty"
+        }
+      ],
+      "answer": "c-the-great-wall",
+      "hint": "Its name says how great and how long it is.",
+      "explanation": "The Great Wall of China is a very long wall, built long ago.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l07.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The pyramids of Giza are in which country?"
+      },
+      "choices": [
+        {
+          "id": "c-egypt",
+          "text": "Egypt"
+        },
+        {
+          "id": "c-japan",
+          "text": "Japan"
+        },
+        {
+          "id": "c-peru",
+          "text": "Peru"
+        }
+      ],
+      "answer": "c-egypt",
+      "hint": "This country is in Africa, by the Nile River.",
+      "explanation": "The pyramids of Giza are in Egypt.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l07.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "This big statue holds up a torch in New York. What is it?"
+      },
+      "stimulus": {
+        "text": "🗽",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-the-statue-of-liberty",
+          "text": "the Statue of Liberty"
+        },
+        {
+          "id": "c-the-great-wall",
+          "text": "the Great Wall"
+        },
+        {
+          "id": "c-the-sydney-opera-house",
+          "text": "the Sydney Opera House"
+        }
+      ],
+      "answer": "c-the-statue-of-liberty",
+      "hint": "It is a statue, so look for the word statue.",
+      "explanation": "It is the Statue of Liberty.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l07.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the tallest mountain on Earth?"
+      },
+      "choices": [
+        {
+          "id": "c-mount-everest",
+          "text": "Mount Everest"
+        },
+        {
+          "id": "c-mount-fuji",
+          "text": "Mount Fuji"
+        },
+        {
+          "id": "c-mount-kilimanjaro",
+          "text": "Mount Kilimanjaro"
+        }
+      ],
+      "answer": "c-mount-everest",
+      "hint": "It is in Asia, in the Himalayas.",
+      "explanation": "Mount Everest is the tallest mountain on Earth.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l07.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each famous place to its country."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "the Eiffel Tower"
+          },
+          "right": {
+            "text": "France"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "Machu Picchu"
+          },
+          "right": {
+            "text": "Peru"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "Mount Fuji"
+          },
+          "right": {
+            "text": "Japan"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "the Sydney Opera House"
+          },
+          "right": {
+            "text": "Australia"
+          }
+        }
+      ],
+      "hint": "Sydney is a city in Australia.",
+      "explanation": "The Eiffel Tower is in France, Machu Picchu in Peru, Mount Fuji in Japan and the Sydney Opera House in Australia.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l07.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which famous building has a roof that looks like big white sails?"
+      },
+      "choices": [
+        {
+          "id": "c-the-sydney-opera-house",
+          "text": "the Sydney Opera House"
+        },
+        {
+          "id": "c-the-great-wall",
+          "text": "the Great Wall"
+        },
+        {
+          "id": "c-the-pyramids",
+          "text": "the pyramids"
+        }
+      ],
+      "answer": "c-the-sydney-opera-house",
+      "hint": "It stands by the water, near the boats.",
+      "explanation": "The Sydney Opera House roof looks like white sails.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l07.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Mount Fuji is a mountain in Japan. It is also a..."
+      },
+      "stimulus": {
+        "text": "🗻",
+        "speech": "Mount Fuji"
+      },
+      "choices": [
+        {
+          "id": "c-volcano",
+          "text": "volcano"
+        },
+        {
+          "id": "c-river",
+          "text": "river"
+        },
+        {
+          "id": "c-city",
+          "text": "city"
+        }
+      ],
+      "answer": "c-volcano",
+      "hint": "It is a mountain that once let out hot, melted rock.",
+      "explanation": "Mount Fuji is a volcano.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l07.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In the Philippines, people long ago carved giant steps into the mountains to grow rice. What are they called?"
+      },
+      "choices": [
+        {
+          "id": "c-rice-terraces",
+          "text": "rice terraces"
+        },
+        {
+          "id": "c-rice-towers",
+          "text": "rice towers"
+        },
+        {
+          "id": "c-rice-rivers",
+          "text": "rice rivers"
+        }
+      ],
+      "answer": "c-rice-terraces",
+      "hint": "Steps of fields on a hill are called terraces.",
+      "explanation": "They are rice terraces, like the Banaue Rice Terraces.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l07.a09",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each famous place to its continent."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "the Great Wall"
+          },
+          "right": {
+            "text": "Asia"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "the pyramids of Giza"
+          },
+          "right": {
+            "text": "Africa"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "the Eiffel Tower"
+          },
+          "right": {
+            "text": "Europe"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "the Statue of Liberty"
+          },
+          "right": {
+            "text": "North America"
+          }
+        }
+      ],
+      "hint": "China is in Asia and Egypt is in Africa.",
+      "explanation": "The Great Wall is in Asia, the pyramids in Africa, the Eiffel Tower in Europe and the Statue of Liberty in North America.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l07.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The Eiffel Tower is made mostly of..."
+      },
+      "choices": [
+        {
+          "id": "c-iron",
+          "text": "iron"
+        },
+        {
+          "id": "c-glass",
+          "text": "glass"
+        },
+        {
+          "id": "c-ice",
+          "text": "ice"
+        }
+      ],
+      "answer": "c-iron",
+      "hint": "It is a strong metal.",
+      "explanation": "The Eiffel Tower is made mostly of iron.",
+      "skillTags": [
+        "geography.landmarks"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

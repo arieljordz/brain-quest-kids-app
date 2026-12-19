@@ -135,7 +135,11 @@ function Order({ activity, view, status, wrongResponses, onAnswer }) {
     answering && setSlots((s) => s.map((id, i) => (i === index ? null : id)));
 
   const pile = view.items.filter((item) => !shown.includes(item.id));
-  const slotWidth = n <= 4 ? `${Math.floor(100 / n) - 3}%` : '30%';
+  // Short cards (numbers, letters) fit in one row; words like "Wednesday" need two slots a row.
+  const longest = Math.max(...activity.items.map((item) => [...(item.text ?? '')].length));
+  const fitsSmall = longest <= (n <= 4 ? 4 : 5);
+  const slotWidth = !fitsSmall ? '47%' : n <= 4 ? `${Math.floor(100 / n) - 3}%` : '30%';
+  const slotText = longest > 7 ? 'heading' : 'title';
 
   return (
     <View style={styles.wrap}>
@@ -163,7 +167,7 @@ function Order({ activity, view, status, wrongResponses, onAnswer }) {
               <Tile
                 tile={byId[itemId]}
                 contentId={activity.id}
-                textVariant="title"
+                textVariant={slotText}
                 imageSize={40}
               />
             ) : null}

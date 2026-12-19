@@ -24,8 +24,9 @@ import Svg, {
 
 /**
  * The characters, drawn in code (GDD §3–4): Pip the lantern sprite, Professor Hoot (Numeria),
- * Scribble (Letterwood) and Bramble (Sproutspire). All are 100×100 drawings scaled to `size`, and decorative for screen
- * readers: the screen around them says who is talking. Pass `bob` for a gentle float.
+ * Scribble (Letterwood), Bramble (Sproutspire) and Pebble (Atlas Isles). All are 100×100 drawings
+ * scaled to `size`, and decorative for screen readers: the screen around them says who is
+ * talking. Pass `bob` for a gentle float.
  */
 
 const INK = '#2D2A4A';
@@ -209,7 +210,75 @@ export function Bramble({ size = 64, bob = false }) {
   );
 }
 
-const GUIDES = { 'professor-hoot': ProfessorHoot, scribble: Scribble, bramble: Bramble };
+/** Pebble: an old sea turtle explorer with a safari hat, a sea-blue scarf and a spyglass. */
+export function Pebble({ size = 64, bob = false }) {
+  return (
+    <Bob on={bob} size={size}>
+      <Drawing size={size}>
+        <Ellipse cx={50} cy={70} rx={46} ry={27} fill="#2F7D5B" />
+        <Polygon points="10,70 20,56 34,58 30,72" fill="#4FA37A" />
+        <Polygon points="90,70 80,56 66,58 70,72" fill="#4FA37A" />
+        <Polygon points="14,82 30,76 38,88 24,94" fill="#4FA37A" />
+        <Polygon points="86,82 70,76 62,88 76,94" fill="#4FA37A" />
+        <Ellipse cx={50} cy={54} rx={25} ry={23} fill="#A8CF7E" />
+        <Ellipse cx={50} cy={64} rx={15} ry={10} fill="#C9E2A6" />
+        <Ellipse cx={50} cy={32} rx={30} ry={6} fill="#B98A4A" />
+        <Path d="M29 32 Q30 10 50 9 Q70 10 71 32 Z" fill="#E0C48A" />
+        <Rect x={29} y={26} width={42} height={5} fill="#A84A17" />
+        <Circle cx={41} cy={50} r={4.5} fill={INK} />
+        <Circle cx={59} cy={50} r={4.5} fill={INK} />
+        <Circle cx={42.3} cy={48.6} r={1.5} fill="#FFFFFF" />
+        <Circle cx={60.3} cy={48.6} r={1.5} fill="#FFFFFF" />
+        <Path
+          d="M35 43 Q41 40 47 43 M53 43 Q59 40 65 43"
+          stroke="#5E7F3E"
+          strokeWidth={2}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <Ellipse cx={33} cy={59} rx={4.5} ry={2.8} fill="#F4A3A3" opacity={0.6} />
+        <Ellipse cx={67} cy={59} rx={4.5} ry={2.8} fill="#F4A3A3" opacity={0.6} />
+        <Path
+          d="M43 63 Q50 69 57 63"
+          stroke={INK}
+          strokeWidth={2}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <Path d="M28 74 Q50 84 72 74 L70 82 Q50 91 30 82 Z" fill="#2BA6B8" />
+        <G>
+          <Line
+            x1={68}
+            y1={92}
+            x2={92}
+            y2={66}
+            stroke="#B98A4A"
+            strokeWidth={7}
+            strokeLinecap="round"
+          />
+          <Line
+            x1={84}
+            y1={75}
+            x2={94}
+            y2={64}
+            stroke="#8A6330"
+            strokeWidth={9}
+            strokeLinecap="round"
+          />
+          <Circle cx={95} cy={63} r={3.5} fill="#BFE3FF" />
+          <Ellipse cx={70} cy={90} rx={7} ry={5} fill="#A8CF7E" />
+        </G>
+      </Drawing>
+    </Bob>
+  );
+}
+
+const GUIDES = {
+  'professor-hoot': ProfessorHoot,
+  scribble: Scribble,
+  bramble: Bramble,
+  pebble: Pebble,
+};
 
 /** A world's guide by its content ID; Pip if the world has none drawn yet. */
 export function Guide({ id, size, bob }) {

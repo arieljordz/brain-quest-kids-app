@@ -1,0 +1,313 @@
+{
+  "id": "atlas-isles.l02",
+  "worldId": "atlas-isles",
+  "title": "Which Way?",
+  "goal": "An explorer always knows which way to go. Let us learn the directions!",
+  "grade": 1,
+  "skillTags": [
+    "geography.directions"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "atlas-isles.l02.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which way does this arrow point?"
+      },
+      "stimulus": {
+        "text": "⬅️",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-left",
+          "text": "left"
+        },
+        {
+          "id": "c-right",
+          "text": "right"
+        },
+        {
+          "id": "c-up",
+          "text": "up"
+        }
+      ],
+      "answer": "c-left",
+      "hint": "Look at the pointy end.",
+      "explanation": "The arrow points left.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l02.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which direction is usually at the top of a map?"
+      },
+      "choices": [
+        {
+          "id": "c-north",
+          "text": "north"
+        },
+        {
+          "id": "c-south",
+          "text": "south"
+        },
+        {
+          "id": "c-west",
+          "text": "west"
+        }
+      ],
+      "answer": "c-north",
+      "hint": "Look for N on the compass rose.",
+      "explanation": "North is usually at the top of a map.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l02.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is the opposite of north?"
+      },
+      "choices": [
+        {
+          "id": "c-south",
+          "text": "south"
+        },
+        {
+          "id": "c-east",
+          "text": "east"
+        },
+        {
+          "id": "c-west",
+          "text": "west"
+        }
+      ],
+      "answer": "c-south",
+      "hint": "If north is up, what is down?",
+      "explanation": "South is the opposite of north.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l02.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is the opposite of east?"
+      },
+      "choices": [
+        {
+          "id": "c-west",
+          "text": "west"
+        },
+        {
+          "id": "c-north",
+          "text": "north"
+        },
+        {
+          "id": "c-south",
+          "text": "south"
+        }
+      ],
+      "answer": "c-west",
+      "hint": "The Sun comes up in the east and goes down on the other side.",
+      "explanation": "West is the opposite of east.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l02.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Go around the compass. Start at north and turn to the right."
+      },
+      "items": [
+        {
+          "id": "i1-north",
+          "text": "north"
+        },
+        {
+          "id": "i2-east",
+          "text": "east"
+        },
+        {
+          "id": "i3-south",
+          "text": "south"
+        },
+        {
+          "id": "i4-west",
+          "text": "west"
+        }
+      ],
+      "hint": "Remember: Never Eat Soggy Waffles.",
+      "explanation": "Going around: north, east, south, west.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l02.a06",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to its opposite."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "left"
+          },
+          "right": {
+            "text": "right"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "up"
+          },
+          "right": {
+            "text": "down"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "north"
+          },
+          "right": {
+            "text": "south"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "east"
+          },
+          "right": {
+            "text": "west"
+          }
+        }
+      ],
+      "hint": "Opposites point different ways.",
+      "explanation": "Left and right, up and down, north and south, east and west.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l02.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where does the Sun come up in the morning?"
+      },
+      "choices": [
+        {
+          "id": "c-in-the-east",
+          "text": "in the east"
+        },
+        {
+          "id": "c-in-the-west",
+          "text": "in the west"
+        },
+        {
+          "id": "c-in-the-north",
+          "text": "in the north"
+        }
+      ],
+      "answer": "c-in-the-east",
+      "hint": "It is the opposite of where the Sun goes down.",
+      "explanation": "The Sun comes up in the east.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l02.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where does the Sun go down in the evening?"
+      },
+      "choices": [
+        {
+          "id": "c-in-the-west",
+          "text": "in the west"
+        },
+        {
+          "id": "c-in-the-east",
+          "text": "in the east"
+        },
+        {
+          "id": "c-in-the-south",
+          "text": "in the south"
+        }
+      ],
+      "answer": "c-in-the-west",
+      "hint": "The Sun comes up in the east.",
+      "explanation": "The Sun goes down in the west.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l02.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You are facing north. What is behind you?"
+      },
+      "choices": [
+        {
+          "id": "c-south",
+          "text": "south"
+        },
+        {
+          "id": "c-east",
+          "text": "east"
+        },
+        {
+          "id": "c-west",
+          "text": "west"
+        }
+      ],
+      "answer": "c-south",
+      "hint": "Behind you is the opposite way.",
+      "explanation": "South is behind you, because it is the opposite of north.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l02.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "At the top of most maps is n___.",
+        "speech": "What is at the top of most maps? It starts with n."
+      },
+      "answer": "north",
+      "maxLength": 7,
+      "hint": "It is the opposite of south: n-o-r-t-h.",
+      "explanation": "North is at the top of most maps.",
+      "skillTags": [
+        "geography.directions"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

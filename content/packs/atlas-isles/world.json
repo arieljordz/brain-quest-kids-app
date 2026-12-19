@@ -1,0 +1,72 @@
+{
+  "id": "atlas-isles",
+  "version": "0.1.0",
+  "name": "Atlas Isles",
+  "subject": "geography-history",
+  "description": "A ring of little islands, each a different land, joined by rope bridges and boats.",
+  "grades": [
+    1,
+    2
+  ],
+  "guide": {
+    "id": "pebble",
+    "name": "Pebble",
+    "description": "An old sea turtle explorer with a map and a spyglass."
+  },
+  "theme": {
+    "primaryColor": "#E2793F",
+    "secondaryColor": "#2BA6B8"
+  },
+  "lessons": [
+    {
+      "id": "atlas-isles.l01",
+      "x": 0.3,
+      "y": 0.95
+    },
+    {
+      "id": "atlas-isles.l02",
+      "x": 0.72,
+      "y": 0.87
+    },
+    {
+      "id": "atlas-isles.l03",
+      "x": 0.35,
+      "y": 0.78
+    },
+    {
+      "id": "atlas-isles.l04",
+      "x": 0.75,
+      "y": 0.69
+    },
+    {
+      "id": "atlas-isles.l05",
+      "x": 0.3,
+      "y": 0.6
+    },
+    {
+      "id": "atlas-isles.l06",
+      "x": 0.7,
+      "y": 0.51
+    },
+    {
+      "id": "atlas-isles.l07",
+      "x": 0.3,
+      "y": 0.42
+    },
+    {
+      "id": "atlas-isles.l08",
+      "x": 0.72,
+      "y": 0.33
+    },
+    {
+      "id": "atlas-isles.l09",
+      "x": 0.35,
+      "y": 0.22
+    },
+    {
+      "id": "atlas-isles.l10",
+      "x": 0.55,
+      "y": 0.06
+    }
+  ]
+}

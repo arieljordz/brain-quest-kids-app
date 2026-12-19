@@ -23,6 +23,7 @@ const MUSIC = {
   numeria: require('../../assets/music/numeria.wav'),
   letterwood: require('../../assets/music/letterwood.wav'),
   sproutspire: require('../../assets/music/sproutspire.wav'),
+  'atlas-isles': require('../../assets/music/atlas-isles.wav'),
 };
 
 // Quiet enough not to distract (GDD §12).

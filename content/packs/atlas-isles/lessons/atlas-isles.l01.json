@@ -1,0 +1,319 @@
+{
+  "id": "atlas-isles.l01",
+  "worldId": "atlas-isles",
+  "title": "Reading Maps",
+  "goal": "Ahoy! I draw a map of every island I visit. Let us learn to read them!",
+  "grade": 1,
+  "skillTags": [
+    "geography.maps"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "atlas-isles.l01.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is a map?"
+      },
+      "choices": [
+        {
+          "id": "c-a-drawing-of-a-place",
+          "text": "a drawing of a place"
+        },
+        {
+          "id": "c-a-kind-of-food",
+          "text": "a kind of food"
+        },
+        {
+          "id": "c-a-song",
+          "text": "a song"
+        }
+      ],
+      "answer": "c-a-drawing-of-a-place",
+      "hint": "You can use it to find your way.",
+      "explanation": "A map is a drawing of a place, as if you looked down on it from the sky.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l01.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "On most maps, what color is water?"
+      },
+      "choices": [
+        {
+          "id": "c-blue",
+          "text": "blue"
+        },
+        {
+          "id": "c-red",
+          "text": "red"
+        },
+        {
+          "id": "c-yellow",
+          "text": "yellow"
+        }
+      ],
+      "answer": "c-blue",
+      "hint": "Think of the color of the sea.",
+      "explanation": "Maps usually show water in blue.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l01.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a round model of the Earth?"
+      },
+      "choices": [
+        {
+          "id": "c-a-globe",
+          "text": "a globe"
+        },
+        {
+          "id": "c-a-book",
+          "text": "a book"
+        },
+        {
+          "id": "c-a-ruler",
+          "text": "a ruler"
+        }
+      ],
+      "answer": "c-a-globe",
+      "hint": "It is shaped like a ball and you can spin it.",
+      "explanation": "A globe is a round model of the Earth.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l01.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one helps you find your way in a new place?"
+      },
+      "choices": [
+        {
+          "id": "c-a-map",
+          "text": "🗺️",
+          "speech": "a map"
+        },
+        {
+          "id": "c-a-teddy-bear",
+          "text": "🧸",
+          "speech": "a teddy bear"
+        },
+        {
+          "id": "c-an-apple",
+          "text": "🍎",
+          "speech": "an apple"
+        }
+      ],
+      "answer": "c-a-map",
+      "hint": "It shows where the streets and places are.",
+      "explanation": "A map helps you find your way.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l01.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Look at the map key. What does 🌳 mean?",
+        "speech": "Look at the map key. What does the tree mean?"
+      },
+      "stimulus": {
+        "text": "Map key\n🌳 = park\n🏫 = school\n🏠 = house",
+        "speech": "Map key. A tree means park. A school building means school. A house means house."
+      },
+      "choices": [
+        {
+          "id": "c-park",
+          "text": "park"
+        },
+        {
+          "id": "c-school",
+          "text": "school"
+        },
+        {
+          "id": "c-house",
+          "text": "house"
+        }
+      ],
+      "answer": "c-park",
+      "hint": "Find the tree in the map key.",
+      "explanation": "In this map key, a tree means a park.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l01.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which part of a map tells you what the symbols mean?"
+      },
+      "choices": [
+        {
+          "id": "c-the-map-key",
+          "text": "the map key"
+        },
+        {
+          "id": "c-the-title",
+          "text": "the title"
+        },
+        {
+          "id": "c-the-compass-rose",
+          "text": "the compass rose"
+        }
+      ],
+      "answer": "c-the-map-key",
+      "hint": "It unlocks the secret of each little picture.",
+      "explanation": "The map key tells you what each symbol means.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l01.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put these places from smallest to biggest."
+      },
+      "items": [
+        {
+          "id": "i1-room",
+          "text": "room"
+        },
+        {
+          "id": "i2-house",
+          "text": "house"
+        },
+        {
+          "id": "i3-town",
+          "text": "town"
+        },
+        {
+          "id": "i4-country",
+          "text": "country"
+        }
+      ],
+      "hint": "A room fits inside a house.",
+      "explanation": "A room is inside a house, a house is in a town and a town is in a country.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l01.a08",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each tool to what it shows."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "🗺️",
+            "speech": "map"
+          },
+          "right": {
+            "text": "where places are"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "🧭",
+            "speech": "compass"
+          },
+          "right": {
+            "text": "north, south, east and west"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "🌍",
+            "speech": "globe"
+          },
+          "right": {
+            "text": "the whole round Earth"
+          }
+        }
+      ],
+      "hint": "A compass has a needle that points north.",
+      "explanation": "A map shows where places are, a compass shows the directions and a globe shows the whole Earth.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l01.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "On this map, 🏫 means school. How many schools are there?",
+        "speech": "On this map, the school building means school. How many schools are there?"
+      },
+      "stimulus": {
+        "text": "🏠 🏫 🌳 🏫 🏠",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-2",
+          "text": "2"
+        },
+        {
+          "id": "c-1",
+          "text": "1"
+        },
+        {
+          "id": "c-3",
+          "text": "3"
+        }
+      ],
+      "answer": "c-2",
+      "hint": "Count only the school buildings.",
+      "explanation": "There are 2 schools on the map.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l01.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A map k___ tells you what the symbols mean.",
+        "speech": "A map... what... tells you what the symbols mean? It starts with k."
+      },
+      "answer": "key",
+      "accept": [
+        "map key"
+      ],
+      "maxLength": 9,
+      "hint": "You use one to open a door: k-e-y.",
+      "explanation": "The map key tells you what the symbols mean.",
+      "skillTags": [
+        "geography.maps"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

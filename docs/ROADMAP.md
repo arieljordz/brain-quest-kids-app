@@ -72,11 +72,10 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.0a Simplify: no accounts, progress on the phone](phases/6.0a-simplify.md)
 - [x] ✅ [6.0b Owner dashboard and group numbers](phases/6.0b-dashboard.md)
 - [x] ✅ [6.1 Science World](phases/6.1-science-world.md)
-- [ ] ⬜ 6.2 Geography & History World
+- [x] ✅ [6.2 Geography & History World](phases/6.2-geography-history-world.md)
 - [ ] ⬜ 6.3 Grades 3–4 content for existing worlds
-- [ ] ⬜ 6.6 Coding World
-- [ ] ⬜ 6.7 Life Skills World
-- [ ] ⬜ 6.8 Grades 5–6 content
+- [ ] ⬜ 6.4 Life Skills World
+- [ ] ⬜ 6.5 Grades 5–6 content
 
 ---
 
