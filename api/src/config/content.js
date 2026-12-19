@@ -1,7 +1,7 @@
 'use strict';
 /**
- * Read-only game content the API needs, loaded once from the repo's content/ folder: avatars,
- * and the worlds, lessons and quests the server re-checks lesson results against (SRS §7.3).
+ * Read-only game content the API needs, loaded once from the repo's content/ folder: the worlds,
+ * lessons and quests results are re-checked against, and the badge IDs (SRS §7).
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,28 +11,13 @@ const PACKS_DIR = path.join(CONTENT_DIR, 'packs');
 
 const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
 
-const avatars = readJson(CONTENT_DIR, 'global', 'avatars.json');
-
-/** Shop and quest items by ID (content/global/items.json). */
-const items = new Map(readJson(CONTENT_DIR, 'global', 'items.json').map((i) => [i.id, i]));
-
-/** `{ id, name, slot, source, price?, levelRequired }` or undefined. */
-const getItem = (id) => items.get(id);
-
-/** Badges in content order (content/global/achievements.json, GDD §11). */
-const ACHIEVEMENTS = readJson(CONTENT_DIR, 'global', 'achievements.json');
-
-/** Skill tag → the name parents see (content/global/skills.json). */
-const skillNames = new Map(
-  readJson(CONTENT_DIR, 'global', 'skills.json').map((sk) => [sk.tag, sk.name]),
+/** Every badge ID (content/global/achievements.json, GDD §11). */
+const ACHIEVEMENT_IDS = new Set(
+  readJson(CONTENT_DIR, 'global', 'achievements.json').map((a) => a.id),
 );
-const skillName = (tag) => skillNames.get(tag) ?? tag;
-
-/** Valid avatar IDs, e.g. "avatar.fox" (content/global/avatars.json). */
-const AVATAR_IDS = avatars.map((a) => a.id);
 
 /**
- * Worlds whose lessons aren't open to children yet, so the server takes no results for them.
+ * Worlds whose lessons aren't open to players yet, so the server takes no results for them.
  * Matches COMING_SOON in app/src/quests/logic.js. Letterwood opened in 4.1. Read on every check, so
  * tests can close a world for a moment.
  */
@@ -42,7 +27,6 @@ const WORLDS_NOT_OPEN = new Set();
 function loadPacks(packsDir = PACKS_DIR) {
   const worlds = new Map();
   const lessons = new Map();
-  const activityTags = new Map();
   for (const dir of fs.readdirSync(packsDir, { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;
     const world = readJson(packsDir, dir.name, 'world.json');
@@ -64,10 +48,9 @@ function loadPacks(packsDir = PACKS_DIR) {
         worldId: world.id,
         activityIds: lesson.activities.map((a) => a.id),
       });
-      for (const a of lesson.activities) activityTags.set(a.id, a.skillTags ?? []);
     }
   }
-  return { worlds, lessons, activityTags };
+  return { worlds, lessons };
 }
 
 const packs = loadPacks();
@@ -78,22 +61,20 @@ const getLesson = (id) => packs.lessons.get(id);
 /** `{ id, version, lessonIds, quests, open }` or undefined. */
 const getWorld = (id) => packs.worlds.get(id);
 
-/** An activity's skill tags, for the parent report (empty if it's no longer in the content). */
-const skillTagsOf = (activityId) => packs.activityTags.get(activityId) ?? [];
+/** Quest ID → its world's ID, for every quest in every pack. */
+const questWorlds = new Map(
+  [...packs.worlds.values()].flatMap((w) => w.quests.map((q) => [q.id, w.id])),
+);
 
-/** Every world as `{ id, lessonIds }`, for the world badges. */
-const listWorlds = () => [...packs.worlds.values()].map(({ id, lessonIds }) => ({ id, lessonIds }));
+/** The world a quest belongs to, or undefined for a quest that doesn't exist. */
+const questWorldOf = (id) => questWorlds.get(id);
 
 module.exports = {
   CONTENT_DIR,
-  AVATAR_IDS,
-  ACHIEVEMENTS,
+  ACHIEVEMENT_IDS,
   WORLDS_NOT_OPEN,
   loadPacks,
   getLesson,
   getWorld,
-  listWorlds,
-  skillTagsOf,
-  skillName,
-  getItem,
+  questWorldOf,
 };

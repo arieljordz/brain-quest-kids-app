@@ -2,7 +2,7 @@
 /**
  * Validates every content file in content/ against the JSON Schemas in content/schema/,
  * then runs cross-file checks the schemas can't express (IDs match files, answers exist,
- * lessons are listed on their world map, quest reward items exist, asset files exist...).
+ * lessons are listed on their world map, asset files exist...).
  *
  * Usage:  npm run validate-content            (validates ./content)
  *         node content/scripts/validate.js <contentDir>
@@ -22,7 +22,6 @@ const SCHEMA_FILES = [
   'world.schema.json',
   'quests.schema.json',
   'achievements.schema.json',
-  'items.schema.json',
   'avatars.schema.json',
   'skills.schema.json',
   'manifest.schema.json',
@@ -42,7 +41,7 @@ function validateContent(contentDir) {
   const root = path.resolve(contentDir);
   const errors = [];
   const warnings = [];
-  const stats = { worlds: 0, lessons: 0, activities: 0, quests: 0, achievements: 0, items: 0, avatars: 0, skills: 0 };
+  const stats = { worlds: 0, lessons: 0, activities: 0, quests: 0, achievements: 0, avatars: 0, skills: 0 };
   const displayRoot = path.dirname(root);
   const rel = (file) => path.relative(displayRoot, file).split(path.sep).join('/');
   const error = (file, where, message) => errors.push({ file: rel(file), where, message });
@@ -101,21 +100,6 @@ function validateContent(contentDir) {
   const worldIds = manifestOk ? manifest.worlds : [];
 
   const globalDir = path.join(root, 'global');
-  const itemsFile = path.join(globalDir, 'items.json');
-  const items = readJson(itemsFile);
-  const itemsById = new Map();
-  if (items !== undefined && check('items', itemsFile, items, (p) => describeIndex(items, p))) {
-    items.forEach((item, i) => {
-      const where = `[${i}] ${item.id}`;
-      claimId(item.id, itemsFile, where);
-      itemsById.set(item.id, item);
-      const slotInId = item.id.split('.')[1];
-      if (slotInId !== item.slot) error(itemsFile, where, `ID says slot "${slotInId}" but slot is "${item.slot}"`);
-      checkAsset(globalDir, item.image, itemsFile, `${where} image`);
-    });
-    stats.items = items.length;
-  }
-
   const avatarsFile = path.join(globalDir, 'avatars.json');
   const avatars = readJson(avatarsFile);
   if (avatars !== undefined && check('avatars', avatarsFile, avatars, (p) => describeIndex(avatars, p))) {
@@ -148,17 +132,9 @@ function validateContent(contentDir) {
       if (a.rule.worldId && !worldIds.includes(a.rule.worldId)) {
         error(achievementsFile, `${where} rule.worldId`, `world "${a.rule.worldId}" is not in manifest.json`);
       }
-      checkRewardItem(a.rewards, achievementsFile, `${where} rewards.itemId`);
       checkAsset(globalDir, a.icon, achievementsFile, `${where} icon`);
     });
     stats.achievements = achievements.length;
-  }
-
-  function checkRewardItem(rewards, file, where) {
-    if (!rewards || !rewards.itemId) return;
-    const item = itemsById.get(rewards.itemId);
-    if (!item) error(file, where, `item "${rewards.itemId}" is not in global/items.json`);
-    else if (item.source !== 'quest') error(file, where, `item "${rewards.itemId}" must have source "quest" to be given as a reward`);
   }
 
   // ---------- world packs ----------
@@ -225,7 +201,6 @@ function validateContent(contentDir) {
           claimId(q.id, questsFile, where);
           if (q.worldId !== worldId) error(questsFile, `${where} worldId`, `must be "${worldId}"`);
           if (!q.id.startsWith(`${worldId}.`)) error(questsFile, `${where} id`, `must start with "${worldId}."`);
-          checkRewardItem(q.rewards, questsFile, `${where} rewards.itemId`);
           const n = world.lessons.length;
           const { type, count } = q.goal;
           if ((type === 'complete_lessons' || type === 'perfect_lessons') && count > n) {
@@ -426,7 +401,7 @@ function printReport({ errors, warnings, stats }) {
   }
   console.log(
     `\nChecked ${stats.worlds} worlds, ${stats.lessons} lessons, ${stats.activities} activities, ` +
-      `${stats.quests} quests, ${stats.achievements} achievements, ${stats.items} items, ${stats.avatars} avatars, ${stats.skills} skills.`,
+      `${stats.quests} quests, ${stats.achievements} achievements, ${stats.avatars} avatars, ${stats.skills} skills.`,
   );
   console.log(errors.length ? '✖ Content is NOT valid.' : '✔ Content is valid.');
 }

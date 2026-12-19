@@ -1,11 +1,8 @@
 export { default as Avatar } from './Avatar';
 export { default as Button } from './Button';
 export { default as Card } from './Card';
-export { default as Checkbox } from './Checkbox';
-export { default as FormError } from './FormError';
 export { default as Hud } from './Hud';
 export { default as NumberPad } from './NumberPad';
-export { default as Placeholder } from './Placeholder';
 export { default as ProgressBar } from './ProgressBar';
 export { default as Screen } from './Screen';
 export { default as Text } from './Text';

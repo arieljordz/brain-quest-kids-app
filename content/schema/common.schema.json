@@ -28,11 +28,6 @@
       "pattern": "^ach\\.[a-z0-9-]+$",
       "description": "ach.<slug>, e.g. ach.first-light"
     },
-    "itemId": {
-      "type": "string",
-      "pattern": "^item\\.(hat|outfit|accessory|pet)\\.[a-z0-9-]+$",
-      "description": "item.<slot>.<slug>, e.g. item.hat.wizard"
-    },
     "avatarId": {
       "type": "string",
       "pattern": "^avatar\\.[a-z0-9-]+$",
@@ -108,10 +103,9 @@
     "rewards": {
       "type": "object",
       "properties": {
-        "xp": { "type": "integer", "minimum": 0 },
-        "coins": { "type": "integer", "minimum": 0 },
-        "itemId": { "$ref": "#/$defs/itemId" }
+        "xp": { "type": "integer", "minimum": 0 }
       },
+      "required": ["xp"],
       "additionalProperties": false
     }
   }

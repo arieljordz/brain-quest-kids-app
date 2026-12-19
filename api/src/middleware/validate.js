@@ -5,7 +5,7 @@ const ApiError = require('../utils/ApiError');
  * Validates request parts with zod schemas. Use `.strict()` object schemas so unknown fields are
  * rejected (SRS §7.1). Parsed values replace the raw ones, so defaults and coercions apply.
  *
- *   router.post('/children', validate({ body: createChildSchema }), controller.create);
+ *   router.post('/installs/:installId/lesson-results', validate({ body: lessonResultBody }), handler);
  *
  * On failure: 400 VALIDATION_FAILED with details like [{ field: "email", issue: "Invalid email address" }].
  */

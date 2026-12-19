@@ -59,6 +59,16 @@
       "minItems": 1
     }
   },
-  "required": ["id", "version", "name", "subject", "description", "grades", "guide", "theme", "lessons"],
+  "required": [
+    "id",
+    "version",
+    "name",
+    "subject",
+    "description",
+    "grades",
+    "guide",
+    "theme",
+    "lessons"
+  ],
   "additionalProperties": false
 }

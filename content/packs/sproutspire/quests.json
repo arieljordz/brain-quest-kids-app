@@ -6,7 +6,7 @@
     "story": "Achoo! The Fog of Forgetting got into my greenhouse and the plants are sleepy. Finish three lessons to wake them!",
     "completeText": "Look, new sprouts! The greenhouse is growing again. Thank you, Quester!",
     "goal": { "type": "complete_lessons", "count": 3 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "sproutspire.q2",
@@ -15,7 +15,7 @@
     "story": "A good scientist checks carefully. Can you earn three stars on three lessons for my lab notebook?",
     "completeText": "Three perfect pages of notes! You think like a real scientist.",
     "goal": { "type": "perfect_lessons", "count": 3 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "sproutspire.q3",
@@ -24,6 +24,6 @@
     "story": "The whole tower is waiting. Light every crystal in Sproutspire!",
     "completeText": "Sproutspire is glowing from root to tip! Please keep my magnifying glass, Keeper of Sproutspire.",
     "goal": { "type": "complete_world" },
-    "rewards": { "xp": 50, "coins": 30, "itemId": "item.accessory.brambles-magnifier" }
+    "rewards": { "xp": 50 }
   }
 ]

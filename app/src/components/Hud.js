@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { statsOf } from '../lesson/progress';
-import { useChildProgress, useEquipped } from '../stores/progressStore';
-import { useSessionStore } from '../stores/sessionStore';
+import { usePlayerStore } from '../stores/playerStore';
+import { useProgress } from '../stores/progressStore';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
 import Avatar from './Avatar';
@@ -10,21 +10,19 @@ import Text from './Text';
 import XpBar from './XpBar';
 
 /**
- * Top bar in the child area: who's playing, their level and XP bar, coins and total stars.
- * Stats come from this device (progressStore) until progress syncs with the server in 3.4.
+ * Top bar in the game: the player's avatar and name, their level and XP bar, and total stars.
  */
 export default function Hud() {
   const insets = useSafeAreaInsets();
-  const child = useSessionStore((s) => s.activeChild);
-  const stats = statsOf(useChildProgress(child?.id));
-  const equipped = useEquipped(child?.id);
+  const { name, avatarId } = usePlayerStore();
+  const stats = statsOf(useProgress());
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
-      <Avatar avatarId={child?.avatarId} equipped={equipped} size={44} style={styles.avatar} />
+      <Avatar avatarId={avatarId} size={44} style={styles.avatar} />
       <View style={styles.player}>
         <Text variant="bodyStrong" numberOfLines={1}>
-          {child?.displayName ?? 'Quester'}
+          {name}
         </Text>
         <XpBar toXp={stats.xp} compact />
       </View>
@@ -35,13 +33,6 @@ export default function Hud() {
           accessibilityLabel={strings.rewards.totalStars(stats.totalStars)}
         >
           <Text variant="bodyStrong">⭐ {stats.totalStars}</Text>
-        </View>
-        <View
-          style={styles.pill}
-          accessible
-          accessibilityLabel={strings.rewards.coinsLabel(stats.coins)}
-        >
-          <Text variant="bodyStrong">🪙 {stats.coins}</Text>
         </View>
       </View>
     </View>

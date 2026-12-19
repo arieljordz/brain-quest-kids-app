@@ -1,12 +1,13 @@
 'use strict';
 const { z } = require('zod');
-const { isTimeZone } = require('../services/reportService');
 
 /** A lesson has at most 12 activities (content schema); a little headroom for older packs. */
 const MAX_ACTIVITIES = 20;
-// An activity's time is capped at 5 minutes when added up (SRS §5.5), but any value is kept as sent
-// up to an hour.
+// An activity's time is capped at 5 minutes when added up, but any value is kept as sent up to an
+// hour.
 const MAX_ACTIVITY_MS = 60 * 60 * 1000;
+/** Far above any level the game reaches; only stops nonsense. */
+const MAX_LEVEL = 200;
 
 const id = (max) =>
   z
@@ -14,6 +15,11 @@ const id = (max) =>
     .min(1)
     .max(max)
     .regex(/^[a-z0-9][a-z0-9.-]*$/, 'must be a content ID like numeria.l01');
+
+const version = z
+  .string()
+  .max(20)
+  .regex(/^\d+\.\d+\.\d+$/, 'must be a version like 1.0.0');
 
 const activityResult = z
   .object({
@@ -28,36 +34,40 @@ const activityResult = z
   })
   .strict();
 
-/** POST /children/:id/lesson-results (SRS §7.3). */
+/** The install ID in the path: a random version 4 UUID made by the app, nothing else. */
+const installParams = z
+  .object({
+    installId: z
+      .string()
+      .regex(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+        'must be a random install ID',
+      ),
+  })
+  .strict();
+
+/** POST /installs/:installId/lesson-results (SRS §7). Nothing in it says who plays. */
 const lessonResultBody = z
   .object({
-    // Made by the app for each finished run; the idempotency key.
+    // Made by the app for each finished run, so a result sent twice is stored once.
     clientResultId: z
       .string()
       .min(8)
       .max(64)
       .regex(/^[A-Za-z0-9-]+$/, 'must be letters, digits and dashes'),
     lessonId: id(64),
-    contentVersion: z
-      .string()
-      .max(20)
-      .regex(/^\d+\.\d+\.\d+$/, 'must be a version like 1.0.0'),
+    contentVersion: version,
+    appVersion: version,
     startedAt: z.iso.datetime({ offset: true }),
     finishedAt: z.iso.datetime({ offset: true }),
-    // The child's local date when they finished, for "days played".
+    // The phone's own date when the lesson ended.
     localDate: z.iso.date(),
     activities: z.array(activityResult).min(1).max(MAX_ACTIVITIES),
+    // The player's level, quests done and badges won so far, as the phone has them.
+    level: z.number().int().min(1).max(MAX_LEVEL),
+    quests: z.array(id(64)).max(200).default([]),
+    badges: z.array(id(64)).max(200).default([]),
   })
   .strict();
 
-/** GET /children/:id/report?tz=Asia/Manila (the parent's time zone; UTC if left out). */
-const reportQuery = z
-  .object({
-    tz: z.string().max(64).refine(isTimeZone, 'Use a time zone name like Asia/Manila.').optional(),
-  })
-  .strict();
-
-module.exports = {
-  reportQuery,
-  lessonResultBody,
-};
+module.exports = { installParams, lessonResultBody };

@@ -2,10 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { Card, ProgressBar, Screen, Text } from '../../components';
 import { ACHIEVEMENTS, achievementFacts, achievementProgress } from '../../achievements';
 import { listWorlds } from '../../content';
-import { getItem } from '../../items';
 import { bestStarsOf, levelProgress } from '../../lesson/progress';
-import { useChildProgress } from '../../stores/progressStore';
-import { useSessionStore } from '../../stores/sessionStore';
+import { useProgress } from '../../stores/progressStore';
 import strings from '../../strings';
 import Medal from '../../trophies/Medal';
 import { colors, spacing } from '../../theme';
@@ -13,17 +11,15 @@ import { colors, spacing } from '../../theme';
 const t = strings.trophies;
 
 // G10 Trophy room: unlocked badges in color, then the locked ones as silhouettes with how to earn
-// them and how close the child is (GDD §11).
+// them and how close the player is (GDD §11).
 export default function Trophies() {
-  const child = useSessionStore((s) => s.activeChild);
-  const progress = useChildProgress(child?.id);
+  const progress = useProgress();
   const worlds = listWorlds().map((w) => ({ id: w.id, lessonIds: w.lessons.map((l) => l.id) }));
   const facts = achievementFacts({
     bestStars: bestStarsOf(progress),
     worlds,
     level: levelProgress(progress.xp).level,
     daysPlayed: progress.daysPlayed,
-    itemsPurchased: progress.items.filter((id) => getItem(id)?.source === 'shop').length,
     retrySuccesses: progress.retrySuccesses,
   });
   const unlocked = ACHIEVEMENTS.filter((a) => progress.achievements?.[a.id]);

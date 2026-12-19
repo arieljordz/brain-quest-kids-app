@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { levelForXp, levelProgress, totalXpForLevel, xpForNextLevel } = require('../levels');
-const { activityRewards, lessonRewards, levelChange } = require('../rewards');
+const { activityXp, lessonRewards, levelChange } = require('../rewards');
 
 const firstTry = { correct: true, tries: 1 };
 const secondTry = { correct: true, tries: 2 };
@@ -40,42 +40,38 @@ test('the XP bar inside a level', () => {
 });
 
 test('each activity gives what the rewards table says', () => {
-  assert.deepEqual(activityRewards(firstTry), { xp: 10, coins: 1 });
-  assert.deepEqual(activityRewards(secondTry), { xp: 5, coins: 0 });
-  assert.deepEqual(activityRewards(thirdTry), { xp: 5, coins: 0 });
-  assert.deepEqual(activityRewards(revealed), { xp: 2, coins: 0 });
-  assert.deepEqual(activityRewards(skipped), { xp: 0, coins: 0 });
+  assert.equal(activityXp(firstTry), 10);
+  assert.equal(activityXp(secondTry), 5);
+  assert.equal(activityXp(thirdTry), 5);
+  assert.equal(activityXp(revealed), 2);
+  assert.equal(activityXp(skipped), 0);
 });
 
-test('GDD example: a perfect first run of a 10-activity lesson is 120 XP and 35 coins', () => {
+test('GDD example: a perfect first run of a 10-activity lesson is 120 XP', () => {
   const r = lessonRewards(times(10, firstTry), { bestStars: 0, completions: 0 });
   assert.equal(r.stars, 3);
   assert.equal(r.newStars, 3);
   assert.equal(r.xp, 120);
-  assert.equal(r.coins, 35);
   assert.equal(r.firstTime, true);
 });
 
-test('GDD average run: 8 of 10 first try, 2 stars is 110 XP and 28 coins', () => {
+test('GDD average run: 8 of 10 first try, 2 stars is 110 XP', () => {
   const r = lessonRewards([...times(8, firstTry), secondTry, thirdTry]);
   assert.equal(r.stars, 2);
   assert.equal(r.xp, 110);
-  assert.equal(r.coins, 28);
 });
 
-test('replaying for the same stars gives no star coins and the replay bonus', () => {
+test('replaying for the same stars gives the replay bonus', () => {
   const r = lessonRewards(times(10, firstTry), { bestStars: 3, completions: 1 });
   assert.equal(r.firstTime, false);
   assert.equal(r.newStars, 0);
   assert.equal(r.xp, 100 + 10);
-  assert.equal(r.coins, 10 + 2);
   assert.equal(r.bestStars, 3);
 });
 
-test('replaying can raise the best stars and pays only for the new ones', () => {
+test('replaying can raise the best stars', () => {
   const r = lessonRewards(times(10, firstTry), { bestStars: 1, completions: 2 });
   assert.equal(r.newStars, 2);
-  assert.equal(r.coins, 10 + 2 + 2 * 5);
   assert.equal(r.bestStars, 3);
 });
 
@@ -85,14 +81,12 @@ test('a worse replay never lowers the best stars', () => {
   assert.equal(r.bestStars, 3);
   assert.equal(r.newStars, 0);
   assert.equal(r.xp, 10 * 2 + 10);
-  assert.equal(r.coins, 2);
 });
 
 test('a first run where every answer was shown still gives the completion reward and a star', () => {
   const r = lessonRewards(times(8, revealed));
   assert.equal(r.stars, 1);
   assert.equal(r.xp, 8 * 2 + 20);
-  assert.equal(r.coins, 10 + 5);
 });
 
 test('level changes', () => {

@@ -1,6 +1,6 @@
 # BrainQuest Kids content guide
 
-Everything a child plays (worlds, lessons, activities, quests, badges, shop items and avatars) lives in this folder as JSON files. You don't need to write code to add or change content: edit the JSON, then run the checker.
+Everything a child plays (worlds, lessons, activities, quests, badges and avatars) lives in this folder as JSON files. You don't need to write code to add or change content: edit the JSON, then run the checker.
 
 ```powershell
 npm run validate-content
@@ -33,9 +33,8 @@ content/
   manifest.json              Which worlds to load, in world-select order
   global/
     achievements.json        All badges
-    items.json               Shop and quest-reward items
     avatars.json             Starter avatars
-    skills.json              The name parents see for each skill tag
+    skills.json              A friendly name for each skill tag
     assets/                  Images for the files above
   packs/
     numeria/                 One folder per world (folder name = world ID)
@@ -50,7 +49,7 @@ content/
 
 ## IDs
 
-IDs connect everything and **must never change once a version is released**, because children's progress is saved against them.
+IDs connect everything and **must never change once a version is released**, because progress saved on phones (and the anonymous play results on our server) points to them.
 
 | Thing | Format | Example |
 |---|---|---|
@@ -59,7 +58,6 @@ IDs connect everything and **must never change once a version is released**, bec
 | Activity | `<lesson>.a<two digits>` | `numeria.l04.a07` |
 | Quest | `<world>.q<number>` | `numeria.q2` |
 | Badge | `ach.<name>` | `ach.first-light` |
-| Item | `item.<slot>.<name>` | `item.hat.wizard` |
 | Avatar | `avatar.<name>` | `avatar.fox` |
 | Skill tag | `<subject>.<skill>` | `math.addition-10` |
 
@@ -80,7 +78,7 @@ Use lowercase letters, numbers and dashes only. IDs *inside* one activity (choic
 | `title` | Short name on the map, e.g. "Counting to 20" (max 40 characters) |
 | `goal` | One friendly sentence the guide says in the intro. It's read aloud. |
 | `grade` | 1–6 |
-| `skillTags` | Every skill the lesson practises. Include every tag used by its activities, so parent reports group them correctly. |
+| `skillTags` | Every skill the lesson practises. Include every tag used by its activities, so they can be grouped correctly. |
 | `estimatedMinutes` | Usually 5–8 |
 | `activities` | **8–12** activities, easier ones first |
 
@@ -249,7 +247,7 @@ Extra spaces before and after are always ignored.
   "story": "Hoo-hoo! The Fog of Forgetting has dimmed my caves. Can you light up three crystals?",
   "completeText": "Wonderful! The Counting Caves are glowing again!",
   "goal": { "type": "complete_lessons", "count": 3 },
-  "rewards": { "xp": 50, "coins": 30 }
+  "rewards": { "xp": 50 }
 }
 ```
 
@@ -260,7 +258,7 @@ Extra spaces before and after are always ignored.
 | `perfect_lessons` + `count` | Get 3 stars on N lessons in this world |
 | `complete_world` | Finish every lesson in this world |
 
-`rewards` can include `itemId` to give a special item. That item must be in `global/items.json` with `"source": "quest"`. Standard rewards are 50 XP and 30 coins (GDD §10).
+The standard reward is 50 XP (GDD §10).
 
 ## Badges (`global/achievements.json`)
 
@@ -271,8 +269,7 @@ Extra spaces before and after are always ignored.
   "description": "You have 25 stars!",
   "hint": "Earn 25 stars in total.",
   "emoji": "⭐",
-  "rule": { "type": "stars_total", "count": 25 },
-  "rewards": { "coins": 25 }
+  "rule": { "type": "stars_total", "count": 25 }
 }
 ```
 
@@ -284,23 +281,10 @@ Extra spaces before and after are always ignored.
 | `days_played` | Different days played (not a streak: missing a day never resets it) |
 | `level_reached` | Player level |
 | `worlds_played` | Different worlds with at least one finished lesson |
-| `items_purchased` | Items bought in the shop |
 | `retry_success` | Activities answered right on the 3rd try |
 | `world_completed` + `worldId` | Every lesson in that world finished (no `count`) |
 
-`hint` is what the locked badge shows, so make it say how to earn it. `emoji` is how the badge looks until drawn art arrives (Phase 4.5).
-
-## Shop items (`global/items.json`)
-
-```json
-{ "id": "item.hat.wizard", "name": "Magic Hat", "slot": "hat", "source": "shop", "price": 75, "levelRequired": 3, "emoji": "🎩" }
-{ "id": "item.outfit.coat-blue", "name": "Blue Coat", "slot": "outfit", "source": "shop", "price": 40, "levelRequired": 1, "emoji": "🧥", "color": "#3B82F6" }
-```
-
-- `slot`: `hat`, `outfit`, `accessory` or `pet` (must match the ID).
-- `emoji`: how the item looks on the character until drawn art arrives (Phase 4.5). Outfits also have a `color`: the ring around the avatar.
-- `source`: `"shop"` items need a `price`; `"quest"` items have no price and are only given by quests.
-- Price bands from the GDD: 30–50 coins (level 1), 60–90 (levels 3–5), 100–150 (levels 8–10).
+A badge gives no XP: the badge is the reward. `hint` is what the locked badge shows, so make it say how to earn it. `emoji` is how the badge looks until drawn art arrives (Phase 4.5).
 
 ## Skill names (`global/skills.json`)
 
@@ -308,7 +292,7 @@ Extra spaces before and after are always ignored.
 { "tag": "math.counting-20", "name": "Counting to 20" }
 ```
 
-Every skill tag a lesson or activity uses needs a name here: it is what parents see in the progress report ("Doing great at Counting to 20"). The checker fails if one is missing and warns about names no activity uses. Write names a parent understands without knowing the curriculum.
+Every skill tag a lesson or activity uses needs a name here: for the owner's statistics (Phase 6.0b). The checker fails if one is missing and warns about names no activity uses. Write names anyone understands without knowing the curriculum.
 
 ## Images and sounds
 

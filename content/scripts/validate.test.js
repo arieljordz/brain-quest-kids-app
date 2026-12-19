@@ -151,31 +151,6 @@ test('lesson listed on the map without a file is reported', () => {
   assertError(result, { file: 'world.json', message: 'no file lessons/numeria.l99.json' });
 });
 
-test('quest reward item must exist and be a quest item', () => {
-  const missing = validateBroken(({ readJson, writeJson }) => {
-    const quests = readJson('packs/numeria/quests.json');
-    quests[2].rewards.itemId = 'item.hat.missing';
-    writeJson('packs/numeria/quests.json', quests);
-  });
-  assertError(missing, { file: 'quests.json', message: 'not in global/items.json' });
-
-  const shopItem = validateBroken(({ readJson, writeJson }) => {
-    const quests = readJson('packs/numeria/quests.json');
-    quests[2].rewards.itemId = 'item.hat.wizard';
-    writeJson('packs/numeria/quests.json', quests);
-  });
-  assertError(shopItem, { file: 'quests.json', message: 'must have source "quest"' });
-});
-
-test('shop items need a price, quest items must not have one', () => {
-  const result = validateBroken(({ readJson, writeJson }) => {
-    const items = readJson('global/items.json');
-    delete items[0].price;
-    writeJson('global/items.json', items);
-  });
-  assertError(result, { file: 'items.json', where: 'item.hat.cap-red', message: 'required field "price"' });
-});
-
 test('achievement for an unknown world is reported', () => {
   const result = validateBroken(({ readJson, writeJson }) => {
     const list = readJson('global/achievements.json');

@@ -1,14 +1,9 @@
-import { Redirect, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import { Hud } from '../../components';
-import { useSessionStore } from '../../stores/sessionStore';
 import { colors } from '../../theme';
 
-// Child area: every screen shows the HUD, except during a lesson (focus on learning).
-// Without an active child (e.g. after a restart) it goes back to "Who's playing?".
-export default function ChildLayout() {
-  const activeChild = useSessionStore((s) => s.activeChild);
-  if (!activeChild) return <Redirect href="/profiles" />;
-
+// The game: every screen shows the HUD, except during a lesson (focus on learning).
+export default function GameLayout() {
   return (
     <Stack
       screenOptions={{

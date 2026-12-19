@@ -1,8 +1,8 @@
 'use strict';
 /**
  * An error the API sends back to the client. `code` is a stable string the app can switch on (SRS §7.1).
- *   throw new ApiError(404, 'NOT_FOUND', 'Child not found');
- *   throw ApiError.notFound('Child not found');
+ *   throw new ApiError(404, 'NOT_FOUND', 'Lesson not found');
+ *   throw ApiError.notFound('Lesson not found');
  */
 class ApiError extends Error {
   constructor(status, code, message, details) {

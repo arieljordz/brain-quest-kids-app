@@ -2,11 +2,10 @@ import {
   currentQuest,
   newlyCompletedQuests,
   questProgress,
-  questRewards,
   questTarget,
 } from '../../../shared/quests.js';
 
-export { currentQuest, newlyCompletedQuests, questProgress, questRewards, questTarget };
+export { currentQuest, newlyCompletedQuests, questProgress, questTarget };
 
 /**
  * Worlds whose lessons aren't written yet: no map and no quests. Add a world here (and to

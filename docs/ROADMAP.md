@@ -23,32 +23,26 @@ Tick a box when the phase meets all its acceptance criteria.
 ## Stage 1: Foundation (weeks 2–3)
 
 - [x] ✅ [1.1 Expo app skeleton](phases/1.1-app-skeleton.md)
-- [x] ✅ [1.2 API skeleton](phases/1.2-api-skeleton.md)
-- [x] ✅ [1.3 Parent sign-up and login](phases/1.3-parent-auth.md)
-- [x] ✅ [1.4 Child profiles](phases/1.4-child-profiles.md)
 
 ## Stage 2: Core game loop (weeks 4–5)
 
 - [x] ✅ [2.1 Activity engine: multiple choice](phases/2.1-activity-multiple-choice.md)
 - [x] ✅ [2.2 More activity types](phases/2.2-activity-types.md)
 - [x] ✅ [2.3 Lesson flow](phases/2.3-lesson-flow.md)
-- [x] ✅ [2.4 Rewards: XP, coins, stars, levels](phases/2.4-rewards.md)
+- [x] ✅ [2.4 Rewards: XP, stars, levels](phases/2.4-rewards.md)
 
 ## Stage 3: First world (weeks 6–7)
 
 - [x] ✅ [3.1 World map](phases/3.1-world-map.md)
 - [x] ✅ [3.2 Quests](phases/3.2-quests.md)
 - [x] ✅ [3.3 Math World content (grades 1–2)](phases/3.3-math-content.md)
-- [x] ✅ [3.4 Progress saved to the backend](phases/3.4-progress-sync.md)
 
 > 🎯 **Milestone: playable demo.** Test with a real child before going on.
 
 ## Stage 4: MVP completion (weeks 8–10)
 
 - [x] ✅ [4.1 English World (grades 1–2)](phases/4.1-english-world.md)
-- [x] ✅ [4.2 Character and inventory](phases/4.2-character-inventory.md)
 - [x] ✅ [4.3 Achievements](phases/4.3-achievements.md)
-- [x] ✅ [4.4 Parent progress view](phases/4.4-parent-progress.md)
 - [x] ✅ [4.5 Sound, animation and polish](phases/4.5-polish.md)
 
 > 🎯 **Milestone: MVP.** Numeria and Letterwood are complete and polished. The closed beta (an Android APK shared with testers; TestFlight for iOS once there's an Apple Developer account) starts in 5.3.
@@ -62,11 +56,10 @@ by link. Store submission (5.4) waits until there are Google Play and Apple deve
 Stage 5 follows before v1.0 is released to families. Until then the app stays a beta for your own
 testers, on the staging server.
 
-- [ ] ⏸ [5.1 Offline play (local-first)](phases/5.1-offline.md)
-- [ ] ⏸ [5.2 Child privacy and compliance](phases/5.2-privacy-compliance.md)
+- [ ] ⏸ [5.2 Privacy and the play data](phases/5.2-privacy-compliance.md)
 - [ ] ⏸ [5.3 Beta feedback fixes and APK release](phases/5.3-beta-fixes.md)
 
-> 📦 **Milestone: v1.0 for Android as an APK**, shared by link and running on the production server. iPhones need the App Store (5.4).
+> 📦 **Milestone: v1.0 for Android as an APK**, shared by link. iPhones need the App Store (5.4).
 
 - [ ] ⏸ [5.4 Store submission](phases/5.4-store-submission.md): postponed until the store accounts exist
 
@@ -74,17 +67,16 @@ testers, on the staging server.
 
 ## Stage 6: After launch (about 1–2 weeks each)
 
-See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** the new worlds, starting with 6.1.
+See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** the simpler game (6.0a, 6.0b), then the new worlds.
 
+- [ ] 🟨 [6.0a Simplify: no accounts, progress on the phone](phases/6.0a-simplify.md)
+- [ ] ⬜ 6.0b Owner dashboard and group numbers
 - [ ] 🟨 [6.1 Science World](phases/6.1-science-world.md)
 - [ ] ⬜ 6.2 Geography & History World
 - [ ] ⬜ 6.3 Grades 3–4 content for existing worlds
-- [ ] ⬜ 6.4 Admin portal: content editor
-- [ ] ⬜ 6.5 Full parent dashboard
 - [ ] ⬜ 6.6 Coding World
 - [ ] ⬜ 6.7 Life Skills World
 - [ ] ⬜ 6.8 Grades 5–6 content
-- [ ] ⬜ 6.9 Full offline sync with conflict handling
 
 ---
 
@@ -92,9 +84,8 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 
 | Together | Why it's safe |
 |---|---|
-| 1.1 and 1.2 | App and API are separate folders |
 | 3.3 with 3.1/3.2 | Content is JSON only |
-| 4.1 with 4.2/4.3 | Content is JSON only |
+| 4.1 with 4.3 | Content is JSON only |
 
 ## Outside-the-code checklist
 
@@ -103,6 +94,6 @@ Start these early, since they take calendar time:
 - [ ] Apple Developer account ($99/year) and Google Play Console account ($25 one-time). Needed only for 5.4: the beta and the first release are an Android APK.
 - [ ] Art direction and asset source (asset packs, AI art or a designer)
 - [ ] Sound effects and music source (royalty-free)
-- [ ] A child or two (and their parents) for playtesting after Stage 3
+- [ ] A child or two for playtesting after Stage 3
 - [ ] Privacy policy hosting (needed by Phase 5.2)
 - [ ] MongoDB Atlas project and API hosting (e.g. Render, Railway or Fly.io)

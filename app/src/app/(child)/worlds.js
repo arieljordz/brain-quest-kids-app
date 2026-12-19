@@ -5,22 +5,20 @@ import { listWorlds } from '../../content';
 import { nodeStates, worldSummary } from '../../map/rules';
 import { COMING_SOON } from '../../quests/logic';
 import { useBestStars } from '../../stores/progressStore';
-import { useSessionStore } from '../../stores/sessionStore';
 import strings from '../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../theme';
 
 const t = strings.map;
 
-// G1 World select: every world in the content, with this child's stars and lit crystals.
-// Both MVP worlds are open from the start (GDD §7), once their lessons exist.
+// G1 World select, the first screen: every world in the content, with the player's stars and lit
+// crystals. Every world is open from the start (GDD §7).
 export default function Worlds() {
   const router = useRouter();
-  const child = useSessionStore((s) => s.activeChild);
-  const bestStars = useBestStars(child?.id);
+  const bestStars = useBestStars();
 
   return (
     <Screen scroll edges={['bottom']}>
-      <Text variant="title">{strings.child.worlds}</Text>
+      <Text variant="title">{strings.game.worlds}</Text>
 
       {listWorlds().map((w) => {
         const summary = worldSummary(
@@ -71,14 +69,14 @@ export default function Worlds() {
 
       <View style={styles.row}>
         <Button
-          title={strings.child.shop}
-          icon="🛍️"
-          href="/shop"
-          variant="accent"
+          title={strings.game.quests}
+          icon="📜"
+          href="/quests"
+          variant="secondary"
           style={styles.flex}
         />
         <Button
-          title={strings.child.trophies}
+          title={strings.game.trophies}
           icon="🏆"
           href="/trophies"
           variant="secondary"
@@ -86,7 +84,7 @@ export default function Worlds() {
         />
       </View>
       <Button
-        title={strings.child.settings}
+        title={strings.game.settings}
         icon="⚙️"
         href="/settings"
         variant="ghost"

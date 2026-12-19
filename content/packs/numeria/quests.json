@@ -6,7 +6,7 @@
     "story": "Hoo-hoo! The Fog of Forgetting has dimmed my caves. Can you light up three crystals?",
     "completeText": "Wonderful! The Counting Caves are glowing again!",
     "goal": { "type": "complete_lessons", "count": 3 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "numeria.q2",
@@ -15,7 +15,7 @@
     "story": "I collect stars, you know. Could you help me gather fifteen of them in Numeria?",
     "completeText": "Fifteen stars! My collection has never shone so brightly.",
     "goal": { "type": "earn_stars", "count": 15 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "numeria.q3",
@@ -24,6 +24,6 @@
     "story": "Only a true Quester can relight every crystal in Numeria. Are you ready?",
     "completeText": "Every crystal is shining! Please take my spectacles, Master of Numeria.",
     "goal": { "type": "complete_world" },
-    "rewards": { "xp": 50, "coins": 30, "itemId": "item.accessory.hoots-spectacles" }
+    "rewards": { "xp": 50 }
   }
 ]

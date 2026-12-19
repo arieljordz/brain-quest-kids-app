@@ -6,7 +6,6 @@ const path = require('node:path');
 const {
   achievementFacts,
   achievementProgress,
-  achievementRewards,
   newlyUnlocked,
   retrySuccessesIn,
 } = require('../achievements');
@@ -39,7 +38,7 @@ test('a badge unlocks exactly once', () => {
   assert.deepEqual(ids(newlyUnlocked(ALL, facts, new Set(ids(first)))), []);
 });
 
-test('counts: stars, perfect lessons, days, level, worlds, purchases, retries', () => {
+test('counts: stars, perfect lessons, days, level, worlds, retries', () => {
   const bestStars = {};
   for (let i = 1; i <= 9; i += 1) bestStars[`numeria.l0${i}`] = 3; // 27 stars, 9 perfect
   const facts = achievementFacts({
@@ -47,7 +46,6 @@ test('counts: stars, perfect lessons, days, level, worlds, purchases, retries', 
     worlds,
     level: 5,
     daysPlayed: 3,
-    itemsPurchased: 1,
     retrySuccesses: 1,
   });
   assert.equal(facts.stars_total, 28);
@@ -56,7 +54,6 @@ test('counts: stars, perfect lessons, days, level, worlds, purchases, retries', 
   assert.deepEqual(ids(newlyUnlocked(ALL, facts)).sort(), [
     'ach.explorer',
     'ach.first-light',
-    'ach.first-treasure',
     'ach.letterwood-hero', // its one lesson in this test world is done
     'ach.level-5',
     'ach.never-give-up',
@@ -96,8 +93,4 @@ test('Never Give Up counts answers right on the third try', () => {
     ]),
     1,
   );
-});
-
-test('badge rewards add up', () => {
-  assert.deepEqual(achievementRewards(ALL.slice(0, 2)), { xp: 0, coins: 50 });
 });

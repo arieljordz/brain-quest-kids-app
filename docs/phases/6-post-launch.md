@@ -1,23 +1,24 @@
 # Stage 6: After launch
 
-Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order can change based on what players and parents ask for.
+Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order can change based on what players ask for.
 
-**Order change (2026-12-19):** Stage 6 starts before Stage 5, beginning with the new worlds (6.1, 6.2, 6.7). Phases that said "v1.0" now need only 4.5. Release to families (Stage 5) comes later, so new worlds get tested by your own beta testers until then.
+**Order change (2026-12-19):** Stage 6 starts before Stage 5. First the game becomes simpler (6.0a, 6.0b), then the new worlds (6.1, 6.2, 6.7). Phases that said "v1.0" now need only 4.5. Release to families (Stage 5) comes later, so new worlds get tested by your own beta testers until then.
 
 | # | Phase | Estimate | Summary | Depends on |
 |---|---|---|---|---|
+| 6.0a | [Simplify](6.0a-simplify.md) | 1–2 weeks | No accounts or parent area: the app opens on "Choose a world" for one player per phone. Progress in SQLite on the phone. No coins, shop or outfits. Anonymous play results go to our API. | 4.5 |
+| 6.0b | Owner dashboard and group numbers | 1 week | A password-protected `/dashboard` page on the API with installs, active players, lessons per world and day, finishes and stars per lesson, the hardest activities, quests and badges, and app versions. Group numbers in the game ("1,240 Questers have lit this crystal"), never individuals or rankings. Data from installs unplayed for 12 months is deleted; only totals stay. | 6.0a |
 | 6.1 | [Science World](6.1-science-world.md): Sproutspire | 1–2 weeks | Grades 1–2: living things, weather, materials, senses, simple forces. New world art and quests. | 4.5 |
 | 6.2 | Geography & History World | 1–2 weeks | Grades 1–2: maps, continents, communities, landmarks, then-and-now. | 4.5 |
 | 6.3 | Grades 3–4 content | 2–3 weeks | Extend Math and English (and any new worlds) to grades 3–4. Grade-based world sections or difficulty bands. | 4.5 |
-| 6.4 | Admin portal: content editor | 2–3 weeks | Web app to manage worlds, lessons, activities and quests. Content moves to MongoDB (`contentPacks`); the app downloads updated packs, so new lessons don't need a store release. | 4.5 |
-| 6.5 | Full parent dashboard | 1–2 weeks | Charts over time, skill mastery, weekly summary email (opt-in), learning time limits. | 4.5 |
-| 6.6 | Coding World | 2 weeks | Sequencing, loops and conditions through puzzle activities. Likely needs a new `block_sequence` activity type. | 6.4 recommended |
+| 6.6 | Coding World | 2 weeks | Sequencing, loops and conditions through puzzle activities. Likely needs a new `block_sequence` activity type. | 4.5 |
 | 6.7 | Life Skills World | 1–2 weeks | Feelings, healthy habits, safety, money and time management. | 4.5 |
 | 6.8 | Grades 5–6 content | 2–3 weeks | Extend all worlds to grades 5–6, likely with harder activity types (multi-step, word problems). | 6.3 |
-| 6.9 | Full offline sync | 1–2 weeks | Two-way sync with `syncEvents`, conflict rules for the same child on several devices, offline content-pack updates. | 5.1, 6.4 |
+
+Removed on 2026-12-19, when the game dropped accounts and the parent area: 6.4 Admin portal, 6.5 Parent dashboard and 6.9 Full offline sync (the phone now keeps all progress, so there is nothing to sync).
 
 ## Idea backlog
 
-Add ideas from players, parents and beta testers here:
+Add ideas from players and beta testers here:
 
-- 
+-

@@ -12,27 +12,13 @@ export function goalText(quest, target) {
   return make ? make(target) : '';
 }
 
-/** The rewards line, e.g. "+50 XP · 🪙 30 · 🎁 a special item". */
+/** The reward, e.g. "+50 XP". */
 export function RewardChips({ rewards }) {
   return (
     <View style={styles.chips}>
       {rewards?.xp ? (
         <View style={[styles.chip, styles.xp]}>
           <Text variant="caption">{strings.rewards.xp(rewards.xp)}</Text>
-        </View>
-      ) : null}
-      {rewards?.coins ? (
-        <View
-          style={[styles.chip, styles.coins]}
-          accessible
-          accessibilityLabel={strings.rewards.coinsLabel(rewards.coins)}
-        >
-          <Text variant="caption">🪙 {strings.rewards.coins(rewards.coins)}</Text>
-        </View>
-      ) : null}
-      {rewards?.itemId ? (
-        <View style={[styles.chip, styles.item]}>
-          <Text variant="caption">🎁 {t.item}</Text>
         </View>
       ) : null}
     </View>
@@ -141,11 +127,5 @@ const styles = StyleSheet.create({
   },
   xp: {
     backgroundColor: colors.primarySoft,
-  },
-  coins: {
-    backgroundColor: colors.accentSoft,
-  },
-  item: {
-    backgroundColor: '#FFE3EC',
   },
 });

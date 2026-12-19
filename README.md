@@ -5,8 +5,8 @@ An educational adventure RPG for children aged 6–12 on Android and iOS. Kids l
 | Folder | What's in it |
 |---|---|
 | [`app/`](app/README.md) | Expo (React Native) mobile app |
-| [`api/`](api/README.md) | Express + MongoDB backend |
-| `shared/` | Game rules shared by app and API (from Phase 2.4) |
+| [`api/`](api/README.md) | Express + MongoDB backend that receives anonymous play results |
+| `shared/` | Game rules shared by app and API (stars, rewards, levels, unlocks, quests, badges) |
 | [`content/`](content/README.md) | Worlds, lessons, quests and badges as JSON, plus the checker |
 | [`docs/`](docs/ROADMAP.md) | Roadmap, phase specs, [GDD](docs/GDD.md) and [SRS](docs/SRS.md) |
 
@@ -25,7 +25,7 @@ cd app; npm install; npx expo start
 
 Then scan the QR code with Expo Go (Android) or the Camera app (iOS). Your phone and computer must be on the same Wi-Fi.
 
-Run the API (needs a MongoDB Atlas connection string in `api/.env`; see [api/README.md](api/README.md)):
+The game works without the API: it keeps all progress on the phone. To run the API too (needs a MongoDB Atlas connection string in `api/.env`; see [api/README.md](api/README.md)):
 
 ```powershell
 cd api; npm install; npm run dev

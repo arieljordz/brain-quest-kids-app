@@ -7,19 +7,18 @@ import { Button, Text } from '../../../components';
 import { getLesson, getWorld } from '../../../content';
 import WorldMap from '../../../map/WorldMap';
 import QuestGiver from '../../../quests/QuestGiver';
-import { useBestStars, useEquipped } from '../../../stores/progressStore';
-import { useSessionStore } from '../../../stores/sessionStore';
+import { usePlayerStore } from '../../../stores/playerStore';
+import { useBestStars } from '../../../stores/progressStore';
 import strings from '../../../strings';
 import { colors, spacing, worldArt, worldColors } from '../../../theme';
 
-// G2 World map: the world's crystal path, read from its JSON, lit from this child's progress.
+// G2 World map: the world's crystal path, read from its JSON, lit from the player's progress.
 export default function WorldMapScreen() {
   const { worldId } = useLocalSearchParams();
   useWorldMusic(worldId);
   const router = useRouter();
-  const child = useSessionStore((s) => s.activeChild);
-  const equipped = useEquipped(child?.id);
-  const bestStars = useBestStars(child?.id);
+  const avatarId = usePlayerStore((s) => s.avatarId);
+  const bestStars = useBestStars();
   const world = getWorld(worldId);
 
   const nodes = useMemo(
@@ -45,7 +44,7 @@ export default function WorldMapScreen() {
         <Text variant="title" color={theme.ink ?? theme.primary} style={styles.title}>
           {world.name}
         </Text>
-        <QuestGiver world={world} childId={child?.id} color={theme.ink ?? theme.primary} />
+        <QuestGiver world={world} color={theme.ink ?? theme.primary} />
       </View>
 
       <WorldMap
@@ -53,14 +52,13 @@ export default function WorldMapScreen() {
         bestStars={bestStars}
         color={theme.primary}
         decor={worldArt[world.id]?.decor}
-        avatarId={child?.avatarId}
-        equipped={equipped}
+        avatarId={avatarId}
         onOpen={(lessonId) => router.push(`/lesson/${lessonId}`)}
       />
 
       <View style={styles.bar}>
         <Button
-          title={strings.child.quests}
+          title={strings.game.quests}
           icon="📜"
           href="/quests"
           variant="secondary"
@@ -68,10 +66,10 @@ export default function WorldMapScreen() {
           style={styles.flex}
         />
         <Button
-          title={strings.child.shop}
-          icon="🛍️"
-          href="/shop"
-          variant="accent"
+          title={strings.game.trophies}
+          icon="🏆"
+          href="/trophies"
+          variant="secondary"
           size="compact"
           style={styles.flex}
         />

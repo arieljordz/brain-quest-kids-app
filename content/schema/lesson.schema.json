@@ -27,6 +27,15 @@
       "maxItems": 15
     }
   },
-  "required": ["id", "worldId", "title", "goal", "grade", "skillTags", "estimatedMinutes", "activities"],
+  "required": [
+    "id",
+    "worldId",
+    "title",
+    "goal",
+    "grade",
+    "skillTags",
+    "estimatedMinutes",
+    "activities"
+  ],
   "additionalProperties": false
 }

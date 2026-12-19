@@ -4,7 +4,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Button, Card, ProgressBar, Text } from '../components';
 import { getQuests } from '../content';
-import { useBestStars, useChildProgress, useProgressStore } from '../stores/progressStore';
+import { useBestStars, useProgress, useProgressStore } from '../stores/progressStore';
 import strings from '../strings';
 import { Guide } from '../art/Characters';
 import { colors, radius, spacing, touch } from '../theme';
@@ -16,13 +16,13 @@ const AUTO_OPEN_MS = 600;
 
 /**
  * The world's guide on the map (GDD §2, §10). Tapping them shows the quest they're giving now.
- * The first time the map is on screen with a quest the child hasn't heard yet, the guide offers
+ * The first time the map is on screen with a quest the player hasn't heard yet, the guide offers
  * it on their own. A "!" marks a quest not heard yet.
  */
-export default function QuestGiver({ world, childId, color }) {
+export default function QuestGiver({ world, color }) {
   const router = useRouter();
-  const progress = useChildProgress(childId);
-  const bestStars = useBestStars(childId);
+  const progress = useProgress();
+  const bestStars = useBestStars();
   // null when closed; otherwise whether the quest was new when the guide offered it.
   const [offer, setOffer] = useState(null);
 
@@ -33,10 +33,10 @@ export default function QuestGiver({ world, childId, color }) {
 
   const show = () => {
     setOffer({ fresh: isNew });
-    if (currentId) useProgressStore.getState().markQuestsGiven(childId, [currentId]);
+    if (currentId) useProgressStore.getState().markQuestsGiven([currentId]);
   };
 
-  useOfferOnFocus(isNew ? childId : null, isNew ? currentId : null, setOffer);
+  useOfferOnFocus(isNew ? currentId : null, setOffer);
 
   if (!statuses.length) return null;
 
@@ -138,19 +138,19 @@ export default function QuestGiver({ world, childId, color }) {
 }
 
 /**
- * Opens the dialog by itself when there's a quest the child hasn't heard yet, but only while the
+ * Opens the dialog by itself when there's a quest the player hasn't heard yet, but only while the
  * map is on screen: not while it sits under a lesson that has just finished a quest.
  */
-function useOfferOnFocus(childId, questId, setOffer) {
+function useOfferOnFocus(questId, setOffer) {
   useFocusEffect(
     useCallback(() => {
-      if (!childId || !questId) return undefined;
+      if (!questId) return undefined;
       const timer = setTimeout(() => {
         setOffer({ fresh: true });
-        useProgressStore.getState().markQuestsGiven(childId, [questId]);
+        useProgressStore.getState().markQuestsGiven([questId]);
       }, AUTO_OPEN_MS);
       return () => clearTimeout(timer);
-    }, [childId, questId, setOffer]),
+    }, [questId, setOffer]),
   );
 }
 

@@ -9,7 +9,7 @@ const app = express();
 app.set('query parser', 'simple');
 app.use(express.json());
 app.post(
-  '/children/:id',
+  '/examples/:id',
   validate({
     params: z.object({ id: z.string().regex(/^[0-9a-f]{24}$/, 'must be a valid ID') }).strict(),
     query: z.object({ tz: z.string().default('UTC') }).strict(),
@@ -28,7 +28,7 @@ const ID = '0123456789abcdef01234567';
 
 describe('validate middleware', () => {
   it('passes valid input through, with coercion and defaults applied', async () => {
-    const res = await request(app).post(`/children/${ID}`).send({ displayName: 'Mia', grade: '2' });
+    const res = await request(app).post(`/examples/${ID}`).send({ displayName: 'Mia', grade: '2' });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
       params: { id: ID },
@@ -38,7 +38,7 @@ describe('validate middleware', () => {
   });
 
   it('reports every invalid field in details', async () => {
-    const res = await request(app).post('/children/not-an-id').send({ grade: 9 });
+    const res = await request(app).post('/examples/not-an-id').send({ grade: 9 });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_FAILED');
     const fields = res.body.error.details.map((d) => d.field).sort();
@@ -47,7 +47,7 @@ describe('validate middleware', () => {
 
   it('rejects unknown fields by name', async () => {
     const res = await request(app)
-      .post(`/children/${ID}`)
+      .post(`/examples/${ID}`)
       .send({ displayName: 'Mia', grade: 1, isAdmin: true });
     expect(res.status).toBe(400);
     expect(res.body.error.details).toEqual([{ field: 'isAdmin', issue: 'unknown field' }]);
@@ -55,7 +55,7 @@ describe('validate middleware', () => {
 
   it('rejects unknown query parameters', async () => {
     const res = await request(app)
-      .post(`/children/${ID}?debug=1`)
+      .post(`/examples/${ID}?debug=1`)
       .send({ displayName: 'Mia', grade: 1 });
     expect(res.status).toBe(400);
     expect(res.body.error.details).toEqual([{ field: 'debug', issue: 'unknown field' }]);

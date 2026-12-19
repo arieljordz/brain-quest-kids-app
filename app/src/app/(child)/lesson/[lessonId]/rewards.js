@@ -11,7 +11,6 @@ import BadgeUnlocked from '../../../../trophies/BadgeUnlocked';
 import { levelProgress, shouldCelebrate } from '../../../../lesson/progress';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
-import { useSessionStore } from '../../../../stores/sessionStore';
 import strings from '../../../../strings';
 import { colors, radius, spacing, worldColors } from '../../../../theme';
 import { playSound, useWorldMusic } from '../../../../audio';
@@ -20,7 +19,7 @@ const t = strings.rewards;
 const START_DELAY = 500;
 const COUNT_MS = 1200;
 
-// G6 Rewards: XP bar filling, coins counting up, then any quest-complete, badge and level-up
+// G6 Rewards: the XP bar filling, then any quest-complete, badge and level-up
 // celebrations, one after another (GDD §5, §8, §10, §11).
 export default function LessonRewards() {
   const { lessonId } = useLocalSearchParams();
@@ -28,12 +27,11 @@ export default function LessonRewards() {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const start = useLessonStore((s) => s.start);
-  const childId = useSessionStore((s) => s.activeChild?.id);
   // As it was when this screen opened: "Play again" resets the lesson store.
   const [{ lessonId: playedId, outcome }] = useState(() => useLessonStore.getState());
   // Read once, so the celebration doesn't vanish when it marks itself as shown.
   const [celebrate] = useState(() =>
-    shouldCelebrate(outcome, useProgressStore.getState().byChild[childId]?.celebratedLevel),
+    shouldCelebrate(outcome, useProgressStore.getState().progress?.celebratedLevel),
   );
   // The celebrations to play after the counting: each quest completed, each badge, then a new
   // level.
@@ -48,14 +46,14 @@ export default function LessonRewards() {
   const lesson = getLesson(lessonId);
   const ready = Boolean(lesson) && Boolean(outcome) && playedId === lesson?.id;
 
-  // After the bar and the coins have finished, start the celebrations.
+  // After the bar has filled, start the celebrations.
   useEffect(() => {
     if (!ready || !overlays.length) return undefined;
     const timer = setTimeout(() => setStep(0), reduceMotion ? 300 : START_DELAY + COUNT_MS + 300);
     return () => clearTimeout(timer);
   }, [ready, overlays, reduceMotion]);
 
-  // Coins chink as they start counting up.
+  // A chime as the XP bar starts to fill.
   useEffect(() => {
     if (!ready) return undefined;
     const timer = setTimeout(() => playSound('coin'), reduceMotion ? 0 : START_DELAY);
@@ -70,9 +68,9 @@ export default function LessonRewards() {
   // The level-up is marked as shown when it opens, so it's never shown twice for one level.
   useEffect(() => {
     if (overlay?.type === 'level') {
-      useProgressStore.getState().markCelebrated(childId, outcome.levelUp.to);
+      useProgressStore.getState().markCelebrated(outcome.levelUp.to);
     }
-  }, [overlay, childId, outcome]);
+  }, [overlay, outcome]);
 
   if (!lesson) return <LessonNotFound />;
   if (!ready) return <Redirect href={`/map/${lesson.worldId}`} />;
@@ -81,9 +79,8 @@ export default function LessonRewards() {
   const ink = worldColors[lesson.worldId]?.ink ?? colors.primaryDark;
   const guide = getWorld(lesson.worldId)?.guide;
   const totalXp = outcome.totalXp ?? outcome.xp;
-  const totalCoins = outcome.totalCoins ?? outcome.coins;
   const after = levelProgress(outcome.xpBefore + totalXp);
-  const { activities, completion, starCoins } = outcome.breakdown;
+  const { activities, completion } = outcome.breakdown;
 
   const playAgain = () => {
     start(lesson.id);
@@ -102,14 +99,6 @@ export default function LessonRewards() {
             {t.xp(totalXp)}
           </Text>
         </Animated.View>
-        <Animated.View
-          entering={ZoomIn.delay(300).springify().damping(12)}
-          style={[styles.total, styles.coinTotal]}
-          accessible
-          accessibilityLabel={t.coinsLabel(totalCoins)}
-        >
-          <Text variant="display">🪙 {t.coins(totalCoins)}</Text>
-        </Animated.View>
       </View>
 
       <Card style={styles.card}>
@@ -123,43 +112,18 @@ export default function LessonRewards() {
         <Text variant="caption" color="textMuted" align="center">
           {t.xpToGo(after.xpForNextLevel - after.xpIntoLevel)}
         </Text>
-        <View style={styles.coinRow}>
-          <Text variant="bodyStrong">🪙</Text>
-          <CountUp
-            from={outcome.coinsBefore}
-            to={outcome.coinsBefore + totalCoins}
-            delay={START_DELAY}
-            duration={COUNT_MS}
-          />
-        </View>
       </Card>
 
       <Animated.View entering={FadeInDown.delay(400)}>
         <Card style={styles.breakdown}>
-          <Line label={t.fromActivities} xp={activities.xp} coins={activities.coins} />
-          <Line
-            label={outcome.firstTime ? t.lessonDone : t.lessonReplayed}
-            xp={completion.xp}
-            coins={completion.coins}
-          />
-          {outcome.newStars > 0 ? (
-            <Line label={`⭐ ${t.newStars(outcome.newStars)}`} coins={starCoins} />
-          ) : null}
+          <Line label={t.fromActivities} xp={activities} />
+          <Line label={outcome.firstTime ? t.lessonDone : t.lessonReplayed} xp={completion} />
+          {outcome.newStars > 0 ? <Line label={`⭐ ${t.newStars(outcome.newStars)}`} /> : null}
           {(outcome.quests ?? []).map((q) => (
-            <Line
-              key={q.id}
-              label={`📜 ${t.questDone(q.title)}`}
-              xp={q.rewards?.xp}
-              coins={q.rewards?.coins}
-            />
+            <Line key={q.id} label={`📜 ${t.questDone(q.title)}`} xp={q.rewards?.xp} />
           ))}
           {(outcome.achievements ?? []).map((a) => (
-            <Line
-              key={a.id}
-              label={`🏅 ${t.badgeDone(a.name)}`}
-              xp={a.rewards?.xp}
-              coins={a.rewards?.coins}
-            />
+            <Line key={a.id} label={`🏅 ${t.badgeDone(a.name)}`} />
           ))}
         </Card>
       </Animated.View>
@@ -198,43 +162,12 @@ export default function LessonRewards() {
   );
 }
 
-function Line({ label, xp, coins }) {
+function Line({ label, xp }) {
   return (
     <View style={styles.line}>
       <Text style={styles.lineLabel}>{label}</Text>
       {xp ? <Text variant="bodyStrong">{t.xp(xp)}</Text> : null}
-      {coins ? <Text variant="bodyStrong">🪙 {t.coins(coins)}</Text> : null}
     </View>
-  );
-}
-
-/** A number that counts up from `from` to `to`. Jumps straight there with reduced motion. */
-function CountUp({ from, to, delay, duration }) {
-  const reduceMotion = useReducedMotion();
-  const [value, setValue] = useState(reduceMotion ? to : from);
-
-  useEffect(() => {
-    if (reduceMotion || from === to) return undefined;
-    let frame;
-    let startedAt;
-    const tick = (now) => {
-      startedAt ??= now;
-      const p = Math.min(1, Math.max(0, (now - startedAt - delay) / duration));
-      setValue(Math.round(from + (to - from) * p));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [from, to, delay, duration, reduceMotion]);
-
-  return (
-    <Text
-      variant="heading"
-      accessibilityLabel={t.coinsLabel(reduceMotion ? to : value)}
-      style={styles.count}
-    >
-      {reduceMotion ? to : value}
-    </Text>
   );
 }
 
@@ -283,20 +216,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.primarySoft,
   },
-  coinTotal: {
-    backgroundColor: colors.accentSoft,
-  },
   card: {
     gap: spacing.md,
-  },
-  coinRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-  },
-  count: {
-    minWidth: 48,
   },
   breakdown: {
     gap: spacing.sm,

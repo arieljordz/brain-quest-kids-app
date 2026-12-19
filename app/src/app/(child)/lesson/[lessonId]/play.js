@@ -9,7 +9,6 @@ import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { progressOf } from '../../../../lesson/logic';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useProgressStore } from '../../../../stores/progressStore';
-import { useSessionStore } from '../../../../stores/sessionStore';
 import { saveLessonResult } from '../../../../sync';
 import strings from '../../../../strings';
 import { colors, spacing, touch, worldColors } from '../../../../theme';
@@ -25,7 +24,6 @@ export default function LessonPlay() {
   const store = useLessonStore();
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const childId = useSessionStore((s) => s.activeChild?.id);
 
   const lesson = getLesson(lessonId);
   const playing = Boolean(lesson) && store.lessonId === lesson.id;
@@ -39,15 +37,16 @@ export default function LessonPlay() {
     if (store.finished && store.lessonId === lesson.id) {
       // Rewards are given exactly once per run, here, before any screen shows them.
       const run = useLessonStore.getState();
-      if (!run.outcome && childId) {
-        run.setOutcome(useProgressStore.getState().applyLesson(childId, lesson.id, run.attempts));
-        saveLessonResult(childId, lesson, run);
+      if (!run.outcome) {
+        const progress = useProgressStore.getState();
+        run.setOutcome(progress.applyLesson(lesson.id, run.attempts));
+        saveLessonResult(lesson, run, useProgressStore.getState().progress);
       }
       router.replace(`/lesson/${lesson.id}/results`);
     } else if (leaving) {
       router.dismissTo(`/map/${lesson.worldId}`);
     }
-  }, [store.finished, store.lessonId, leaving, lesson, router, childId]);
+  }, [store.finished, store.lessonId, leaving, lesson, router]);
 
   // Leaving mid-lesson throws the attempt away.
   useEffect(

@@ -1,11 +1,10 @@
 'use strict';
 
 /**
- * Achievements (GDD §11). Each badge's rule is checked against a few facts about the child,
- * worked out the same way on the phone and on the server. Badges are checked against everything
- * the child has done so far, so a badge earned before badges existed still unlocks (on the next
- * lesson). Only "this badge is unlocked and its reward was given" is stored, which makes the reward
- * exactly-once.
+ * Achievements (GDD §11). Each badge's rule is checked against a few facts about the player.
+ * Badges are checked against everything played so far, so a badge added in a new version still
+ * unlocks (on the next lesson). Only "this badge is unlocked" is stored, so each badge pops up
+ * once. Badges are their own reward: they give no XP.
  */
 
 const MAX_STARS = 3;
@@ -23,15 +22,13 @@ function retrySuccessesIn(activities) {
  * The facts badges are checked against.
  * - `bestStars`: lesson id → best stars (a finished lesson always has at least 1).
  * - `worlds`: `[{ id, lessonIds }]`, for "finish every lesson in a world".
- * - `level`, `daysPlayed`, `itemsPurchased` (bought in the shop, not quest prizes),
- *   `retrySuccesses`: counts.
+ * - `level`, `daysPlayed`, `retrySuccesses`: counts.
  */
 function achievementFacts({
   bestStars = {},
   worlds = [],
   level = 1,
   daysPlayed = 0,
-  itemsPurchased = 0,
   retrySuccesses = 0,
 } = {}) {
   const finished = Object.entries(bestStars).filter(([, s]) => Number(s) > 0);
@@ -43,7 +40,6 @@ function achievementFacts({
     days_played: Number(daysPlayed) || 0,
     level_reached: Number(level) || 1,
     worlds_played: new Set(finished.map(([id]) => worldOfLesson(id))).size,
-    items_purchased: Number(itemsPurchased) || 0,
     retry_success: Number(retrySuccesses) || 0,
     // World id → finished lessons on its map.
     finishedIn: Object.fromEntries(
@@ -84,18 +80,9 @@ function newlyUnlocked(achievements, facts, unlocked = {}) {
   return (achievements ?? []).filter((a) => !has(a.id) && achievementProgress(a, facts).done);
 }
 
-/** The XP and coins the badges give together. */
-function achievementRewards(achievements) {
-  return (achievements ?? []).reduce(
-    (t, a) => ({ xp: t.xp + (a.rewards?.xp ?? 0), coins: t.coins + (a.rewards?.coins ?? 0) }),
-    { xp: 0, coins: 0 },
-  );
-}
-
 module.exports = {
   achievementFacts,
   achievementProgress,
-  achievementRewards,
   newlyUnlocked,
   retrySuccessesIn,
   worldOfLesson,

@@ -1,29 +1,24 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { queryClient } from '../api/queryClient';
 import { useAudioSetup } from '../audio';
 import { noteAppActive } from '../lesson/breakNudge';
-import { restoreSession } from '../auth/session';
-import { useAuthStore } from '../stores/authStore';
+import { usePlayerStore } from '../stores/playerStore';
+import { useProgressStore } from '../stores/progressStore';
+import { clearOldDataOnce } from '../stores/storage';
 import { startResultSync } from '../sync';
 import { colors } from '../theme';
 
-// Keep the splash screen up until we know whether a parent is logged in.
+// Keep the splash screen up until the player's progress has been read from the phone.
 SplashScreen.preventAutoHideAsync();
 
-// Root of the app: global providers, session restore and route guards (SRS §3.3).
-// Logged out: only the auth screens. Logged in: profiles, the child area and the parent area.
-// When the session starts or ends, `redirectTo` swaps the screen that is no longer allowed for
-// the other side: auth screens → profiles after logging in, everything else → welcome after
-// logging out (or when the session expires).
+// Root of the app: global providers and the screens (SRS §3). There are no accounts: the app opens
+// straight on "Choose a world" for the one player on this phone.
 export default function RootLayout() {
-  const status = useAuthStore((s) => s.status);
-  const signedIn = status === 'signedIn';
+  const ready = useStoresReady();
   useAudioSetup();
 
   // Time away from the app counts toward a break (lesson/breakNudge.js).
@@ -32,49 +27,56 @@ export default function RootLayout() {
     return () => sub.remove();
   }, []);
 
+  // Data from older versions is cleared once (Phase 6.0a: everyone starts fresh).
   useEffect(() => {
-    restoreSession().catch(() => useAuthStore.getState().setSignedOut());
+    clearOldDataOnce().catch(() => {});
   }, []);
 
   useEffect(() => {
-    if (status !== 'loading') SplashScreen.hide();
-  }, [status]);
+    if (ready) SplashScreen.hide();
+  }, [ready]);
 
-  // While a parent is logged in, keep sending finished lessons the server hasn't got yet.
-  useEffect(() => (signedIn ? startResultSync() : undefined), [signedIn]);
+  // Keep sending finished lessons the server hasn't got yet (anonymous, for statistics).
+  useEffect(() => (ready ? startResultSync() : undefined), [ready]);
+
+  if (!ready) return null;
 
   return (
     // Gesture Handler must wrap the app for drag-and-drop activities (Phase 2.2).
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
-          <StatusBar style="dark" />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
-            }}
-          >
-            <Stack.Screen name="index" />
-            <Stack.Protected guard={!signedIn} redirectTo="profiles">
-              <Stack.Screen name="(auth)" />
-            </Stack.Protected>
-            <Stack.Protected guard={signedIn} redirectTo="(auth)">
-              <Stack.Screen name="profiles" />
-              <Stack.Screen name="(child)" />
-              <Stack.Screen name="parent" />
-              <Stack.Screen
-                name="gate"
-                options={{ presentation: 'modal', gestureEnabled: false }}
-              />
-            </Stack.Protected>
-            <Stack.Screen name="dev/playground" />
-            <Stack.Screen name="dev/activity/[id]" />
-            <Stack.Screen name="dev/map" />
-            <Stack.Screen name="dev/quests" />
-          </Stack>
-        </QueryClientProvider>
+        <StatusBar style="dark" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(child)" />
+          <Stack.Screen name="dev/playground" />
+          <Stack.Screen name="dev/activity/[id]" />
+          <Stack.Screen name="dev/map" />
+          <Stack.Screen name="dev/quests" />
+        </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
+}
+
+/** The stores the first screen needs read from the phone before it shows. */
+const STARTUP_STORES = [usePlayerStore, useProgressStore];
+const allHydrated = () => STARTUP_STORES.every((s) => s.persist.hasHydrated());
+
+/** True once the player and their progress have been read from the phone. */
+function useStoresReady() {
+  const [ready, setReady] = useState(allHydrated);
+  useEffect(() => {
+    if (ready) return undefined;
+    const check = () => setReady(allHydrated());
+    const subs = STARTUP_STORES.map((s) => s.persist.onFinishHydration(check));
+    check();
+    return () => subs.forEach((unsub) => unsub());
+  }, [ready]);
+  return ready;
 }

@@ -15,18 +15,17 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 
 | Area | Choice |
 |---|---|
-| Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, TanStack Query, Reanimated, Lottie |
-| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose |
-| Auth | JWT (access + refresh), tokens kept in Expo SecureStore |
-| Local storage | expo-sqlite for offline progress (Phase 5.1+) |
-| Content | Versioned JSON content packs in `content/`, bundled with the app for the MVP |
-| Admin portal | Web app, post-launch (Phase 6.4) |
+| Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, Reanimated |
+| Players | One player per phone, no accounts or log-in. The name and avatar stay on the phone |
+| Local storage | expo-sqlite (key-value store under the Zustand stores): the phone keeps all progress and the game works offline |
+| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results only (Phase 6.0a); the owner's dashboard comes in 6.0b |
+| Content | Versioned JSON content packs in `content/`, bundled with the app |
 
 ## Repository layout
 
 ```
 app/        Expo mobile app (routes in app/src/app/, see app/README.md)
-api/        Express backend
+api/        Express backend (anonymous play results)
 shared/     Pure JS game rules (stars, rewards, levels, unlocks, quests, achievements) used by app and api
 content/    JSON content packs (worlds, lessons, activities, quests) + schema
 docs/       Roadmap, phase specs, GDD, SRS
@@ -34,7 +33,7 @@ docs/       Roadmap, phase specs, GDD, SRS
 
 ## Rules
 
-- **Child safety first:** no third-party ads, analytics or tracking SDKs. Collect no personal data from children beyond a display name and avatar. Parent-only areas sit behind a parental gate.
+- **Child safety first:** no ads, third-party analytics or tracking. The app sends only anonymous play results (a random install ID, lessons, stars, level, quests, badges, app version) to our own API, never the player's name or avatar.
 - Plain JavaScript (no TypeScript) unless the user decides otherwise.
 - Content is data, not code: lessons and activities live in `content/` and must validate against `content/schema/`.
 - Keep secrets in `.env` files, which are git-ignored. Commit `.env.example` instead.

@@ -2,49 +2,18 @@
 const crypto = require('node:crypto');
 const request = require('supertest');
 const { createApp } = require('../src/app');
-const Parent = require('../src/models/Parent');
-const RefreshToken = require('../src/models/RefreshToken');
-const ChildProfile = require('../src/models/ChildProfile');
-const PlayerStats = require('../src/models/PlayerStats');
-const Inventory = require('../src/models/Inventory');
-const Attempt = require('../src/models/Attempt');
-const LearningProgress = require('../src/models/LearningProgress');
-const QuestProgress = require('../src/models/QuestProgress');
-const Achievement = require('../src/models/Achievement');
-const { CURRENT_CONSENT_VERSION } = require('../src/config/constants');
+const Install = require('../src/models/Install');
+const LessonResult = require('../src/models/LessonResult');
 const { getLesson, getWorld, WORLDS_NOT_OPEN } = require('../src/config/content');
 const { startTestDb, stopTestDb } = require('./helpers/testDb');
 const { testConfig } = require('./helpers/testConfig');
 
-const app = createApp(testConfig({ AUTH_RATE_LIMIT_MAX: '1000', RATE_LIMIT_MAX: '10000' }));
+const app = createApp(testConfig({ RATE_LIMIT_MAX: '10000', INSTALL_RATE_LIMIT_MAX: '10000' }));
 const numeria = getWorld('numeria');
 
-let n = 0;
-async function newParentWithChild() {
-  const res = await request(app)
-    .post('/api/v1/auth/register')
-    .send({
-      name: 'Parent',
-      email: `progress${++n}@example.com`,
-      password: 'lantern-crystal-42',
-      isAdultConfirmed: true,
-      consentVersion: CURRENT_CONSENT_VERSION,
-    })
-    .expect(201);
-  const token = res.body.accessToken;
-  const as = (method, path) =>
-    request(app)[method](`/api/v1${path}`).set('Authorization', `Bearer ${token}`);
-  const child = await as('post', '/children')
-    .send({ displayName: 'Mia', avatarId: 'avatar.fox', grade: 1 })
-    .expect(201);
-  const childId = child.body.child.id;
-  return {
-    childId,
-    as,
-    progress: (id = childId) => as('get', `/children/${id}/progress`),
-    send: (body, id = childId) => as('post', `/children/${id}/lesson-results`).send(body),
-  };
-}
+const newInstall = () => crypto.randomUUID();
+const send = (installId, body) =>
+  request(app).post(`/api/v1/installs/${installId}/lesson-results`).send(body);
 
 /**
  * A lesson result as the app sends it. `firstTry` activities are right on the first try, the
@@ -56,7 +25,8 @@ function resultFor(lessonId, { firstTry, finishedAt = new Date(), ...extra } = {
   return {
     clientResultId: crypto.randomUUID(),
     lessonId,
-    contentVersion: numeria.version,
+    contentVersion: getWorld(lesson.worldId).version,
+    appVersion: '1.0.0',
     startedAt: new Date(finishedAt.getTime() - 5 * 60 * 1000).toISOString(),
     finishedAt: finishedAt.toISOString(),
     localDate: finishedAt.toISOString().slice(0, 10),
@@ -65,6 +35,9 @@ function resultFor(lessonId, { firstTry, finishedAt = new Date(), ...extra } = {
         ? { activityId, correct: true, tries: 1, hintUsed: false, timeMs: 8000 }
         : { activityId, correct: false, tries: 3, hintUsed: true, timeMs: 20000 },
     ),
+    level: 1,
+    quests: [],
+    badges: [],
     ...extra,
   };
 }
@@ -72,348 +45,205 @@ function resultFor(lessonId, { firstTry, finishedAt = new Date(), ...extra } = {
 beforeAll(startTestDb);
 afterAll(stopTestDb);
 beforeEach(async () => {
-  await Promise.all(
-    [
-      Parent,
-      RefreshToken,
-      ChildProfile,
-      PlayerStats,
-      Inventory,
-      Attempt,
-      LearningProgress,
-      QuestProgress,
-    ].map((m) => m.deleteMany({})),
-  );
+  await Promise.all([Install.deleteMany({}), LessonResult.deleteMany({})]);
 });
 
-describe('GET /children/:id/progress', () => {
-  it('is empty for a new child', async () => {
-    const p = await newParentWithChild();
-    const res = await p.progress().expect(200);
-    expect(res.body).toEqual({
-      stats: {
-        xp: 0,
-        level: 1,
-        coins: 0,
-        totalStars: 0,
-        daysPlayed: 0,
-        lastDayPlayed: null,
-        retrySuccesses: 0,
-      },
-      lessons: [],
-      quests: [],
-      achievements: [],
-      inventory: {
-        owned: [],
-        equipped: { hat: null, outfit: null, accessory: null, pet: null },
-      },
+describe('POST /installs/:installId/lesson-results', () => {
+  it('stores a result with stars worked out on the server, and the install', async () => {
+    const id = newInstall();
+    const res = await send(
+      id,
+      resultFor('numeria.l01', {
+        firstTry: 8,
+        level: 2,
+        quests: ['numeria.q1'],
+        badges: ['ach.first-light'],
+      }),
+    ).expect(201);
+    expect(res.body).toEqual({ saved: true });
+
+    const stored = await LessonResult.findOne({ installId: id }).lean();
+    expect(stored).toMatchObject({
+      lessonId: 'numeria.l01',
+      worldId: 'numeria',
+      appVersion: '1.0.0',
+      firstTryCorrect: 8,
+      stars: 2,
     });
-  });
+    expect(stored.activities[9]).toMatchObject({ correct: false, revealed: true });
 
-  it("is a 404 for someone else's child", async () => {
-    const a = await newParentWithChild();
-    const b = await newParentWithChild();
-    expect((await a.progress(b.childId)).status).toBe(404);
-    expect((await a.send(resultFor('numeria.l01'), b.childId)).status).toBe(404);
-  });
-
-  it('needs a login', async () => {
-    const p = await newParentWithChild();
-    const res = await request(app).get(`/api/v1/children/${p.childId}/progress`);
-    expect(res.status).toBe(401);
-  });
-});
-
-describe('POST /children/:id/lesson-results', () => {
-  it('works out stars and rewards on the server', async () => {
-    const p = await newParentWithChild();
-    const res = await p.send(resultFor('numeria.l01')).expect(200);
-
-    // 10 first-try answers (10 XP + 1 coin each), first completion (20 XP + 10 coins),
-    // 3 new stars (5 coins each).
-    expect(res.body.result).toEqual({
-      stars: 3,
-      firstTryCorrect: 10,
-      rewards: { xp: 120, coins: 35 },
-    });
-    expect(res.body.levelUp).toEqual({ from: 1, to: 2 });
-    expect(res.body.questsCompleted).toEqual([]);
-    // A first lesson with 3 stars: First Light and Shining Star, 25 coins each.
-    expect(res.body.achievementsUnlocked).toEqual(['ach.first-light', 'ach.shining-star']);
-    expect(res.body.progress.stats).toEqual({
-      xp: 120,
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install).toMatchObject({
+      appVersion: '1.0.0',
       level: 2,
-      coins: 35 + 50,
-      totalStars: 3,
-      daysPlayed: 1,
-      lastDayPlayed: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
-      retrySuccesses: 0,
+      quests: ['numeria.q1'],
+      badges: ['ach.first-light'],
     });
-    expect(res.body.progress.achievements).toEqual([
-      { achievementId: 'ach.first-light', unlockedAt: expect.any(String) },
-      { achievementId: 'ach.shining-star', unlockedAt: expect.any(String) },
+    expect(install.lessons).toEqual([
+      expect.objectContaining({ lessonId: 'numeria.l01', bestStars: 2, completions: 1 }),
     ]);
-    expect(res.body.progress.lessons).toEqual([
-      { lessonId: 'numeria.l01', bestStars: 3, completions: 1 },
+  });
+
+  it('stores nothing that says who plays', async () => {
+    const id = newInstall();
+    await send(id, resultFor('numeria.l01')).expect(201);
+    const all = JSON.stringify([
+      await Install.findOne({ installId: id }).lean(),
+      await LessonResult.findOne({ installId: id }).lean(),
     ]);
-    // Quest progress for the world, ready for the quest log.
-    expect(res.body.progress.quests).toEqual([
-      { questId: 'numeria.q1', progress: 1, target: 3, completedAt: null },
-      { questId: 'numeria.q2', progress: 3, target: 15, completedAt: null },
-      { questId: 'numeria.q3', progress: 1, target: 10, completedAt: null },
-    ]);
-
-    const attempt = await Attempt.findOne({ childId: p.childId }).lean();
-    expect(attempt).toMatchObject({ lessonId: 'numeria.l01', stars: 3, firstTryCorrect: 10 });
-    expect(attempt.durationMs).toBe(10 * 8000);
-  });
-
-  it('gives a replay the replay reward and keeps the best stars', async () => {
-    const p = await newParentWithChild();
-    await p.send(resultFor('numeria.l01')).expect(200);
-    const res = await p.send(resultFor('numeria.l01', { firstTry: 5 })).expect(200);
-
-    // 5 first-try (50 XP, 5 coins) + 5 revealed (2 XP each) + replay (10 XP, 2 coins), no new stars.
-    expect(res.body.result).toEqual({
-      stars: 1,
-      firstTryCorrect: 5,
-      rewards: { xp: 70, coins: 7 },
-    });
-    expect(res.body.progress.lessons).toEqual([
-      { lessonId: 'numeria.l01', bestStars: 3, completions: 2 },
-    ]);
-    expect(res.body.achievementsUnlocked).toEqual([]);
-    expect(res.body.progress.stats).toMatchObject({ xp: 190, coins: 42 + 50, totalStars: 3 });
-  });
-
-  it('sending the same result twice gives its rewards once', async () => {
-    const p = await newParentWithChild();
-    const result = resultFor('numeria.l01');
-    const first = await p.send(result).expect(200);
-    const second = await p.send(result).expect(200);
-
-    expect(second.body).toEqual(first.body);
-    expect(second.body.progress.stats).toMatchObject({ xp: 120, coins: 35 + 50 });
-    expect(await Achievement.countDocuments({ childId: p.childId })).toBe(2);
-    expect(await Attempt.countDocuments({ childId: p.childId })).toBe(1);
-    expect((await LearningProgress.findOne({ childId: p.childId })).completions).toBe(1);
-  });
-
-  it('two copies of a result sent at the same time are saved once', async () => {
-    const p = await newParentWithChild();
-    const result = resultFor('numeria.l01');
-    const [a, b] = await Promise.all([p.send(result), p.send(result)]);
-
-    expect([a.status, b.status]).toEqual([200, 200]);
-    expect(await Attempt.countDocuments({ childId: p.childId })).toBe(1);
-    expect((await p.progress()).body.stats).toMatchObject({ xp: 120, coins: 35 + 50 });
-    expect(await Achievement.countDocuments({ childId: p.childId })).toBe(2);
-  });
-
-  it('never takes rewards or stars from the app', async () => {
-    const p = await newParentWithChild();
-    const res = await p.send({ ...resultFor('numeria.l01'), rewards: { xp: 99999, coins: 99999 } });
-    expect(res.status).toBe(400);
-    expect(res.body.error.details).toContainEqual({ field: 'rewards', issue: 'unknown field' });
-  });
-
-  it.each([['an unknown lesson', { lessonId: 'numeria.l99' }, 'lessonId']])(
-    'rejects %s',
-    async (_name, change, field) => {
-      const p = await newParentWithChild();
-      const res = await p.send({ ...resultFor('numeria.l01'), ...change });
-      expect(res.status).toBe(400);
-      expect(res.body.error.details[0].field).toBe(field);
-    },
-  );
-
-  it("rejects activities that don't match the lesson", async () => {
-    const p = await newParentWithChild();
-    const result = resultFor('numeria.l01');
-
-    const missing = { ...result, activities: result.activities.slice(1) };
-    const reordered = { ...result, activities: [...result.activities].reverse() };
-    const other = resultFor('numeria.l02', { clientResultId: result.clientResultId });
-    for (const body of [missing, reordered, { ...other, lessonId: 'numeria.l01' }]) {
-      const res = await p.send(body);
-      expect(res.status).toBe(400);
-      expect(res.body.error.details[0].field).toBe('activities');
+    for (const field of ['displayName', 'name', 'avatar', 'email', 'device', 'ip']) {
+      expect(all).not.toMatch(new RegExp(`"${field}"`, 'i'));
     }
   });
 
-  it('rejects a correct answer with no tries, and tries outside 1–3', async () => {
-    const p = await newParentWithChild();
-    const result = resultFor('numeria.l01');
-    const noTries = structuredClone(result);
-    delete noTries.activities[0].tries;
-    expect((await p.send(noTries)).body.error.details[0].field).toBe('activities.0.tries');
-
-    const tooMany = structuredClone(result);
-    tooMany.activities[0].tries = 4;
-    expect((await p.send(tooMany)).status).toBe(400);
+  it('refuses a name, avatar or any other field it does not know', async () => {
+    const res = await send(
+      newInstall(),
+      resultFor('numeria.l01', { displayName: 'Mia', avatarId: 'avatar.fox' }),
+    ).expect(400);
+    expect(res.body.error.details.map((d) => d.field).sort()).toEqual(['avatarId', 'displayName']);
+    expect(await LessonResult.countDocuments()).toBe(0);
   });
 
-  it('takes results up to 30 days old, but not older and not from the future', async () => {
-    const p = await newParentWithChild();
-    const day = 24 * 60 * 60 * 1000;
-    const old = await p.send(
-      resultFor('numeria.l01', { finishedAt: new Date(Date.now() - 29 * day) }),
-    );
-    expect(old.status).toBe(200);
-
-    const tooOld = await p.send(
-      resultFor('numeria.l01', { finishedAt: new Date(Date.now() - 31 * day) }),
-    );
-    expect(tooOld.status).toBe(400);
-    expect(tooOld.body.error.details[0]).toEqual({
-      field: 'finishedAt',
-      issue: 'is more than 30 days ago',
-    });
-
-    const future = await p.send(
-      resultFor('numeria.l01', { finishedAt: new Date(Date.now() + 60 * 60 * 1000) }),
-    );
-    expect(future.status).toBe(400);
+  it('counts a result sent twice once', async () => {
+    const id = newInstall();
+    const body = resultFor('numeria.l01');
+    await send(id, body).expect(201);
+    const again = await send(id, body).expect(200);
+    expect(again.body).toEqual({ saved: false });
+    expect(await LessonResult.countDocuments()).toBe(1);
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install.lessons[0].completions).toBe(1);
   });
 
-  it('counts skipped activities neither way', async () => {
-    const p = await newParentWithChild();
-    const result = resultFor('numeria.l01');
-    result.activities[9] = {
-      activityId: result.activities[9].activityId,
-      skipped: true,
-      timeMs: 0,
-    };
-    const res = await p.send(result).expect(200);
-    expect(res.body.result).toMatchObject({ stars: 3, firstTryCorrect: 9 });
+  it('counts each install once per crystal, keeping the best stars', async () => {
+    const id = newInstall();
+    await send(id, resultFor('numeria.l01', { firstTry: 5 })).expect(201);
+    await send(id, resultFor('numeria.l01', { firstTry: 10 })).expect(201);
+    await send(id, resultFor('numeria.l01', { firstTry: 0 })).expect(201);
+    await send(newInstall(), resultFor('numeria.l01')).expect(201);
+
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install.lessons).toHaveLength(1);
+    expect(install.lessons[0]).toMatchObject({ bestStars: 3, completions: 3 });
+    expect(await LessonResult.countDocuments({ installId: id })).toBe(3);
+    expect(await Install.countDocuments({ 'lessons.lessonId': 'numeria.l01' })).toBe(2);
   });
 
-  it('completes a quest once, with its reward, and never again on replays', async () => {
-    const p = await newParentWithChild();
-    await p.send(resultFor('numeria.l01')).expect(200);
-    await p.send(resultFor('numeria.l02')).expect(200);
-    const third = await p.send(resultFor('numeria.l03', { firstTry: 0 })).expect(200);
-
-    // l03 with no first-try answers: 10 revealed (20 XP), first time (20 XP, 10 coins), 1 new star.
-    expect(third.body.result.rewards).toEqual({ xp: 40, coins: 15 });
-    expect(third.body.questsCompleted).toEqual([
-      { questId: 'numeria.q1', rewards: { xp: 50, coins: 30 } },
+  it('takes lessons from every world', async () => {
+    const id = newInstall();
+    for (const lessonId of ['numeria.l01', 'letterwood.l01', 'sproutspire.l01']) {
+      await send(id, resultFor(lessonId)).expect(201);
+    }
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install.lessons.map((l) => l.lessonId)).toEqual([
+      'numeria.l01',
+      'letterwood.l01',
+      'sproutspire.l01',
     ]);
-    const before = third.body.progress.stats;
-    expect(third.body.progress.quests[0]).toMatchObject({
-      questId: 'numeria.q1',
-      progress: 3,
-      target: 3,
-      completedAt: expect.any(String),
+  });
+
+  it('keeps only quests and badges that exist, and never lowers the level', async () => {
+    const id = newInstall();
+    await send(
+      id,
+      resultFor('numeria.l01', {
+        level: 4,
+        quests: ['numeria.q1', 'numeria.q99'],
+        badges: ['ach.first-light', 'ach.made-up'],
+      }),
+    ).expect(201);
+    await send(id, resultFor('numeria.l02', { level: 3, quests: ['numeria.q1'] })).expect(201);
+
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install.level).toBe(4);
+    expect(install.quests).toEqual(['numeria.q1']);
+    expect(install.badges).toEqual(['ach.first-light']);
+  });
+
+  it('keeps the latest app version, even when results arrive out of order', async () => {
+    const id = newInstall();
+    const now = Date.now();
+    await send(
+      id,
+      resultFor('numeria.l02', { appVersion: '1.1.0', finishedAt: new Date(now) }),
+    ).expect(201);
+    await send(
+      id,
+      resultFor('numeria.l01', { appVersion: '1.0.0', finishedAt: new Date(now - 3600e3) }),
+    ).expect(201);
+    const install = await Install.findOne({ installId: id }).lean();
+    expect(install.appVersion).toBe('1.1.0');
+    expect(install.firstSeenAt.getTime()).toBe(now - 3600e3);
+  });
+
+  it('refuses lessons and activities that are not in the content', async () => {
+    const id = newInstall();
+    await send(id, resultFor('numeria.l01', { lessonId: 'numeria.l99' })).expect(400);
+
+    const wrongActivities = resultFor('numeria.l01');
+    wrongActivities.activities = resultFor('numeria.l02').activities;
+    const res = await send(id, wrongActivities).expect(400);
+    expect(res.body.error.details[0]).toEqual({
+      field: 'activities',
+      issue: "the activities don't match this lesson",
     });
 
-    const replay = await p.send(resultFor('numeria.l03', { firstTry: 0 })).expect(200);
-    expect(replay.body.questsCompleted).toEqual([]);
-    expect(replay.body.progress.stats.xp).toBe(before.xp + replay.body.result.rewards.xp);
+    const missing = resultFor('numeria.l01');
+    missing.activities.pop();
+    await send(id, missing).expect(400);
+    expect(await LessonResult.countDocuments()).toBe(0);
   });
 
-  it("takes Letterwood's lessons, and finishing them all gives Scribble's quill", async () => {
-    const letterwood = getWorld('letterwood');
-    expect(letterwood.lessonIds).toHaveLength(10);
-    const p = await newParentWithChild();
-    const done = [];
-    let last;
-    for (const lessonId of letterwood.lessonIds) {
-      last = await p.send(resultFor(lessonId)).expect(200);
-      done.push(...last.body.questsCompleted.map((q) => q.questId));
-    }
-    expect(done).toEqual(['letterwood.q1', 'letterwood.q2', 'letterwood.q3']);
-    expect(last.body.questsCompleted[0].itemId).toBe('item.accessory.scribbles-quill');
-    expect(last.body.progress.inventory.owned).toEqual(['item.accessory.scribbles-quill']);
-    expect(last.body.progress.stats).toMatchObject({ totalStars: 30, xp: 10 * 120 + 3 * 50 });
+  it('refuses impossible answers and times', async () => {
+    const id = newInstall();
+    const tooManyTries = resultFor('numeria.l01');
+    tooManyTries.activities[0].tries = 7;
+    await send(id, tooManyTries).expect(400);
+
+    const noAnswer = resultFor('numeria.l01');
+    delete noAnswer.activities[0].correct;
+    await send(id, noAnswer).expect(400);
+
+    const future = resultFor('numeria.l01', { finishedAt: new Date(Date.now() + 3600e3) });
+    await send(id, future).expect(400);
+
+    const old = resultFor('numeria.l01', { finishedAt: new Date(Date.now() - 100 * 86400e3) });
+    await send(id, old).expect(400);
+    expect(await LessonResult.countDocuments()).toBe(0);
   });
 
-  it("takes Sproutspire's lessons: Bramble's quests, his magnifying glass and the hero badge", async () => {
-    const sproutspire = getWorld('sproutspire');
-    expect(sproutspire.lessonIds).toHaveLength(10);
-    const p = await newParentWithChild();
-    const done = [];
-    let last;
-    for (const lessonId of sproutspire.lessonIds) {
-      last = await p.send(resultFor(lessonId)).expect(200);
-      done.push(...last.body.questsCompleted.map((q) => q.questId));
-    }
-    expect(done).toEqual(['sproutspire.q1', 'sproutspire.q2', 'sproutspire.q3']);
-    expect(last.body.questsCompleted[0].itemId).toBe('item.accessory.brambles-magnifier');
-    expect(last.body.progress.inventory.owned).toEqual(['item.accessory.brambles-magnifier']);
-    expect(last.body.achievementsUnlocked).toContain('ach.sproutspire-hero');
-    expect(last.body.progress.stats).toMatchObject({ totalStars: 30, xp: 10 * 120 + 3 * 50 });
-  });
-
-  it('rejects a lesson whose world is not open yet', async () => {
-    WORLDS_NOT_OPEN.add('letterwood');
+  it('refuses results for a world that is not open yet', async () => {
+    WORLDS_NOT_OPEN.add('numeria');
     try {
-      const p = await newParentWithChild();
-      const res = await p.send(resultFor('letterwood.l01'));
-      expect(res.status).toBe(400);
-      expect(res.body.error.details[0].field).toBe('lessonId');
+      await send(newInstall(), resultFor('numeria.l01')).expect(400);
     } finally {
-      WORLDS_NOT_OPEN.delete('letterwood');
+      WORLDS_NOT_OPEN.delete('numeria');
     }
   });
 
-  it('finishing every Numeria lesson completes Master of Numeria and gives the spectacles', async () => {
-    const p = await newParentWithChild();
-    let last;
-    for (const lessonId of numeria.lessonIds) {
-      last = await p.send(resultFor(lessonId)).expect(200);
+  it('only takes a random install ID', async () => {
+    for (const bad of ['mia', '123', 'ffffffff-ffff-ffff-ffff-ffffffffffff']) {
+      await send(bad, resultFor('numeria.l01')).expect(400);
     }
-    expect(last.body.questsCompleted.map((q) => q.questId)).toEqual(['numeria.q3']);
-    expect(last.body.questsCompleted[0].itemId).toBe('item.accessory.hoots-spectacles');
-    expect(last.body.progress.inventory.owned).toEqual(['item.accessory.hoots-spectacles']);
-    expect(last.body.progress.quests.every((q) => q.completedAt)).toBe(true);
-
-    // 10 perfect lessons (120 XP, 35 coins each), three quests (50 XP, 30 coins each) and the
-    // badges on the way (25 coins each), Numeria Hero last.
-    const badges = last.body.progress.achievements.map((a) => a.achievementId);
-    expect(badges).toEqual(
-      expect.arrayContaining([
-        'ach.first-light',
-        'ach.shining-star',
-        'ach.perfect-five',
-        'ach.star-collector',
-        'ach.numeria-hero',
-      ]),
-    );
-    expect(last.body.achievementsUnlocked).toContain('ach.numeria-hero');
-    expect(last.body.progress.stats).toMatchObject({
-      xp: 10 * 120 + 3 * 50,
-      coins: 10 * 35 + 3 * 30 + 25 * badges.length,
-      totalStars: 30,
-    });
-
-    // Playing again doesn't give the item twice.
-    await p.send(resultFor('numeria.l10')).expect(200);
-    const inv = await Inventory.findOne({ childId: p.childId }).lean();
-    expect(inv.owned).toHaveLength(1);
+    expect(await Install.countDocuments()).toBe(0);
   });
 
-  it('counts each local date played once', async () => {
-    const p = await newParentWithChild();
-    await p.send(resultFor('numeria.l01', { localDate: '2026-12-01' })).expect(200);
-    await p.send(resultFor('numeria.l01', { localDate: '2026-12-01' })).expect(200);
-    const res = await p.send(resultFor('numeria.l01', { localDate: '2026-12-02' })).expect(200);
-    expect(res.body.progress.stats.daysPlayed).toBe(2);
+  it('limits how many results one install can send', async () => {
+    const limited = createApp(testConfig({ INSTALL_RATE_LIMIT_MAX: '2' }));
+    const id = newInstall();
+    const post = (installId) =>
+      request(limited)
+        .post(`/api/v1/installs/${installId}/lesson-results`)
+        .send(resultFor('numeria.l01'));
+    await post(id).expect(201);
+    await post(id).expect(201);
+    const res = await post(id).expect(429);
+    expect(res.body.error.code).toBe('RATE_LIMITED');
+    await post(newInstall()).expect(201); // another install is not held back
   });
 
-  it('deleting the child deletes their progress too', async () => {
-    const p = await newParentWithChild();
-    await p.send(resultFor('numeria.l01')).expect(200);
-    await p.as('delete', `/children/${p.childId}`).expect(204);
-    for (const Model of [
-      Attempt,
-      LearningProgress,
-      QuestProgress,
-      PlayerStats,
-      Inventory,
-      Achievement,
-    ]) {
-      expect(await Model.countDocuments({ childId: p.childId })).toBe(0);
-    }
+  it('keeps numeria results valid for the current content version', () => {
+    expect(numeria.version).toMatch(/^\d+\.\d+\.\d+$/);
   });
 });

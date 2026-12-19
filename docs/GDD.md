@@ -1,6 +1,6 @@
 # BrainQuest Kids: Game Design Document
 
-**Version:** 1.0 · **Status:** ✅ Approved (2026-12-17) · **Scope:** MVP, with the full vision in the appendix
+**Version:** 1.1 · **Status:** ✅ Approved (2026-12-17), simplified 2026-12-19 · **Scope:** MVP, with the full vision in the appendix
 
 Decisions made during review are recorded in [section 14](#14-decisions-log). Update this document and the log whenever a design decision changes.
 
@@ -8,14 +8,14 @@ Decisions made during review are recorded in [section 14](#14-decisions-log). Up
 
 ## 1. Vision
 
-BrainQuest Kids is an adventure game where learning *is* the adventure. Children explore magical worlds, help characters and restore lost light by solving short, well-designed learning activities. Parents get a safe, ad-free app and a clear view of what their child is learning.
+BrainQuest Kids is an adventure game where learning *is* the adventure. Children explore magical worlds, help characters and restore lost light by solving short, well-designed learning activities. Families get a safe, ad-free app that opens straight into play: no accounts, no sign-up.
 
 ### Design pillars
 
 1. **Learning is the gameplay.** Every activity teaches or practises a real skill. There are no filler mini-games between lessons.
 2. **Always encouraging.** Mistakes lead to hints, never to punishment. There are no lives, timers or "game over" screens.
 3. **Short, satisfying sessions.** A lesson takes 5–8 minutes. Something rewarding happens at least every minute.
-4. **Trust for parents.** No ads, no in-app purchases, no tracking, no manipulative design.
+4. **Trust for families.** No ads, no in-app purchases, no accounts, no tracking, no manipulative design.
 
 ## 2. Audience
 
@@ -24,7 +24,7 @@ BrainQuest Kids is an adventure game where learning *is* the adventure. Children
 | Ages | 6–8 | 6–12 |
 | Grades | 1–2 | 1–6 |
 | Reading level | Early readers: every prompt has read-aloud | Independent readers from grade 3 |
-| Who installs it | A parent | A parent (school use later, maybe) |
+| Who installs it | A family, from an APK link (stores later) | A family (school use later, maybe) |
 
 **Assumptions about players aged 6–8:**
 - Many can't read instructions fluently, so every instruction can be heard and is backed by a picture or demonstration.
@@ -54,6 +54,10 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 
 All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1.
 
+### Who plays
+
+One player per phone. The app opens straight on **Choose a world**: there is no welcome screen, sign-up, log-in or "Who's playing?". A new player is called **Quester** with a starter avatar; both can be changed in Settings. Progress is saved on the phone (section 13).
+
 ### Lesson topics
 
 **Numeria (Math):** counting to 20 · counting to 100 · comparing numbers · addition within 10 · subtraction within 10 · addition within 20 · subtraction within 20 · shapes · telling time (hours and half hours) · money basics
@@ -68,36 +72,32 @@ Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 
 ```mermaid
 flowchart LR
-    A[Choose profile] --> B[World select]
-    B --> C[World map]
+    B[Choose a world] --> C[World map]
     C --> D[Tap a crystal node]
     D --> E[Lesson: 8–12 activities]
     E --> F[Results: stars]
-    F --> G[Rewards: XP, coins, level-up]
+    F --> G[Rewards: XP, level-up]
     G --> H{Quest or achievement done?}
     H -- yes --> I[Celebration + bonus]
     H -- no --> J[Next node unlocks]
     I --> J
     J --> C
-    C -. spend coins .-> K[Shop / wardrobe]
-    K -.-> C
 ```
 
-**In words:** pick a crystal on the map → play a short lesson → earn stars, XP and coins → watch the crystal light up and the next one unlock → occasionally finish a quest or badge → spend coins on the character → pick the next crystal.
+**In words:** pick a crystal on the map → play a short lesson → earn stars and XP → watch the crystal light up and the next one unlock → now and then finish a quest or win a badge → pick the next crystal.
 
 ### Reward rhythm
 
 | How often | What the child gets |
 |---|---|
 | Every activity (~30–40 s) | Instant feedback: sparkle and sound on correct, gentle encouragement on wrong |
-| Every lesson (~5–8 min) | Stars, XP bar filling, coins counting up, crystal relit, next node unlocked |
+| Every lesson (~5–8 min) | Stars, XP bar filling, crystal relit, next node unlocked |
 | Every 1–2 lessons | A level-up (early on) |
 | Every 3–4 lessons | A quest step or achievement |
-| Whenever they choose | Buy and wear a new item |
 
 ### Session shape
 
-A typical session is **2–3 lessons (10–20 minutes)**. After about 20 minutes of play, Pip suggests a break at the next lesson end ("Great questing! Time to rest your eyes?"). The child can carry on; it's a nudge, not a lock. Parent-set time limits come post-MVP (Phase 6.5).
+A typical session is **2–3 lessons (10–20 minutes)**. After about 20 minutes of play, Pip suggests a break at the next lesson end ("Great questing! Time to rest your eyes?"). The child can carry on; it's a nudge, not a lock.
 
 ## 6. Lessons and activities
 
@@ -106,7 +106,7 @@ A typical session is **2–3 lessons (10–20 minutes)**. After about 20 minutes
 1. **Intro** (10–15 s): the guide states the goal in one sentence, read aloud.
 2. **Activities**: 8–12, mixed types, gently increasing in difficulty within the lesson.
 3. **Results**: stars and a short message from the guide.
-4. **Rewards**: XP, coins, level-up if any.
+4. **Rewards**: XP, level-up if any.
 
 ### Activity types (MVP)
 
@@ -145,8 +145,7 @@ Finishing a lesson always earns at least one star, so every child can always mov
 ### Unlocking
 
 - **Within a world:** the next node unlocks when the previous one has at least 1 star (i.e. it's been completed).
-- **Between worlds:** both MVP worlds are open from the start.
-- **Shop items:** some items need a minimum level (see section 9).
+- **Between worlds:** every world is open from the start.
 
 ### XP and levels
 
@@ -167,66 +166,48 @@ XP needed to go from level L to L+1 is **100 + 50 × (L − 1)**.
 | 11 | 550 | 3,250 |
 | 12 | 600 | 3,850 |
 
-The curve continues the same way, with no level cap. Each level-up has a celebration and, at levels 3, 5, 8 and 10, unlocks new shop items.
+The curve continues the same way, with no level cap. Each level-up has a celebration.
 
-## 8. Reward economy
+## 8. Rewards
+
+XP is the only reward to collect. There are no coins, shop or items (decision 10).
 
 ### Rewards table
 
-| Action | XP | Coins |
-|---|---|---|
-| Activity correct on 1st try | 10 | 1 |
-| Activity correct on 2nd or 3rd try | 5 | 0 |
-| Activity answer revealed | 2 | 0 |
-| Lesson completed (first time) | 20 | 10 |
-| Lesson replayed | 10 | 2 |
-| Each **new** star earned on a lesson | — | 5 |
-| Quest completed | 50 | 30 |
-| Achievement unlocked | — | 25 |
+| Action | XP |
+|---|---|
+| Activity correct on 1st try | 10 |
+| Activity correct on 2nd or 3rd try | 5 |
+| Activity answer revealed | 2 |
+| Lesson completed (first time) | 20 |
+| Lesson replayed | 10 |
+| Quest completed | 50 |
 
-"New" stars means stars above the lesson's previous best. Getting 3 stars, then replaying for 3 stars again, gives no star coins the second time. This rewards improving without encouraging endless replay grinding.
+Badges give no XP: the badge is the reward.
 
 ### Example: a perfect first run of a 10-activity lesson
 
-- 10 activities × 10 XP = 100 XP, 10 coins
-- Lesson completed = 20 XP, 10 coins
-- 3 new stars = 15 coins
-- **Total: 120 XP, 35 coins**
+- 10 activities × 10 XP = 100 XP
+- Lesson completed = 20 XP
+- **Total: 120 XP**
 
-### What the MVP gives in total (one child, both worlds)
+### What the three worlds give in total
 
-| Source | XP | Coins |
-|---|---|---|
-| 20 lessons, average run (8 of 10 first try, 2 stars: 110 XP, 28 coins each) | 2,200 | 560 |
-| 20 lessons, perfect (120 XP, 35 coins each) | 2,400 | 700 |
-| 6 quests | 300 | 180 |
-| 13 achievements | — | 325 |
-| **Total, average play with no replays** | **2,500 (level 9)** | **1,065** |
-| **Total, perfect play with no replays** | **2,700 (level 10)** | **1,205** |
+| Source | XP |
+|---|---|
+| 30 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 3,300 |
+| 30 lessons, perfect (120 XP each) | 3,600 |
+| 9 quests | 450 |
+| **Total, average play with no replays** | **3,750 (level 11)** |
+| **Total, perfect play with no replays** | **4,050 (level 12)** |
 
-So completing all MVP content puts a child at about **level 9–10**, with level-ups after nearly every lesson at the start and every 2–3 lessons near the end.
+So finishing all three worlds puts a player at about **level 11–12**, with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
 
-### Coin sinks
+## 9. Character
 
-Coins are only spent on cosmetic items (section 9). The MVP shop's 20 items cost about **1,470 coins in total**, a bit more than even a perfect run gives, so a child who wants everything replays some lessons to raise their stars. That's the replay we want.
-
-## 9. Character, shop and inventory
-
-- **Starter avatars:** 8 to choose from at profile creation, in a mix of looks so every child can find one that feels like them: **4 human kids** (varied skin tones, hair and styles) and **4 animal characters**.
-- **Slots:** hat, outfit, accessory, pet companion.
-- **MVP catalog:** about 20 items.
-
-| Price band | Count | Examples | Level needed |
-|---|---|---|---|
-| 30–50 coins | 8 | Basic caps, colored coats, star badge | 1 |
-| 60–90 coins | 7 | Wizard hat, explorer outfit, crystal wand | 3–5 |
-| 100–150 coins | 5 | Pets (baby dragon, owl chick, glow fox), royal crown | 8–10 |
-
-- Items are **cosmetic only**: they never affect learning or difficulty.
-- Items are **only ever bought with earned coins.** No real money, no random boxes.
-- The character appears on the map, the HUD and the profile chooser.
-- **The full catalog** (names, prices, levels) is in `content/global/items.json` and listed in [Phase 4.2](phases/4.2-character-inventory.md). Until the drawn layers in 4.5, items show as emoji around the avatar: the hat on top, the outfit colors the ring, the accessory as a corner badge, the pet beside.
-- Quest prizes (e.g. Hoot's Spectacles) are worn like shop items but can't be bought.
+- **Starter avatars:** 8 to choose from in Settings, in a mix of looks so every child can find one that feels like them: **4 human kids** (varied skin tones, hair and styles) and **4 animal characters**.
+- The avatar appears on the map and the HUD, with the player's name.
+- There are no outfits, items or shop (decision 10).
 
 ## 10. Quests
 
@@ -255,7 +236,7 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 2. *Bramble's Lab Notes* — get 3 stars on 3 Sproutspire lessons.
 3. *Keeper of Sproutspire* — complete all 10 Sproutspire lessons.
 
-Each quest gives 50 XP and 30 coins, and the final quest of each world also gives a unique item (Hoot's Spectacles, Scribble's Quill, Bramble's Magnifying Glass).
+Each quest gives 50 XP.
 
 ## 11. Achievements (MVP)
 
@@ -273,10 +254,9 @@ Each quest gives 50 XP and 30 coins, and the final quest of each world also give
 | 10 | Three-Day Quester | Play on 3 different days |
 | 11 | Numeria Hero | Complete all Numeria lessons |
 | 12 | Letterwood Hero | Complete all Letterwood lessons |
-| 14 | Sproutspire Hero | Complete all Sproutspire lessons (Phase 6.1) |
-| 13 | First Treasure | Buy your first item |
+| 13 | Sproutspire Hero | Complete all Sproutspire lessons (Phase 6.1) |
 
-Locked badges show as silhouettes with a hint about how to earn them, and a progress bar where there is a count ("12 / 25"). Each badge gives 25 coins once. A new badge pops up full screen with confetti (after quests, before a level-up). Until the drawn art in 4.5, each badge is an emoji on a gold medal. Badges are checked against everything done so far, so one earned before badges existed unlocks on the next lesson. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
+Locked badges show as silhouettes with a hint about how to earn them, and a progress bar where there is a count ("12 / 25"). A new badge pops up full screen with confetti (after quests, before a level-up). Until the drawn art in 4.5, each badge is an emoji on a gold medal. Badges are checked against everything done so far, so a badge added in a new version unlocks on the next lesson. "Played on N days" achievements count days played, **not consecutive streaks**, so missing a day never takes anything away.
 
 ## 12. Look and feel
 
@@ -286,11 +266,11 @@ Locked badges show as silhouettes with a hint about how to earn them, and a prog
 - Each world has its own color palette: Numeria in teal and purple crystal tones, Letterwood in forest greens and warm paper colors.
 - Large, clear UI with rounded buttons, icons paired with words, and minimal text on screen.
 - **Asset source:** a mix. Licensed asset packs form the base (UI, icons, backgrounds), with AI-generated art filling gaps, all kept in one consistent style. An illustrator may refine the key characters later.
-- **MVP art (Phase 4.5):** the icon, splash, Pip, Professor Hoot, Scribble, clock faces and shapes are simple vector drawings made in code. Avatars, items, badges and map scenery are emoji until an art pack arrives.
+- **MVP art (Phase 4.5):** the icon, splash, Pip, Professor Hoot, Scribble, clock faces and shapes are simple vector drawings made in code. Avatars, badges and map scenery are emoji until an art pack arrives.
 
 ### Audio direction
 
-- Short, satisfying sound effects for taps, correct answers, coins, unlocks and level-ups.
+- Short, satisfying sound effects for taps, correct answers, rewards, unlocks and level-ups.
 - Calm, loopable background music per world, quiet enough not to distract.
 - Prompts are read aloud with device text-to-speech for the MVP. Recorded guide voices are a post-MVP idea.
 - Text-to-speech can't say a letter sound on its own, so letter sounds are taught through whole words ("Which picture starts like ball?").
@@ -307,16 +287,19 @@ Locked badges show as silhouettes with a hint about how to earn them, and a prog
 - No time pressure anywhere.
 - Supports the system text size within the layout's limits.
 
-## 13. Child-safety and ethical design rules
+## 13. Child-safety, privacy and ethical design rules
 
 These are rules for every phase, not features.
 
 - No ads, no in-app purchases, no third-party analytics or tracking.
 - No loot boxes or random rewards bought with anything.
 - No "your streak will be lost!" pressure, no countdown offers, no guilt messages.
-- No social features, chat or public profiles with children's data.
-- Children enter only a first name or nickname. Everything else is entered by the parent.
-- Anything that leaves the child area (settings, links, account) sits behind a parental gate.
+- No social features, chat, public profiles, leaderboards or rankings.
+- No accounts: nobody signs up or logs in. The only personal thing a player enters is a name or nickname, and it never leaves the phone.
+- The phone keeps all progress and the game works fully offline.
+- In the background, the app sends **anonymous play results** to our own server, for the owner's statistics: a random install ID, lesson results (lesson, stars, first-try answers, time, date), level, quests, badges and the app version. Never the name, avatar, email, account or device details. Play never waits for the server.
+- Players may see **group numbers** ("1,240 Questers have lit this crystal"), never anything about one player (Phase 6.0b).
+- Nothing in the app leaves it (no links out, no purchases), so no parental gate is needed.
 
 ## 14. Decisions log
 
@@ -331,6 +314,7 @@ These are rules for every phase, not features.
 | 7 | Language | English only for the MVP | 2026-12-17 |
 | 8 | Letter sounds | Taught through the first sounds of whole words, with text-to-speech; no recorded audio | 2026-12-18 |
 | 9 | Science World | *Sproutspire* with *Bramble* the hedgehog; 10 grade 1–2 topics; a hero badge, and Explorer's rule stays at two worlds | 2026-12-19 |
+| 10 | A simpler game | No parents, accounts or profiles: one player per phone, opening on Choose a world, with the name and avatar in Settings. No coins, shop, outfits or quest items; XP, levels, stars, quests (XP only) and badges (no reward) stay. Progress lives on the phone (SQLite). Anonymous play results go to our API and MongoDB Atlas for the owner's dashboard; players see group numbers only. Everyone starts fresh (Phase 6.0a) | 2026-12-19 |
 
 ## Appendix A: Full vision (post-MVP)
 
@@ -343,4 +327,4 @@ These are rules for every phase, not features.
 | Coding | *e.g. Gearworks* | 1–6 | 6.6 |
 | Life Skills | *e.g. Hearthvale* | 1–6 | 6.7 |
 
-Other post-MVP ideas: parent-set time limits, weekly parent summaries, recorded character voices, more activity types (block coding, word problems), seasonal events without time pressure, more languages.
+Other post-MVP ideas: recorded character voices, more activity types (block coding, word problems), seasonal events without time pressure, more languages.

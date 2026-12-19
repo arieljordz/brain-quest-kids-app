@@ -2,7 +2,7 @@ import { API_TIMEOUT_MS, API_URL } from '../config';
 
 /**
  * Error thrown for any failed API call. `code` matches the API's error codes (SRS §7.1),
- * e.g. "VALIDATION_FAILED", "UNAUTHENTICATED", or "NETWORK_ERROR" / "TIMEOUT" for connection problems.
+ * e.g. "VALIDATION_FAILED", "RATE_LIMITED", or "NETWORK_ERROR" / "TIMEOUT" for connection problems.
  */
 export class ApiError extends Error {
   constructor(code, message, { status = 0, details } = {}) {
@@ -15,13 +15,11 @@ export class ApiError extends Error {
 }
 
 /**
- * Calls the BrainQuest API and returns the parsed JSON body.
- *   const me = await apiRequest('/me', { token });
- *   await apiRequest('/children', { method: 'POST', body: { displayName: 'Mia' }, token });
- *
- * Phase 1.3 adds automatic access-token refresh on top of this.
+ * Calls the BrainQuest API and returns the parsed JSON body. The app only sends anonymous play
+ * results (sync/index.js); there are no accounts or tokens.
+ *   await apiRequest(`/installs/${installId}/lesson-results`, { method: 'POST', body });
  */
-export async function apiRequest(path, { method = 'GET', body, token, signal } = {}) {
+export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
   if (signal) signal.addEventListener('abort', () => controller.abort());
@@ -33,7 +31,6 @@ export async function apiRequest(path, { method = 'GET', body, token, signal } =
       headers: {
         Accept: 'application/json',
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        ...(token && { Authorization: `Bearer ${token}` }),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: controller.signal,

@@ -30,39 +30,21 @@ function createRateLimiter({ windowMs = FIFTEEN_MINUTES, max, keyGenerator, skip
 
 const ipKey = (req) => ipKeyGenerator(req.ip);
 
+/** General API limit: requests per 15 minutes per network (IP address). */
+function createApiRateLimiter({ max }) {
+  return createRateLimiter({ max, keyGenerator: (req) => `ip:${ipKey(req)}` });
+}
+
 /**
- * General API limit (SRS §8.1: 300 / 15 min per token). Requests with a valid access token are
- * counted per parent, everything else per IP, so made-up tokens can't dodge the limit.
+ * Lesson results per 15 minutes per install, on top of the per-network limit, so one install
+ * can't flood the statistics. A real player finishes a lesson every few minutes; a phone back
+ * online sends what it saved one at a time and waits when told to.
  */
-function createApiRateLimiter({ max, tokens }) {
+function createInstallRateLimiter({ max }) {
   return createRateLimiter({
     max,
-    keyGenerator: (req) => {
-      const match = /^Bearer (\S+)$/i.exec(req.get('authorization') ?? '');
-      if (match) {
-        try {
-          return `parent:${tokens.verifyAccessToken(match[1])}`;
-        } catch {
-          // invalid or expired: fall back to the IP
-        }
-      }
-      return `ip:${ipKey(req)}`;
-    },
+    keyGenerator: (req) => `install:${String(req.params.installId).slice(0, 64)}`,
   });
 }
 
-/** Sign-up and login limits (SRS §8.1: 10 / 15 min per IP and per email). */
-function createAuthRateLimiters({ max }) {
-  const emailOf = (req) =>
-    typeof req.body?.email === 'string' ? req.body.email.toLowerCase().trim() : '';
-  return [
-    createRateLimiter({ max, keyGenerator: ipKey }),
-    createRateLimiter({
-      max,
-      keyGenerator: (req) => `email:${emailOf(req)}`,
-      skip: (req) => !emailOf(req),
-    }),
-  ];
-}
-
-module.exports = { createRateLimiter, createApiRateLimiter, createAuthRateLimiters };
+module.exports = { createRateLimiter, createApiRateLimiter, createInstallRateLimiter };

@@ -1,13 +1,13 @@
 'use strict';
 
 /**
- * Quest progress (GDD §10). Every goal is worked out from the child's best stars on the quest's
+ * Quest progress (GDD §10). Every goal is worked out from the player's best stars on the quest's
  * world, so progress never drifts and a replay can't count twice. Only "this quest is done and its
  * reward was given" is stored, which is what makes the reward exactly-once.
  *
  * - `worldLessonIds`: the ids of the lessons on the quest's world map, in order. Goals only count
  *   these lessons.
- * - `bestStars`: lesson id → best stars for the child.
+ * - `bestStars`: lesson id → best stars for the player.
  */
 
 const MAX_STARS = 3;
@@ -53,16 +53,9 @@ function newlyCompletedQuests(quests, worldLessonIds, bestStars, completed = {})
   );
 }
 
-/** Adds up the rewards of several quests: `{ xp, coins, itemIds }`. */
-function questRewards(quests) {
-  return (quests ?? []).reduce(
-    (sum, q) => ({
-      xp: sum.xp + (q.rewards?.xp ?? 0),
-      coins: sum.coins + (q.rewards?.coins ?? 0),
-      itemIds: q.rewards?.itemId ? [...sum.itemIds, q.rewards.itemId] : sum.itemIds,
-    }),
-    { xp: 0, coins: 0, itemIds: [] },
-  );
+/** The XP several quests give together. */
+function questXp(quests) {
+  return (quests ?? []).reduce((sum, q) => sum + (q.rewards?.xp ?? 0), 0);
 }
 
 /**
@@ -77,6 +70,6 @@ module.exports = {
   questTarget,
   questProgress,
   newlyCompletedQuests,
-  questRewards,
+  questXp,
   currentQuest,
 };

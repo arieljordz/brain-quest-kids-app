@@ -3,8 +3,7 @@ import { Card, Screen, Text } from '../../components';
 import { getQuests, listWorlds } from '../../content';
 import QuestCard from '../../quests/QuestCard';
 import { COMING_SOON, questStatus } from '../../quests/logic';
-import { useBestStars, useChildProgress } from '../../stores/progressStore';
-import { useSessionStore } from '../../stores/sessionStore';
+import { useBestStars, useProgress } from '../../stores/progressStore';
 import strings from '../../strings';
 import { Guide } from '../../art/Characters';
 import { colors, spacing, worldColors } from '../../theme';
@@ -13,9 +12,8 @@ const t = strings.quests;
 
 // G7 Quest log: each open world's quests, the ones to do first, then the completed ones.
 export default function Quests() {
-  const child = useSessionStore((s) => s.activeChild);
-  const progress = useChildProgress(child?.id);
-  const bestStars = useBestStars(child?.id);
+  const progress = useProgress();
+  const bestStars = useBestStars();
   const worlds = listWorlds().filter((w) => !COMING_SOON.has(w.id));
 
   return (

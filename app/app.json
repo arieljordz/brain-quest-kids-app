@@ -28,7 +28,6 @@
     "plugins": [
       "expo-router",
       "expo-status-bar",
-      "expo-secure-store",
       [
         "expo-audio",
         {
@@ -45,7 +44,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#7B4FD6"
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "scheme": "brainquest"
   }

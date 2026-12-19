@@ -5,20 +5,16 @@ const {
   currentQuest,
   newlyCompletedQuests,
   questProgress,
-  questRewards,
+  questXp,
   questTarget,
 } = require('../quests');
 
 const world = Array.from({ length: 10 }, (_, i) => `w.l${String(i + 1).padStart(2, '0')}`);
-const quest = (id, goal, rewards = { xp: 50, coins: 30 }) => ({ id, worldId: 'w', goal, rewards });
+const quest = (id, goal, rewards = { xp: 50 }) => ({ id, worldId: 'w', goal, rewards });
 
 const q1 = quest('w.q1', { type: 'complete_lessons', count: 3 });
 const q2 = quest('w.q2', { type: 'earn_stars', count: 15 });
-const q3 = quest(
-  'w.q3',
-  { type: 'complete_world' },
-  { xp: 50, coins: 30, itemId: 'item.accessory.test' },
-);
+const q3 = quest('w.q3', { type: 'complete_world' }, { xp: 50 });
 const qp = quest('w.qp', { type: 'perfect_lessons', count: 3 });
 
 const best = (...stars) => Object.fromEntries(stars.map((s, i) => [world[i], s]));
@@ -75,13 +71,9 @@ test('a quest is newly completed only once', () => {
   assert.deepEqual(newlyCompletedQuests(quests, world, stars, completed), []);
 });
 
-test('quest rewards add up, with unique items', () => {
-  assert.deepEqual(questRewards([q1, q3]), {
-    xp: 100,
-    coins: 60,
-    itemIds: ['item.accessory.test'],
-  });
-  assert.deepEqual(questRewards([]), { xp: 0, coins: 0, itemIds: [] });
+test('quest XP adds up', () => {
+  assert.equal(questXp([q1, q3]), 100);
+  assert.equal(questXp([]), 0);
 });
 
 test('the guide gives the first quest not yet completed', () => {

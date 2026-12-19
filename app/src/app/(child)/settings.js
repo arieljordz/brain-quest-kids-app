@@ -1,30 +1,26 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Button, Card, Screen, Text } from '../../components';
+import { Avatar, Button, Card, Screen, Text, TextField } from '../../components';
 import { playSound } from '../../audio';
-import { useSessionStore } from '../../stores/sessionStore';
+import { AVATARS } from '../../avatars';
+import { NAME_MAX, usePlayerStore } from '../../stores/playerStore';
 import { useSettingsStore } from '../../stores/settingsStore';
 import strings from '../../strings';
 import { colors, radius, spacing, touch } from '../../theme';
 
-const t = strings.child;
+const t = strings.game;
 
-// G11 Child settings: music and sound switches (remembered on this phone), switch player.
-export default function ChildSettings() {
-  const router = useRouter();
-  const clearActiveChild = useSessionStore((s) => s.clearActiveChild);
+// G11 Settings: the player's name and avatar, and the music and sound switches. All of it stays
+// on this phone.
+export default function Settings() {
   const music = useSettingsStore((s) => s.music);
   const sounds = useSettingsStore((s) => s.sounds);
   const { setMusic, setSounds } = useSettingsStore.getState();
 
-  const switchPlayer = () => {
-    clearActiveChild();
-    router.dismissTo('/profiles');
-  };
-
   return (
     <Screen scroll edges={['bottom']}>
       <Text variant="title">{t.settings}</Text>
+      <Player />
       <Toggle icon="🎵" label={t.music} help={t.musicHelp} value={music} onChange={setMusic} />
       <Toggle
         icon="🔔"
@@ -37,8 +33,60 @@ export default function ChildSettings() {
           if (on) playSound('correct');
         }}
       />
-      <Button title={t.switchPlayer} icon="🔄" onPress={switchPlayer} variant="secondary" />
+      {__DEV__ ? (
+        <Button title="🛠 Dev tools" href="/dev/playground" variant="ghost" size="compact" />
+      ) : null}
     </Screen>
+  );
+}
+
+/** The name (saved when typing ends) and a grid of avatars to pick from. */
+function Player() {
+  const name = usePlayerStore((s) => s.name);
+  const avatarId = usePlayerStore((s) => s.avatarId);
+  const { setName, setAvatar } = usePlayerStore.getState();
+  const [draft, setDraft] = useState(name);
+
+  return (
+    <Card style={styles.player}>
+      <TextField
+        label={t.name}
+        hint={t.nameHint}
+        value={draft}
+        onChangeText={setDraft}
+        onEndEditing={() => {
+          setName(draft);
+          setDraft(usePlayerStore.getState().name);
+        }}
+        onBlur={() => {
+          setName(draft);
+          setDraft(usePlayerStore.getState().name);
+        }}
+        maxLength={NAME_MAX}
+        autoCapitalize="words"
+        autoCorrect={false}
+        autoComplete="off"
+        returnKeyType="done"
+      />
+      <Text variant="bodyStrong">{t.avatar}</Text>
+      <View style={styles.avatars} accessibilityRole="radiogroup">
+        {AVATARS.map((a) => {
+          const picked = a.id === avatarId;
+          return (
+            <Pressable
+              key={a.id}
+              accessibilityRole="radio"
+              accessibilityLabel={t.avatarLabel(a.label)}
+              accessibilityState={{ checked: picked }}
+              onPress={() => setAvatar(a.id)}
+              style={({ pressed }) => [styles.avatar, pressed && styles.pressed]}
+            >
+              <Avatar avatarId={a.id} size={60} selected={picked} />
+            </Pressable>
+          );
+        })}
+      </View>
+    </Card>
   );
 }
 
@@ -78,6 +126,18 @@ const TRACK_W = 84;
 const KNOB = 32;
 
 const styles = StyleSheet.create({
+  player: {
+    gap: spacing.md,
+  },
+  avatars: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    justifyContent: 'center',
+  },
+  avatar: {
+    padding: 2,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

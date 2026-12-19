@@ -8,9 +8,6 @@
     "rule": {
       "type": "lessons_completed",
       "count": 1
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -22,9 +19,6 @@
     "rule": {
       "type": "perfect_lessons",
       "count": 1
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -36,9 +30,6 @@
     "rule": {
       "type": "stars_total",
       "count": 25
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -50,9 +41,6 @@
     "rule": {
       "type": "stars_total",
       "count": 50
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -64,9 +52,6 @@
     "rule": {
       "type": "retry_success",
       "count": 1
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -78,9 +63,6 @@
     "rule": {
       "type": "worlds_played",
       "count": 2
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -92,9 +74,6 @@
     "rule": {
       "type": "level_reached",
       "count": 5
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -106,9 +85,6 @@
     "rule": {
       "type": "level_reached",
       "count": 10
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -120,9 +96,6 @@
     "rule": {
       "type": "perfect_lessons",
       "count": 5
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -134,9 +107,6 @@
     "rule": {
       "type": "days_played",
       "count": 3
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -148,9 +118,6 @@
     "rule": {
       "type": "world_completed",
       "worldId": "numeria"
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -162,9 +129,6 @@
     "rule": {
       "type": "world_completed",
       "worldId": "letterwood"
-    },
-    "rewards": {
-      "coins": 25
     }
   },
   {
@@ -176,23 +140,6 @@
     "rule": {
       "type": "world_completed",
       "worldId": "sproutspire"
-    },
-    "rewards": {
-      "coins": 25
-    }
-  },
-  {
-    "id": "ach.first-treasure",
-    "name": "First Treasure",
-    "description": "You bought your first item!",
-    "hint": "Buy something in the shop.",
-    "emoji": "💰",
-    "rule": {
-      "type": "items_purchased",
-      "count": 1
-    },
-    "rewards": {
-      "coins": 25
     }
   }
 ]

@@ -2,14 +2,13 @@ import { Modal, StyleSheet, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import Celebration from '../activities/Celebration';
 import { Button, Card, Text } from '../components';
-import { RewardChips } from '../quests/QuestCard';
 import strings from '../strings';
 import { colors, spacing } from '../theme';
 import Medal from './Medal';
 
 const t = strings.trophies;
 
-/** The badge-unlocked celebration: the medal, what it was for and its reward (SRS overlay). */
+/** The badge-unlocked celebration: the medal and what it was for (SRS overlay). */
 export default function BadgeUnlocked({ badge, onClose }) {
   const visible = Boolean(badge);
   return (
@@ -28,9 +27,6 @@ export default function BadgeUnlocked({ badge, onClose }) {
                 {badge.name}
               </Text>
               <Text align="center">{badge.description}</Text>
-              <View style={styles.rewards}>
-                <RewardChips rewards={badge.rewards} />
-              </View>
               <Button title={t.unlockedButton} icon="🎉" onPress={onClose} />
             </Card>
           </Animated.View>
@@ -52,9 +48,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   medal: {
-    alignItems: 'center',
-  },
-  rewards: {
     alignItems: 'center',
   },
 });

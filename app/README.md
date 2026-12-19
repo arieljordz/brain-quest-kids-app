@@ -1,6 +1,8 @@
 # BrainQuest Kids: mobile app
 
-Expo SDK 58 · React Native 0.88 · Expo Router · Zustand · TanStack Query · Reanimated 4 · plain JavaScript
+Expo SDK 58 · React Native 0.88 · Expo Router · Zustand · expo-sqlite · Reanimated 4 · plain JavaScript
+
+One player per phone, no accounts: the app opens on **Choose a world**. Everything is saved on the phone (SQLite), so the game works offline. Finished lessons are also sent, anonymously, to our API in the background (SRS §6).
 
 ## Run it on your phone
 
@@ -19,7 +21,7 @@ You can also run it in a browser for quick checks: `npm run web`. The phone is w
 
 ### Testing every screen
 
-In development builds, the Welcome screen has a **🛠 Dev tools: all screens** button with a link to every screen. It doesn't appear in release builds.
+In development builds, **Settings** has a **🛠 Dev tools** button with a link to every screen. It doesn't appear in release builds.
 
 The same page is the **activity playground**: it lists every activity in the content packs, or plays one by ID (`/dev/activity/<id>`).
 
@@ -29,22 +31,22 @@ The app bundles the JSON packs from `../content/` (Metro watches that folder, se
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npx expo start` | Start the dev server (QR code for Expo Go) |
-| `npm run web` | Run in a browser |
-| `npm test` | Unit tests for the activity rules in `src/activities/logic.js` (Node test runner) |
-| `npm run lint` | ESLint (Expo rules + React hooks rules) |
-| `npm run format` | Format all code with Prettier |
-| `npm run format:check` | Check formatting without changing files |
-| `npm run sounds` | Rebuild the sound effects and world music in `assets/sounds/` and `assets/music/` (`scripts/make-sounds.mjs`) |
-| `npm run icons` | Rebuild the app icon, Android icon layers, splash image and favicon in `assets/` (`scripts/make-icons.mjs`) |
+| Command                | What it does                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npx expo start`       | Start the dev server (QR code for Expo Go)                                                                    |
+| `npm run web`          | Run in a browser                                                                                              |
+| `npm test`             | Unit tests (Node test runner): activities, progress, quests, badges, upload queue, player name                |
+| `npm run lint`         | ESLint (Expo rules + React hooks rules)                                                                       |
+| `npm run format`       | Format all code with Prettier                                                                                 |
+| `npm run format:check` | Check formatting without changing files                                                                       |
+| `npm run sounds`       | Rebuild the sound effects and world music in `assets/sounds/` and `assets/music/` (`scripts/make-sounds.mjs`) |
+| `npm run icons`        | Rebuild the app icon, Android icon layers, splash image and favicon in `assets/` (`scripts/make-icons.mjs`)   |
 
 Add packages with `npx expo install <package>`, not `npm install`, so versions match the Expo SDK.
 
 ## Beta builds (EAS)
 
-Beta builds are made in the cloud with EAS, using your Expo account. They talk to the staging API
+Beta builds are made in the cloud with EAS, using your Expo account. They send results to the staging API
 (set in `eas.json`, because your `.env` isn't sent to the build). The store IDs are
 `com.brainquestkids.app` (`app.json`); change them **before the first build** if you want
 others, because the stores never let you change them afterwards.
@@ -64,7 +66,7 @@ others, because the stores never let you change them afterwards.
    testers (or download the file and share it yourself). On the phone, they open it, allow
    "Install unknown apps" for their browser or file app when Android asks, and install.
    - **Updates:** run the same command again and send the new link. Testers install it over the
-     old app, and their login and progress stay. This works because EAS signs every build with the
+     old app, and their progress stays. This works because EAS signs every build with the
      same key, which it keeps in your Expo account: don't delete it there, or testers would have
      to uninstall first.
    - Google Play Protect may warn that the app is from an unknown developer; testers can choose
@@ -81,16 +83,15 @@ Google Play (internal testing, then the store) comes in Phase 5.4, once there's 
 Console account: build with `--profile production` for an `.aab` and upload it there.
 
 The staging API sleeps after 15 minutes unused (Render free tier) and takes about a minute to
-wake. The app gives up on a request after 15 seconds, so the first login after a quiet spell may
-say it can't reach BrainQuest: wait a moment and try again. Finished lessons are kept and sent later.
+wake. Play never waits for it: finished lessons stay queued on the phone and are sent later.
 
 ## Configuration
 
 Copy `.env.example` to `.env`. Only `EXPO_PUBLIC_*` variables reach the app, and they end up inside the app bundle, so **never put secrets in them**.
 
-| Variable | Meaning |
-|---|---|
-| `EXPO_PUBLIC_API_URL` | API base URL. On a phone, use your computer's LAN IP (e.g. `http://192.168.1.20:4000/api/v1`), not `localhost`. |
+| Variable              | Meaning                                                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_API_URL` | API base URL for the anonymous upload. On a phone, use your computer's LAN IP (e.g. `http://192.168.1.20:4000/api/v1`), not `localhost`. |
 
 ## Folder layout
 
@@ -98,24 +99,22 @@ Copy `.env.example` to `.env`. Only `EXPO_PUBLIC_*` variables reach the app, and
 app/
   src/
     app/              Routes: every file is a screen (Expo Router)
-      (auth)/         A1–A3 welcome, sign up, log in
-      profiles/       C1 who's playing, C2 add/edit child
       (child)/        G1–G11 the game (shows the HUD)
-      parent/         P1–P3 parent area
       dev/            D1 dev tools (development builds only)
-    components/       Button, Card, Screen, Text, Hud, Placeholder
-    stores/           Zustand stores (on-device state)
-    api/              API client and TanStack Query client
+    components/       Button, Card, Screen, Text, Hud, ...
+    stores/           Zustand stores, saved in SQLite (storage.js)
+    sync/             The anonymous upload queue
+    api/              API client
     theme/            Colors, spacing, type sizes, touch sizes
     strings.js        All user-facing text
     config.js         Settings from environment variables
 ```
 
-Screen IDs (A1, G4...) match [docs/SRS.md §3](../docs/SRS.md). Screens that aren't built yet show a dashed **Placeholder** box naming the phase that builds them.
+Screen IDs (G1, G4...) match [docs/SRS.md §3](../docs/SRS.md).
 
 ## Conventions
 
 - Use theme tokens (`colors`, `spacing`, `touch`...) instead of hard-coded values.
-- Child-area buttons use `size="child"` (64 dp); parent screens can use `size="compact"` (48 dp).
+- Game buttons use `size="child"` (64 dp); small secondary buttons can use `size="compact"` (48 dp).
 - Put user-facing text in `src/strings.js`.
-- No ads, analytics or tracking SDKs (see [CLAUDE.md](../CLAUDE.md)).
+- No ads, analytics or tracking SDKs; the app talks only to our own API, and never sends the name or avatar (see [CLAUDE.md](../CLAUDE.md)).

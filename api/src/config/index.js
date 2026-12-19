@@ -28,29 +28,14 @@ const buildSchema = (isTest) =>
             /^mongodb(\+srv)?:\/\//,
             'MONGODB_URI must start with mongodb:// or mongodb+srv://',
           ),
-    // Used to sign login tokens from Phase 1.3. Must be long and random; never commit it.
-    JWT_SECRET: isTest
-      ? z.string().default('test-secret-that-is-at-least-32-characters-long')
-      : z
-          .string({
-            error: 'JWT_SECRET is missing. Add a long random value to api/.env.',
-          })
-          .min(32, 'JWT_SECRET must be at least 32 characters'),
     // Comma-separated browser origins allowed to call the API (the phone app doesn't need this).
     CORS_ORIGINS: z.string().default(''),
     // Number of proxies in front of the API (1 on Render). Needed for correct client IPs in rate limiting.
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
-    // Requests per 15 minutes per client, for the general rate limit.
+    // Requests per 15 minutes per network (IP address), for the general rate limit.
     RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(300),
-    // Requests per 15 minutes on sign-up and login, per IP and per email (SRS §8.1).
-    AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
-    // bcrypt work factor (SRS §8.1: 12). Tests use 4 so they run fast.
-    BCRYPT_COST: z.coerce
-      .number()
-      .int()
-      .min(4)
-      .max(15)
-      .default(isTest ? 4 : 12),
+    // Lesson results per 15 minutes per install.
+    INSTALL_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(60),
   });
 
 function loadConfig(env = process.env) {
@@ -72,14 +57,12 @@ function loadConfig(env = process.env) {
     port: c.PORT,
     host: c.HOST,
     mongodbUri: c.MONGODB_URI,
-    jwtSecret: c.JWT_SECRET,
     corsOrigins: c.CORS_ORIGINS.split(',')
       .map((s) => s.trim())
       .filter(Boolean),
     trustProxy: c.TRUST_PROXY,
     rateLimitMax: c.RATE_LIMIT_MAX,
-    authRateLimitMax: c.AUTH_RATE_LIMIT_MAX,
-    bcryptCost: c.BCRYPT_COST,
+    installRateLimitMax: c.INSTALL_RATE_LIMIT_MAX,
   };
 }
 

@@ -9,14 +9,13 @@ const ACHIEVEMENTS = JSON.parse(
 const game = {
   achievements: ACHIEVEMENTS,
   worlds: [{ id: 'numeria', lessonIds: ['numeria.l01', 'numeria.l02'] }],
-  isShopItem: () => false,
 };
 const perfect8 = Array(8).fill({ correct: true, tries: 1 });
 const DAY1 = new Date(2027, 0, 5, 10).getTime();
 const DAY2 = new Date(2027, 0, 6, 10).getTime();
 const ids = (outcome) => outcome.achievements.map((a) => a.id);
 
-test('a first perfect lesson unlocks two badges at once, with their coins', () => {
+test('a first perfect lesson unlocks two badges at once, with no XP of their own', () => {
   const { progress, outcome } = applyLessonRun(
     EMPTY_PROGRESS,
     'numeria.l01',
@@ -27,8 +26,8 @@ test('a first perfect lesson unlocks two badges at once, with their coins', () =
   );
   assert.deepEqual(ids(outcome), ['ach.first-light', 'ach.shining-star']);
   assert.equal(outcome.achievements[0].emoji, '🕯️');
-  assert.equal(outcome.totalCoins, outcome.coins + 50);
-  assert.equal(progress.coins, outcome.totalCoins);
+  assert.equal(outcome.totalXp, outcome.xp);
+  assert.equal(progress.xp, outcome.xp);
   assert.deepEqual(Object.keys(progress.achievements), ['ach.first-light', 'ach.shining-star']);
 });
 
@@ -36,7 +35,7 @@ test('each badge unlocks once', () => {
   const first = applyLessonRun(EMPTY_PROGRESS, 'numeria.l01', perfect8, null, DAY1, game);
   const again = applyLessonRun(first.progress, 'numeria.l01', perfect8, null, DAY1, game);
   assert.deepEqual(ids(again.outcome), []);
-  assert.equal(again.outcome.totalCoins, again.outcome.coins);
+  assert.equal(again.outcome.totalXp, again.outcome.xp);
 });
 
 test('days played count once per day', () => {

@@ -4,7 +4,6 @@ const { loadConfig } = require('../src/config');
 const VALID = {
   NODE_ENV: 'production',
   MONGODB_URI: 'mongodb+srv://user:pass@cluster0.example.mongodb.net/brainquest',
-  JWT_SECRET: 'x'.repeat(40),
 };
 
 describe('loadConfig', () => {
@@ -32,8 +31,8 @@ describe('loadConfig', () => {
     );
   });
 
-  it('requires a long JWT_SECRET outside tests', () => {
-    expect(() => loadConfig({ ...VALID, JWT_SECRET: 'short' })).toThrow(/at least 32 characters/);
+  it('has per-network and per-install limits for lesson results', () => {
+    expect(loadConfig(VALID)).toMatchObject({ rateLimitMax: 300, installRateLimitMax: 60 });
   });
 
   it('never puts the connection string in error messages', () => {
@@ -46,9 +45,9 @@ describe('loadConfig', () => {
     }
   });
 
-  it('needs no database or secret settings in tests', () => {
+  it('needs no database in tests', () => {
     const c = loadConfig({ NODE_ENV: 'test' });
     expect(c.isTest).toBe(true);
-    expect(c.jwtSecret.length).toBeGreaterThanOrEqual(32);
+    expect(c.mongodbUri).toBeUndefined();
   });
 });

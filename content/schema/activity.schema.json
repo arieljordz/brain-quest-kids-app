@@ -76,9 +76,18 @@
       "$comment": "if/then (not a nested discriminator) so unevaluatedProperties can see the mode's fields",
       "allOf": [
         { "$ref": "#/$defs/base" },
-        { "if": { "properties": { "mode": { "const": "sort" } } }, "then": { "$ref": "#/$defs/dragSort" } },
-        { "if": { "properties": { "mode": { "const": "order" } } }, "then": { "$ref": "#/$defs/dragOrder" } },
-        { "if": { "properties": { "mode": { "const": "count" } } }, "then": { "$ref": "#/$defs/dragCount" } }
+        {
+          "if": { "properties": { "mode": { "const": "sort" } } },
+          "then": { "$ref": "#/$defs/dragSort" }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "order" } } },
+          "then": { "$ref": "#/$defs/dragOrder" }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "count" } } },
+          "then": { "$ref": "#/$defs/dragCount" }
+        }
       ],
       "unevaluatedProperties": false
     },

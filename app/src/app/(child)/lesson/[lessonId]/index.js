@@ -64,13 +64,13 @@ export default function LessonIntro() {
 
       <View style={styles.actions}>
         <Button
-          title={strings.child.start}
+          title={strings.game.start}
           icon="▶️"
           onPress={onStart}
           style={{ backgroundColor: ink, borderColor: ink }}
         />
         <Button
-          title={strings.child.back}
+          title={strings.game.back}
           variant="ghost"
           size="compact"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/worlds'))}

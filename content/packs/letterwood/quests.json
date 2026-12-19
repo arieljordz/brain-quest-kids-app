@@ -6,7 +6,7 @@
     "story": "Shh! The letters fell asleep in the fog. Help me wake them by finishing three lessons!",
     "completeText": "Listen! The letters are chattering again. Thank you, Quester!",
     "goal": { "type": "complete_lessons", "count": 3 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "letterwood.q2",
@@ -15,7 +15,7 @@
     "story": "I'm writing the perfect storybook. Can you earn three stars on three lessons for my pages?",
     "completeText": "Three perfect pages! This will be the best story in Letterwood.",
     "goal": { "type": "perfect_lessons", "count": 3 },
-    "rewards": { "xp": 50, "coins": 30 }
+    "rewards": { "xp": 50 }
   },
   {
     "id": "letterwood.q3",
@@ -24,6 +24,6 @@
     "story": "The whole forest is waiting. Light every crystal in Letterwood!",
     "completeText": "Letterwood is shining! Please keep my spare quill, Keeper of Letterwood.",
     "goal": { "type": "complete_world" },
-    "rewards": { "xp": 50, "coins": 30, "itemId": "item.accessory.scribbles-quill" }
+    "rewards": { "xp": 50 }
   }
 ]

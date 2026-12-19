@@ -27,21 +27,13 @@ const t = strings.map;
 /**
  * A world's adventure map (GDD §5): crystal nodes along a dotted path, placed by the x/y in the
  * world's JSON (0–1, top-left to bottom-right; the path starts at the bottom). Finished crystals
- * are lit with their stars, the next one glows, the rest are locked. The child's avatar stands on
+ * are lit with their stars, the next one glows, the rest are locked. The player's avatar stands on
  * the next crystal to play and walks there when a new one unlocks.
  *
  * - `nodes`: `[{ id, x, y, title }]` in map order.
- * - `bestStars`: lesson id → best stars for this child.
+ * - `bestStars`: lesson id → best stars for the player.
  */
-export default function WorldMap({
-  nodes,
-  bestStars,
-  color,
-  decor = [],
-  avatarId,
-  equipped,
-  onOpen,
-}) {
+export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId, onOpen }) {
   const [size, setSize] = useState(null);
   const [lockedTap, setLockedTap] = useState(null);
   const scroll = useRef(null);
@@ -112,9 +104,7 @@ export default function WorldMap({
               }
             />
           ))}
-          {points[current] ? (
-            <Marker point={points[current]} avatarId={avatarId} equipped={equipped} />
-          ) : null}
+          {points[current] ? <Marker point={points[current]} avatarId={avatarId} /> : null}
         </ScrollView>
       ) : null}
 
@@ -254,8 +244,8 @@ function Node({ index, node, state, point, color, onPress }) {
   );
 }
 
-/** The child's avatar above the current crystal. It walks to a new crystal when one unlocks. */
-function Marker({ point, avatarId, equipped }) {
+/** The player's avatar above the current crystal. It walks to a new crystal when one unlocks. */
+function Marker({ point, avatarId }) {
   const reduceMotion = useReducedMotion();
   const left = useSharedValue(point.left);
   const top = useSharedValue(point.top);
@@ -281,7 +271,7 @@ function Marker({ point, avatarId, equipped }) {
 
   return (
     <Animated.View style={[styles.marker, style]} pointerEvents="none">
-      <Avatar avatarId={avatarId} equipped={equipped} size={52} style={styles.markerAvatar} />
+      <Avatar avatarId={avatarId} size={52} style={styles.markerAvatar} />
       <View style={styles.markerTip} />
     </Animated.View>
   );

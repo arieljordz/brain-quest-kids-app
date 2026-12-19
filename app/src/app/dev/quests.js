@@ -23,7 +23,7 @@ const QUESTS = [
     story: 'Can you light up two crystals for me?',
     completeText: 'Two crystals glowing! Hoo-ray!',
     goal: { type: 'complete_lessons', count: 2 },
-    rewards: { xp: 50, coins: 30 },
+    rewards: { xp: 50 },
   },
   {
     id: 'dev.q2',
@@ -31,15 +31,15 @@ const QUESTS = [
     story: 'Get three stars on two lessons.',
     completeText: 'Perfect, and perfect again!',
     goal: { type: 'perfect_lessons', count: 2 },
-    rewards: { xp: 50, coins: 30 },
+    rewards: { xp: 50 },
   },
   {
     id: 'dev.q3',
     title: 'The Whole Test World',
     story: 'Light every crystal in the test world.',
-    completeText: 'Every crystal shines! Take my spectacles.',
+    completeText: 'Every crystal shines! Hoo-hoo-hooray!',
     goal: { type: 'complete_world' },
-    rewards: { xp: 50, coins: 30, itemId: 'item.accessory.hoots-spectacles' },
+    rewards: { xp: 50 },
   },
 ];
 const PERFECT = Array(8).fill({ correct: true, tries: 1 });
@@ -69,7 +69,6 @@ export default function DevQuests() {
     const result = applyLessonRun(progress, lessonId, attempts, world, Date.now(), {
       achievements: ACHIEVEMENTS,
       worlds: [{ id: WORLD.id, lessonIds: world.lessonIds }],
-      isShopItem: () => false,
     });
     setProgress(result.progress);
     setQueue([
@@ -77,10 +76,8 @@ export default function DevQuests() {
       ...result.outcome.achievements.map((badge) => ({ badge })),
     ]);
     setLastLine(
-      `${lessonId}: ${result.outcome.stars}⭐, +${result.outcome.xp} XP, +${result.outcome.coins} coins` +
-        (result.outcome.quests.length
-          ? `, quests +${result.outcome.questXp} XP +${result.outcome.questCoins} coins`
-          : ''),
+      `${lessonId}: ${result.outcome.stars}⭐, +${result.outcome.xp} XP` +
+        (result.outcome.quests.length ? `, quests +${result.outcome.questXp} XP` : ''),
     );
   };
 
@@ -89,9 +86,7 @@ export default function DevQuests() {
       <Stack.Screen options={{ headerShown: true, title: 'Quest test' }} />
       <Card style={styles.card}>
         <Text variant="bodyStrong">
-          XP {progress?.xp ?? 0} · Coins {progress?.coins ?? 0} · Items{' '}
-          {(progress?.items ?? []).length} · Badges{' '}
-          {Object.keys(progress?.achievements ?? {}).length}
+          XP {progress?.xp ?? 0} · Badges {Object.keys(progress?.achievements ?? {}).length}
         </Text>
         <Text variant="caption" color="textMuted">
           Lessons:{' '}

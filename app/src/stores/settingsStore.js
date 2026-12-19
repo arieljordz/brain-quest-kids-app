@@ -1,10 +1,10 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { storage } from './storage';
 
 /**
- * Settings for this phone (SRS §6: AsyncStorage): music and sound effects switch on and off
- * separately (GDD §12). Kept for everyone who plays on this phone.
+ * Settings for this phone (SRS §6): music and sound effects switch on and off separately
+ * (GDD §12).
  */
 export const useSettingsStore = create(
   persist(
@@ -17,7 +17,7 @@ export const useSettingsStore = create(
     {
       name: 'bq.settings',
       version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage,
       partialize: ({ music, sounds }) => ({ music, sounds }),
     },
   ),

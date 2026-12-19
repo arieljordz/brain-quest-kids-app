@@ -27,7 +27,7 @@
         "type": "object",
         "oneOf": [
           {
-            "description": "Reach a count. lessons_completed: different lessons finished. stars_total: total best stars. perfect_lessons: lessons with 3 stars. days_played: different days played. level_reached: level. worlds_played: different worlds with a finished lesson. items_purchased: items bought. retry_success: activities answered correctly on the 3rd try.",
+            "description": "Reach a count. lessons_completed: different lessons finished. stars_total: total best stars. perfect_lessons: lessons with 3 stars. days_played: different days played. level_reached: level. worlds_played: different worlds with a finished lesson. retry_success: activities answered correctly on the 3rd try.",
             "properties": {
               "type": {
                 "enum": [
@@ -37,7 +37,6 @@
                   "days_played",
                   "level_reached",
                   "worlds_played",
-                  "items_purchased",
                   "retry_success"
                 ]
               },
@@ -56,10 +55,9 @@
             "additionalProperties": false
           }
         ]
-      },
-      "rewards": { "$ref": "common.schema.json#/$defs/rewards" }
+      }
     },
-    "required": ["id", "name", "description", "hint", "rule", "rewards"],
+    "required": ["id", "name", "description", "hint", "rule"],
     "additionalProperties": false
   }
 }

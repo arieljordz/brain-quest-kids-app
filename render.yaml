@@ -1,6 +1,6 @@
 # Render blueprint for the staging API (Phase 3.4). See api/README.md, "Staging on Render".
-# Render reads this file when you create a Blueprint from the GitHub repo. Secrets are not in it:
-# Render asks for MONGODB_URI once, and makes JWT_SECRET itself.
+# Render reads this file when you create a Blueprint from the GitHub repo. The secret is not in it:
+# Render asks for MONGODB_URI once.
 services:
   - type: web
     name: brainquest-api-staging
@@ -30,5 +30,3 @@ services:
       # Your Atlas connection string. Staging shares the dev database (decision of 2026-12-18).
       - key: MONGODB_URI
         sync: false
-      - key: JWT_SECRET
-        generateValue: true

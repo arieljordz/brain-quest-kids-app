@@ -15,7 +15,7 @@ export default function LessonNotFound() {
         <Text align="center" color="textMuted">
           {strings.lesson.notFoundBody}
         </Text>
-        <Button title={strings.child.back} onPress={() => router.replace('/worlds')} />
+        <Button title={strings.game.back} onPress={() => router.replace('/worlds')} />
       </Card>
     </Screen>
   );
