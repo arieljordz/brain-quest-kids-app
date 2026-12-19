@@ -15,6 +15,7 @@ const SCREENS = [
       ['G2 Map: Letterwood', '/map/letterwood'],
       ['G2 Map: Sproutspire', '/map/sproutspire'],
       ['G2 Map: Atlas Isles', '/map/atlas-isles'],
+      ['G2 Map: Hearthvale', '/map/hearthvale'],
       ['G3 Lesson intro', '/lesson/numeria.l01'],
       ['G4 Activity player', '/lesson/numeria.l01/play'],
       ['G5 Results', '/lesson/numeria.l01/results'],

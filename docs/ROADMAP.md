@@ -67,7 +67,7 @@ testers, on the staging server.
 
 ## Stage 6: After launch (about 1–2 weeks each)
 
-See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** more new worlds (6.2, 6.7).
+See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), ahead of Stage 5:** more new worlds (6.2, 6.4).
 
 - [x] ✅ [6.0a Simplify: no accounts, progress on the phone](phases/6.0a-simplify.md)
 - [x] ✅ [6.0b Owner dashboard and group numbers](phases/6.0b-dashboard.md)
@@ -75,7 +75,8 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.2 Geography & History World](phases/6.2-geography-history-world.md)
 - [x] ✅ [6.3a Grades 3–4 for Numeria and Letterwood](phases/6.3a-grades-3-4-math-english.md)
 - [x] ✅ [6.3b Grades 3–4 for Sproutspire and Atlas Isles](phases/6.3b-grades-3-4-science-geography.md)
-- [ ] ⬜ 6.4 Life Skills World
+- [x] ✅ [6.4 Life Skills World](phases/6.4-life-skills-world.md)
+- [ ] ⬜ 6.4b Grades 3–4 for Hearthvale
 - [ ] ⬜ 6.5 Grades 5–6 content
 
 ---

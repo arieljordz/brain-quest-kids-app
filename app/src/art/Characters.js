@@ -24,7 +24,7 @@ import Svg, {
 
 /**
  * The characters, drawn in code (GDD §3–4): Pip the lantern sprite, Professor Hoot (Numeria),
- * Scribble (Letterwood), Bramble (Sproutspire) and Pebble (Atlas Isles). All are 100×100 drawings
+ * Scribble (Letterwood), Bramble (Sproutspire), Pebble (Atlas Isles) and Clover (Hearthvale). All are 100×100 drawings
  * scaled to `size`, and decorative for screen readers: the screen around them says who is
  * talking. Pass `bob` for a gentle float.
  */
@@ -273,11 +273,57 @@ export function Pebble({ size = 64, bob = false }) {
   );
 }
 
+/** Clover: a kind, calm badger with a striped face, a daisy behind one ear and a honey sweater. */
+export function Clover({ size = 64, bob = false }) {
+  return (
+    <Bob on={bob} size={size}>
+      <Drawing size={size}>
+        <Circle cx={25} cy={28} r={10} fill="#5E5A66" />
+        <Circle cx={75} cy={28} r={10} fill="#5E5A66" />
+        <Circle cx={25} cy={28} r={5.5} fill="#F4C6D0" />
+        <Circle cx={75} cy={28} r={5.5} fill="#F4C6D0" />
+        <Ellipse cx={50} cy={54} rx={35} ry={32} fill="#8E8A97" />
+        <Ellipse cx={50} cy={60} rx={25} ry={26} fill="#F7F4F0" />
+        <Ellipse cx={50} cy={36} rx={7} ry={15} fill="#F7F4F0" />
+        <Path d="M31 28 Q24 46 33 62 Q41 67 44 57 Q43 40 37 27 Z" fill="#3B3742" />
+        <Path d="M69 28 Q76 46 67 62 Q59 67 56 57 Q57 40 63 27 Z" fill="#3B3742" />
+        <Circle cx={38} cy={52} r={5} fill="#FFFFFF" />
+        <Circle cx={62} cy={52} r={5} fill="#FFFFFF" />
+        <Circle cx={38.5} cy={52.5} r={3.2} fill={INK} />
+        <Circle cx={61.5} cy={52.5} r={3.2} fill={INK} />
+        <Circle cx={39.5} cy={51.3} r={1.1} fill="#FFFFFF" />
+        <Circle cx={62.5} cy={51.3} r={1.1} fill="#FFFFFF" />
+        <Ellipse cx={30} cy={70} rx={5} ry={3} fill="#F4A3A3" opacity={0.7} />
+        <Ellipse cx={70} cy={70} rx={5} ry={3} fill="#F4A3A3" opacity={0.7} />
+        <Ellipse cx={50} cy={69} rx={6} ry={4.5} fill={INK} />
+        <Path
+          d="M43 77 Q50 83 57 77"
+          stroke={INK}
+          strokeWidth={2}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <G>
+          <Circle cx={82} cy={14} r={3.5} fill="#FFFFFF" />
+          <Circle cx={88} cy={19} r={3.5} fill="#FFFFFF" />
+          <Circle cx={86} cy={26} r={3.5} fill="#FFFFFF" />
+          <Circle cx={78} cy={26} r={3.5} fill="#FFFFFF" />
+          <Circle cx={76} cy={19} r={3.5} fill="#FFFFFF" />
+          <Circle cx={82} cy={20.5} r={3} fill="#F2B544" />
+        </G>
+        <Path d="M22 92 Q50 80 78 92 L78 100 L22 100 Z" fill="#F2B544" />
+        <Path d="M38 88 Q50 85 62 88 L60 100 L40 100 Z" fill="#FFF3D6" />
+      </Drawing>
+    </Bob>
+  );
+}
+
 const GUIDES = {
   'professor-hoot': ProfessorHoot,
   scribble: Scribble,
   bramble: Bramble,
   pebble: Pebble,
+  clover: Clover,
 };
 
 /** A world's guide by its content ID; Pip if the world has none drawn yet. */

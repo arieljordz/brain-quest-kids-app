@@ -1,0 +1,197 @@
+{
+  "id": "hearthvale.l06",
+  "worldId": "hearthvale",
+  "title": "Sleep and Moving Our Bodies",
+  "goal": "Our bodies need to move in the day and rest at night. Let us find out why!",
+  "grade": 2,
+  "skillTags": ["life.sleep-and-exercise"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l06.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do we need sleep?" },
+      "choices": [
+        { "id": "c-to-rest-and-grow", "text": "to rest and grow" },
+        { "id": "c-to-get-hungry", "text": "to get hungry" },
+        { "id": "c-to-get-dirty", "text": "to get dirty" }
+      ],
+      "answer": "c-to-rest-and-grow",
+      "hint": "Your body fixes itself while you sleep.",
+      "explanation": "Sleep lets your body rest and grow.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l06.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is a way to move your body?" },
+      "choices": [
+        { "id": "c-dancing", "text": "dancing" },
+        { "id": "c-sitting-still", "text": "sitting still" },
+        { "id": "c-watching-tv", "text": "watching TV" }
+      ],
+      "answer": "c-dancing",
+      "hint": "You can do it to music.",
+      "explanation": "Dancing gets your whole body moving.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l06.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is a good thing to do just before bed?" },
+      "choices": [
+        { "id": "c-read-a-calm-story", "text": "read a calm story" },
+        { "id": "c-play-a-loud-fast-game", "text": "play a loud, fast game" },
+        { "id": "c-have-a-fizzy-drink", "text": "have a fizzy drink" }
+      ],
+      "answer": "c-read-a-calm-story",
+      "hint": "Bedtime is for slowing down.",
+      "explanation": "A calm story helps your body get ready to sleep.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l06.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it moving or resting?" },
+      "targets": [
+        { "id": "moving", "text": "Moving" },
+        { "id": "resting", "text": "Resting" }
+      ],
+      "items": [
+        { "id": "i1", "text": "running", "target": "moving" },
+        { "id": "i2", "text": "jumping", "target": "moving" },
+        { "id": "i3", "text": "swimming", "target": "moving" },
+        { "id": "i4", "text": "sleeping", "target": "resting" },
+        { "id": "i5", "text": "reading", "target": "resting" },
+        { "id": "i6", "text": "sitting", "target": "resting" }
+      ],
+      "hint": "Moving makes your heart beat faster.",
+      "explanation": "Running, jumping and swimming are moving. Sleeping, reading and sitting are resting.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l06.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "About how many hours should children your age sleep each night?"
+      },
+      "choices": [
+        { "id": "c-9-to-12-hours", "text": "9 to 12 hours" },
+        { "id": "c-2-to-3-hours", "text": "2 to 3 hours" },
+        { "id": "c-20-hours", "text": "20 hours" }
+      ],
+      "answer": "c-9-to-12-hours",
+      "hint": "It is most of the night.",
+      "explanation": "Children aged 6 to 12 need about 9 to 12 hours of sleep each night.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l06.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why is it good to switch off screens before bedtime?"
+      },
+      "choices": [
+        {
+          "id": "c-it-helps-you-fall-asleep",
+          "text": "It helps you fall asleep."
+        },
+        { "id": "c-it-makes-you-hungry", "text": "It makes you hungry." },
+        {
+          "id": "c-it-makes-the-night-longer",
+          "text": "It makes the night longer."
+        }
+      ],
+      "answer": "c-it-helps-you-fall-asleep",
+      "hint": "Bright screens tell your brain it is daytime.",
+      "explanation": "Switching off screens helps your brain get ready for sleep.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l06.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Your heart beats faster when you..." },
+      "choices": [
+        { "id": "c-run", "text": "run" },
+        { "id": "c-sleep", "text": "sleep" },
+        { "id": "c-sit", "text": "sit" }
+      ],
+      "answer": "c-run",
+      "hint": "Which one makes you puff?",
+      "explanation": "Running makes your heart beat faster, which makes it stronger.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l06.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each habit to how it helps you." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "sleeping" },
+          "right": { "text": "gives you energy for tomorrow" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "running" },
+          "right": { "text": "makes your heart strong" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "stretching" },
+          "right": { "text": "helps you bend easily" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "drinking water" },
+          "right": { "text": "keeps you from feeling thirsty" }
+        }
+      ],
+      "hint": "Stretching keeps you bendy.",
+      "explanation": "Sleep gives you energy, running makes your heart strong, stretching keeps you bendy and water stops thirst.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l06.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How long should children be active and moving each day?"
+      },
+      "choices": [
+        { "id": "c-about-1-hour", "text": "about 1 hour" },
+        { "id": "c-about-1-minute", "text": "about 1 minute" },
+        { "id": "c-no-time-at-all", "text": "no time at all" }
+      ],
+      "answer": "c-about-1-hour",
+      "hint": "It can be split up through the day.",
+      "explanation": "Children should be active for about an hour a day. Playing counts!",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l06.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When you sleep, you may see stories in your head. You d___.",
+        "speech": "When you sleep, you may see stories in your head. You... what? It starts with d."
+      },
+      "answer": "dream",
+      "accept": ["dreams"],
+      "maxLength": 8,
+      "hint": "D-r-e-a-m.",
+      "explanation": "Stories you see while you sleep are dreams.",
+      "skillTags": ["life.sleep-and-exercise"],
+      "difficulty": 3
+    }
+  ]
+}

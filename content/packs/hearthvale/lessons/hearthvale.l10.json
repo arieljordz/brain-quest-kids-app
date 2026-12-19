@@ -1,0 +1,200 @@
+{
+  "id": "hearthvale.l10",
+  "worldId": "hearthvale",
+  "title": "Routines and Time",
+  "goal": "My clock tower keeps the village on time! Let us learn about routines and planning.",
+  "grade": 2,
+  "skillTags": ["life.routines"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l10.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a routine?" },
+      "choices": [
+        {
+          "id": "c-things-you-do-in-the-same-order-each-day",
+          "text": "things you do in the same order each day"
+        },
+        { "id": "c-a-kind-of-food", "text": "a kind of food" },
+        { "id": "c-a-game-with-a-ball", "text": "a game with a ball" }
+      ],
+      "answer": "c-things-you-do-in-the-same-order-each-day",
+      "hint": "Like getting ready every morning.",
+      "explanation": "A routine is things you do in the same order each day.",
+      "skillTags": ["life.routines"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l10.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one do you do in the morning to get ready for the day?"
+      },
+      "choices": [
+        { "id": "c-get-dressed", "text": "get dressed" },
+        { "id": "c-put-on-pajamas", "text": "put on pajamas" },
+        { "id": "c-go-to-bed", "text": "go to bed" }
+      ],
+      "answer": "c-get-dressed",
+      "hint": "Pajamas are for night.",
+      "explanation": "In the morning you get dressed for the day.",
+      "skillTags": ["life.routines"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l10.a03",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the times of day in order, starting in the morning."
+      },
+      "items": [
+        { "id": "i1-morning", "text": "morning" },
+        { "id": "i2-afternoon", "text": "afternoon" },
+        { "id": "i3-evening", "text": "evening" },
+        { "id": "i4-night", "text": "night" }
+      ],
+      "hint": "Night is when it is dark.",
+      "explanation": "Morning, afternoon, evening, then night.",
+      "skillTags": ["life.routines"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l10.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it part of a morning or a bedtime routine?" },
+      "targets": [
+        { "id": "morning", "text": "Morning" },
+        { "id": "bedtime", "text": "Bedtime" }
+      ],
+      "items": [
+        { "id": "i1", "text": "eat breakfast", "target": "morning" },
+        { "id": "i2", "text": "open the curtains", "target": "morning" },
+        { "id": "i3", "text": "put on day clothes", "target": "morning" },
+        { "id": "i4", "text": "put on pajamas", "target": "bedtime" },
+        { "id": "i5", "text": "read a bedtime story", "target": "bedtime" },
+        { "id": "i6", "text": "turn off the light", "target": "bedtime" }
+      ],
+      "hint": "Breakfast is the first meal of the day.",
+      "explanation": "Breakfast, opening curtains and day clothes are morning. Pajamas, a bedtime story and turning off the light are bedtime.",
+      "skillTags": ["life.routines"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l10.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the start of the morning in order." },
+      "items": [
+        { "id": "i1-wake-up", "text": "wake up" },
+        { "id": "i2-get-out-of-bed", "text": "get out of bed" },
+        { "id": "i3-eat-breakfast", "text": "eat breakfast" },
+        { "id": "i4-leave-for-the-day", "text": "leave for the day" }
+      ],
+      "hint": "You wake up before you get out of bed.",
+      "explanation": "Wake up, get out of bed, eat breakfast, then leave for the day.",
+      "skillTags": ["life.routines"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l10.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are routines helpful?" },
+      "choices": [
+        {
+          "id": "c-you-know-what-comes-next-so-you-feel-calm-and-ready",
+          "text": "You know what comes next, so you feel calm and ready."
+        },
+        { "id": "c-they-make-you-late", "text": "They make you late." },
+        {
+          "id": "c-they-make-you-forget-things",
+          "text": "They make you forget things."
+        }
+      ],
+      "answer": "c-you-know-what-comes-next-so-you-feel-calm-and-ready",
+      "hint": "No surprises!",
+      "explanation": "Knowing what comes next helps you feel calm and ready.",
+      "skillTags": ["life.routines"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l10.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You have homework, and you want to play. What is a good plan?"
+      },
+      "choices": [
+        {
+          "id": "c-do-homework-first-then-play",
+          "text": "do homework first, then play"
+        },
+        { "id": "c-play-all-night", "text": "play all night" },
+        { "id": "c-never-do-homework", "text": "never do homework" }
+      ],
+      "answer": "c-do-homework-first-then-play",
+      "hint": "Do the must-do before the want-to-do.",
+      "explanation": "Doing homework first means you can enjoy playing afterwards.",
+      "skillTags": ["life.routines"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l10.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "A checklist helps you..." },
+      "choices": [
+        { "id": "c-remember-each-step", "text": "remember each step" },
+        { "id": "c-forget-things", "text": "forget things" },
+        { "id": "c-fall-asleep", "text": "fall asleep" }
+      ],
+      "answer": "c-remember-each-step",
+      "hint": "You tick each thing when it is done.",
+      "explanation": "A checklist helps you remember each step and see what is done.",
+      "skillTags": ["life.routines"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l10.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each meal to when we usually eat it." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "breakfast" },
+          "right": { "text": "morning" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "lunch" },
+          "right": { "text": "middle of the day" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "dinner" },
+          "right": { "text": "evening" }
+        }
+      ],
+      "hint": "Breakfast is the first meal of the day.",
+      "explanation": "Breakfast is in the morning, lunch in the middle of the day and dinner in the evening.",
+      "skillTags": ["life.routines"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l10.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Things you do in the same order every day make a r___.",
+        "speech": "Things you do in the same order every day make a... what? It starts with r."
+      },
+      "answer": "routine",
+      "accept": ["routines"],
+      "maxLength": 10,
+      "hint": "R-o-u-t-i-n-e.",
+      "explanation": "Things you do in the same order each day make a routine.",
+      "skillTags": ["life.routines"],
+      "difficulty": 3
+    }
+  ]
+}

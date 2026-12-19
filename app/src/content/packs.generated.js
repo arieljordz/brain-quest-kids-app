@@ -8,6 +8,7 @@ export const worlds = {
   "letterwood": require('../../../content/packs/letterwood/world.json'),
   "sproutspire": require('../../../content/packs/sproutspire/world.json'),
   "atlas-isles": require('../../../content/packs/atlas-isles/world.json'),
+  "hearthvale": require('../../../content/packs/hearthvale/world.json'),
 };
 
 export const lessons = {
@@ -91,6 +92,16 @@ export const lessons = {
   "atlas-isles.l18": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l18.json'),
   "atlas-isles.l19": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l19.json'),
   "atlas-isles.l20": require('../../../content/packs/atlas-isles/lessons/atlas-isles.l20.json'),
+  "hearthvale.l01": require('../../../content/packs/hearthvale/lessons/hearthvale.l01.json'),
+  "hearthvale.l02": require('../../../content/packs/hearthvale/lessons/hearthvale.l02.json'),
+  "hearthvale.l03": require('../../../content/packs/hearthvale/lessons/hearthvale.l03.json'),
+  "hearthvale.l04": require('../../../content/packs/hearthvale/lessons/hearthvale.l04.json'),
+  "hearthvale.l05": require('../../../content/packs/hearthvale/lessons/hearthvale.l05.json'),
+  "hearthvale.l06": require('../../../content/packs/hearthvale/lessons/hearthvale.l06.json'),
+  "hearthvale.l07": require('../../../content/packs/hearthvale/lessons/hearthvale.l07.json'),
+  "hearthvale.l08": require('../../../content/packs/hearthvale/lessons/hearthvale.l08.json'),
+  "hearthvale.l09": require('../../../content/packs/hearthvale/lessons/hearthvale.l09.json'),
+  "hearthvale.l10": require('../../../content/packs/hearthvale/lessons/hearthvale.l10.json'),
 };
 
 export const quests = {
@@ -98,6 +109,7 @@ export const quests = {
   "letterwood": require('../../../content/packs/letterwood/quests.json'),
   "sproutspire": require('../../../content/packs/sproutspire/quests.json'),
   "atlas-isles": require('../../../content/packs/atlas-isles/quests.json'),
+  "hearthvale": require('../../../content/packs/hearthvale/quests.json'),
 };
 
 export const assets = {

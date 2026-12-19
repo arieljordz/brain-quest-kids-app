@@ -1,0 +1,199 @@
+{
+  "id": "hearthvale.l07",
+  "worldId": "hearthvale",
+  "title": "Staying Safe",
+  "goal": "Hot things, sharp things and busy roads need care. Let us learn to stay safe!",
+  "grade": 2,
+  "skillTags": ["life.safety"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l07.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which traffic light means stop?" },
+      "stimulus": { "text": "🚦", "speech": "traffic light" },
+      "choices": [
+        { "id": "c-red", "text": "red" },
+        { "id": "c-green", "text": "green" }
+      ],
+      "answer": "c-red",
+      "hint": "It is the color of a stop sign.",
+      "explanation": "Red means stop.",
+      "skillTags": ["life.safety"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l07.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Before you cross the road, you should..." },
+      "choices": [
+        { "id": "c-stop-look-and-listen", "text": "stop, look and listen" },
+        { "id": "c-run-across-fast", "text": "run across fast" },
+        { "id": "c-close-your-eyes", "text": "close your eyes" }
+      ],
+      "answer": "c-stop-look-and-listen",
+      "hint": "Use your eyes and your ears.",
+      "explanation": "Stop, look and listen for traffic before you cross.",
+      "skillTags": ["life.safety"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l07.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A pot on the stove is hot. What should you do?" },
+      "choices": [
+        {
+          "id": "c-stay-away-and-let-a-grown-up-handle-it",
+          "text": "stay away and let a grown-up handle it"
+        },
+        { "id": "c-touch-it-to-check", "text": "touch it to check" },
+        { "id": "c-pick-it-up", "text": "pick it up" }
+      ],
+      "answer": "c-stay-away-and-let-a-grown-up-handle-it",
+      "hint": "Hot things can burn.",
+      "explanation": "Stay away from hot things and let a grown-up handle them.",
+      "skillTags": ["life.safety"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l07.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it safe or not safe?" },
+      "targets": [
+        { "id": "safe", "text": "Safe" },
+        { "id": "not", "text": "Not safe" }
+      ],
+      "items": [
+        { "id": "i1", "text": "holding hands near the road", "target": "safe" },
+        { "id": "i2", "text": "wearing a bike helmet", "target": "safe" },
+        { "id": "i3", "text": "buckling your seat belt", "target": "safe" },
+        { "id": "i4", "text": "playing with matches", "target": "not" },
+        { "id": "i5", "text": "running beside a pool", "target": "not" },
+        { "id": "i6", "text": "touching a hot iron", "target": "not" }
+      ],
+      "hint": "Matches and hot irons can burn.",
+      "explanation": "Holding hands, wearing a helmet and buckling up are safe. Matches, running by a pool and hot irons are not.",
+      "skillTags": ["life.safety"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l07.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do we wear a helmet when riding a bike?" },
+      "choices": [
+        {
+          "id": "c-to-protect-your-head-if-you-fall",
+          "text": "to protect your head if you fall"
+        },
+        { "id": "c-to-look-taller", "text": "to look taller" },
+        { "id": "c-to-keep-your-hair-dry", "text": "to keep your hair dry" }
+      ],
+      "answer": "c-to-protect-your-head-if-you-fall",
+      "hint": "It is hard on the outside.",
+      "explanation": "A helmet protects your head if you fall.",
+      "skillTags": ["life.safety"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l07.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You find some pills on a table. What should you do?"
+      },
+      "choices": [
+        {
+          "id": "c-leave-them-and-tell-a-grown-up",
+          "text": "leave them and tell a grown-up"
+        },
+        { "id": "c-taste-one", "text": "taste one" },
+        { "id": "c-share-them-with-friends", "text": "share them with friends" }
+      ],
+      "answer": "c-leave-them-and-tell-a-grown-up",
+      "hint": "Only a grown-up should handle medicine.",
+      "explanation": "Never taste medicine you find. Leave it and tell a grown-up.",
+      "skillTags": ["life.safety"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l07.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "How should you carry scissors?" },
+      "choices": [
+        {
+          "id": "c-points-down-walking-slowly",
+          "text": "points down, walking slowly"
+        },
+        { "id": "c-points-up-running", "text": "points up, running" },
+        { "id": "c-waving-them-around", "text": "waving them around" }
+      ],
+      "answer": "c-points-down-walking-slowly",
+      "hint": "Keep the sharp end away from people.",
+      "explanation": "Carry scissors with the points down and walk slowly.",
+      "skillTags": ["life.safety"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l07.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps for crossing the road in order." },
+      "items": [
+        { "id": "i1-stop-at-the-edge", "text": "stop at the edge" },
+        { "id": "i2-look-both-ways", "text": "look both ways" },
+        { "id": "i3-listen-for-traffic", "text": "listen for traffic" },
+        { "id": "i4-cross-when-it-is-clear", "text": "cross when it is clear" }
+      ],
+      "hint": "First, stop at the edge of the road.",
+      "explanation": "Stop at the edge, look both ways, listen, then cross when it is clear.",
+      "skillTags": ["life.safety"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l07.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each safety helper to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "seat belt" },
+          "right": { "text": "keeps you safe in the car" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "helmet" },
+          "right": { "text": "protects your head" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "life jacket" },
+          "right": { "text": "helps you float in water" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "sunscreen" },
+          "right": { "text": "protects your skin from the sun" }
+        }
+      ],
+      "hint": "A life jacket is for boats and water.",
+      "explanation": "A seat belt keeps you safe in the car, a helmet protects your head, a life jacket helps you float and sunscreen protects your skin.",
+      "skillTags": ["life.safety"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l07.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "On a bike, always wear a h___.",
+        "speech": "On a bike, always wear a... what? It starts with h."
+      },
+      "answer": "helmet",
+      "maxLength": 8,
+      "hint": "H-e-l-m-e-t.",
+      "explanation": "Always wear a helmet on a bike.",
+      "skillTags": ["life.safety"],
+      "difficulty": 3
+    }
+  ]
+}

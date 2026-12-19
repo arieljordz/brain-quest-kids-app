@@ -106,5 +106,15 @@
   { "tag": "history.timelines", "name": "Timelines" },
   { "tag": "history.ancient-egypt", "name": "Ancient Egypt" },
   { "tag": "history.inventions", "name": "Great inventions" },
-  { "tag": "history.explorers", "name": "Journeys and explorers" }
+  { "tag": "history.explorers", "name": "Journeys and explorers" },
+  { "tag": "life.feelings", "name": "Naming feelings" },
+  { "tag": "life.calm-down", "name": "Calming down" },
+  { "tag": "life.friendship", "name": "Being a good friend" },
+  { "tag": "life.healthy-food", "name": "Healthy food" },
+  { "tag": "life.keeping-clean", "name": "Keeping clean" },
+  { "tag": "life.sleep-and-exercise", "name": "Sleep and moving our bodies" },
+  { "tag": "life.safety", "name": "Staying safe" },
+  { "tag": "life.asking-for-help", "name": "Asking for help" },
+  { "tag": "life.needs-and-wants", "name": "Needs, wants and saving" },
+  { "tag": "life.routines", "name": "Routines and time" }
 ]

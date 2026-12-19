@@ -200,5 +200,16 @@
       "worldId": "atlas-isles",
       "pathId": "grades-3-4"
     }
+  },
+  {
+    "id": "ach.hearthvale-hero",
+    "name": "Hearthvale Hero",
+    "description": "You lit every crystal in Hearthvale!",
+    "hint": "Finish every lesson in Hearthvale.",
+    "emoji": "🤗",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "hearthvale"
+    }
   }
 ]

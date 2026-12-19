@@ -1,0 +1,206 @@
+{
+  "id": "hearthvale.l09",
+  "worldId": "hearthvale",
+  "title": "Needs, Wants and Saving",
+  "goal": "Some things we need and some things we want. Let us learn to choose and save!",
+  "grade": 2,
+  "skillTags": ["life.needs-and-wants"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l09.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is a need?" },
+      "choices": [
+        { "id": "c-food", "text": "food" },
+        { "id": "c-a-toy-robot", "text": "a toy robot" },
+        { "id": "c-a-video-game", "text": "a video game" }
+      ],
+      "answer": "c-food",
+      "hint": "You cannot live without it.",
+      "explanation": "Food is a need. We must have it to live.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l09.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which one is a want?" },
+      "choices": [
+        { "id": "c-a-new-toy", "text": "a new toy" },
+        { "id": "c-water", "text": "water" },
+        { "id": "c-a-home", "text": "a home" }
+      ],
+      "answer": "c-a-new-toy",
+      "hint": "It is nice to have, but you can live without it.",
+      "explanation": "A new toy is a want: nice to have, but not needed to live.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l09.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does it mean to save money?" },
+      "choices": [
+        { "id": "c-keep-it-to-use-later", "text": "keep it to use later" },
+        { "id": "c-spend-it-all-right-now", "text": "spend it all right now" },
+        { "id": "c-throw-it-away", "text": "throw it away" }
+      ],
+      "answer": "c-keep-it-to-use-later",
+      "hint": "Saving is for the future.",
+      "explanation": "Saving means keeping money to use later.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l09.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a need or a want?" },
+      "targets": [
+        { "id": "need", "text": "Need" },
+        { "id": "want", "text": "Want" }
+      ],
+      "items": [
+        { "id": "i1", "text": "food", "target": "need" },
+        { "id": "i2", "text": "water", "target": "need" },
+        { "id": "i3", "text": "a home", "target": "need" },
+        { "id": "i4", "text": "a toy car", "target": "want" },
+        { "id": "i5", "text": "candy", "target": "want" },
+        { "id": "i6", "text": "a video game", "target": "want" }
+      ],
+      "hint": "Needs keep you alive and safe.",
+      "explanation": "Food, water and a home are needs. A toy car, candy and a video game are wants.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l09.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where is a safe place to keep money you are saving?"
+      },
+      "choices": [
+        { "id": "c-a-money-box-or-a-bank", "text": "a money box or a bank" },
+        { "id": "c-in-your-shoe", "text": "in your shoe" },
+        { "id": "c-on-the-floor", "text": "on the floor" }
+      ],
+      "answer": "c-a-money-box-or-a-bank",
+      "hint": "Somewhere it will not get lost.",
+      "explanation": "A money box or a bank keeps your savings safe.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l09.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Ana wants a kite. She saves a little money each week. What will happen?"
+      },
+      "choices": [
+        {
+          "id": "c-she-will-have-enough-one-day",
+          "text": "She will have enough one day."
+        },
+        {
+          "id": "c-the-kite-will-come-by-itself",
+          "text": "The kite will come by itself."
+        },
+        {
+          "id": "c-her-money-will-disappear",
+          "text": "Her money will disappear."
+        }
+      ],
+      "answer": "c-she-will-have-enough-one-day",
+      "hint": "A little at a time adds up.",
+      "explanation": "Saving a little each week adds up, so one day Ana can buy the kite.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l09.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You can buy only one thing. You need a pencil for school and you want a sticker. Which should you buy?"
+      },
+      "choices": [
+        { "id": "c-the-pencil", "text": "the pencil" },
+        { "id": "c-the-sticker", "text": "the sticker" }
+      ],
+      "answer": "c-the-pencil",
+      "hint": "Needs come before wants.",
+      "explanation": "Buy the pencil: needs come before wants.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l09.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps for saving up in order." },
+      "items": [
+        { "id": "i1-choose-what-you-want", "text": "choose what you want" },
+        {
+          "id": "i2-save-a-little-at-a-time",
+          "text": "save a little at a time"
+        },
+        { "id": "i3-count-your-savings", "text": "count your savings" },
+        {
+          "id": "i4-buy-it-when-you-have-enough",
+          "text": "buy it when you have enough"
+        }
+      ],
+      "hint": "First, decide what you are saving for.",
+      "explanation": "Choose what you want, save a little at a time, count your savings, then buy it when you have enough.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l09.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "need" },
+          "right": { "text": "something you must have" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "want" },
+          "right": { "text": "something nice to have" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "save" },
+          "right": { "text": "keep money for later" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "spend" },
+          "right": { "text": "use money to buy something" }
+        }
+      ],
+      "hint": "Spend is the opposite of save.",
+      "explanation": "A need is something you must have, a want is nice to have, save means keep for later and spend means use money to buy.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l09.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Keeping money to use later is called s___.",
+        "speech": "Keeping money to use later is called... what? It starts with s."
+      },
+      "answer": "saving",
+      "accept": ["save"],
+      "maxLength": 8,
+      "hint": "S-a-v-i-n-g.",
+      "explanation": "Keeping money for later is saving.",
+      "skillTags": ["life.needs-and-wants"],
+      "difficulty": 3
+    }
+  ]
+}

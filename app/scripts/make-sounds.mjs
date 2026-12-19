@@ -331,6 +331,21 @@ const music = {
       ],
       scale: ['A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6'],
     }),
+  // Hearthvale: a slow, cozy fireside tune of warm plucks in B-flat major.
+  hearthvale: () =>
+    song({
+      bpm: 76,
+      seed: 84,
+      melodyVoice: 'pluck',
+      melodyGain: 0.34,
+      chords: [
+        ['Bb3', 'D4', 'F4'],
+        ['G3', 'Bb3', 'D4'],
+        ['Eb3', 'G3', 'Bb3'],
+        ['F3', 'A3', 'C4'],
+      ],
+      scale: ['F4', 'G4', 'Bb4', 'C5', 'D5', 'F5', 'G5', 'Bb5'],
+    }),
 };
 
 for (const [name, make] of Object.entries(effects))

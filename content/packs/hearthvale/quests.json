@@ -1,0 +1,29 @@
+[
+  {
+    "id": "hearthvale.q1",
+    "worldId": "hearthvale",
+    "title": "Light the Lanterns",
+    "story": "Hello, Quester! The Fog of Forgetting drifted into Hearthvale and the cottage lanterns went out. Finish three lessons to light them again!",
+    "completeText": "The lanterns are glowing! The whole village feels warm again. Thank you, Quester!",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "hearthvale.q2",
+    "worldId": "hearthvale",
+    "title": "Clover's Kindness Jar",
+    "story": "Every kind deed puts a star in my kindness jar. Can you get three stars on three lessons to fill it up?",
+    "completeText": "My kindness jar is full and sparkling! You have a big, kind heart.",
+    "goal": { "type": "perfect_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "hearthvale.q3",
+    "worldId": "hearthvale",
+    "title": "Keeper of Hearthvale",
+    "story": "The whole village is waiting. Light every crystal in Hearthvale!",
+    "completeText": "Every cottage is cozy and bright! You are the Keeper of Hearthvale.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
+  }
+]

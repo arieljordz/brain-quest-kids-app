@@ -1,0 +1,189 @@
+{
+  "id": "hearthvale.l05",
+  "worldId": "hearthvale",
+  "title": "Keeping Clean",
+  "goal": "Washing away germs keeps us healthy. Let us learn to keep clean!",
+  "grade": 1,
+  "skillTags": ["life.keeping-clean"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l05.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do you use to wash your hands?" },
+      "choices": [
+        { "id": "c-soap-and-water", "text": "soap and water" },
+        { "id": "c-paint", "text": "paint" },
+        { "id": "c-sand", "text": "sand" }
+      ],
+      "answer": "c-soap-and-water",
+      "hint": "It makes bubbles.",
+      "explanation": "Soap and water wash germs off your hands.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l05.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "How many times a day should you brush your teeth?" },
+      "choices": [
+        { "id": "c-2", "text": "2" },
+        { "id": "c-0", "text": "0" },
+        { "id": "c-10", "text": "10" }
+      ],
+      "answer": "c-2",
+      "hint": "Once in the morning and once at night.",
+      "explanation": "Brush your teeth twice a day: in the morning and before bed.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l05.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "When should you wash your hands?" },
+      "choices": [
+        { "id": "c-after-using-the-toilet", "text": "after using the toilet" },
+        { "id": "c-only-on-birthdays", "text": "only on birthdays" },
+        { "id": "c-never", "text": "never" }
+      ],
+      "answer": "c-after-using-the-toilet",
+      "hint": "Germs can get on your hands there.",
+      "explanation": "Always wash your hands after using the toilet.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l05.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the handwashing steps in order." },
+      "items": [
+        { "id": "i1-wet-your-hands", "text": "wet your hands" },
+        { "id": "i2-add-soap", "text": "add soap" },
+        { "id": "i3-scrub-all-over", "text": "scrub all over" },
+        { "id": "i4-rinse-and-dry", "text": "rinse and dry" }
+      ],
+      "hint": "First, get your hands wet.",
+      "explanation": "Wet your hands, add soap, scrub all over, then rinse and dry.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l05.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a clean habit or not?" },
+      "targets": [
+        { "id": "clean", "text": "Clean habit" },
+        { "id": "not", "text": "Not clean" }
+      ],
+      "items": [
+        { "id": "i1", "text": "brushing your teeth", "target": "clean" },
+        { "id": "i2", "text": "taking a bath", "target": "clean" },
+        { "id": "i3", "text": "sneezing into your elbow", "target": "clean" },
+        { "id": "i4", "text": "sneezing on a friend", "target": "not" },
+        { "id": "i5", "text": "eating with dirty hands", "target": "not" },
+        { "id": "i6", "text": "sharing a toothbrush", "target": "not" }
+      ],
+      "hint": "Clean habits keep germs away.",
+      "explanation": "Brushing, bathing and sneezing into your elbow are clean habits. Sneezing on others, dirty hands and sharing toothbrushes spread germs.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l05.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "You need to sneeze. What should you do?" },
+      "choices": [
+        {
+          "id": "c-sneeze-into-your-elbow-or-a-tissue",
+          "text": "sneeze into your elbow or a tissue"
+        },
+        { "id": "c-sneeze-on-your-friend", "text": "sneeze on your friend" },
+        { "id": "c-sneeze-on-the-food", "text": "sneeze on the food" }
+      ],
+      "answer": "c-sneeze-into-your-elbow-or-a-tissue",
+      "hint": "Keep the germs to yourself.",
+      "explanation": "Sneeze into your elbow or a tissue so germs do not spread.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l05.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do we wash our hands?" },
+      "choices": [
+        { "id": "c-to-wash-away-germs", "text": "to wash away germs" },
+        { "id": "c-to-make-them-sticky", "text": "to make them sticky" },
+        { "id": "c-to-change-their-color", "text": "to change their color" }
+      ],
+      "answer": "c-to-wash-away-germs",
+      "hint": "Germs are too small to see.",
+      "explanation": "Washing hands washes away germs that can make us sick.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l05.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each thing to what it cleans." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "toothbrush" },
+          "right": { "text": "teeth" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "shampoo" },
+          "right": { "text": "hair" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "soap" },
+          "right": { "text": "hands" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "nail brush" },
+          "right": { "text": "nails" }
+        }
+      ],
+      "hint": "Shampoo makes bubbles on your head.",
+      "explanation": "A toothbrush cleans teeth, shampoo cleans hair, soap cleans hands and a nail brush cleans nails.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l05.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "How long should you scrub your hands with soap?" },
+      "choices": [
+        { "id": "c-about-20-seconds", "text": "about 20 seconds" },
+        { "id": "c-one-second", "text": "one second" },
+        { "id": "c-one-hour", "text": "one hour" }
+      ],
+      "answer": "c-about-20-seconds",
+      "hint": "Count slowly to twenty.",
+      "explanation": "Scrub for about 20 seconds to wash the germs away.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l05.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Tiny living things that can make us sick are g___.",
+        "speech": "Tiny living things that can make us sick are... what? It starts with g."
+      },
+      "answer": "germs",
+      "accept": ["germ"],
+      "maxLength": 7,
+      "hint": "G-e-r-m-s.",
+      "explanation": "Germs are tiny living things that can make us sick.",
+      "skillTags": ["life.keeping-clean"],
+      "difficulty": 3
+    }
+  ]
+}

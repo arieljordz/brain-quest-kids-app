@@ -24,6 +24,7 @@ const MUSIC = {
   letterwood: require('../../assets/music/letterwood.wav'),
   sproutspire: require('../../assets/music/sproutspire.wav'),
   'atlas-isles': require('../../assets/music/atlas-isles.wav'),
+  hearthvale: require('../../assets/music/hearthvale.wav'),
 };
 
 // Quiet enough not to distract (GDD §12).

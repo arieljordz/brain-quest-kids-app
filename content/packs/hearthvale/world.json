@@ -1,0 +1,26 @@
+{
+  "id": "hearthvale",
+  "version": "0.1.0",
+  "name": "Hearthvale",
+  "subject": "life-skills",
+  "description": "A cozy village of round-door cottages, gardens and a clock tower.",
+  "grades": [1, 2],
+  "guide": {
+    "id": "clover",
+    "name": "Clover",
+    "description": "A kind, calm badger who looks after the village."
+  },
+  "theme": { "primaryColor": "#D9577F", "secondaryColor": "#F2B544" },
+  "lessons": [
+    { "id": "hearthvale.l01", "x": 0.32, "y": 0.95 },
+    { "id": "hearthvale.l02", "x": 0.7, "y": 0.86 },
+    { "id": "hearthvale.l03", "x": 0.36, "y": 0.77 },
+    { "id": "hearthvale.l04", "x": 0.72, "y": 0.68 },
+    { "id": "hearthvale.l05", "x": 0.3, "y": 0.59 },
+    { "id": "hearthvale.l06", "x": 0.68, "y": 0.5 },
+    { "id": "hearthvale.l07", "x": 0.34, "y": 0.41 },
+    { "id": "hearthvale.l08", "x": 0.72, "y": 0.32 },
+    { "id": "hearthvale.l09", "x": 0.38, "y": 0.22 },
+    { "id": "hearthvale.l10", "x": 0.5, "y": 0.06 }
+  ]
+}

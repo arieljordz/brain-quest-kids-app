@@ -1,0 +1,223 @@
+{
+  "id": "hearthvale.l08",
+  "worldId": "hearthvale",
+  "title": "Asking a Grown-Up for Help",
+  "goal": "Everyone needs help sometimes. Let us learn who to ask and how!",
+  "grade": 2,
+  "skillTags": ["life.asking-for-help", "life.feelings"],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l08.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Who is a trusted grown-up?" },
+      "choices": [
+        {
+          "id": "c-a-grown-up-you-know-who-keeps-you-safe",
+          "text": "a grown-up you know who keeps you safe"
+        },
+        {
+          "id": "c-someone-you-have-never-met",
+          "text": "someone you have never met"
+        },
+        {
+          "id": "c-a-character-in-a-cartoon",
+          "text": "a character in a cartoon"
+        }
+      ],
+      "answer": "c-a-grown-up-you-know-who-keeps-you-safe",
+      "hint": "Someone you know well and feel safe with.",
+      "explanation": "A trusted grown-up is someone you know who keeps you safe, like a teacher or a family grown-up.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l08.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You feel worried about something. What should you do?"
+      },
+      "choices": [
+        {
+          "id": "c-tell-a-trusted-grown-up",
+          "text": "tell a trusted grown-up"
+        },
+        {
+          "id": "c-keep-it-to-yourself-forever",
+          "text": "keep it to yourself forever"
+        },
+        { "id": "c-hide", "text": "hide" }
+      ],
+      "answer": "c-tell-a-trusted-grown-up",
+      "hint": "Grown-ups can help with worries.",
+      "explanation": "Telling a trusted grown-up can help with a worry.",
+      "skillTags": ["life.asking-for-help", "life.feelings"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l08.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A friend falls over and gets hurt at playtime. What should you do?"
+      },
+      "choices": [
+        { "id": "c-get-a-grown-up-to-help", "text": "get a grown-up to help" },
+        { "id": "c-walk-away", "text": "walk away" },
+        { "id": "c-laugh", "text": "laugh" }
+      ],
+      "answer": "c-get-a-grown-up-to-help",
+      "hint": "A grown-up can look after them.",
+      "explanation": "Get a grown-up to help someone who is hurt.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l08.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You get lost in a shop. Who is a good person to ask for help?"
+      },
+      "choices": [
+        { "id": "c-a-shop-worker", "text": "a shop worker" },
+        { "id": "c-nobody", "text": "nobody" }
+      ],
+      "answer": "c-a-shop-worker",
+      "hint": "They work there and know the shop.",
+      "explanation": "A shop worker can help you find your grown-up.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l08.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "You are lost. What is a good thing to do?" },
+      "choices": [
+        {
+          "id": "c-stay-where-you-are-and-ask-for-help",
+          "text": "stay where you are and ask for help"
+        },
+        {
+          "id": "c-run-off-to-look-everywhere",
+          "text": "run off to look everywhere"
+        },
+        {
+          "id": "c-leave-the-shop-on-your-own",
+          "text": "leave the shop on your own"
+        }
+      ],
+      "answer": "c-stay-where-you-are-and-ask-for-help",
+      "hint": "Your grown-up will be looking for you.",
+      "explanation": "Stay where you are and ask for help, so your grown-up can find you.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l08.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "How can you ask for help politely?" },
+      "choices": [
+        {
+          "id": "c-excuse-me-can-you-help-me-please",
+          "text": "\"Excuse me, can you help me, please?\""
+        },
+        { "id": "c-help-me-now", "text": "\"Help me now!\"" },
+        { "id": "c-say-nothing", "text": "say nothing" }
+      ],
+      "answer": "c-excuse-me-can-you-help-me-please",
+      "hint": "Use please.",
+      "explanation": "\"Excuse me, can you help me, please?\" is a polite way to ask.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l08.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each place to a grown-up who can help there."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "at school" },
+          "right": { "text": "a teacher" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "in a shop" },
+          "right": { "text": "a shop worker" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "at the library" },
+          "right": { "text": "a librarian" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "at the pool" },
+          "right": { "text": "a lifeguard" }
+        }
+      ],
+      "hint": "A lifeguard watches the swimmers.",
+      "explanation": "A teacher helps at school, a shop worker in a shop, a librarian at the library and a lifeguard at the pool.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l08.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Is it OK to ask for help?" },
+      "choices": [
+        {
+          "id": "c-yes-everyone-needs-help-sometimes",
+          "text": "Yes, everyone needs help sometimes."
+        },
+        {
+          "id": "c-no-you-must-always-do-it-alone",
+          "text": "No, you must always do it alone."
+        }
+      ],
+      "answer": "c-yes-everyone-needs-help-sometimes",
+      "hint": "Even grown-ups ask for help.",
+      "explanation": "Everyone needs help sometimes, and asking is a smart thing to do.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l08.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps for getting help in order." },
+      "items": [
+        {
+          "id": "i1-find-a-trusted-grown-up",
+          "text": "Find a trusted grown-up."
+        },
+        { "id": "i2-say-excuse-me", "text": "Say \"Excuse me\"." },
+        { "id": "i3-say-what-is-wrong", "text": "Say what is wrong." },
+        {
+          "id": "i4-listen-to-what-they-say",
+          "text": "Listen to what they say."
+        }
+      ],
+      "hint": "First, find someone who can help.",
+      "explanation": "Find a trusted grown-up, get their attention, say what is wrong, then listen.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l08.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A grown-up you know who keeps you safe is a t___ grown-up.",
+        "speech": "A grown-up you know who keeps you safe is a... what grown-up? It starts with t."
+      },
+      "answer": "trusted",
+      "maxLength": 9,
+      "hint": "T-r-u-s-t-e-d.",
+      "explanation": "A grown-up who keeps you safe is a trusted grown-up.",
+      "skillTags": ["life.asking-for-help"],
+      "difficulty": 3
+    }
+  ]
+}

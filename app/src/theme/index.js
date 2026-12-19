@@ -25,6 +25,7 @@ export const worldColors = {
   letterwood: { primary: '#3F9B4A', secondary: '#E8B04B', ink: '#2B7A37' },
   sproutspire: { primary: '#3A8DDE', secondary: '#8BC34A', ink: '#2563A8' },
   'atlas-isles': { primary: '#E2793F', secondary: '#2BA6B8', ink: '#A84A17' },
+  hearthvale: { primary: '#D9577F', secondary: '#F2B544', ink: '#A3305A' },
 };
 
 // Stand-in world art until the illustrated maps come in Phase 4.5: the world card's emoji and
@@ -34,6 +35,7 @@ export const worldArt = {
   letterwood: { emoji: '📚', decor: ['🌳', '📖', '🌼', '🍃', '🦋', '🌳'] },
   sproutspire: { emoji: '🔬', decor: ['🌱', '🌻', '🐞', '☁️', '🍄', '🌿'] },
   'atlas-isles': { emoji: '🧭', decor: ['🏝️', '⛵', '🐚', '🌴', '🐠', '🗺️'] },
+  hearthvale: { emoji: '🏡', decor: ['🌷', '🍎', '🐝', '🌳', '🌼', '🏡'] },
 };
 
 export const spacing = {
