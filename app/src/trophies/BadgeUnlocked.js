@@ -15,7 +15,7 @@ export default function BadgeUnlocked({ badge, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.overlay}>
         {badge ? (
-          <Animated.View entering={ZoomIn.springify().damping(10)}>
+          <Animated.View entering={ZoomIn.duration(220)}>
             <Card style={styles.card}>
               <Text variant="title" align="center" accessibilityRole="header">
                 {t.unlockedTitle}

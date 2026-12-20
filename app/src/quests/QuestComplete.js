@@ -16,7 +16,7 @@ export default function QuestComplete({ quest, guideId, guideName, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.overlay}>
         {quest ? (
-          <Animated.View entering={ZoomIn.springify().damping(10)}>
+          <Animated.View entering={ZoomIn.duration(220)}>
             <Card style={styles.card}>
               <Text style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
                 📜
@@ -28,7 +28,7 @@ export default function QuestComplete({ quest, guideId, guideName, onClose }) {
                 {quest.title}
               </Text>
               <View style={styles.says}>
-                <Guide id={guideId} size={56} bob />
+                <Guide id={guideId} size={56} />
                 <View style={styles.bubble}>
                   {guideName ? (
                     <Text variant="caption" color="textMuted">

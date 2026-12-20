@@ -175,7 +175,7 @@ function LevelUp({ visible, level, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.overlay}>
-        <Animated.View entering={ZoomIn.springify().damping(10)}>
+        <Animated.View entering={ZoomIn.duration(220)}>
           <Card style={styles.levelUp}>
             <Text
               style={styles.levelUpIcon}

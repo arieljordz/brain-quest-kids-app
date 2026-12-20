@@ -72,10 +72,10 @@ export default function QuestGiver({ world, pathId, color }) {
         onRequestClose={() => setOffer(null)}
       >
         <View style={styles.overlay}>
-          <Animated.View entering={ZoomIn.springify().damping(12)}>
+          <Animated.View entering={ZoomIn.duration(220)}>
             <Card style={styles.dialog}>
               <View style={styles.header}>
-                <Guide id={world.guide.id} size={64} bob />
+                <Guide id={world.guide.id} size={64} />
                 <View style={styles.headerText}>
                   <Text variant="caption" color="textMuted">
                     {strings.lesson.guideSays(world.guide.name)}
