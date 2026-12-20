@@ -1,0 +1,172 @@
+{
+  "id": "atlas-isles.l29",
+  "worldId": "atlas-isles",
+  "title": "Timelines, BCE and CE",
+  "goal": "Put history in order, thousands of years back!",
+  "grade": 6,
+  "skillTags": ["history.bce-ce"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l29.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "BCE means..." },
+      "choices": [
+        { "id": "c-before-the-common-era", "text": "Before the Common Era" },
+        { "id": "c-before-cities-existed", "text": "Before Cities Existed" },
+        { "id": "c-big-calendar-era", "text": "Big Calendar Era" }
+      ],
+      "answer": "c-before-the-common-era",
+      "hint": "CE is the Common Era.",
+      "explanation": "BCE means Before the Common Era: the years before year 1.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l29.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "CE means..." },
+      "choices": [
+        { "id": "c-common-era", "text": "Common Era" },
+        { "id": "c-calendar-end", "text": "Calendar End" },
+        { "id": "c-clock-era", "text": "Clock Era" }
+      ],
+      "answer": "c-common-era",
+      "hint": "It is the era we live in now.",
+      "explanation": "CE means Common Era. We live in the Common Era.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l29.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "On a timeline, the oldest events are usually..." },
+      "choices": [
+        { "id": "c-on-the-left", "text": "on the left" },
+        { "id": "c-on-the-right", "text": "on the right" },
+        { "id": "c-in-the-middle", "text": "in the middle" }
+      ],
+      "answer": "c-on-the-left",
+      "hint": "We read from left to right.",
+      "explanation": "Timelines usually go from oldest on the left to newest on the right.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l29.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which came first: 500 BCE or 100 BCE?" },
+      "choices": [
+        { "id": "c-500-bce", "text": "500 BCE" },
+        { "id": "c-100-bce", "text": "100 BCE" }
+      ],
+      "answer": "c-500-bce",
+      "hint": "BCE years count down toward year 1.",
+      "explanation": "BCE years count down, so 500 BCE came 400 years before 100 BCE.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l29.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put these years in order, from earliest to latest."
+      },
+      "items": [
+        { "id": "i1-3000-bce", "text": "3000 BCE" },
+        { "id": "i2-500-bce", "text": "500 BCE" },
+        { "id": "i3-1-ce", "text": "1 CE" },
+        { "id": "i4-1500-ce", "text": "1500 CE" },
+        { "id": "i5-2000-ce", "text": "2000 CE" }
+      ],
+      "hint": "The biggest BCE year is the oldest.",
+      "explanation": "3000 BCE, 500 BCE, 1 CE, 1500 CE, then 2000 CE.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l29.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each word to how many years it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "decade" },
+          "right": { "text": "10 years" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "century" },
+          "right": { "text": "100 years" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "millennium" },
+          "right": { "text": "1,000 years" }
+        }
+      ],
+      "hint": "A cent is 1 out of 100.",
+      "explanation": "A decade is 10 years, a century 100 and a millennium 1,000.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l29.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "The year 2026 is in which century?" },
+      "choices": [
+        { "id": "c-the-21st-century", "text": "the 21st century" },
+        { "id": "c-the-20th-century", "text": "the 20th century" },
+        { "id": "c-the-26th-century", "text": "the 26th century" }
+      ],
+      "answer": "c-the-21st-century",
+      "hint": "The years 2001 to 2100 make one century.",
+      "explanation": "2026 is in the 21st century, which runs from 2001 to 2100.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l29.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which year is the most recent?" },
+      "choices": [
+        { "id": "c-1999-ce", "text": "1999 CE" },
+        { "id": "c-1066-ce", "text": "1066 CE" },
+        { "id": "c-2000-bce", "text": "2000 BCE" }
+      ],
+      "answer": "c-1999-ce",
+      "hint": "Look for the CE year closest to today.",
+      "explanation": "1999 CE is the closest to today.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l29.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "The year 1850 is in which century?" },
+      "choices": [
+        { "id": "c-the-19th-century", "text": "the 19th century" },
+        { "id": "c-the-18th-century", "text": "the 18th century" },
+        { "id": "c-the-20th-century", "text": "the 20th century" }
+      ],
+      "answer": "c-the-19th-century",
+      "hint": "The 1800s are the 19th century.",
+      "explanation": "The years 1801 to 1900 are the 19th century.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l29.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "How many years passed from 500 BCE to 100 BCE?" },
+      "answer": "400",
+      "maxLength": 5,
+      "hint": "Both are BCE, so take 100 away from 500.",
+      "explanation": "500 minus 100 is 400 years.",
+      "skillTags": ["history.bce-ce"],
+      "difficulty": 3
+    }
+  ]
+}

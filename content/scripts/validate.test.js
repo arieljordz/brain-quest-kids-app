@@ -175,36 +175,38 @@ test('a skill tag without a name in skills.json is reported', () => {
 
 // ---------- paths (Phase 6.3a) ----------
 
-/** Moves the world's lesson 10 into one more path (paths[1]), after its real Grades 3–4 path. */
+/** Moves the world's lesson 10 into one more path, after its real paths. Returns the world and the new path's index. */
 function withExtraPath(world) {
   const moved = world.lessons.pop();
-  world.paths = [...world.paths, { id: 'grades-5-6', name: 'Grades 5–6', grades: [5, 6], lessons: [moved] }];
-  return world;
+  world.paths = [...world.paths, { id: 'extra', name: 'Extra', grades: [5, 6], lessons: [moved] }];
+  return { world, extra: world.paths.length - 1 };
 }
 
 test('a world with one more path is valid', () => {
   const result = validateBroken(({ readJson, writeJson }) => {
-    writeJson('packs/sproutspire/world.json', withExtraPath(readJson('packs/sproutspire/world.json')));
+    writeJson('packs/sproutspire/world.json', withExtraPath(readJson('packs/sproutspire/world.json')).world);
   });
   assert.deepEqual(result.errors, []);
 });
 
 test('a lesson listed in two paths is reported', () => {
+  let extra;
   const result = validateBroken(({ readJson, writeJson }) => {
-    const world = withExtraPath(readJson('packs/sproutspire/world.json'));
-    world.paths[1].lessons.push({ ...world.lessons[0] });
-    writeJson('packs/sproutspire/world.json', world);
+    const made = withExtraPath(readJson('packs/sproutspire/world.json'));
+    extra = made.extra;
+    made.world.paths[extra].lessons.push({ ...made.world.lessons[0] });
+    writeJson('packs/sproutspire/world.json', made.world);
   });
-  assertError(result, { file: 'world.json', where: 'paths[1].lessons[1]', message: 'listed twice' });
+  assertError(result, { file: 'world.json', where: `paths[${extra}].lessons[1]`, message: 'listed twice' });
 });
 
 test('a path may not be called "main"', () => {
   const result = validateBroken(({ readJson, writeJson }) => {
-    const world = withExtraPath(readJson('packs/sproutspire/world.json'));
-    world.paths[1].id = 'main';
+    const { world } = withExtraPath(readJson('packs/sproutspire/world.json'));
+    world.paths[0].id = 'main';
     writeJson('packs/sproutspire/world.json', world);
   });
-  assertError(result, { file: 'world.json', where: 'paths[1] id', message: 'first path' });
+  assertError(result, { file: 'world.json', where: 'paths[0] id', message: 'first path' });
 });
 
 test('a quest for an unknown path is reported', () => {

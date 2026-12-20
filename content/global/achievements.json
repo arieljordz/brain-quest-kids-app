@@ -247,5 +247,29 @@
       "worldId": "letterwood",
       "pathId": "grades-5-6"
     }
+  },
+  {
+    "id": "ach.sproutspire-legend",
+    "name": "Sproutspire Legend",
+    "description": "You lit every crystal on the Grades 5–6 path in Sproutspire!",
+    "hint": "Finish every Grades 5–6 lesson in Sproutspire.",
+    "emoji": "🔭",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "sproutspire",
+      "pathId": "grades-5-6"
+    }
+  },
+  {
+    "id": "ach.atlas-isles-legend",
+    "name": "Atlas Isles Legend",
+    "description": "You lit every crystal on the Grades 5–6 path in Atlas Isles!",
+    "hint": "Finish every Grades 5–6 lesson in Atlas Isles.",
+    "emoji": "🌐",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "atlas-isles",
+      "pathId": "grades-5-6"
+    }
   }
 ]

@@ -1,0 +1,171 @@
+{
+  "id": "sproutspire.l29",
+  "worldId": "sproutspire",
+  "title": "Earth's Layers and Rocks",
+  "goal": "Dig deep into the Earth and see how rocks change over millions of years!",
+  "grade": 6,
+  "skillTags": ["science.rock-cycle"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l29.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which layer of the Earth do we live on?" },
+      "choices": [
+        { "id": "c-the-crust", "text": "the crust" },
+        { "id": "c-the-mantle", "text": "the mantle" },
+        { "id": "c-the-core", "text": "the core" }
+      ],
+      "answer": "c-the-crust",
+      "hint": "It is the thin outside layer.",
+      "explanation": "We live on the crust, the Earth’s thin outer layer.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l29.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Rock that forms when melted rock cools is..." },
+      "choices": [
+        { "id": "c-igneous", "text": "igneous" },
+        { "id": "c-sedimentary", "text": "sedimentary" },
+        { "id": "c-metamorphic", "text": "metamorphic" }
+      ],
+      "answer": "c-igneous",
+      "hint": "\"Igneous\" comes from the Latin word for fire.",
+      "explanation": "Igneous rock forms when magma or lava cools.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l29.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Rock made from layers of sand and mud pressed together is..."
+      },
+      "choices": [
+        { "id": "c-sedimentary", "text": "sedimentary" },
+        { "id": "c-igneous", "text": "igneous" },
+        { "id": "c-metamorphic", "text": "metamorphic" }
+      ],
+      "answer": "c-sedimentary",
+      "hint": "Sand and mud are sediment.",
+      "explanation": "Sedimentary rock forms from pressed layers of sediment.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l29.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the Earth's layers in order, from the outside in."
+      },
+      "items": [
+        { "id": "i1-crust", "text": "crust" },
+        { "id": "i2-mantle", "text": "mantle" },
+        { "id": "i3-outer-core", "text": "outer core" },
+        { "id": "i4-inner-core", "text": "inner core" }
+      ],
+      "hint": "The crust is on the outside.",
+      "explanation": "Crust, mantle, outer core, then inner core.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l29.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Rock changed by great heat and pressure is..." },
+      "choices": [
+        { "id": "c-metamorphic", "text": "metamorphic" },
+        { "id": "c-sedimentary", "text": "sedimentary" },
+        { "id": "c-igneous", "text": "igneous" }
+      ],
+      "answer": "c-metamorphic",
+      "hint": "\"Metamorphic\" means changed in form.",
+      "explanation": "Metamorphic rock is rock changed by heat and pressure.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l29.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Where are fossils most often found?" },
+      "choices": [
+        { "id": "c-in-sedimentary-rock", "text": "in sedimentary rock" },
+        { "id": "c-in-igneous-rock", "text": "in igneous rock" },
+        { "id": "c-in-lava", "text": "in lava" }
+      ],
+      "answer": "c-in-sedimentary-rock",
+      "hint": "Plants and animals get buried in layers of mud.",
+      "explanation": "Fossils form in layers of mud and sand, which become sedimentary rock.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l29.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Wind, rain and ice slowly break rocks into smaller pieces. This is..."
+      },
+      "choices": [
+        { "id": "c-weathering", "text": "weathering" },
+        { "id": "c-melting", "text": "melting" },
+        { "id": "c-freezing", "text": "freezing" }
+      ],
+      "answer": "c-weathering",
+      "hint": "It is caused by the weather.",
+      "explanation": "Weathering slowly breaks rocks down.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l29.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Hot melted rock under the ground is called..." },
+      "choices": [
+        { "id": "c-magma", "text": "magma" },
+        { "id": "c-lava", "text": "lava" },
+        { "id": "c-sand", "text": "sand" }
+      ],
+      "answer": "c-magma",
+      "hint": "It is called lava once it comes out.",
+      "explanation": "Melted rock is magma underground and lava above it.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l29.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does the rock cycle show?" },
+      "choices": [
+        {
+          "id": "c-rocks-slowly-change-from-one-type-to-another",
+          "text": "Rocks slowly change from one type to another."
+        },
+        { "id": "c-rocks-never-change", "text": "Rocks never change." },
+        { "id": "c-rocks-are-alive", "text": "Rocks are alive." }
+      ],
+      "answer": "c-rocks-slowly-change-from-one-type-to-another",
+      "hint": "It takes millions of years.",
+      "explanation": "Over millions of years, any rock can change into another type.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l29.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The center of the Earth is the c___.",
+        "speech": "The center of the Earth is the... what? It starts with c."
+      },
+      "answer": "core",
+      "maxLength": 6,
+      "hint": "C-o-r-e, like the middle of an apple.",
+      "explanation": "The Earth’s center is its core.",
+      "skillTags": ["science.rock-cycle"],
+      "difficulty": 3
+    }
+  ]
+}

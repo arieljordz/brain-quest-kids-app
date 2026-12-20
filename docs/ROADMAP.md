@@ -78,7 +78,7 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.4 Life Skills World](phases/6.4-life-skills-world.md)
 - [x] ✅ [6.4b Grades 3–4 for Hearthvale](phases/6.4b-hearthvale-grades-3-4.md)
 - [x] ✅ [6.5a Grades 5–6 for Numeria and Letterwood](phases/6.5a-grades-5-6-math-english.md)
-- [ ] ⬜ 6.5b Grades 5–6 for Sproutspire and Atlas Isles
+- [x] ✅ [6.5b Grades 5–6 for Sproutspire and Atlas Isles](phases/6.5b-grades-5-6-science-geography.md)
 - [ ] ⬜ 6.5c Grades 5–6 for Hearthvale
 
 ---

@@ -1,0 +1,181 @@
+{
+  "id": "atlas-isles.l25",
+  "worldId": "atlas-isles",
+  "title": "Population and Cities",
+  "goal": "Where do people live, and why? Let us explore towns and cities!",
+  "grade": 5,
+  "skillTags": ["geography.population"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l25.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "The number of people living in a place is its..." },
+      "choices": [
+        { "id": "c-population", "text": "population" },
+        { "id": "c-area", "text": "area" },
+        { "id": "c-climate", "text": "climate" }
+      ],
+      "answer": "c-population",
+      "hint": "It is counted in people.",
+      "explanation": "Population is the number of people living in a place.",
+      "skillTags": ["geography.population"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l25.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "A place with many people and tall buildings is..." },
+      "choices": [
+        { "id": "c-urban", "text": "urban" },
+        { "id": "c-rural", "text": "rural" },
+        { "id": "c-a-desert", "text": "a desert" }
+      ],
+      "answer": "c-urban",
+      "hint": "\"Urban\" is about cities.",
+      "explanation": "Urban areas are cities and big towns.",
+      "skillTags": ["geography.population"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l25.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The countryside, with farms and small villages, is..."
+      },
+      "choices": [
+        { "id": "c-rural", "text": "rural" },
+        { "id": "c-urban", "text": "urban" },
+        { "id": "c-a-capital", "text": "a capital" }
+      ],
+      "answer": "c-rural",
+      "hint": "It is the opposite of urban.",
+      "explanation": "Rural areas are the countryside.",
+      "skillTags": ["geography.population"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l25.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Urban or rural?" },
+      "targets": [
+        { "id": "ur", "text": "Urban" },
+        { "id": "ru", "text": "Rural" }
+      ],
+      "items": [
+        { "id": "i1", "text": "subway trains", "target": "ur" },
+        { "id": "i2", "text": "apartment towers", "target": "ur" },
+        { "id": "i3", "text": "busy shopping streets", "target": "ur" },
+        { "id": "i4", "text": "farm fields", "target": "ru" },
+        { "id": "i5", "text": "a small village", "target": "ru" },
+        { "id": "i6", "text": "country lanes", "target": "ru" }
+      ],
+      "hint": "Urban means city.",
+      "explanation": "Subways, towers and busy streets are urban. Fields, villages and lanes are rural.",
+      "skillTags": ["geography.population"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l25.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "About how many people live on Earth today?" },
+      "choices": [
+        { "id": "c-about-8-billion", "text": "about 8 billion" },
+        { "id": "c-about-8-million", "text": "about 8 million" },
+        { "id": "c-about-8-thousand", "text": "about 8 thousand" }
+      ],
+      "answer": "c-about-8-billion",
+      "hint": "It is a very, very big number.",
+      "explanation": "About 8 billion people live on Earth.",
+      "skillTags": ["geography.population"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l25.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which continent has the most people?" },
+      "choices": [
+        { "id": "c-asia", "text": "Asia" },
+        { "id": "c-australia", "text": "Australia" },
+        { "id": "c-antarctica", "text": "Antarctica" }
+      ],
+      "answer": "c-asia",
+      "hint": "China and India are there.",
+      "explanation": "Asia has the most people of any continent.",
+      "skillTags": ["geography.population"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l25.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do many people move to cities?" },
+      "choices": [
+        {
+          "id": "c-to-find-jobs-and-schools",
+          "text": "to find jobs and schools"
+        },
+        {
+          "id": "c-because-cities-have-no-buildings",
+          "text": "because cities have no buildings"
+        },
+        { "id": "c-to-farm-more-land", "text": "to farm more land" }
+      ],
+      "answer": "c-to-find-jobs-and-schools",
+      "hint": "What do cities have lots of?",
+      "explanation": "Cities have many jobs, schools and hospitals.",
+      "skillTags": ["geography.population"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l25.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "A town has 2,000 people. Then 500 more move in. How many people live there now?"
+      },
+      "answer": "2500",
+      "maxLength": 6,
+      "hint": "Add 500 to 2,000.",
+      "explanation": "2,000 plus 500 is 2,500 people.",
+      "skillTags": ["geography.population"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l25.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How crowded a place is, in people per square kilometer, is its..."
+      },
+      "choices": [
+        { "id": "c-population-density", "text": "population density" },
+        { "id": "c-climate", "text": "climate" },
+        { "id": "c-altitude", "text": "altitude" }
+      ],
+      "answer": "c-population-density",
+      "hint": "\"Dense\" means packed close together.",
+      "explanation": "Population density tells how many people live in each square kilometer.",
+      "skillTags": ["geography.population"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l25.a10",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which town is more crowded?" },
+      "stimulus": {
+        "text": "Town A: 1,000 people on 10 km². Town B: 1,000 people on 2 km².",
+        "speech": "Town A: 1,000 people on 10 square kilometers. Town B: 1,000 people on 2 square kilometers."
+      },
+      "choices": [
+        { "id": "c-town-b", "text": "Town B" },
+        { "id": "c-town-a", "text": "Town A" },
+        { "id": "c-they-are-the-same", "text": "They are the same." }
+      ],
+      "answer": "c-town-b",
+      "hint": "The same people on less land.",
+      "explanation": "Town B has the same people on less land, so it is more crowded.",
+      "skillTags": ["geography.population"],
+      "difficulty": 3
+    }
+  ]
+}

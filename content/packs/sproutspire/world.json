@@ -1,6 +1,6 @@
 {
   "id": "sproutspire",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "Sproutspire",
   "subject": "science",
   "description": "A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets.",
@@ -39,6 +39,23 @@
         { "id": "sproutspire.l18", "x": 0.8, "y": 0.32 },
         { "id": "sproutspire.l19", "x": 0.5, "y": 0.22 },
         { "id": "sproutspire.l20", "x": 0.5, "y": 0.05 }
+      ]
+    },
+    {
+      "id": "grades-5-6",
+      "name": "Grades 5–6",
+      "grades": [5, 6],
+      "lessons": [
+        { "id": "sproutspire.l21", "x": 0.5, "y": 0.95 },
+        { "id": "sproutspire.l22", "x": 0.8, "y": 0.86 },
+        { "id": "sproutspire.l23", "x": 0.5, "y": 0.77 },
+        { "id": "sproutspire.l24", "x": 0.2, "y": 0.68 },
+        { "id": "sproutspire.l25", "x": 0.5, "y": 0.59 },
+        { "id": "sproutspire.l26", "x": 0.8, "y": 0.5 },
+        { "id": "sproutspire.l27", "x": 0.5, "y": 0.41 },
+        { "id": "sproutspire.l28", "x": 0.2, "y": 0.32 },
+        { "id": "sproutspire.l29", "x": 0.5, "y": 0.22 },
+        { "id": "sproutspire.l30", "x": 0.5, "y": 0.05 }
       ]
     }
   ]

@@ -1,0 +1,210 @@
+{
+  "id": "sproutspire.l26",
+  "worldId": "sproutspire",
+  "title": "Physical and Chemical Changes",
+  "goal": "Some changes can be undone, and some make something new. Let us find out which is which!",
+  "grade": 6,
+  "skillTags": ["science.chemical-changes"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l26.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Cutting paper into pieces is a..." },
+      "choices": [
+        { "id": "c-physical-change", "text": "physical change" },
+        { "id": "c-chemical-change", "text": "chemical change" }
+      ],
+      "answer": "c-physical-change",
+      "hint": "It is still paper, just smaller.",
+      "explanation": "Cutting changes only the size and shape, so it is a physical change.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l26.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "In a chemical change..." },
+      "choices": [
+        {
+          "id": "c-a-new-substance-is-made",
+          "text": "a new substance is made"
+        },
+        { "id": "c-only-the-shape-changes", "text": "only the shape changes" },
+        { "id": "c-nothing-happens", "text": "nothing happens" }
+      ],
+      "answer": "c-a-new-substance-is-made",
+      "hint": "Burning wood makes ash and smoke.",
+      "explanation": "A chemical change makes a new substance.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l26.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Physical or chemical change?" },
+      "targets": [
+        { "id": "phys", "text": "Physical change" },
+        { "id": "chem", "text": "Chemical change" }
+      ],
+      "items": [
+        { "id": "i1", "text": "melting ice", "target": "phys" },
+        { "id": "i2", "text": "tearing paper", "target": "phys" },
+        { "id": "i3", "text": "dissolving sugar", "target": "phys" },
+        { "id": "i4", "text": "burning wood", "target": "chem" },
+        { "id": "i5", "text": "rusting iron", "target": "chem" },
+        { "id": "i6", "text": "baking a cake", "target": "chem" },
+        { "id": "i7", "text": "frying an egg", "target": "chem" }
+      ],
+      "hint": "Can it be turned back? Is something new made?",
+      "explanation": "Melting, tearing and dissolving make nothing new. Burning, rusting, baking and frying do.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l26.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which of these is a chemical change?" },
+      "choices": [
+        { "id": "c-a-log-burning", "text": "a log burning" },
+        { "id": "c-ice-melting", "text": "ice melting" },
+        { "id": "c-a-glass-breaking", "text": "a glass breaking" }
+      ],
+      "answer": "c-a-log-burning",
+      "hint": "Which one makes something new?",
+      "explanation": "Burning turns wood into ash and smoke, so it is a chemical change.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l26.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sign shows a chemical change may have happened?"
+      },
+      "choices": [
+        {
+          "id": "c-bubbles-of-a-new-gas-appear",
+          "text": "bubbles of a new gas appear"
+        },
+        {
+          "id": "c-the-object-is-cut-in-half",
+          "text": "the object is cut in half"
+        },
+        { "id": "c-the-ice-melts", "text": "the ice melts" }
+      ],
+      "answer": "c-bubbles-of-a-new-gas-appear",
+      "hint": "Look for something new.",
+      "explanation": "A new gas is a sign that a new substance was made.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l26.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Can you turn ash back into wood?" },
+      "choices": [
+        {
+          "id": "c-no-burning-cannot-be-undone",
+          "text": "No, burning cannot be undone."
+        },
+        { "id": "c-yes-just-add-water", "text": "Yes, just add water." },
+        { "id": "c-yes-just-freeze-it", "text": "Yes, just freeze it." }
+      ],
+      "answer": "c-no-burning-cannot-be-undone",
+      "hint": "Burning is a chemical change.",
+      "explanation": "Most chemical changes, like burning, cannot be undone.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l26.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each sign of a chemical change to an example."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "gas bubbles" },
+          "right": { "text": "vinegar poured on baking soda" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "a new color" },
+          "right": { "text": "a cut apple turning brown" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "heat and light" },
+          "right": { "text": "a candle burning" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "a new smell" },
+          "right": { "text": "milk going sour" }
+        }
+      ],
+      "hint": "A burning candle glows and feels warm.",
+      "explanation": "Vinegar and baking soda fizz, a cut apple turns brown, a candle gives heat and light and sour milk smells new.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l26.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Baking soda and vinegar make lots of bubbles. What is inside them?"
+      },
+      "choices": [
+        { "id": "c-carbon-dioxide-gas", "text": "carbon dioxide gas" },
+        { "id": "c-water-drops", "text": "water drops" },
+        { "id": "c-tiny-stones", "text": "tiny stones" }
+      ],
+      "answer": "c-carbon-dioxide-gas",
+      "hint": "It is the same gas you breathe out.",
+      "explanation": "The bubbles are carbon dioxide, a new gas made by the change.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l26.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Is dissolving sugar in water a physical or a chemical change?"
+      },
+      "choices": [
+        {
+          "id": "c-physical-the-sugar-is-still-there",
+          "text": "physical: the sugar is still there"
+        },
+        {
+          "id": "c-chemical-the-sugar-is-destroyed",
+          "text": "chemical: the sugar is destroyed"
+        }
+      ],
+      "answer": "c-physical-the-sugar-is-still-there",
+      "hint": "The water still tastes sweet.",
+      "explanation": "The sugar is still there, so dissolving is a physical change.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l26.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Iron left in the rain slowly r___.",
+        "speech": "Iron left in the rain slowly... what? It starts with r."
+      },
+      "answer": "rusts",
+      "accept": ["rust"],
+      "maxLength": 7,
+      "hint": "It turns orange-brown and flaky.",
+      "explanation": "Iron rusts when it meets water and air. This is a chemical change.",
+      "skillTags": ["science.chemical-changes"],
+      "difficulty": 3
+    }
+  ]
+}

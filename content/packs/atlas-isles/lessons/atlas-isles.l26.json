@@ -1,0 +1,211 @@
+{
+  "id": "atlas-isles.l26",
+  "worldId": "atlas-isles",
+  "title": "Trade and How Goods Travel",
+  "goal": "Your things come from all over the world. Let us follow them on their journey!",
+  "grade": 6,
+  "skillTags": ["geography.trade", "history.early-civilizations"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l26.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Buying and selling goods between places is called..."
+      },
+      "choices": [
+        { "id": "c-trade", "text": "trade" },
+        { "id": "c-weather", "text": "weather" },
+        { "id": "c-tourism", "text": "tourism" }
+      ],
+      "answer": "c-trade",
+      "hint": "Countries do it to get what they need.",
+      "explanation": "Trade is buying and selling goods.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l26.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "A place where ships load and unload goods is a..." },
+      "choices": [
+        { "id": "c-port", "text": "port" },
+        { "id": "c-desert", "text": "desert" },
+        { "id": "c-glacier", "text": "glacier" }
+      ],
+      "answer": "c-port",
+      "hint": "It is on the coast.",
+      "explanation": "Ships load and unload at a port.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l26.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Goods a country buys from other countries are..." },
+      "choices": [
+        { "id": "c-imports", "text": "imports" },
+        { "id": "c-exports", "text": "exports" },
+        { "id": "c-souvenirs", "text": "souvenirs" }
+      ],
+      "answer": "c-imports",
+      "hint": "\"Im\" means in: they come into the country.",
+      "explanation": "Imports come into a country from abroad.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l26.a04",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each way of moving goods to what it is best for."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "container ship" },
+          "right": { "text": "heavy loads across oceans" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "airplane" },
+          "right": { "text": "fast delivery over long distances" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "truck" },
+          "right": { "text": "door to door on roads" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "pipeline" },
+          "right": { "text": "oil and gas over land" }
+        }
+      ],
+      "hint": "Which one is fastest? Which carries the most?",
+      "explanation": "Ships carry heavy loads, planes are fast, trucks go door to door and pipelines carry oil and gas.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l26.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why do countries trade?" },
+      "choices": [
+        {
+          "id": "c-each-has-things-the-others-need",
+          "text": "Each has things the others need."
+        },
+        {
+          "id": "c-to-make-everything-cost-more",
+          "text": "To make everything cost more."
+        },
+        {
+          "id": "c-because-trucks-need-roads",
+          "text": "Because trucks need roads."
+        }
+      ],
+      "answer": "c-each-has-things-the-others-need",
+      "hint": "No country can make everything.",
+      "explanation": "Countries trade because each has things others need.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l26.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Big metal boxes that carry goods on ships, trains and trucks are..."
+      },
+      "choices": [
+        { "id": "c-shipping-containers", "text": "shipping containers" },
+        { "id": "c-suitcases", "text": "suitcases" },
+        { "id": "c-mailboxes", "text": "mailboxes" }
+      ],
+      "answer": "c-shipping-containers",
+      "hint": "They stack up like giant building blocks.",
+      "explanation": "Shipping containers move from ship to train to truck without being unpacked.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l26.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the journey of a chocolate bar in order." },
+      "items": [
+        {
+          "id": "i1-cacao-beans-grow-on-a-farm",
+          "text": "cacao beans grow on a farm"
+        },
+        {
+          "id": "i2-the-beans-are-shipped-to-a-factory",
+          "text": "the beans are shipped to a factory"
+        },
+        {
+          "id": "i3-the-factory-makes-chocolate-bars",
+          "text": "the factory makes chocolate bars"
+        },
+        {
+          "id": "i4-trucks-bring-them-to-shops",
+          "text": "trucks bring them to shops"
+        }
+      ],
+      "hint": "Chocolate starts as beans.",
+      "explanation": "Beans grow, are shipped to a factory, become chocolate and go to the shops.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l26.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Silk Road was..." },
+      "choices": [
+        {
+          "id": "c-old-trade-routes-linking-asia-and-europe",
+          "text": "old trade routes linking Asia and Europe"
+        },
+        { "id": "c-a-road-made-of-silk", "text": "a road made of silk" },
+        { "id": "c-a-modern-highway", "text": "a modern highway" }
+      ],
+      "answer": "c-old-trade-routes-linking-asia-and-europe",
+      "hint": "Silk from China traveled along it.",
+      "explanation": "The Silk Road was a set of old trade routes between Asia and Europe.",
+      "skillTags": ["geography.trade", "history.early-civilizations"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l26.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A ship sails from China to Europe. Which canal saves it a long trip around Africa?"
+      },
+      "choices": [
+        { "id": "c-the-suez-canal", "text": "the Suez Canal" },
+        { "id": "c-the-panama-canal", "text": "the Panama Canal" },
+        { "id": "c-the-grand-canal", "text": "the Grand Canal" }
+      ],
+      "answer": "c-the-suez-canal",
+      "hint": "It is in Egypt.",
+      "explanation": "The Suez Canal links the Red Sea and the Mediterranean, so ships need not sail around Africa.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l26.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Goods a country sells to other countries are e___.",
+        "speech": "Goods a country sells to other countries are... what? It starts with e."
+      },
+      "answer": "exports",
+      "accept": ["export"],
+      "maxLength": 9,
+      "hint": "\"Ex\" means out: they go out of the country.",
+      "explanation": "Exports are goods sold to other countries.",
+      "skillTags": ["geography.trade"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -55,5 +55,35 @@
     "completeText": "Every crystal on the path is shining! You are the Champion of Atlas Isles.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q7",
+    "worldId": "atlas-isles",
+    "pathId": "grades-5-6",
+    "title": "The Ancient Harbor",
+    "story": "Past the far islands is an ancient harbor full of old maps. Finish three lessons on the Grades 5–6 path to sail there!",
+    "completeText": "We made it! The ancient harbor is ours to explore.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q8",
+    "worldId": "atlas-isles",
+    "pathId": "grades-5-6",
+    "title": "Pebble's Grand Atlas",
+    "story": "I am making the grandest atlas ever! Earn fifteen stars on the Grades 5–6 path to fill its pages.",
+    "completeText": "Fifteen stars! My grand atlas is finished.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "atlas-isles.q9",
+    "worldId": "atlas-isles",
+    "pathId": "grades-5-6",
+    "title": "Legend of Atlas Isles",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the longest journey of all?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Atlas Isles.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

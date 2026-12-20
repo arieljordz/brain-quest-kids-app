@@ -1,0 +1,208 @@
+{
+  "id": "sproutspire.l28",
+  "worldId": "sproutspire",
+  "title": "Energy and Electric Circuits",
+  "goal": "Energy changes from one kind to another. Let us follow it around a circuit!",
+  "grade": 6,
+  "skillTags": ["science.energy"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l28.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A rolling ball has... energy.",
+        "speech": "A rolling ball has what kind of energy?"
+      },
+      "choices": [
+        { "id": "c-kinetic", "text": "kinetic" },
+        { "id": "c-chemical", "text": "chemical" },
+        { "id": "c-electrical", "text": "electrical" }
+      ],
+      "answer": "c-kinetic",
+      "hint": "Kinetic energy is the energy of movement.",
+      "explanation": "Anything that moves has kinetic energy.",
+      "skillTags": ["science.energy"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l28.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Energy stored in food and batteries is..." },
+      "choices": [
+        { "id": "c-chemical-energy", "text": "chemical energy" },
+        { "id": "c-sound-energy", "text": "sound energy" },
+        { "id": "c-light-energy", "text": "light energy" }
+      ],
+      "answer": "c-chemical-energy",
+      "hint": "It is stored until something uses it.",
+      "explanation": "Food and batteries store chemical energy.",
+      "skillTags": ["science.energy"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l28.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "A circuit with a gap in it is..." },
+      "choices": [
+        { "id": "c-an-open-circuit", "text": "an open circuit" },
+        { "id": "c-a-closed-circuit", "text": "a closed circuit" }
+      ],
+      "answer": "c-an-open-circuit",
+      "hint": "Electricity cannot jump the gap.",
+      "explanation": "A gap makes an open circuit, so no electricity flows.",
+      "skillTags": ["science.energy"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l28.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the energy changes in a flashlight in order." },
+      "items": [
+        {
+          "id": "i1-chemical-energy-in-the-battery",
+          "text": "chemical energy in the battery"
+        },
+        {
+          "id": "i2-electrical-energy-in-the-wires",
+          "text": "electrical energy in the wires"
+        },
+        {
+          "id": "i3-light-energy-from-the-bulb",
+          "text": "light energy from the bulb"
+        }
+      ],
+      "hint": "It starts in the battery.",
+      "explanation": "The battery’s chemical energy becomes electrical energy, then light.",
+      "skillTags": ["science.energy"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l28.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each thing to the main energy it gives out." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "a speaker" },
+          "right": { "text": "sound" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "a heater" },
+          "right": { "text": "heat" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "a lamp" },
+          "right": { "text": "light" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "a fan" },
+          "right": { "text": "movement" }
+        }
+      ],
+      "hint": "What is each one for?",
+      "explanation": "A speaker gives sound, a heater heat, a lamp light and a fan movement.",
+      "skillTags": ["science.energy"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l28.a06",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Renewable or nonrenewable?" },
+      "targets": [
+        { "id": "ren", "text": "Renewable" },
+        { "id": "non", "text": "Nonrenewable" }
+      ],
+      "items": [
+        { "id": "i1", "text": "wind", "target": "ren" },
+        { "id": "i2", "text": "sunlight", "target": "ren" },
+        { "id": "i3", "text": "moving water", "target": "ren" },
+        { "id": "i4", "text": "coal", "target": "non" },
+        { "id": "i5", "text": "oil", "target": "non" },
+        { "id": "i6", "text": "natural gas", "target": "non" }
+      ],
+      "hint": "Renewable sources will not run out.",
+      "explanation": "Wind, sunlight and moving water keep coming. Coal, oil and gas will run out one day.",
+      "skillTags": ["science.energy"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l28.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Two bulbs are in a series circuit, on one loop. One bulb breaks. What happens to the other?"
+      },
+      "choices": [
+        { "id": "c-it-goes-out-too", "text": "It goes out too." },
+        { "id": "c-it-gets-brighter", "text": "It gets brighter." },
+        { "id": "c-nothing-changes", "text": "Nothing changes." }
+      ],
+      "answer": "c-it-goes-out-too",
+      "hint": "There is only one path for the electricity.",
+      "explanation": "In a series circuit, one break stops the electricity everywhere.",
+      "skillTags": ["science.energy"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l28.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In a parallel circuit, each bulb has its own path. One bulb breaks. What happens?"
+      },
+      "choices": [
+        {
+          "id": "c-the-other-bulbs-stay-lit",
+          "text": "The other bulbs stay lit."
+        },
+        { "id": "c-all-the-bulbs-go-out", "text": "All the bulbs go out." },
+        { "id": "c-the-wires-melt", "text": "The wires melt." }
+      ],
+      "answer": "c-the-other-bulbs-stay-lit",
+      "hint": "The electricity can still go another way.",
+      "explanation": "In a parallel circuit, the other paths still work.",
+      "skillTags": ["science.energy"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l28.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Energy cannot be made or destroyed. What can it do?"
+      },
+      "choices": [
+        {
+          "id": "c-change-from-one-kind-to-another",
+          "text": "change from one kind to another"
+        },
+        { "id": "c-disappear", "text": "disappear" },
+        { "id": "c-double-by-itself", "text": "double by itself" }
+      ],
+      "answer": "c-change-from-one-kind-to-another",
+      "hint": "Think of a flashlight.",
+      "explanation": "Energy only changes from one kind to another.",
+      "skillTags": ["science.energy"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l28.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A material that lets electricity flow is a c___.",
+        "speech": "A material that lets electricity flow is a... what? It starts with c."
+      },
+      "answer": "conductor",
+      "accept": ["conductors"],
+      "maxLength": 12,
+      "hint": "Copper is a good one.",
+      "explanation": "A conductor, like copper, lets electricity flow.",
+      "skillTags": ["science.energy"],
+      "difficulty": 3
+    }
+  ]
+}

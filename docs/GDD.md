@@ -49,14 +49,14 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 | Name | **Numeria** | **Letterwood** | **Sproutspire** | **Atlas Isles** | **Hearthvale** |
 | Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets | A ring of little islands, each a different land, joined by rope bridges and boats | A cozy village of round-door cottages, gardens and a clock tower |
 | Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles | **Pebble**, an old sea turtle explorer with a map and a spyglass, who has seen the whole world and remembers long ago | **Clover**, a kind, calm badger who looks after the village |
-| Lessons | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.4b) |
-| Quests | 9 | 9 | 6 | 6 | 6 |
+| Lessons | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 30: grades 1–2, 3–4 (Phase 6.3b) and 5–6 (Phase 6.5b) | 30: grades 1–2, 3–4 (Phase 6.3b) and 5–6 (Phase 6.5b) | 20: grades 1–2 and grades 3–4 (Phase 6.4b) |
+| Quests | 9 | 9 | 9 | 9 | 6 |
 
 All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1, Atlas Isles in Phase 6.2 and Hearthvale in Phase 6.4.
 
 ### Paths (Phase 6.3a)
 
-A world can have more than one **path** of 10 lessons, one per pair of grades. Every world has **Grades 1–2** and **Grades 3–4**, and Numeria and Letterwood also have **Grades 5–6** (Phase 6.5a), shown as tabs at the top of the map (with three tabs the labels are a little smaller, to fit a phone). All paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Numeria and Letterwood got their grade 3–4 paths in Phase 6.3a, Sproutspire and Atlas Isles in Phase 6.3b, Hearthvale in Phase 6.4b. Grades 5–6 come in Phase 6.5a (Numeria and Letterwood), 6.5b (Sproutspire and Atlas Isles) and 6.5c (Hearthvale).
+A world can have more than one **path** of 10 lessons, one per pair of grades. Every world has **Grades 1–2** and **Grades 3–4**, and Numeria, Letterwood, Sproutspire and Atlas Isles also have **Grades 5–6** (Phases 6.5a and 6.5b), shown as tabs at the top of the map (with three tabs the labels are a little smaller, to fit a phone). All paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Numeria and Letterwood got their grade 3–4 paths in Phase 6.3a, Sproutspire and Atlas Isles in Phase 6.3b, Hearthvale in Phase 6.4b. Grades 5–6 come in Phase 6.5a (Numeria and Letterwood), 6.5b (Sproutspire and Atlas Isles) and 6.5c (Hearthvale).
 
 ### Who plays
 
@@ -96,7 +96,11 @@ All five grade 3–4 lists were confirmed on 2026-12-19.
 
 **Letterwood, grades 5–6 (Phase 6.5a):** Greek and Latin roots · figurative language (similes, metaphors, idioms) · tricky words (its/it's, your/you're, than/then, affect/effect) · verb tenses · conjunctions and complex sentences · commas, quotation marks and colons · fact and opinion · main idea and summarizing · point of view and the narrator · formal and informal writing.
 
-Both grade 5–6 lists were confirmed on 2026-12-19. They use the same five activity types: word problems and multi-step questions are a story in the prompt, and reading passages sit above the question.
+**Sproutspire, grades 5–6 (Phase 6.5b):** cells · body systems (digestion, breathing, blood) · ecosystems and food webs · classifying living things (vertebrates, invertebrates) · atoms, elements and mixtures · physical and chemical changes · forces and motion (gravity, friction, balanced forces) · energy and electric circuits · Earth's layers, rocks and the rock cycle · the Solar System and space.
+
+**Atlas Isles, grades 5–6 (Phase 6.5b):** latitude and longitude · time zones · plate tectonics (earthquakes, volcanoes, mountains) · biomes of the world · population and cities · trade and how goods travel · early civilizations (Mesopotamia, Indus Valley, Ancient China, Maya) · ancient Greece and Rome (ideas, buildings, inventions) · timelines, BCE and CE · primary and secondary sources. The same worldwide rules as Atlas Isles' other paths: no wars, religion or politics.
+
+The Numeria and Letterwood grade 5–6 lists were confirmed on 2026-12-19, Sproutspire and Atlas Isles on 2026-12-20. They use the same five activity types: word problems and multi-step questions are a story in the prompt, and reading passages sit above the question.
 
 ## 5. Core game loop
 
@@ -225,13 +229,13 @@ Badges give no XP: the badge is the reward.
 
 | Source | XP |
 |---|---|
-| 120 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 13,200 |
-| 120 lessons, perfect (120 XP each) | 14,400 |
-| 36 quests | 1,800 |
-| **Total, average play with no replays** | **15,000 (level 24)** |
-| **Total, perfect play with no replays** | **16,200 (level 25)** |
+| 140 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 15,400 |
+| 140 lessons, perfect (120 XP each) | 16,800 |
+| 42 quests | 2,100 |
+| **Total, average play with no replays** | **17,500 (level 26)** |
+| **Total, perfect play with no replays** | **18,900 (level 27)** |
 
-So finishing every path of all five worlds puts a player at about **level 24–25** (the grade 1–2 paths alone: about level 15–16), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
+So finishing every path of all five worlds puts a player at about **level 26–27** (the grade 1–2 paths alone: about level 15–16), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
 
 ## 9. Character
 
@@ -284,9 +288,11 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 - **Atlas Isles:** *The Far Islands* — complete 3 lessons · *Pebble's Treasure Map* — earn 15 stars · *Champion of Atlas Isles* — complete all 10 lessons.
 - **Hearthvale:** *The Lantern Festival* — complete 3 lessons · *Clover's Recipe Book* — earn 15 stars · *Champion of Hearthvale* — complete all 10 lessons.
 
-**Grades 5–6 paths** (Phase 6.5a).
+**Grades 5–6 paths** (Phases 6.5a and 6.5b).
 - **Numeria:** *The Starlight Library* — complete 3 lessons · *Hoot's Grand Puzzle* — earn 15 stars · *Legend of Numeria* — complete all 10 lessons.
 - **Letterwood:** *The Hidden Library* — complete 3 lessons · *Scribble's Masterpiece* — earn 15 stars · *Legend of Letterwood* — complete all 10 lessons.
+- **Sproutspire:** *The Giant Microscope* — complete 3 lessons · *Bramble's Big Discovery* — earn 15 stars · *Legend of Sproutspire* — complete all 10 lessons.
+- **Atlas Isles:** *The Ancient Harbor* — complete 3 lessons · *Pebble's Grand Atlas* — earn 15 stars · *Legend of Atlas Isles* — complete all 10 lessons.
 
 The guide on the map gives the quests of the tab that is open. Each quest gives 50 XP.
 
@@ -316,6 +322,8 @@ The guide on the map gives the quests of the tab that is open. Each quest gives 
 | 20 | Hearthvale Champion | Complete every Grades 3–4 lesson in Hearthvale (Phase 6.4b) |
 | 21 | Numeria Legend | Complete every Grades 5–6 lesson in Numeria (Phase 6.5a) |
 | 22 | Letterwood Legend | Complete every Grades 5–6 lesson in Letterwood (Phase 6.5a) |
+| 23 | Sproutspire Legend | Complete every Grades 5–6 lesson in Sproutspire (Phase 6.5b) |
+| 24 | Atlas Isles Legend | Complete every Grades 5–6 lesson in Atlas Isles (Phase 6.5b) |
 
 The Hero badges count the grade 1–2 path, so badges earned before Phase 6.3a keep their meaning.
 

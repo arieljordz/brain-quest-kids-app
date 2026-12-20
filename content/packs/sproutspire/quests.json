@@ -55,5 +55,35 @@
     "completeText": "Every crystal on the path is shining! You are the Champion of Sproutspire.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "sproutspire.q7",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "The Giant Microscope",
+    "story": "At the top of my tower is a giant microscope. Finish three lessons on the Grades 5–6 path to power it up!",
+    "completeText": "It is on! Now we can see the tiniest cells.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "sproutspire.q8",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "Bramble's Big Discovery",
+    "story": "I am close to a big discovery! Earn fifteen stars on the Grades 5–6 path to help me finish my experiments.",
+    "completeText": "Fifteen stars! My discovery is complete.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "sproutspire.q9",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "Legend of Sproutspire",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the hardest experiments of all?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Sproutspire.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

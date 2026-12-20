@@ -1,0 +1,194 @@
+{
+  "id": "atlas-isles.l23",
+  "worldId": "atlas-isles",
+  "title": "Plate Tectonics",
+  "goal": "The ground under your feet is moving! Let us see how earthquakes, volcanoes and mountains happen.",
+  "grade": 5,
+  "skillTags": ["geography.plate-tectonics"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l23.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is under the Earth's crust?" },
+      "choices": [
+        { "id": "c-the-mantle", "text": "the mantle" },
+        { "id": "c-the-moon", "text": "the Moon" },
+        { "id": "c-the-sky", "text": "the sky" }
+      ],
+      "answer": "c-the-mantle",
+      "hint": "It is a thick layer of hot rock.",
+      "explanation": "Under the crust is the mantle, a thick layer of hot rock.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l23.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What can happen when plates suddenly slip past each other?"
+      },
+      "choices": [
+        { "id": "c-an-earthquake", "text": "an earthquake" },
+        { "id": "c-a-rainbow", "text": "a rainbow" },
+        { "id": "c-a-high-tide", "text": "a high tide" }
+      ],
+      "answer": "c-an-earthquake",
+      "hint": "The ground shakes.",
+      "explanation": "A sudden slip of the plates makes an earthquake.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l23.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Melted rock that comes out of a volcano is..." },
+      "choices": [
+        { "id": "c-lava", "text": "lava" },
+        { "id": "c-sand", "text": "sand" },
+        { "id": "c-ice", "text": "ice" }
+      ],
+      "answer": "c-lava",
+      "hint": "It glows red and orange.",
+      "explanation": "Melted rock that comes out of a volcano is lava.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l23.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "When two plates push together for millions of years, they can make..."
+      },
+      "choices": [
+        { "id": "c-mountains", "text": "mountains" },
+        { "id": "c-rivers", "text": "rivers" },
+        { "id": "c-clouds", "text": "clouds" }
+      ],
+      "answer": "c-mountains",
+      "hint": "The crust crumples upward.",
+      "explanation": "Plates pushing together crumple the crust into mountains.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l23.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The Ring of Fire is a ring of volcanoes around which ocean?"
+      },
+      "choices": [
+        { "id": "c-the-pacific-ocean", "text": "the Pacific Ocean" },
+        { "id": "c-the-atlantic-ocean", "text": "the Atlantic Ocean" },
+        { "id": "c-the-arctic-ocean", "text": "the Arctic Ocean" }
+      ],
+      "answer": "c-the-pacific-ocean",
+      "hint": "It is the biggest ocean.",
+      "explanation": "Most of the world’s volcanoes ring the Pacific Ocean.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l23.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "How fast do the plates move?" },
+      "choices": [
+        {
+          "id": "c-about-as-fast-as-your-fingernails-grow",
+          "text": "about as fast as your fingernails grow"
+        },
+        { "id": "c-as-fast-as-a-car", "text": "as fast as a car" },
+        { "id": "c-they-never-move", "text": "They never move." }
+      ],
+      "answer": "c-about-as-fast-as-your-fingernails-grow",
+      "hint": "Very, very slowly.",
+      "explanation": "Plates move a few centimeters a year, about as fast as fingernails grow.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l23.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each word to what it means." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "plate" },
+          "right": { "text": "a huge piece of the crust" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "earthquake" },
+          "right": { "text": "a sudden shaking of the ground" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "volcano" },
+          "right": { "text": "an opening where lava comes out" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "fault" },
+          "right": { "text": "a crack where rock has slipped" }
+        }
+      ],
+      "hint": "A fault is a crack in the crust.",
+      "explanation": "A plate is a piece of the crust, an earthquake is shaking, a volcano lets lava out and a fault is a crack.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l23.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Himalayas formed when India pushed into..." },
+      "choices": [
+        { "id": "c-the-rest-of-asia", "text": "the rest of Asia" },
+        { "id": "c-south-america", "text": "South America" },
+        { "id": "c-antarctica", "text": "Antarctica" }
+      ],
+      "answer": "c-the-rest-of-asia",
+      "hint": "India is part of which continent?",
+      "explanation": "India pushed into the rest of Asia, and the land crumpled up into the Himalayas.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l23.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put a volcano eruption in order." },
+      "items": [
+        {
+          "id": "i1-magma-rises-from-deep-down",
+          "text": "magma rises from deep down"
+        },
+        { "id": "i2-pressure-builds-up", "text": "pressure builds up" },
+        { "id": "i3-lava-pours-out", "text": "lava pours out" },
+        {
+          "id": "i4-lava-cools-into-new-rock",
+          "text": "lava cools into new rock"
+        }
+      ],
+      "hint": "It starts deep underground.",
+      "explanation": "Magma rises, pressure builds, lava pours out, then it cools into new rock.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l23.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The huge pieces of the Earth's crust are called p___.",
+        "speech": "The huge pieces of the Earth's crust are called... what? It starts with p."
+      },
+      "answer": "plates",
+      "accept": ["plate"],
+      "maxLength": 8,
+      "hint": "Like dinner plates that fit together.",
+      "explanation": "The crust is broken into huge plates.",
+      "skillTags": ["geography.plate-tectonics"],
+      "difficulty": 3
+    }
+  ]
+}

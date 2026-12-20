@@ -1,0 +1,186 @@
+{
+  "id": "atlas-isles.l28",
+  "worldId": "atlas-isles",
+  "title": "Ancient Greece and Rome",
+  "goal": "Meet the thinkers and builders of ancient Greece and Rome!",
+  "grade": 6,
+  "skillTags": ["history.greece-rome"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l28.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which famous games began in ancient Greece?" },
+      "choices": [
+        { "id": "c-the-olympic-games", "text": "the Olympic Games" },
+        { "id": "c-the-world-cup", "text": "the World Cup" },
+        { "id": "c-chess", "text": "chess" }
+      ],
+      "answer": "c-the-olympic-games",
+      "hint": "They are still held every four years.",
+      "explanation": "The Olympic Games began in ancient Greece, at Olympia.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l28.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "The city of Rome is in what is now..." },
+      "choices": [
+        { "id": "c-italy", "text": "Italy" },
+        { "id": "c-greece", "text": "Greece" },
+        { "id": "c-egypt", "text": "Egypt" }
+      ],
+      "answer": "c-italy",
+      "hint": "It is the capital of that country today.",
+      "explanation": "Rome is the capital of Italy.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l28.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Romans built aqueducts to carry..." },
+      "choices": [
+        { "id": "c-water-to-their-cities", "text": "water to their cities" },
+        { "id": "c-letters", "text": "letters" },
+        { "id": "c-grain-to-ships", "text": "grain to ships" }
+      ],
+      "answer": "c-water-to-their-cities",
+      "hint": "\"Aqua\" means water.",
+      "explanation": "Aqueducts carried fresh water into Roman cities.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l28.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Romans mainly spoke..." },
+      "choices": [
+        { "id": "c-latin", "text": "Latin" },
+        { "id": "c-spanish", "text": "Spanish" },
+        { "id": "c-english", "text": "English" }
+      ],
+      "answer": "c-latin",
+      "hint": "Many English words come from it.",
+      "explanation": "The Romans spoke Latin.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l28.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each word to what it is." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "aqueduct" },
+          "right": { "text": "a channel that carries water" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "amphitheater" },
+          "right": { "text": "a round, open-air arena for shows" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "column" },
+          "right": { "text": "a tall stone pillar" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "mosaic" },
+          "right": { "text": "a picture made of tiny tiles" }
+        }
+      ],
+      "hint": "A mosaic is made of many small pieces.",
+      "explanation": "An aqueduct carries water, an amphitheater holds shows, a column is a pillar and a mosaic is a tile picture.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l28.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which of these did the Romans build that people still use today?"
+      },
+      "choices": [
+        { "id": "c-roads", "text": "roads" },
+        { "id": "c-smartphones", "text": "smartphones" },
+        { "id": "c-airplanes", "text": "airplanes" }
+      ],
+      "answer": "c-roads",
+      "hint": "Some are over 2,000 years old.",
+      "explanation": "Some Roman roads and bridges are still used today.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l28.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In Roman numerals, X means...",
+        "speech": "In Roman numerals, the letter X means..."
+      },
+      "choices": [
+        { "id": "c-10", "text": "10" },
+        { "id": "c-5", "text": "5" },
+        { "id": "c-50", "text": "50" }
+      ],
+      "answer": "c-10",
+      "hint": "V is 5, and X is twice that.",
+      "explanation": "X is 10 in Roman numerals.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l28.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Archimedes was a Greek thinker. He is famous for ideas about..."
+      },
+      "choices": [
+        { "id": "c-floating-and-levers", "text": "floating and levers" },
+        { "id": "c-computers", "text": "computers" },
+        { "id": "c-space-rockets", "text": "space rockets" }
+      ],
+      "answer": "c-floating-and-levers",
+      "hint": "He shouted \"Eureka!\" in his bath.",
+      "explanation": "Archimedes worked out why things float and how levers work.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l28.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Pythagoras, from ancient Greece, is famous for ideas about..."
+      },
+      "choices": [
+        { "id": "c-triangles-and-numbers", "text": "triangles and numbers" },
+        { "id": "c-the-weather", "text": "the weather" },
+        { "id": "c-maps-of-the-moon", "text": "maps of the Moon" }
+      ],
+      "answer": "c-triangles-and-numbers",
+      "hint": "Math students still learn his rule.",
+      "explanation": "Pythagoras is famous for a rule about right triangles.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l28.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "In Roman numerals, what number is XII?",
+        "speech": "In Roman numerals, what number is X, I, I?"
+      },
+      "answer": "12",
+      "maxLength": 4,
+      "hint": "X is 10 and each I is 1.",
+      "explanation": "X plus I plus I is 10 plus 1 plus 1, which is 12.",
+      "skillTags": ["history.greece-rome"],
+      "difficulty": 3
+    }
+  ]
+}

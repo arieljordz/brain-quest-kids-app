@@ -1,0 +1,199 @@
+{
+  "id": "sproutspire.l21",
+  "worldId": "sproutspire",
+  "title": "Cells",
+  "goal": "Every living thing is built from tiny cells. Let us look inside one!",
+  "grade": 5,
+  "skillTags": ["science.cells"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l21.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a cell?" },
+      "choices": [
+        {
+          "id": "c-the-tiny-building-block-of-living-things",
+          "text": "the tiny building block of living things"
+        },
+        { "id": "c-a-kind-of-rock", "text": "a kind of rock" },
+        { "id": "c-a-drop-of-rain", "text": "a drop of rain" }
+      ],
+      "answer": "c-the-tiny-building-block-of-living-things",
+      "hint": "Plants and animals are made of them.",
+      "explanation": "Cells are the tiny building blocks of all living things.",
+      "skillTags": ["science.cells"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l21.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "What do you need to see most cells?" },
+      "choices": [
+        { "id": "c-a-microscope", "text": "a microscope" },
+        { "id": "c-a-telescope", "text": "a telescope" },
+        { "id": "c-a-magnet", "text": "a magnet" }
+      ],
+      "answer": "c-a-microscope",
+      "hint": "It makes tiny things look big.",
+      "explanation": "Most cells are too small to see, so we use a microscope.",
+      "skillTags": ["science.cells"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l21.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "About how many cells is your body made of?" },
+      "choices": [
+        { "id": "c-trillions", "text": "trillions" },
+        { "id": "c-about-ten", "text": "about ten" },
+        { "id": "c-just-one", "text": "just one" }
+      ],
+      "answer": "c-trillions",
+      "hint": "Cells are tiny, and you are big!",
+      "explanation": "Your body is made of trillions of cells.",
+      "skillTags": ["science.cells"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l21.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it in plant cells only, or in both plant and animal cells?"
+      },
+      "targets": [
+        { "id": "plant", "text": "Plant cells only" },
+        { "id": "both", "text": "Both" }
+      ],
+      "items": [
+        { "id": "i1", "text": "cell wall", "target": "plant" },
+        { "id": "i2", "text": "chloroplasts", "target": "plant" },
+        { "id": "i3", "text": "nucleus", "target": "both" },
+        { "id": "i4", "text": "cell membrane", "target": "both" },
+        { "id": "i5", "text": "cytoplasm", "target": "both" }
+      ],
+      "hint": "Only plants make food from sunlight and need a stiff wall.",
+      "explanation": "Only plant cells have a cell wall and chloroplasts. Both have a nucleus, a membrane and cytoplasm.",
+      "skillTags": ["science.cells"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l21.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each part of a cell to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "nucleus" },
+          "right": { "text": "controls the cell" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "cell membrane" },
+          "right": { "text": "lets things in and out" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "chloroplast" },
+          "right": { "text": "makes food from sunlight" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "cell wall" },
+          "right": { "text": "keeps a plant cell stiff" }
+        }
+      ],
+      "hint": "The nucleus is like the cell’s brain.",
+      "explanation": "The nucleus controls the cell, the membrane lets things in and out, chloroplasts make food and the wall keeps a plant cell stiff.",
+      "skillTags": ["science.cells"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l21.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why are leaves green?" },
+      "choices": [
+        {
+          "id": "c-their-cells-have-chloroplasts",
+          "text": "Their cells have chloroplasts."
+        },
+        { "id": "c-they-are-full-of-water", "text": "They are full of water." },
+        {
+          "id": "c-they-soak-up-green-soil",
+          "text": "They soak up green soil."
+        }
+      ],
+      "answer": "c-their-cells-have-chloroplasts",
+      "hint": "Which cell part makes food from sunlight?",
+      "explanation": "Chloroplasts hold a green substance that catches sunlight.",
+      "skillTags": ["science.cells"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l21.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Some living things are made of only one cell. Which one?"
+      },
+      "choices": [
+        { "id": "c-bacteria", "text": "bacteria" },
+        { "id": "c-oak-trees", "text": "oak trees" },
+        { "id": "c-elephants", "text": "elephants" }
+      ],
+      "answer": "c-bacteria",
+      "hint": "They are so small you cannot see them.",
+      "explanation": "Each of the bacteria is just one cell.",
+      "skillTags": ["science.cells"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l21.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put these in order, from smallest to biggest." },
+      "items": [
+        { "id": "i1-cell", "text": "cell" },
+        { "id": "i2-tissue", "text": "tissue" },
+        { "id": "i3-organ", "text": "organ" },
+        { "id": "i4-organism", "text": "organism" }
+      ],
+      "hint": "A tissue is a group of cells working together.",
+      "explanation": "Cells make tissues, tissues make organs, and organs make a whole living thing, an organism.",
+      "skillTags": ["science.cells"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l21.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A group of cells working together, like muscle, is called a..."
+      },
+      "choices": [
+        { "id": "c-tissue", "text": "tissue" },
+        { "id": "c-planet", "text": "planet" },
+        { "id": "c-crystal", "text": "crystal" }
+      ],
+      "answer": "c-tissue",
+      "hint": "It comes between a cell and an organ.",
+      "explanation": "A group of cells working together is a tissue.",
+      "skillTags": ["science.cells"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l21.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "The part that controls the cell is the n___.",
+        "speech": "The part that controls the cell is the... what? It starts with n."
+      },
+      "answer": "nucleus",
+      "maxLength": 9,
+      "hint": "N-u-c-l-e-u-s.",
+      "explanation": "The nucleus controls the cell.",
+      "skillTags": ["science.cells"],
+      "difficulty": 3
+    }
+  ]
+}

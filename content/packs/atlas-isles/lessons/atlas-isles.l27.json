@@ -1,0 +1,199 @@
+{
+  "id": "atlas-isles.l27",
+  "worldId": "atlas-isles",
+  "title": "Early Civilizations",
+  "goal": "Travel back thousands of years to the first cities and inventions!",
+  "grade": 6,
+  "skillTags": ["history.early-civilizations"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l27.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Early civilizations often began near..." },
+      "choices": [
+        { "id": "c-rivers", "text": "rivers" },
+        { "id": "c-glaciers", "text": "glaciers" },
+        { "id": "c-volcanoes", "text": "volcanoes" }
+      ],
+      "answer": "c-rivers",
+      "hint": "Farmers need water.",
+      "explanation": "Most early civilizations grew up beside rivers.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l27.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why were rivers so important to early farmers?" },
+      "choices": [
+        {
+          "id": "c-they-gave-water-and-rich-soil-for-crops",
+          "text": "They gave water and rich soil for crops."
+        },
+        { "id": "c-they-kept-people-warm", "text": "They kept people warm." },
+        { "id": "c-they-made-gold", "text": "They made gold." }
+      ],
+      "answer": "c-they-gave-water-and-rich-soil-for-crops",
+      "hint": "What do crops need?",
+      "explanation": "Rivers gave water and left rich soil when they flooded.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l27.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The people of Mesopotamia made one of the first kinds of..."
+      },
+      "choices": [
+        { "id": "c-writing", "text": "writing" },
+        { "id": "c-computers", "text": "computers" },
+        { "id": "c-airplanes", "text": "airplanes" }
+      ],
+      "answer": "c-writing",
+      "hint": "They pressed marks into clay.",
+      "explanation": "Mesopotamians invented cuneiform, one of the first kinds of writing.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l27.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Mesopotamia grew up between which two rivers?" },
+      "choices": [
+        {
+          "id": "c-the-tigris-and-the-euphrates",
+          "text": "the Tigris and the Euphrates"
+        },
+        {
+          "id": "c-the-nile-and-the-amazon",
+          "text": "the Nile and the Amazon"
+        },
+        {
+          "id": "c-the-thames-and-the-seine",
+          "text": "the Thames and the Seine"
+        }
+      ],
+      "answer": "c-the-tigris-and-the-euphrates",
+      "hint": "\"Mesopotamia\" means land between rivers.",
+      "explanation": "Mesopotamia lay between the Tigris and the Euphrates, in what is now Iraq.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l27.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each civilization to something it is known for."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "Mesopotamia" },
+          "right": { "text": "cuneiform writing on clay" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "Indus Valley" },
+          "right": { "text": "cities with drains and straight streets" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "Ancient China" },
+          "right": { "text": "paper and silk" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "Maya" },
+          "right": { "text": "a calendar and stepped pyramids" }
+        }
+      ],
+      "hint": "Silk comes from China.",
+      "explanation": "Mesopotamia wrote on clay, the Indus Valley built neat cities, China made paper and silk and the Maya made a calendar and pyramids.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l27.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "The Maya lived in what is now..." },
+      "choices": [
+        {
+          "id": "c-mexico-and-central-america",
+          "text": "Mexico and Central America"
+        },
+        { "id": "c-australia", "text": "Australia" },
+        { "id": "c-norway", "text": "Norway" }
+      ],
+      "answer": "c-mexico-and-central-america",
+      "hint": "It is in the Americas.",
+      "explanation": "The Maya lived in what is now southern Mexico and Central America.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l27.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The Indus Valley civilization was in what is now..."
+      },
+      "choices": [
+        { "id": "c-pakistan-and-india", "text": "Pakistan and India" },
+        { "id": "c-brazil", "text": "Brazil" },
+        { "id": "c-canada", "text": "Canada" }
+      ],
+      "answer": "c-pakistan-and-india",
+      "hint": "The Indus River flows through South Asia.",
+      "explanation": "The Indus Valley civilization was in what is now Pakistan and northwest India.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l27.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "What did the wheel help early people do?" },
+      "choices": [
+        { "id": "c-move-heavy-loads", "text": "move heavy loads" },
+        { "id": "c-send-messages-far-away", "text": "send messages far away" },
+        { "id": "c-see-in-the-dark", "text": "see in the dark" }
+      ],
+      "answer": "c-move-heavy-loads",
+      "hint": "Think of a cart.",
+      "explanation": "Wheels made carts possible, so people could move heavy loads.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l27.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Cuneiform was written by pressing marks into..." },
+      "choices": [
+        { "id": "c-wet-clay", "text": "wet clay" },
+        { "id": "c-paper", "text": "paper" },
+        { "id": "c-metal", "text": "metal" }
+      ],
+      "answer": "c-wet-clay",
+      "hint": "The tablets dried hard in the sun.",
+      "explanation": "Scribes pressed wedge-shaped marks into wet clay tablets.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l27.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A society with cities, farming and writing is a c___.",
+        "speech": "A society with cities, farming and writing is a... what? It starts with c."
+      },
+      "answer": "civilization",
+      "accept": ["civilisation", "civilizations", "civilisations"],
+      "maxLength": 15,
+      "hint": "C-i-v-i-l-i-z-a-t-i-o-n.",
+      "explanation": "A civilization has cities, farming and writing.",
+      "skillTags": ["history.early-civilizations"],
+      "difficulty": 3
+    }
+  ]
+}

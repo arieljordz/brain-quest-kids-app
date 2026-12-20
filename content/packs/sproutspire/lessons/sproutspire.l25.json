@@ -1,0 +1,202 @@
+{
+  "id": "sproutspire.l25",
+  "worldId": "sproutspire",
+  "title": "Atoms, Elements and Mixtures",
+  "goal": "Everything is made of tiny atoms. Let us find out how they mix and match!",
+  "grade": 5,
+  "skillTags": ["science.atoms-mixtures"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l25.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Everything around you is made of tiny particles called..."
+      },
+      "choices": [
+        { "id": "c-atoms", "text": "atoms" },
+        { "id": "c-seeds", "text": "seeds" },
+        { "id": "c-crumbs", "text": "crumbs" }
+      ],
+      "answer": "c-atoms",
+      "hint": "They are far too small to see, even with a normal microscope.",
+      "explanation": "All matter is made of atoms.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l25.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A substance made of only one kind of atom is an..."
+      },
+      "choices": [
+        { "id": "c-element", "text": "element" },
+        { "id": "c-mixture", "text": "mixture" },
+        { "id": "c-ocean", "text": "ocean" }
+      ],
+      "answer": "c-element",
+      "hint": "Gold and oxygen are two of them.",
+      "explanation": "An element is made of only one kind of atom.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l25.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Sand mixed with iron filings is a..." },
+      "choices": [
+        { "id": "c-mixture", "text": "mixture" },
+        { "id": "c-element", "text": "element" },
+        { "id": "c-single-atom", "text": "single atom" }
+      ],
+      "answer": "c-mixture",
+      "hint": "Two things are mixed but not joined.",
+      "explanation": "Sand and iron filings make a mixture. You can still pull them apart.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l25.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which of these is an element?" },
+      "choices": [
+        { "id": "c-gold", "text": "gold" },
+        { "id": "c-salt-water", "text": "salt water" },
+        { "id": "c-air", "text": "air" }
+      ],
+      "answer": "c-gold",
+      "hint": "Air and salt water are mixtures.",
+      "explanation": "Gold is an element. Air and salt water are mixtures.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l25.a05",
+      "type": "matching",
+      "prompt": { "text": "Match each element to its symbol." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "oxygen" },
+          "right": { "text": "O" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "hydrogen" },
+          "right": { "text": "H" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "carbon" },
+          "right": { "text": "C" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "gold" },
+          "right": { "text": "Au", "speech": "A, u" }
+        }
+      ],
+      "hint": "Gold’s symbol comes from its Latin name, aurum.",
+      "explanation": "Oxygen is O, hydrogen is H, carbon is C and gold is Au.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l25.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "How can you separate sand from water?" },
+      "choices": [
+        {
+          "id": "c-pour-it-through-a-filter",
+          "text": "pour it through a filter"
+        },
+        { "id": "c-add-more-sand", "text": "add more sand" },
+        { "id": "c-stir-it-faster", "text": "stir it faster" }
+      ],
+      "answer": "c-pour-it-through-a-filter",
+      "hint": "Coffee makers and tea strainers use one.",
+      "explanation": "A filter lets the water through but catches the sand.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l25.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "How can you get the salt back from salt water?" },
+      "choices": [
+        {
+          "id": "c-let-the-water-evaporate",
+          "text": "let the water evaporate"
+        },
+        {
+          "id": "c-pour-it-through-a-filter",
+          "text": "pour it through a filter"
+        },
+        { "id": "c-stir-it-faster", "text": "stir it faster" }
+      ],
+      "answer": "c-let-the-water-evaporate",
+      "hint": "Salt dissolves, so a filter cannot catch it.",
+      "explanation": "When the water evaporates, the salt is left behind.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l25.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Element or mixture?" },
+      "targets": [
+        { "id": "el", "text": "Element" },
+        { "id": "mix", "text": "Mixture" }
+      ],
+      "items": [
+        { "id": "i1", "text": "gold", "target": "el" },
+        { "id": "i2", "text": "oxygen", "target": "el" },
+        { "id": "i3", "text": "iron", "target": "el" },
+        { "id": "i4", "text": "carbon", "target": "el" },
+        { "id": "i5", "text": "air", "target": "mix" },
+        { "id": "i6", "text": "salt water", "target": "mix" },
+        { "id": "i7", "text": "soil", "target": "mix" },
+        { "id": "i8", "text": "fruit salad", "target": "mix" }
+      ],
+      "hint": "An element has only one kind of atom.",
+      "explanation": "Gold, oxygen, iron and carbon are elements. Air, salt water, soil and fruit salad are mixtures.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l25.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Water is H₂O. Which atoms is it made of?",
+        "speech": "Water is H 2 O. Which atoms is it made of?"
+      },
+      "choices": [
+        { "id": "c-hydrogen-and-oxygen", "text": "hydrogen and oxygen" },
+        { "id": "c-helium-and-oxygen", "text": "helium and oxygen" },
+        { "id": "c-hydrogen-and-gold", "text": "hydrogen and gold" }
+      ],
+      "answer": "c-hydrogen-and-oxygen",
+      "hint": "H is hydrogen and O is oxygen.",
+      "explanation": "Water has two hydrogen atoms joined to one oxygen atom.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l25.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "To pull iron filings out of sand, use a m___.",
+        "speech": "To pull iron filings out of sand, use a... what? It starts with m."
+      },
+      "answer": "magnet",
+      "maxLength": 8,
+      "hint": "It pulls on iron but not on sand.",
+      "explanation": "A magnet pulls the iron filings out and leaves the sand.",
+      "skillTags": ["science.atoms-mixtures"],
+      "difficulty": 3
+    }
+  ]
+}
