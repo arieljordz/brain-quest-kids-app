@@ -1,0 +1,268 @@
+{
+  "id": "letterwood.l23",
+  "worldId": "letterwood",
+  "title": "Tricky Words",
+  "goal": "Some words sound alike but mean different things. Let us choose the right one!",
+  "grade": 5,
+  "skillTags": ["english.tricky-words"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l23.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The dog wagged ___ tail.",
+        "speech": "The dog wagged blank tail."
+      },
+      "choices": [
+        { "id": "c-its", "text": "its", "speech": "its, spelled i, t, s" },
+        {
+          "id": "c-it-s",
+          "text": "it's",
+          "speech": "it's, spelled i, t, apostrophe, s"
+        }
+      ],
+      "answer": "c-its",
+      "hint": "\"It's\" means \"it is\". Does \"it is tail\" make sense?",
+      "explanation": "\"Its\" shows the tail belongs to the dog.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l23.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "___ a sunny day.", "speech": "blank a sunny day." },
+      "choices": [
+        {
+          "id": "c-it-s",
+          "text": "It's",
+          "speech": "It's, spelled i, t, apostrophe, s"
+        },
+        { "id": "c-its", "text": "Its", "speech": "Its, spelled i, t, s" }
+      ],
+      "answer": "c-it-s",
+      "hint": "Try \"It is a sunny day\".",
+      "explanation": "\"It's\" is short for \"it is\": It is a sunny day.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l23.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "My cat is bigger ___ yours.",
+        "speech": "My cat is bigger blank yours."
+      },
+      "choices": [
+        {
+          "id": "c-than",
+          "text": "than",
+          "speech": "than, spelled t, h, a, n"
+        },
+        { "id": "c-then", "text": "then", "speech": "then, spelled t, h, e, n" }
+      ],
+      "answer": "c-than",
+      "hint": "This word compares two things.",
+      "explanation": "\"Than\" compares: bigger than yours.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l23.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "First we ate, and ___ we played.",
+        "speech": "First we ate, and blank we played."
+      },
+      "choices": [
+        {
+          "id": "c-then",
+          "text": "then",
+          "speech": "then, spelled t, h, e, n"
+        },
+        { "id": "c-than", "text": "than", "speech": "than, spelled t, h, a, n" }
+      ],
+      "answer": "c-then",
+      "hint": "This word tells what happened next.",
+      "explanation": "\"Then\" tells about time: next, we played.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l23.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The rain will ___ our picnic plans.",
+        "speech": "The rain will blank our picnic plans."
+      },
+      "choices": [
+        {
+          "id": "c-affect",
+          "text": "affect",
+          "speech": "affect, spelled a, f, f, e, c, t"
+        },
+        {
+          "id": "c-effect",
+          "text": "effect",
+          "speech": "effect, spelled e, f, f, e, c, t"
+        }
+      ],
+      "answer": "c-affect",
+      "hint": "You need an action word here.",
+      "explanation": "\"Affect\" is usually the action: the rain will affect our plans.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l23.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The medicine had a good ___.",
+        "speech": "The medicine had a good blank."
+      },
+      "choices": [
+        {
+          "id": "c-effect",
+          "text": "effect",
+          "speech": "effect, spelled e, f, f, e, c, t"
+        },
+        {
+          "id": "c-affect",
+          "text": "affect",
+          "speech": "affect, spelled a, f, f, e, c, t"
+        }
+      ],
+      "answer": "c-effect",
+      "hint": "You need a thing here, after \"a good\".",
+      "explanation": "\"Effect\" is usually the thing that happens: a good effect.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l23.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Which word fills the gap: \"your\" or \"you're\"?",
+        "speech": "Which word fills the gap: your, spelled y, o, u, r, or you're, spelled y, o, u, apostrophe, r, e?"
+      },
+      "targets": [
+        { "id": "your", "text": "your" },
+        { "id": "youre", "text": "you're" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "___ bag is here.",
+          "speech": "blank bag is here.",
+          "target": "your"
+        },
+        {
+          "id": "i2",
+          "text": "Is this ___ coat?",
+          "speech": "Is this blank coat?",
+          "target": "your"
+        },
+        {
+          "id": "i3",
+          "text": "Wash ___ hands.",
+          "speech": "Wash blank hands.",
+          "target": "your"
+        },
+        {
+          "id": "i4",
+          "text": "___ my best friend.",
+          "speech": "blank my best friend.",
+          "target": "youre"
+        },
+        {
+          "id": "i5",
+          "text": "___ right!",
+          "speech": "blank right!",
+          "target": "youre"
+        },
+        {
+          "id": "i6",
+          "text": "I think ___ tall.",
+          "speech": "I think blank tall.",
+          "target": "youre"
+        }
+      ],
+      "hint": "\"You're\" means \"you are\". Try it in the gap.",
+      "explanation": "\"Your\" shows something belongs to you. \"You're\" means \"you are\".",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l23.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sentence is correct?" },
+      "choices": [
+        {
+          "id": "c-they-lost-their-keys",
+          "text": "They lost their keys.",
+          "speech": "They lost their keys, with their spelled t, h, e, i, r."
+        },
+        {
+          "id": "c-they-lost-there-keys",
+          "text": "They lost there keys.",
+          "speech": "They lost there keys, with there spelled t, h, e, r, e."
+        },
+        {
+          "id": "c-they-lost-they-re-keys",
+          "text": "They lost they're keys.",
+          "speech": "They lost they're keys, with they're spelled t, h, e, y, apostrophe, r, e."
+        }
+      ],
+      "answer": "c-they-lost-their-keys",
+      "hint": "The keys belong to them.",
+      "explanation": "\"Their\" shows the keys belong to them.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l23.a09",
+      "type": "matching",
+      "prompt": { "text": "Match each short form to its long form." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "they're" },
+          "right": { "text": "they are" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "it's" },
+          "right": { "text": "it is" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "you're" },
+          "right": { "text": "you are" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "who's" },
+          "right": { "text": "who is" }
+        }
+      ],
+      "hint": "The apostrophe takes the place of a missing letter.",
+      "explanation": "They're is they are, it's is it is, you're is you are and who's is who is.",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l23.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": { "text": "Write the short form of \"who is\"." },
+      "answer": "who's",
+      "accept": ["who’s"],
+      "maxLength": 7,
+      "hint": "Use an apostrophe instead of the i.",
+      "explanation": "\"Who is\" becomes \"who's\".",
+      "skillTags": ["english.tricky-words"],
+      "difficulty": 3
+    }
+  ]
+}

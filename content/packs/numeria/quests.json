@@ -55,5 +55,35 @@
     "completeText": "Every crystal on the path is shining! You are the Champion of Numeria.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q7",
+    "worldId": "numeria",
+    "pathId": "grades-5-6",
+    "title": "The Starlight Library",
+    "story": "High in the caves is a library of glowing number books. Finish three lessons on the Grades 5–6 path to open its doors!",
+    "completeText": "The doors swing open! The Starlight Library is ours to explore.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q8",
+    "worldId": "numeria",
+    "pathId": "grades-5-6",
+    "title": "Hoot's Grand Puzzle",
+    "story": "My grandest puzzle needs fifteen stars to solve. Can you earn them on the Grades 5–6 path?",
+    "completeText": "Fifteen stars! My grand puzzle is solved at last.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "numeria.q9",
+    "worldId": "numeria",
+    "pathId": "grades-5-6",
+    "title": "Legend of Numeria",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the hardest puzzles of all?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Numeria.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

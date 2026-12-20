@@ -1,0 +1,163 @@
+{
+  "id": "numeria.l23",
+  "worldId": "numeria",
+  "title": "Long Division",
+  "goal": "Divide, multiply, subtract, bring down. Let us crack long division!",
+  "grade": 5,
+  "skillTags": ["math.long-division"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l23.a01",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "84 ÷ 4 = ?", "speech": "What is 84 divided by 4?" },
+      "answer": "21",
+      "maxLength": 4,
+      "hint": "8 tens ÷ 4 = 2 tens, and 4 ÷ 4 = 1.",
+      "explanation": "84 ÷ 4 = 21.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l23.a02",
+      "type": "typing",
+      "input": "number",
+      "prompt": { "text": "96 ÷ 3 = ?", "speech": "What is 96 divided by 3?" },
+      "answer": "32",
+      "maxLength": 4,
+      "hint": "9 ÷ 3 = 3 and 6 ÷ 3 = 2.",
+      "explanation": "96 ÷ 3 = 32.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l23.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In 48 ÷ 6 = 8, which number is the quotient?",
+        "speech": "In 48 divided by 6 equals 8, which number is the quotient?"
+      },
+      "choices": [
+        { "id": "c-8", "text": "8" },
+        { "id": "c-48", "text": "48" },
+        { "id": "c-6", "text": "6" }
+      ],
+      "answer": "c-8",
+      "hint": "The quotient is the answer to a division.",
+      "explanation": "The quotient is the answer: 8.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l23.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "156 ÷ 6 = ?",
+        "speech": "What is 156 divided by 6?"
+      },
+      "answer": "26",
+      "maxLength": 4,
+      "hint": "15 ÷ 6 = 2 remainder 3. Bring down the 6 to make 36.",
+      "explanation": "156 ÷ 6 = 26.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l23.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 47 ÷ 5?",
+        "speech": "What is 47 divided by 5?"
+      },
+      "choices": [
+        { "id": "c-9-remainder-2", "text": "9 remainder 2" },
+        { "id": "c-9-remainder-3", "text": "9 remainder 3" },
+        { "id": "c-8-remainder-7", "text": "8 remainder 7" }
+      ],
+      "answer": "c-9-remainder-2",
+      "hint": "9 × 5 = 45. How much is left over?",
+      "explanation": "9 × 5 = 45, and 47 − 45 = 2, so 9 remainder 2.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l23.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "728 ÷ 8 = ?",
+        "speech": "What is 728 divided by 8?"
+      },
+      "answer": "91",
+      "maxLength": 4,
+      "hint": "72 ÷ 8 = 9, and 8 ÷ 8 = 1.",
+      "explanation": "728 ÷ 8 = 91.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l23.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put the steps of long division in order." },
+      "items": [
+        { "id": "i1-divide", "text": "divide" },
+        { "id": "i2-multiply", "text": "multiply" },
+        { "id": "i3-subtract", "text": "subtract" },
+        { "id": "i4-bring-down", "text": "bring down" }
+      ],
+      "hint": "First, see how many times it goes in.",
+      "explanation": "Divide, multiply, subtract, then bring down the next digit.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l23.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "1,035 ÷ 5 = ?",
+        "speech": "What is 1,035 divided by 5?"
+      },
+      "answer": "207",
+      "maxLength": 5,
+      "hint": "10 ÷ 5 = 2, 3 ÷ 5 = 0 remainder 3, then 35 ÷ 5 = 7.",
+      "explanation": "1,035 ÷ 5 = 207.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l23.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Mia packs 252 pencils into boxes of 12. How many boxes does she fill?"
+      },
+      "answer": "21",
+      "maxLength": 4,
+      "hint": "12 × 20 = 240. How many more twelves?",
+      "explanation": "252 ÷ 12 = 21 boxes.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l23.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A bus holds 40 children. 130 children are going on a trip. How many buses are needed?"
+      },
+      "choices": [
+        { "id": "c-4", "text": "4" },
+        { "id": "c-3", "text": "3" },
+        { "id": "c-5", "text": "5" }
+      ],
+      "answer": "c-4",
+      "hint": "3 buses hold 120. Are there children left over?",
+      "explanation": "130 ÷ 40 = 3 remainder 10. The 10 children left need one more bus: 4 buses.",
+      "skillTags": ["math.long-division"],
+      "difficulty": 3
+    }
+  ]
+}

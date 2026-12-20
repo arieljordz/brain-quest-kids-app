@@ -55,5 +55,35 @@
     "completeText": "Every crystal on the path is shining! You are the Champion of Letterwood.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q7",
+    "worldId": "letterwood",
+    "pathId": "grades-5-6",
+    "title": "The Hidden Library",
+    "story": "Deep in the forest is a hidden library of the oldest books. Finish three lessons on the Grades 5–6 path to find the way in!",
+    "completeText": "We found it! The Hidden Library is open.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q8",
+    "worldId": "letterwood",
+    "pathId": "grades-5-6",
+    "title": "Scribble's Masterpiece",
+    "story": "I am writing my greatest story, and it needs fifteen stars. Can you earn them on the Grades 5–6 path?",
+    "completeText": "Fifteen stars! My masterpiece is finished.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "letterwood.q9",
+    "worldId": "letterwood",
+    "pathId": "grades-5-6",
+    "title": "Legend of Letterwood",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the hardest words of all?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Letterwood.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

@@ -1,6 +1,6 @@
 {
   "id": "numeria",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "Numeria",
   "subject": "math",
   "description": "Glowing crystal caves and a number forest where the trees grow in counted rows.",
@@ -39,6 +39,23 @@
         { "id": "numeria.l18", "x": 0.45, "y": 0.26 },
         { "id": "numeria.l19", "x": 0.78, "y": 0.16 },
         { "id": "numeria.l20", "x": 0.5, "y": 0.05 }
+      ]
+    },
+    {
+      "id": "grades-5-6",
+      "name": "Grades 5–6",
+      "grades": [5, 6],
+      "lessons": [
+        { "id": "numeria.l21", "x": 0.22, "y": 0.95 },
+        { "id": "numeria.l22", "x": 0.55, "y": 0.86 },
+        { "id": "numeria.l23", "x": 0.82, "y": 0.76 },
+        { "id": "numeria.l24", "x": 0.55, "y": 0.66 },
+        { "id": "numeria.l25", "x": 0.22, "y": 0.56 },
+        { "id": "numeria.l26", "x": 0.45, "y": 0.46 },
+        { "id": "numeria.l27", "x": 0.8, "y": 0.36 },
+        { "id": "numeria.l28", "x": 0.55, "y": 0.26 },
+        { "id": "numeria.l29", "x": 0.22, "y": 0.16 },
+        { "id": "numeria.l30", "x": 0.5, "y": 0.05 }
       ]
     }
   ]

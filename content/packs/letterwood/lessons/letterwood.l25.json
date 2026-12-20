@@ -1,0 +1,208 @@
+{
+  "id": "letterwood.l25",
+  "worldId": "letterwood",
+  "title": "Conjunctions and Complex Sentences",
+  "goal": "Little joining words build big sentences. Let us connect our ideas!",
+  "grade": 5,
+  "skillTags": ["english.complex-sentences"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l25.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which word is a conjunction?" },
+      "choices": [
+        { "id": "c-and", "text": "and" },
+        { "id": "c-blue", "text": "blue" },
+        { "id": "c-run", "text": "run" }
+      ],
+      "answer": "c-and",
+      "hint": "A conjunction joins words or ideas.",
+      "explanation": "\"And\" joins words and ideas together.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l25.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "I wanted to play outside, ___ it was raining.",
+        "speech": "I wanted to play outside, blank it was raining."
+      },
+      "choices": [
+        { "id": "c-but", "text": "but" },
+        { "id": "c-and", "text": "and" },
+        { "id": "c-so", "text": "so" }
+      ],
+      "answer": "c-but",
+      "hint": "The second part goes against the first.",
+      "explanation": "\"But\" shows a contrast: I wanted to play, but it was raining.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l25.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "I was hungry, ___ I ate a sandwich.",
+        "speech": "I was hungry, blank I ate a sandwich."
+      },
+      "choices": [
+        { "id": "c-so", "text": "so" },
+        { "id": "c-but", "text": "but" },
+        { "id": "c-or", "text": "or" }
+      ],
+      "answer": "c-so",
+      "hint": "Eating is the result of being hungry.",
+      "explanation": "\"So\" shows a result: I was hungry, so I ate.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l25.a04",
+      "type": "matching",
+      "prompt": { "text": "Match each conjunction to its job." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "because" },
+          "right": { "text": "gives a reason" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "but" },
+          "right": { "text": "shows a contrast" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "so" },
+          "right": { "text": "shows a result" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "or" },
+          "right": { "text": "gives a choice" }
+        }
+      ],
+      "hint": "\"Because\" answers the question \"why?\"",
+      "explanation": "Because gives a reason, but shows a contrast, so shows a result and or gives a choice.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l25.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sentence is a complex sentence?" },
+      "choices": [
+        {
+          "id": "c-i-stayed-inside-because-it-was-cold",
+          "text": "I stayed inside because it was cold."
+        },
+        { "id": "c-i-stayed-inside", "text": "I stayed inside." },
+        { "id": "c-it-was-cold", "text": "It was cold." }
+      ],
+      "answer": "c-i-stayed-inside-because-it-was-cold",
+      "hint": "A complex sentence joins ideas with a word like \"because\".",
+      "explanation": "It joins two ideas with \"because\".",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l25.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "___ it was late, we kept reading.",
+        "speech": "blank it was late, we kept reading."
+      },
+      "choices": [
+        { "id": "c-although", "text": "Although" },
+        { "id": "c-because", "text": "Because" },
+        { "id": "c-so", "text": "So" }
+      ],
+      "answer": "c-although",
+      "hint": "Keeping on reading is a surprise when it is late.",
+      "explanation": "\"Although\" shows a surprise: although it was late, we kept reading.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l25.a07",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a complete sentence, or only part of one?" },
+      "targets": [
+        { "id": "full", "text": "Complete sentence" },
+        { "id": "part", "text": "Only part of one" }
+      ],
+      "items": [
+        { "id": "i1", "text": "The cat slept.", "target": "full" },
+        { "id": "i2", "text": "We ran home.", "target": "full" },
+        { "id": "i3", "text": "Birds sing.", "target": "full" },
+        { "id": "i4", "text": "Because it rained.", "target": "part" },
+        { "id": "i5", "text": "When the bell rang.", "target": "part" },
+        { "id": "i6", "text": "After we ate lunch.", "target": "part" }
+      ],
+      "hint": "Does it leave you asking \"and then what?\"",
+      "explanation": "\"Because it rained\", \"When the bell rang\" and \"After we ate lunch\" need more words to be complete.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l25.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Join the sentences: \"Mia ran fast. She won the race.\""
+      },
+      "choices": [
+        {
+          "id": "c-mia-ran-fast-so-she-won-the-race",
+          "text": "Mia ran fast, so she won the race."
+        },
+        {
+          "id": "c-mia-ran-fast-but-she-won-the-race",
+          "text": "Mia ran fast, but she won the race."
+        },
+        {
+          "id": "c-mia-ran-fast-or-she-won-the-race",
+          "text": "Mia ran fast, or she won the race."
+        }
+      ],
+      "answer": "c-mia-ran-fast-so-she-won-the-race",
+      "hint": "Winning is the result of running fast.",
+      "explanation": "\"So\" shows the result: she won because she ran fast.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l25.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In \"When the sun set, the sky turned pink\", which part could NOT be a sentence on its own?"
+      },
+      "choices": [
+        { "id": "c-when-the-sun-set", "text": "When the sun set" },
+        { "id": "c-the-sky-turned-pink", "text": "the sky turned pink" }
+      ],
+      "answer": "c-when-the-sun-set",
+      "hint": "Which part leaves you waiting for more?",
+      "explanation": "\"When the sun set\" needs the rest of the sentence.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l25.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A word that joins parts of a sentence, like \"and\" or \"but\", is a c___.",
+        "speech": "A word that joins parts of a sentence, like \"and\" or \"but\", is a... what? It starts with c."
+      },
+      "answer": "conjunction",
+      "maxLength": 13,
+      "hint": "C-o-n-j-u-n-c-t-i-o-n.",
+      "explanation": "Joining words are conjunctions.",
+      "skillTags": ["english.complex-sentences"],
+      "difficulty": 3
+    }
+  ]
+}

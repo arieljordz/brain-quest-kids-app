@@ -1,0 +1,222 @@
+{
+  "id": "numeria.l25",
+  "worldId": "numeria",
+  "title": "Equivalent Fractions and Simplifying",
+  "goal": "Different fractions can show the same amount. Let us find them and make them simple!",
+  "grade": 5,
+  "skillTags": ["math.equivalent-fractions"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l25.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which fraction is equal to 1/2?",
+        "speech": "Which fraction is equal to one half?"
+      },
+      "choices": [
+        { "id": "c-3-over-6", "text": "3/6", "speech": "three sixths" },
+        { "id": "c-2-over-3", "text": "2/3", "speech": "two thirds" },
+        { "id": "c-1-over-3", "text": "1/3", "speech": "one third" }
+      ],
+      "answer": "c-3-over-6",
+      "hint": "The top is half of the bottom.",
+      "explanation": "3/6 = 1/2, because 3 is half of 6.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l25.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which fraction is equal to 2/3?",
+        "speech": "Which fraction is equal to two thirds?"
+      },
+      "choices": [
+        { "id": "c-4-over-6", "text": "4/6", "speech": "four sixths" },
+        { "id": "c-2-over-6", "text": "2/6", "speech": "two sixths" },
+        { "id": "c-3-over-4", "text": "3/4", "speech": "three quarters" }
+      ],
+      "answer": "c-4-over-6",
+      "hint": "Multiply the top and the bottom by 2.",
+      "explanation": "2/3 = 4/6: both the top and the bottom are doubled.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l25.a03",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "1/4 = ?/8",
+        "speech": "One quarter is how many eighths?"
+      },
+      "answer": "2",
+      "maxLength": 3,
+      "hint": "4 × 2 = 8, so multiply the top by 2 too.",
+      "explanation": "1/4 = 2/8.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l25.a04",
+      "type": "multiple_choice",
+      "prompt": { "text": "Simplify 6/8.", "speech": "Simplify six eighths." },
+      "choices": [
+        { "id": "c-3-over-4", "text": "3/4", "speech": "three quarters" },
+        { "id": "c-2-over-3", "text": "2/3", "speech": "two thirds" },
+        { "id": "c-1-over-2", "text": "1/2", "speech": "one half" }
+      ],
+      "answer": "c-3-over-4",
+      "hint": "Divide the top and the bottom by 2.",
+      "explanation": "6 ÷ 2 = 3 and 8 ÷ 2 = 4, so 6/8 = 3/4.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l25.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Simplify 10/12.",
+        "speech": "Simplify ten twelfths."
+      },
+      "choices": [
+        { "id": "c-5-over-6", "text": "5/6", "speech": "five sixths" },
+        { "id": "c-2-over-3", "text": "2/3", "speech": "two thirds" },
+        { "id": "c-3-over-4", "text": "3/4", "speech": "three quarters" }
+      ],
+      "answer": "c-5-over-6",
+      "hint": "Divide the top and the bottom by 2.",
+      "explanation": "10 ÷ 2 = 5 and 12 ÷ 2 = 6, so 10/12 = 5/6.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l25.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "3/5 = ?/10",
+        "speech": "Three fifths is how many tenths?"
+      },
+      "answer": "6",
+      "maxLength": 3,
+      "hint": "5 × 2 = 10, so multiply the top by 2 too.",
+      "explanation": "3/5 = 6/10.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l25.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each fraction to its simplest form." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "4/8", "speech": "four eighths" },
+          "right": { "text": "1/2", "speech": "one half" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "6/9", "speech": "six ninths" },
+          "right": { "text": "2/3", "speech": "two thirds" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "9/12", "speech": "nine twelfths" },
+          "right": { "text": "3/4", "speech": "three quarters" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "2/10", "speech": "two tenths" },
+          "right": { "text": "1/5", "speech": "one fifth" }
+        }
+      ],
+      "hint": "Divide the top and bottom by the same number.",
+      "explanation": "4/8 = 1/2, 6/9 = 2/3, 9/12 = 3/4 and 2/10 = 1/5.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l25.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which fraction is NOT equal to 1/3?",
+        "speech": "Which fraction is NOT equal to one third?"
+      },
+      "choices": [
+        { "id": "c-3-over-6", "text": "3/6", "speech": "three sixths" },
+        { "id": "c-2-over-6", "text": "2/6", "speech": "two sixths" },
+        { "id": "c-4-over-12", "text": "4/12", "speech": "four twelfths" }
+      ],
+      "answer": "c-3-over-6",
+      "hint": "For 1/3, the bottom is 3 times the top.",
+      "explanation": "3/6 = 1/2, not 1/3. 2/6 and 4/12 are both equal to 1/3.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l25.a09",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it equal to 1/2?",
+        "speech": "Is it equal to one half?"
+      },
+      "targets": [
+        { "id": "yes", "text": "Equal to 1/2" },
+        { "id": "no", "text": "Not equal" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "4/8",
+          "speech": "four eighths",
+          "target": "yes"
+        },
+        {
+          "id": "i2",
+          "text": "5/10",
+          "speech": "five tenths",
+          "target": "yes"
+        },
+        {
+          "id": "i3",
+          "text": "6/12",
+          "speech": "six twelfths",
+          "target": "yes"
+        },
+        { "id": "i4", "text": "2/3", "speech": "two thirds", "target": "no" },
+        {
+          "id": "i5",
+          "text": "3/8",
+          "speech": "three eighths",
+          "target": "no"
+        },
+        { "id": "i6", "text": "5/8", "speech": "five eighths", "target": "no" }
+      ],
+      "hint": "Is the top exactly half of the bottom?",
+      "explanation": "4/8, 5/10 and 6/12 equal 1/2. 2/3, 3/8 and 5/8 do not.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l25.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Sam ate 4/8 of a pizza. Lea ate 1/2 of a pizza the same size. Who ate more?",
+        "speech": "Sam ate four eighths of a pizza. Lea ate one half of a pizza the same size. Who ate more?"
+      },
+      "choices": [
+        { "id": "c-they-ate-the-same", "text": "They ate the same." },
+        { "id": "c-sam", "text": "Sam" },
+        { "id": "c-lea", "text": "Lea" }
+      ],
+      "answer": "c-they-ate-the-same",
+      "hint": "Simplify 4/8.",
+      "explanation": "4/8 = 1/2, so they ate the same amount.",
+      "skillTags": ["math.equivalent-fractions"],
+      "difficulty": 3
+    }
+  ]
+}

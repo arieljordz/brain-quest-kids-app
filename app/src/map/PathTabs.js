@@ -5,13 +5,15 @@ import { colors, radius, spacing, touch } from '../theme';
 
 /**
  * The path tabs at the top of a world map with more than one path (Phase 6.3a), e.g.
- * "Grades 1–2" and "Grades 3–4". Every path is open, so a tab only switches what the map shows.
+ * "Grades 1–2", "Grades 3–4" and "Grades 5–6". Every path is open, so a tab only switches what the map shows.
  *
  * - `paths`: `[{ id, name }]` in map order.
  * - `color`: the world's ink, for the chosen tab and the outlines.
  */
 export default function PathTabs({ paths, selected, color, onSelect }) {
   if (paths.length < 2) return null;
+  // Three or more tabs (Phase 6.5a) get a smaller label, so "Grades 1–2" stays on one line on a phone.
+  const many = paths.length > 2;
   return (
     <View style={styles.row} accessibilityRole="tablist" accessibilityLabel={strings.map.pathTabs}>
       {paths.map((p) => {
@@ -25,12 +27,19 @@ export default function PathTabs({ paths, selected, color, onSelect }) {
             aria-selected={on}
             style={({ pressed }) => [
               styles.tab,
+              many && styles.tabMany,
               { borderColor: color },
               on && { backgroundColor: color },
               pressed && !on && styles.pressed,
             ]}
           >
-            <Text variant="bodyStrong" color={on ? 'textOnPrimary' : color} align="center">
+            <Text
+              variant={many ? 'caption' : 'bodyStrong'}
+              color={on ? 'textOnPrimary' : color}
+              align="center"
+              numberOfLines={1}
+              style={many && styles.labelMany}
+            >
               {p.name}
             </Text>
           </Pressable>
@@ -56,6 +65,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,
+  },
+  tabMany: {
+    paddingHorizontal: spacing.xs,
+  },
+  labelMany: {
+    fontWeight: '700',
   },
   pressed: {
     opacity: 0.7,

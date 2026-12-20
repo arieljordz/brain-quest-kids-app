@@ -31,6 +31,19 @@
   { "tag": "math.measurement", "name": "Measuring (metric)" },
   { "tag": "math.time-minutes", "name": "Telling time to the minute" },
   { "tag": "math.area-perimeter", "name": "Area and perimeter" },
+  { "tag": "math.big-numbers", "name": "Big numbers and rounding" },
+  { "tag": "math.multiply-multi-digit", "name": "Multiplying bigger numbers" },
+  { "tag": "math.long-division", "name": "Long division" },
+  { "tag": "math.order-of-operations", "name": "Order of operations" },
+  { "tag": "math.equivalent-fractions", "name": "Equivalent fractions" },
+  {
+    "tag": "math.add-subtract-fractions",
+    "name": "Adding and subtracting fractions"
+  },
+  { "tag": "math.decimals", "name": "Decimals" },
+  { "tag": "math.percentages", "name": "Percentages" },
+  { "tag": "math.area-volume", "name": "Area, perimeter and volume" },
+  { "tag": "math.ratios", "name": "Ratios and multi-step problems" },
   { "tag": "english.letter-recognition", "name": "Knowing letters" },
   { "tag": "english.upper-lower-case", "name": "Capital and small letters" },
   { "tag": "english.alphabet-order", "name": "Alphabet order" },
@@ -63,6 +76,22 @@
   },
   { "tag": "english.main-idea", "name": "Main idea and details" },
   { "tag": "english.inference", "name": "Reading between the lines" },
+  { "tag": "english.roots", "name": "Greek and Latin roots" },
+  { "tag": "english.figurative-language", "name": "Figurative language" },
+  { "tag": "english.tricky-words", "name": "Tricky words" },
+  { "tag": "english.verb-tenses", "name": "Verb tenses" },
+  {
+    "tag": "english.complex-sentences",
+    "name": "Conjunctions and complex sentences"
+  },
+  {
+    "tag": "english.punctuation-5-6",
+    "name": "Commas, quotation marks and colons"
+  },
+  { "tag": "english.fact-opinion", "name": "Fact and opinion" },
+  { "tag": "english.summarizing", "name": "Main idea and summarizing" },
+  { "tag": "english.point-of-view", "name": "Point of view" },
+  { "tag": "english.formal-informal", "name": "Formal and informal writing" },
   { "tag": "science.living-things", "name": "Living and non-living things" },
   { "tag": "science.plants", "name": "How plants grow" },
   { "tag": "science.animal-habitats", "name": "Where animals live" },

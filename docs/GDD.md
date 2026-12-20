@@ -49,14 +49,14 @@ The story is light: one or two lines of dialog per lesson and a short scene when
 | Name | **Numeria** | **Letterwood** | **Sproutspire** | **Atlas Isles** | **Hearthvale** |
 | Setting | Glowing crystal caves and a number forest where trees grow in counted rows | A storybook forest with talking books, letter-shaped trees and rhyming rivers | A giant sprouting tree-tower full of greenhouses, weather vanes and little gadgets | A ring of little islands, each a different land, joined by rope bridges and boats | A cozy village of round-door cottages, gardens and a clock tower |
 | Guide | **Professor Hoot**, a clever owl who loves patterns | **Scribble**, a cheerful fox with a quill | **Bramble**, a curious hedgehog scientist with goggles | **Pebble**, an old sea turtle explorer with a map and a spyglass, who has seen the whole world and remembers long ago | **Clover**, a kind, calm badger who looks after the village |
-| Lessons | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 20: grades 1–2 and grades 3–4 (Phase 6.3a) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.4b) |
-| Quests | 6 | 6 | 6 | 6 | 6 |
+| Lessons | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 30: grades 1–2, 3–4 (Phase 6.3a) and 5–6 (Phase 6.5a) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.3b) | 20: grades 1–2 and grades 3–4 (Phase 6.4b) |
+| Quests | 9 | 9 | 6 | 6 | 6 |
 
 All worlds are open from the start. The child chooses where to go. Sproutspire came after the MVP, in Phase 6.1, Atlas Isles in Phase 6.2 and Hearthvale in Phase 6.4.
 
 ### Paths (Phase 6.3a)
 
-A world can have more than one **path** of 10 lessons, one per pair of grades. Every world has two: **Grades 1–2** and **Grades 3–4**, shown as two tabs at the top of the map. Both paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Numeria and Letterwood got their grade 3–4 paths in Phase 6.3a, Sproutspire and Atlas Isles in Phase 6.3b, Hearthvale in Phase 6.4b.
+A world can have more than one **path** of 10 lessons, one per pair of grades. Every world has **Grades 1–2** and **Grades 3–4**, and Numeria and Letterwood also have **Grades 5–6** (Phase 6.5a), shown as tabs at the top of the map (with three tabs the labels are a little smaller, to fit a phone). All paths are open from the start, so an older child never has to replay grade 1 first, and each lesson unlocks the next one within its own path. The phone remembers the last tab per world. A world with one path shows no tabs. Each path has its own quests and its own badge; the world card shows the world's stars and one line per path ("Grades 3–4: 2 of 10 lit"). Numeria and Letterwood got their grade 3–4 paths in Phase 6.3a, Sproutspire and Atlas Isles in Phase 6.3b, Hearthvale in Phase 6.4b. Grades 5–6 come in Phase 6.5a (Numeria and Letterwood), 6.5b (Sproutspire and Atlas Isles) and 6.5c (Hearthvale).
 
 ### Who plays
 
@@ -91,6 +91,12 @@ Both topic lists were confirmed on 2026-12-18 (Phases 3.3 and 4.1).
 **Hearthvale, grades 3–4 (Phase 6.4b):** mixed feelings and empathy · handling worry and frustration · solving disagreements · teamwork and respect · balanced meals · healthy habits (sleep, exercise, screen balance) · safety at home and outside (fire, water and sun) · being safe online · money choices (earning, budgets, saving goals, no currency) · planning my time. The same gentle rules as grades 1–2; online safety names what stays private (a home address, passwords) only to teach that it stays private.
 
 All five grade 3–4 lists were confirmed on 2026-12-19.
+
+**Numeria, grades 5–6 (Phase 6.5a):** big numbers and rounding (to millions) · multiplying bigger numbers · long division · order of operations · equivalent fractions and simplifying · adding and subtracting fractions · decimals · percentages · area, perimeter and volume · ratios and multi-step word problems. Metric units, and prices without a currency.
+
+**Letterwood, grades 5–6 (Phase 6.5a):** Greek and Latin roots · figurative language (similes, metaphors, idioms) · tricky words (its/it's, your/you're, than/then, affect/effect) · verb tenses · conjunctions and complex sentences · commas, quotation marks and colons · fact and opinion · main idea and summarizing · point of view and the narrator · formal and informal writing.
+
+Both grade 5–6 lists were confirmed on 2026-12-19. They use the same five activity types: word problems and multi-step questions are a story in the prompt, and reading passages sit above the question.
 
 ## 5. Core game loop
 
@@ -219,13 +225,13 @@ Badges give no XP: the badge is the reward.
 
 | Source | XP |
 |---|---|
-| 100 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 11,000 |
-| 100 lessons, perfect (120 XP each) | 12,000 |
-| 30 quests | 1,500 |
-| **Total, average play with no replays** | **12,500 (level 21)** |
-| **Total, perfect play with no replays** | **13,500 (level 22)** |
+| 120 lessons, average run (8 of 10 first try, 2 stars: 110 XP each) | 13,200 |
+| 120 lessons, perfect (120 XP each) | 14,400 |
+| 36 quests | 1,800 |
+| **Total, average play with no replays** | **15,000 (level 24)** |
+| **Total, perfect play with no replays** | **16,200 (level 25)** |
 
-So finishing every path of all five worlds puts a player at about **level 21–22** (the grade 1–2 paths alone: about level 15–16), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
+So finishing every path of all five worlds puts a player at about **level 24–25** (the grade 1–2 paths alone: about level 15–16), with level-ups after nearly every lesson at the start and every 2–3 lessons near the end. Replaying a lesson gives the replay XP and can raise its stars.
 
 ## 9. Character
 
@@ -278,6 +284,10 @@ A quest is a small goal across several lessons, given by a world's guide with a 
 - **Atlas Isles:** *The Far Islands* — complete 3 lessons · *Pebble's Treasure Map* — earn 15 stars · *Champion of Atlas Isles* — complete all 10 lessons.
 - **Hearthvale:** *The Lantern Festival* — complete 3 lessons · *Clover's Recipe Book* — earn 15 stars · *Champion of Hearthvale* — complete all 10 lessons.
 
+**Grades 5–6 paths** (Phase 6.5a).
+- **Numeria:** *The Starlight Library* — complete 3 lessons · *Hoot's Grand Puzzle* — earn 15 stars · *Legend of Numeria* — complete all 10 lessons.
+- **Letterwood:** *The Hidden Library* — complete 3 lessons · *Scribble's Masterpiece* — earn 15 stars · *Legend of Letterwood* — complete all 10 lessons.
+
 The guide on the map gives the quests of the tab that is open. Each quest gives 50 XP.
 
 ## 11. Achievements (MVP)
@@ -304,6 +314,8 @@ The guide on the map gives the quests of the tab that is open. Each quest gives 
 | 18 | Atlas Isles Champion | Complete every Grades 3–4 lesson in Atlas Isles (Phase 6.3b) |
 | 19 | Hearthvale Hero | Complete all Hearthvale lessons (Phase 6.4) |
 | 20 | Hearthvale Champion | Complete every Grades 3–4 lesson in Hearthvale (Phase 6.4b) |
+| 21 | Numeria Legend | Complete every Grades 5–6 lesson in Numeria (Phase 6.5a) |
+| 22 | Letterwood Legend | Complete every Grades 5–6 lesson in Letterwood (Phase 6.5a) |
 
 The Hero badges count the grade 1–2 path, so badges earned before Phase 6.3a keep their meaning.
 
@@ -369,15 +381,16 @@ These are rules for every phase, not features.
 | 11 | Geography & History World | *Atlas Isles* with *Pebble* the sea turtle; 10 grade 1–2 topics with worldwide examples; a hero badge | 2026-12-19 |
 | 12 | Grades 3–4 | A second path per world, as map tabs, both open from the start; the last tab is remembered. Numeria and Letterwood first (6.3a), Sproutspire and Atlas Isles next (6.3b, topics confirmed 2026-12-19). 3 new quests and a Champion badge per world; the old quests and Hero badges stay with grades 1–2. Read-aloud unchanged | 2026-12-19 |
 | 13 | Life Skills World | *Hearthvale* with *Clover* the badger; 10 grade 1–2 topics, gentle and worldwide (no currency, emergency numbers or scares; nothing about bodies or the child's own life); a hero badge; grades 3–4 in 6.4b | 2026-12-19 |
+| 14 | Grades 5–6 | A third path per world in three parts (6.5a Numeria and Letterwood, 6.5b Sproutspire and Atlas Isles, 6.5c Hearthvale) with the existing activity types; a Legend badge per world | 2026-12-19 |
 
 ## Appendix A: Full vision (post-MVP)
 
 | World | Possible name | Grades | Phase |
 |---|---|---|---|
-| Math | Numeria | 1–6 | 3.3 (1–2), 6.3a (3–4), 6.5 (5–6) |
-| English & Reading | Letterwood | 1–6 | 4.1 (1–2), 6.3a (3–4), 6.5 (5–6) |
-| Science | Sproutspire | 1–6 | 6.1 (1–2), 6.3b (3–4), 6.5 (5–6) |
-| Geography & History | Atlas Isles | 1–6 | 6.2 (1–2), 6.3b (3–4), 6.5 (5–6) |
-| Life Skills | Hearthvale | 1–6 | 6.4 (1–2), 6.4b (3–4), 6.5 (5–6) |
+| Math | Numeria | 1–6 | 3.3 (1–2), 6.3a (3–4), 6.5a (5–6) |
+| English & Reading | Letterwood | 1–6 | 4.1 (1–2), 6.3a (3–4), 6.5a (5–6) |
+| Science | Sproutspire | 1–6 | 6.1 (1–2), 6.3b (3–4), 6.5b (5–6) |
+| Geography & History | Atlas Isles | 1–6 | 6.2 (1–2), 6.3b (3–4), 6.5b (5–6) |
+| Life Skills | Hearthvale | 1–6 | 6.4 (1–2), 6.4b (3–4), 6.5c (5–6) |
 
 Other post-MVP ideas: recorded character voices, more activity types (block coding, word problems), seasonal events without time pressure, more languages.

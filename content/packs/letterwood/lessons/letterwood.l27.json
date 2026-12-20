@@ -1,0 +1,200 @@
+{
+  "id": "letterwood.l27",
+  "worldId": "letterwood",
+  "title": "Fact and Opinion",
+  "goal": "Is it true for everyone, or what someone thinks? Let us be word detectives!",
+  "grade": 6,
+  "skillTags": ["english.fact-opinion"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l27.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "A fact is something that..." },
+      "choices": [
+        { "id": "c-can-be-proven-true", "text": "can be proven true" },
+        { "id": "c-someone-feels", "text": "someone feels" },
+        { "id": "c-is-always-funny", "text": "is always funny" }
+      ],
+      "answer": "c-can-be-proven-true",
+      "hint": "You can check a fact.",
+      "explanation": "A fact can be proven true.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l27.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is an opinion?" },
+      "choices": [
+        { "id": "c-pizza-is-the-best-food", "text": "Pizza is the best food." },
+        { "id": "c-pizza-is-a-food", "text": "Pizza is a food." },
+        {
+          "id": "c-pizza-is-often-baked-in-an-oven",
+          "text": "Pizza is often baked in an oven."
+        }
+      ],
+      "answer": "c-pizza-is-the-best-food",
+      "hint": "Not everyone would agree with it.",
+      "explanation": "\"The best food\" is what someone thinks, so it is an opinion.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l27.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which is a fact?" },
+      "choices": [
+        {
+          "id": "c-water-freezes-at-0-degrees-celsius",
+          "text": "Water freezes at 0 degrees Celsius."
+        },
+        {
+          "id": "c-winter-is-the-best-season",
+          "text": "Winter is the best season."
+        },
+        { "id": "c-snow-is-beautiful", "text": "Snow is beautiful." }
+      ],
+      "answer": "c-water-freezes-at-0-degrees-celsius",
+      "hint": "Which one could you test?",
+      "explanation": "You can test when water freezes, so it is a fact.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l27.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Fact or opinion?" },
+      "targets": [
+        { "id": "fact", "text": "Fact" },
+        { "id": "opinion", "text": "Opinion" }
+      ],
+      "items": [
+        { "id": "i1", "text": "The Sun is a star.", "target": "fact" },
+        { "id": "i2", "text": "A week has seven days.", "target": "fact" },
+        { "id": "i3", "text": "Spiders have eight legs.", "target": "fact" },
+        {
+          "id": "i4",
+          "text": "Cats are better than dogs.",
+          "target": "opinion"
+        },
+        {
+          "id": "i5",
+          "text": "Math is the most fun subject.",
+          "target": "opinion"
+        },
+        { "id": "i6", "text": "Rainy days are boring.", "target": "opinion" }
+      ],
+      "hint": "Facts can be checked. Opinions are what someone thinks.",
+      "explanation": "The Sun, the week and the spider can be checked. The others are what someone thinks.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l27.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which word often shows an opinion?" },
+      "choices": [
+        { "id": "c-best", "text": "best" },
+        { "id": "c-seven", "text": "seven" },
+        { "id": "c-blue", "text": "blue" }
+      ],
+      "answer": "c-best",
+      "hint": "People disagree about what is best.",
+      "explanation": "Words like \"best\", \"worst\" and \"beautiful\" often show opinions.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l27.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "\"The Nile is the most beautiful river.\" Why is this an opinion?"
+      },
+      "choices": [
+        {
+          "id": "c-not-everyone-would-agree",
+          "text": "Not everyone would agree."
+        },
+        { "id": "c-it-can-be-measured", "text": "It can be measured." },
+        { "id": "c-it-is-about-a-river", "text": "It is about a river." }
+      ],
+      "answer": "c-not-everyone-would-agree",
+      "hint": "Can you prove something is beautiful?",
+      "explanation": "Beauty is what someone thinks, so not everyone would agree.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l27.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "How could you check a fact?" },
+      "choices": [
+        {
+          "id": "c-look-it-up-in-a-trusted-book-or-website",
+          "text": "look it up in a trusted book or website"
+        },
+        { "id": "c-ask-what-someone-likes", "text": "ask what someone likes" },
+        { "id": "c-guess", "text": "guess" }
+      ],
+      "answer": "c-look-it-up-in-a-trusted-book-or-website",
+      "hint": "Find a source you can trust.",
+      "explanation": "Check facts in trusted books or websites.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l27.a08",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sentence has both a fact and an opinion?" },
+      "choices": [
+        {
+          "id": "c-owls-hunt-at-night-and-they-are-the-coolest-birds",
+          "text": "Owls hunt at night, and they are the coolest birds."
+        },
+        { "id": "c-owls-hunt-at-night", "text": "Owls hunt at night." },
+        {
+          "id": "c-owls-are-the-coolest-birds",
+          "text": "Owls are the coolest birds."
+        }
+      ],
+      "answer": "c-owls-hunt-at-night-and-they-are-the-coolest-birds",
+      "hint": "Look for a part you can check and a part someone feels.",
+      "explanation": "Owls hunting at night is a fact. \"The coolest birds\" is an opinion.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l27.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "An advert says: \"Our juice is the tastiest in the world!\" This is..."
+      },
+      "choices": [
+        { "id": "c-an-opinion", "text": "an opinion" },
+        { "id": "c-a-fact", "text": "a fact" }
+      ],
+      "answer": "c-an-opinion",
+      "hint": "Can \"tastiest\" be proven?",
+      "explanation": "\"Tastiest\" is what the makers think, so it is an opinion.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l27.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Something that can be proven true is a f___.",
+        "speech": "Something that can be proven true is a... what? It starts with f."
+      },
+      "answer": "fact",
+      "maxLength": 6,
+      "hint": "F-a-c-t.",
+      "explanation": "Something that can be proven true is a fact.",
+      "skillTags": ["english.fact-opinion"],
+      "difficulty": 3
+    }
+  ]
+}

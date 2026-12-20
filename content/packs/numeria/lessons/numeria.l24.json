@@ -1,0 +1,212 @@
+{
+  "id": "numeria.l24",
+  "worldId": "numeria",
+  "title": "Order of Operations",
+  "goal": "Brackets first, then times and divide, then plus and minus. Let us follow the rules!",
+  "grade": 5,
+  "skillTags": ["math.order-of-operations"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l24.a01",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "2 + 3 × 4 = ?",
+        "speech": "What is 2 plus 3 times 4?"
+      },
+      "answer": "14",
+      "maxLength": 4,
+      "hint": "Multiply before you add.",
+      "explanation": "3 × 4 = 12, then 2 + 12 = 14.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l24.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which do you work out first in 10 − 2 × 3?",
+        "speech": "Which do you work out first in 10 minus 2 times 3?"
+      },
+      "choices": [
+        { "id": "c-2-3", "text": "2 × 3", "speech": "2 times 3" },
+        { "id": "c-10-2", "text": "10 − 2", "speech": "10 minus 2" }
+      ],
+      "answer": "c-2-3",
+      "hint": "Times and divide come before plus and minus.",
+      "explanation": "Multiply first: 2 × 3.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l24.a03",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "(2 + 3) × 4 = ?",
+        "speech": "What is open bracket, 2 plus 3, close bracket, times 4?"
+      },
+      "answer": "20",
+      "maxLength": 4,
+      "hint": "Work out the brackets first.",
+      "explanation": "2 + 3 = 5, then 5 × 4 = 20.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l24.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "20 − 12 ÷ 4 = ?",
+        "speech": "What is 20 minus 12 divided by 4?"
+      },
+      "answer": "17",
+      "maxLength": 4,
+      "hint": "Divide before you subtract.",
+      "explanation": "12 ÷ 4 = 3, then 20 − 3 = 17.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l24.a05",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "(18 − 6) ÷ 3 = ?",
+        "speech": "What is open bracket, 18 minus 6, close bracket, divided by 3?"
+      },
+      "answer": "4",
+      "maxLength": 3,
+      "hint": "Brackets first.",
+      "explanation": "18 − 6 = 12, then 12 ÷ 3 = 4.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l24.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which do you work out first in 3 × (4 + 5)?",
+        "speech": "Which do you work out first in 3 times open bracket, 4 plus 5, close bracket,?"
+      },
+      "choices": [
+        { "id": "c-4-5", "text": "4 + 5", "speech": "4 plus 5" },
+        { "id": "c-3-4", "text": "3 × 4", "speech": "3 times 4" }
+      ],
+      "answer": "c-4-5",
+      "hint": "Brackets always come first.",
+      "explanation": "Brackets first: 4 + 5.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l24.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "5 × 6 − 4 × 3 = ?",
+        "speech": "What is 5 times 6 minus 4 times 3?"
+      },
+      "answer": "18",
+      "maxLength": 4,
+      "hint": "Do both multiplications, then subtract.",
+      "explanation": "5 × 6 = 30 and 4 × 3 = 12, then 30 − 12 = 18.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l24.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the steps in order to work out 8 + (6 − 2) × 3.",
+        "speech": "Put the steps in order to work out 8 plus open bracket, 6 minus 2, close bracket, times 3."
+      },
+      "items": [
+        {
+          "id": "i1-6-2-4",
+          "text": "6 − 2 = 4",
+          "speech": "6 minus 2 equals 4"
+        },
+        {
+          "id": "i2-4-3-12",
+          "text": "4 × 3 = 12",
+          "speech": "4 times 3 equals 12"
+        },
+        {
+          "id": "i3-8-12-20",
+          "text": "8 + 12 = 20",
+          "speech": "8 plus 12 equals 20"
+        }
+      ],
+      "hint": "Brackets, then times, then plus.",
+      "explanation": "Brackets: 6 − 2 = 4. Times: 4 × 3 = 12. Plus: 8 + 12 = 20.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l24.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "36 ÷ (4 + 5) × 2 = ?",
+        "speech": "What is 36 divided by open bracket, 4 plus 5, close bracket, times 2?"
+      },
+      "answer": "8",
+      "maxLength": 3,
+      "hint": "Brackets first, then divide and multiply from left to right.",
+      "explanation": "4 + 5 = 9, 36 ÷ 9 = 4, then 4 × 2 = 8.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l24.a10",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is the answer 12 or 20?" },
+      "targets": [
+        { "id": "a", "text": "12" },
+        { "id": "b", "text": "20" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "2 + 2 × 5",
+          "speech": "2 plus 2 times 5",
+          "target": "a"
+        },
+        {
+          "id": "i2",
+          "text": "(2 + 2) × 5",
+          "speech": "open bracket, 2 plus 2, close bracket, times 5",
+          "target": "b"
+        },
+        { "id": "i3", "text": "4 × 3", "speech": "4 times 3", "target": "a" },
+        {
+          "id": "i4",
+          "text": "30 − 10",
+          "speech": "30 minus 10",
+          "target": "b"
+        },
+        {
+          "id": "i5",
+          "text": "24 ÷ 2",
+          "speech": "24 divided by 2",
+          "target": "a"
+        },
+        {
+          "id": "i6",
+          "text": "(6 + 4) × 2",
+          "speech": "open bracket, 6 plus 4, close bracket, times 2",
+          "target": "b"
+        }
+      ],
+      "hint": "Remember: brackets, then times and divide, then plus and minus.",
+      "explanation": "2 + 2 × 5, 4 × 3 and 24 ÷ 2 make 12. (2 + 2) × 5, 30 − 10 and (6 + 4) × 2 make 20.",
+      "skillTags": ["math.order-of-operations"],
+      "difficulty": 3
+    }
+  ]
+}

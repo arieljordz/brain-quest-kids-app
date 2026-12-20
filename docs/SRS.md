@@ -62,7 +62,7 @@ There is one player per phone. There are no parent accounts, child profiles or p
 | ID | Screen | Description | Built in |
 |---|---|---|---|
 | G1 | World select | The first screen: every world's card with progress (stars / crystals lit, one line per path); Quests, Trophies and Settings buttons; HUD at top | 3.1, 6.0a, 6.3a |
-| G2 | World map | Scrollable map of crystal nodes; avatar on current node; quest giver; HUD. A world with two paths shows a tab per path (Grades 1–2, Grades 3–4); the guide gives the open tab's quests | 3.1, 6.3a |
+| G2 | World map | Scrollable map of crystal nodes; avatar on current node; quest giver; HUD. A world with more than one path shows a tab per path (Grades 1–2, Grades 3–4, Grades 5–6; three tabs use a smaller label, Phase 6.5a); the guide gives the open tab's quests | 3.1, 6.3a |
 | G3 | Lesson intro | Guide character, lesson goal (read aloud), "Start" | 2.3 |
 | G4 | Activity player | One activity at a time, progress bar, 🔊 read-aloud, hint from Pip, exit button | 2.1–2.3 |
 | G5 | Lesson results | Stars, correct count, guide message | 2.3 |

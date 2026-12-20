@@ -1,0 +1,187 @@
+{
+  "id": "numeria.l28",
+  "worldId": "numeria",
+  "title": "Percentages",
+  "goal": "Percent means \"out of 100\". Let us find percentages of things!",
+  "grade": 6,
+  "skillTags": ["math.percentages"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l28.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What does \"percent\" mean?" },
+      "choices": [
+        { "id": "c-out-of-100", "text": "out of 100" },
+        { "id": "c-out-of-10", "text": "out of 10" },
+        { "id": "c-times-100", "text": "times 100" }
+      ],
+      "answer": "c-out-of-100",
+      "hint": "\"Cent\" means 100, like a century.",
+      "explanation": "Percent means out of 100.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l28.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 50% as a fraction?",
+        "speech": "What is 50 percent as a fraction?"
+      },
+      "choices": [
+        { "id": "c-1-over-2", "text": "1/2", "speech": "one half" },
+        { "id": "c-1-over-5", "text": "1/5", "speech": "one fifth" },
+        { "id": "c-1-over-50", "text": "1/50", "speech": "one fiftieth" }
+      ],
+      "answer": "c-1-over-2",
+      "hint": "50 out of 100.",
+      "explanation": "50% = 50/100 = 1/2.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l28.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the same as 25%?",
+        "speech": "Which is the same as 25 percent?"
+      },
+      "choices": [
+        { "id": "c-1-over-4", "text": "1/4", "speech": "one quarter" },
+        { "id": "c-1-over-25", "text": "1/25", "speech": "one twenty-fifth" },
+        { "id": "c-2-over-5", "text": "2/5", "speech": "two fifths" }
+      ],
+      "answer": "c-1-over-4",
+      "hint": "25 out of 100.",
+      "explanation": "25% = 25/100 = 1/4.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l28.a04",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "10% of 80 = ?",
+        "speech": "What is 10 percent of 80?"
+      },
+      "answer": "8",
+      "maxLength": 3,
+      "hint": "10% is one tenth.",
+      "explanation": "80 ÷ 10 = 8.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l28.a05",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "50% of 36 = ?",
+        "speech": "What is 50 percent of 36?"
+      },
+      "answer": "18",
+      "maxLength": 4,
+      "hint": "50% is one half.",
+      "explanation": "36 ÷ 2 = 18.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l28.a06",
+      "type": "matching",
+      "prompt": { "text": "Match each percent to its fraction." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "50%", "speech": "50 percent" },
+          "right": { "text": "1/2", "speech": "one half" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "25%", "speech": "25 percent" },
+          "right": { "text": "1/4", "speech": "one quarter" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "75%", "speech": "75 percent" },
+          "right": { "text": "3/4", "speech": "three quarters" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "10%", "speech": "10 percent" },
+          "right": { "text": "1/10", "speech": "one tenth" }
+        }
+      ],
+      "hint": "75% is three quarters.",
+      "explanation": "50% = 1/2, 25% = 1/4, 75% = 3/4 and 10% = 1/10.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l28.a07",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "25% of 60 = ?",
+        "speech": "What is 25 percent of 60?"
+      },
+      "answer": "15",
+      "maxLength": 4,
+      "hint": "25% is one quarter.",
+      "explanation": "60 ÷ 4 = 15.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l28.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": { "text": "Put them in order, smallest first." },
+      "items": [
+        { "id": "i1-20", "text": "20%", "speech": "20 percent" },
+        { "id": "i2-1-over-4", "text": "1/4", "speech": "one quarter" },
+        { "id": "i3-0-3", "text": "0.3", "speech": "0 point 3" },
+        { "id": "i4-1-over-2", "text": "1/2", "speech": "one half" }
+      ],
+      "hint": "Change them all to decimals: 20% = 0.2 and 1/4 = 0.25.",
+      "explanation": "20% = 0.2, 1/4 = 0.25, then 0.3, then 1/2 = 0.5.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l28.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "A class has 20 children. 75% of them walk to school. How many children walk?",
+        "speech": "A class has 20 children. 75 percent of them walk to school. How many children walk?"
+      },
+      "answer": "15",
+      "maxLength": 4,
+      "hint": "25% of 20 is 5. 75% is three times that.",
+      "explanation": "75% of 20 = 15 children.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l28.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A shirt costs 40, and the price drops by 10%. What is the new price?",
+        "speech": "A shirt costs 40, and the price drops by 10 percent. What is the new price?"
+      },
+      "choices": [
+        { "id": "c-36", "text": "36" },
+        { "id": "c-30", "text": "30" },
+        { "id": "c-4", "text": "4" }
+      ],
+      "answer": "c-36",
+      "hint": "Find 10% of 40, then take it away.",
+      "explanation": "10% of 40 = 4, and 40 − 4 = 36.",
+      "skillTags": ["math.percentages"],
+      "difficulty": 3
+    }
+  ]
+}
