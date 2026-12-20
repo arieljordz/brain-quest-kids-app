@@ -55,5 +55,35 @@
     "completeText": "Every crystal on the path is shining! You are the Champion of Hearthvale.",
     "goal": { "type": "complete_world" },
     "rewards": { "xp": 50 }
+  },
+  {
+    "id": "hearthvale.q7",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "The Harvest Fair",
+    "story": "The Harvest Fair is coming to the village! Finish three lessons on the Grades 5–6 path to help me set up the stalls.",
+    "completeText": "The stalls are ready! Let the Harvest Fair begin.",
+    "goal": { "type": "complete_lessons", "count": 3 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "hearthvale.q8",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "Clover's Village Garden",
+    "story": "I am planting a garden for the whole village. Earn fifteen stars on the Grades 5–6 path to help it bloom!",
+    "completeText": "Fifteen stars! The village garden is in full bloom.",
+    "goal": { "type": "earn_stars", "count": 15 },
+    "rewards": { "xp": 50 }
+  },
+  {
+    "id": "hearthvale.q9",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "Legend of Hearthvale",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the biggest challenge in Hearthvale?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Hearthvale.",
+    "goal": { "type": "complete_world" },
+    "rewards": { "xp": 50 }
   }
 ]

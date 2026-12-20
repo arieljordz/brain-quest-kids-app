@@ -16,7 +16,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.4b | [Grades 3–4 for Hearthvale](6.4b-hearthvale-grades-3-4.md) | 1 week | A Grades 3–4 path for Hearthvale, like 6.3a and 6.3b. | 6.4 |
 | 6.5a | [Grades 5–6 for Numeria and Letterwood](6.5a-grades-5-6-math-english.md) | 1–2 weeks | A third path of 10 grade 5–6 lessons in each world, with the existing activity types (word problems and multi-step questions in the prompt). New quests and a Master badge per world. | 6.4b |
 | 6.5b | [Grades 5–6 for Sproutspire and Atlas Isles](6.5b-grades-5-6-science-geography.md) | 1–2 weeks | The same for Science and Geography & History. | 6.5a |
-| 6.5c | Grades 5–6 for Hearthvale | 1 week | The same for Life Skills. | 6.5b |
+| 6.5c | [Grades 5–6 for Hearthvale](6.5c-grades-5-6-life-skills.md) | 1 week | The same for Life Skills. | 6.5b |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

@@ -178,5 +178,15 @@
   { "tag": "life.home-safety", "name": "Safety at home and outside" },
   { "tag": "life.online-safety", "name": "Being safe online" },
   { "tag": "life.money-choices", "name": "Money choices" },
-  { "tag": "life.planning-time", "name": "Planning my time" }
+  { "tag": "life.planning-time", "name": "Planning my time" },
+  { "tag": "life.growth-mindset", "name": "Growth mindset" },
+  { "tag": "life.stress-change", "name": "Handling stress and change" },
+  { "tag": "life.peer-pressure", "name": "Peer pressure" },
+  { "tag": "life.upstander", "name": "Standing up for others" },
+  { "tag": "life.food-labels", "name": "Reading food labels" },
+  { "tag": "life.growing-body", "name": "Looking after your growing body" },
+  { "tag": "life.real-or-fake", "name": "Real or fake online" },
+  { "tag": "life.kind-online", "name": "Kind online and screen balance" },
+  { "tag": "life.smart-shopping", "name": "Smart shopping" },
+  { "tag": "life.goals", "name": "Setting goals" }
 ]

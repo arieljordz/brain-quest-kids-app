@@ -1,0 +1,236 @@
+{
+  "id": "hearthvale.l21",
+  "worldId": "hearthvale",
+  "title": "Growth Mindset",
+  "goal": "Your brain grows when you practice and learn from mistakes. Let us grow it!",
+  "grade": 5,
+  "skillTags": ["life.growth-mindset"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "hearthvale.l21.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is a growth mindset?" },
+      "choices": [
+        {
+          "id": "c-believing-you-can-get-better-with-practice",
+          "text": "believing you can get better with practice"
+        },
+        {
+          "id": "c-believing-you-are-either-good-at-something-or-not",
+          "text": "believing you are either good at something or not"
+        },
+        { "id": "c-never-trying-new-things", "text": "never trying new things" }
+      ],
+      "answer": "c-believing-you-can-get-better-with-practice",
+      "hint": "Think of a plant growing a little each day.",
+      "explanation": "A growth mindset means believing you can get better with practice and effort.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l21.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which sentence shows a growth mindset?" },
+      "choices": [
+        {
+          "id": "c-i-can-t-do-it-yet-but-i-m-learning",
+          "text": "\"I can't do it yet, but I'm learning.\""
+        },
+        {
+          "id": "c-i-ll-never-be-good-at-this",
+          "text": "\"I'll never be good at this.\""
+        },
+        { "id": "c-i-give-up", "text": "\"I give up.\"" }
+      ],
+      "answer": "c-i-can-t-do-it-yet-but-i-m-learning",
+      "hint": "Look for the little word \"yet\".",
+      "explanation": "\"Yet\" means you are still learning and will get there.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l21.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What can a mistake help you do?" },
+      "choices": [
+        { "id": "c-learn-what-to-try-next", "text": "learn what to try next" },
+        { "id": "c-stop-learning", "text": "stop learning" },
+        { "id": "c-feel-bad-forever", "text": "feel bad forever" }
+      ],
+      "answer": "c-learn-what-to-try-next",
+      "hint": "Mistakes show you what did not work.",
+      "explanation": "A mistake shows what did not work, so you can try something new.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l21.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Growth mindset or fixed mindset?" },
+      "targets": [
+        { "id": "grow", "text": "Growth mindset" },
+        { "id": "fixed", "text": "Fixed mindset" }
+      ],
+      "items": [
+        { "id": "i1", "text": "\"I'll try another way.\"", "target": "grow" },
+        { "id": "i2", "text": "\"Mistakes help me learn.\"", "target": "grow" },
+        {
+          "id": "i3",
+          "text": "\"This is hard, so I'll practice.\"",
+          "target": "grow"
+        },
+        {
+          "id": "i4",
+          "text": "\"I'm just not good at math.\"",
+          "target": "fixed"
+        },
+        { "id": "i5", "text": "\"Why try? I'll fail.\"", "target": "fixed" },
+        {
+          "id": "i6",
+          "text": "\"If it's hard, I should quit.\"",
+          "target": "fixed"
+        }
+      ],
+      "hint": "A growth mindset keeps trying.",
+      "explanation": "Trying another way, learning from mistakes and practicing show a growth mindset. The others give up too soon.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l21.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Change each thought into a growth mindset thought."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "\"I can't do this.\"" },
+          "right": { "text": "\"I can't do this yet.\"" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "\"I made a mistake.\"" },
+          "right": { "text": "\"Now I know what to fix.\"" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "\"This is too hard.\"" },
+          "right": { "text": "\"This may take time and effort.\"" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "\"She is better than me.\"" },
+          "right": { "text": "\"What can I learn from her?\"" }
+        }
+      ],
+      "hint": "Each new thought keeps the door open.",
+      "explanation": "Adding \"yet\", fixing mistakes, giving it time and learning from others are all growth mindset thoughts.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l21.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Mia's drawing did not turn out how she wanted. What is a growth mindset thing to do?"
+      },
+      "choices": [
+        {
+          "id": "c-look-at-what-to-change-and-try-again",
+          "text": "Look at what to change and try again."
+        },
+        { "id": "c-throw-away-her-pencils", "text": "Throw away her pencils." },
+        {
+          "id": "c-say-she-will-never-draw-again",
+          "text": "Say she will never draw again."
+        }
+      ],
+      "answer": "c-look-at-what-to-change-and-try-again",
+      "hint": "What would help her get better?",
+      "explanation": "Looking at what to change and trying again helps Mia improve.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l21.a07",
+      "type": "multiple_choice",
+      "prompt": { "text": "Your brain gets stronger when you..." },
+      "choices": [
+        {
+          "id": "c-practice-and-work-through-hard-things",
+          "text": "practice and work through hard things"
+        },
+        { "id": "c-only-do-easy-things", "text": "only do easy things" },
+        { "id": "c-never-make-mistakes", "text": "never make mistakes" }
+      ],
+      "answer": "c-practice-and-work-through-hard-things",
+      "hint": "It is a bit like a muscle.",
+      "explanation": "Like a muscle, your brain grows stronger when you practice hard things.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l21.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the steps for learning from a mistake in order."
+      },
+      "items": [
+        { "id": "i1-notice-the-mistake", "text": "notice the mistake" },
+        {
+          "id": "i2-work-out-what-went-wrong",
+          "text": "work out what went wrong"
+        },
+        { "id": "i3-try-a-new-way", "text": "try a new way" },
+        { "id": "i4-practice-again", "text": "practice again" }
+      ],
+      "hint": "First you have to see the mistake.",
+      "explanation": "Notice it, work out what went wrong, try a new way and practice again.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l21.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Which praise helps a growth mindset the most?" },
+      "choices": [
+        {
+          "id": "c-you-worked-really-hard-on-that",
+          "text": "\"You worked really hard on that!\""
+        },
+        {
+          "id": "c-you-are-just-born-clever",
+          "text": "\"You are just born clever.\""
+        },
+        {
+          "id": "c-that-was-easy-for-you",
+          "text": "\"That was easy for you.\""
+        }
+      ],
+      "answer": "c-you-worked-really-hard-on-that",
+      "hint": "Praise what someone did, not what they were born with.",
+      "explanation": "Praising effort shows that hard work makes a difference.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l21.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Learning grows with practice and e___.",
+        "speech": "Learning grows with practice and... what? It starts with e."
+      },
+      "answer": "effort",
+      "maxLength": 8,
+      "hint": "It means trying hard.",
+      "explanation": "Practice and effort help your brain grow.",
+      "skillTags": ["life.growth-mindset"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "hearthvale.l23",
+  "worldId": "hearthvale",
+  "title": "Peer Pressure",
+  "goal": "Friends can push us in good and not-so-good ways. Let us practice saying no kindly!",
+  "grade": 5,
+  "skillTags": ["life.peer-pressure"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "hearthvale.l23.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Peer pressure is when..." },
+      "choices": [
+        {
+          "id": "c-friends-or-classmates-push-you-to-do-something",
+          "text": "friends or classmates push you to do something"
+        },
+        {
+          "id": "c-a-teacher-gives-homework",
+          "text": "a teacher gives homework"
+        },
+        {
+          "id": "c-you-choose-your-own-lunch",
+          "text": "you choose your own lunch"
+        }
+      ],
+      "answer": "c-friends-or-classmates-push-you-to-do-something",
+      "hint": "Peers are people your own age.",
+      "explanation": "Peer pressure is when people your age push you to do something.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l23.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Friends dare Sam to take sweets from a shop without paying. What is a good answer?"
+      },
+      "choices": [
+        {
+          "id": "c-no-thanks-i-m-not-doing-that",
+          "text": "\"No thanks, I'm not doing that.\""
+        },
+        { "id": "c-ok-if-you-all-are", "text": "\"OK, if you all are.\"" },
+        { "id": "c-say-nothing-and-do-it", "text": "Say nothing and do it." }
+      ],
+      "answer": "c-no-thanks-i-m-not-doing-that",
+      "hint": "Taking without paying is wrong.",
+      "explanation": "A clear \"No thanks\" is a strong answer.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l23.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Peer pressure can be good too. Which is good peer pressure?"
+      },
+      "choices": [
+        {
+          "id": "c-friends-cheering-you-on-to-try-out-for-the-team",
+          "text": "friends cheering you on to try out for the team"
+        },
+        {
+          "id": "c-friends-daring-you-to-break-a-rule",
+          "text": "friends daring you to break a rule"
+        },
+        {
+          "id": "c-friends-telling-you-to-leave-someone-out",
+          "text": "friends telling you to leave someone out"
+        }
+      ],
+      "answer": "c-friends-cheering-you-on-to-try-out-for-the-team",
+      "hint": "Which one helps you do something good?",
+      "explanation": "Friends who cheer you on to try something good are good peer pressure.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l23.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Is it a good way to say no?" },
+      "targets": [
+        { "id": "yes", "text": "Good way to say no" },
+        { "id": "no", "text": "Not helpful" }
+      ],
+      "items": [
+        { "id": "i1", "text": "\"No thanks.\"", "target": "yes" },
+        {
+          "id": "i2",
+          "text": "\"I'd rather not. Want to play ball instead?\"",
+          "target": "yes"
+        },
+        { "id": "i3", "text": "walking away calmly", "target": "yes" },
+        { "id": "i4", "text": "calling them mean names", "target": "no" },
+        { "id": "i5", "text": "going along with it", "target": "no" },
+        { "id": "i6", "text": "pushing someone", "target": "no" }
+      ],
+      "hint": "A good no is clear and calm.",
+      "explanation": "A calm \"No thanks\", a new idea or walking away are good. Name-calling, giving in or pushing are not.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l23.a05",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why can it be hard to say no to friends?" },
+      "choices": [
+        {
+          "id": "c-you-want-them-to-like-you",
+          "text": "You want them to like you."
+        },
+        {
+          "id": "c-saying-no-is-against-the-rules",
+          "text": "Saying no is against the rules."
+        },
+        {
+          "id": "c-friends-never-ask-for-things",
+          "text": "Friends never ask for things."
+        }
+      ],
+      "answer": "c-you-want-them-to-like-you",
+      "hint": "Think about how you want friends to feel about you.",
+      "explanation": "We want friends to like us, so saying no can feel hard.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l23.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "A good friend who hears you say no will..." },
+      "choices": [
+        { "id": "c-respect-your-choice", "text": "respect your choice" },
+        { "id": "c-stop-being-your-friend", "text": "stop being your friend" },
+        { "id": "c-keep-pushing-you", "text": "keep pushing you" }
+      ],
+      "answer": "c-respect-your-choice",
+      "hint": "Good friends care about what you want.",
+      "explanation": "A good friend respects your choice.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l23.a07",
+      "type": "matching",
+      "prompt": { "text": "Match each way to say no to an example." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "give a reason" },
+          "right": { "text": "\"No, I don't want to get in trouble.\"" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "suggest something else" },
+          "right": { "text": "\"Let's ride bikes instead.\"" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "use humor" },
+          "right": { "text": "\"No way, I'm too busy being awesome!\"" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "walk away" },
+          "right": { "text": "leave and find other friends" }
+        }
+      ],
+      "hint": "Humor means making it funny.",
+      "explanation": "You can give a reason, suggest something else, make a joke or simply walk away.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l23.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You said no, but they keep pushing. What should you do?"
+      },
+      "choices": [
+        {
+          "id": "c-leave-and-talk-to-a-grown-up-you-trust",
+          "text": "leave and talk to a grown-up you trust"
+        },
+        { "id": "c-give-in-this-time", "text": "give in this time" },
+        { "id": "c-push-them-back", "text": "push them back" }
+      ],
+      "answer": "c-leave-and-talk-to-a-grown-up-you-trust",
+      "hint": "You do not have to handle it alone.",
+      "explanation": "Leaving and talking to a grown-up you trust is a strong choice.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l23.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put these steps in order when friends push you to do something wrong."
+      },
+      "items": [
+        { "id": "i1-stop-and-think", "text": "stop and think" },
+        { "id": "i2-say-no-clearly", "text": "say no clearly" },
+        { "id": "i3-suggest-something-else", "text": "suggest something else" },
+        {
+          "id": "i4-walk-away-if-they-keep-pushing",
+          "text": "walk away if they keep pushing"
+        }
+      ],
+      "hint": "First, take a moment.",
+      "explanation": "Stop and think, say no clearly, suggest something else, then walk away if they keep pushing.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l23.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When friends push you to do something, it is peer p___.",
+        "speech": "When friends push you to do something, it is peer... what? It starts with p."
+      },
+      "answer": "pressure",
+      "maxLength": 10,
+      "hint": "P-r-e-s-s-u-r-e.",
+      "explanation": "It is called peer pressure.",
+      "skillTags": ["life.peer-pressure"],
+      "difficulty": 3
+    }
+  ]
+}

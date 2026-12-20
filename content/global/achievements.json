@@ -271,5 +271,17 @@
       "worldId": "atlas-isles",
       "pathId": "grades-5-6"
     }
+  },
+  {
+    "id": "ach.hearthvale-legend",
+    "name": "Hearthvale Legend",
+    "description": "You lit every crystal on the Grades 5–6 path in Hearthvale!",
+    "hint": "Finish every Grades 5–6 lesson in Hearthvale.",
+    "emoji": "🏡",
+    "rule": {
+      "type": "world_completed",
+      "worldId": "hearthvale",
+      "pathId": "grades-5-6"
+    }
   }
 ]

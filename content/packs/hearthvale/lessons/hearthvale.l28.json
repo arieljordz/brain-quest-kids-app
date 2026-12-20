@@ -1,0 +1,252 @@
+{
+  "id": "hearthvale.l28",
+  "worldId": "hearthvale",
+  "title": "Kind Online and Screen Balance",
+  "goal": "Be kind online and keep screens in balance with everything else!",
+  "grade": 6,
+  "skillTags": ["life.kind-online"],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "hearthvale.l28.a01",
+      "type": "multiple_choice",
+      "prompt": { "text": "Being kind online means..." },
+      "choices": [
+        {
+          "id": "c-treating-people-the-way-you-would-face-to-face",
+          "text": "treating people the way you would face to face"
+        },
+        {
+          "id": "c-saying-anything-because-no-one-sees-you",
+          "text": "saying anything because no one sees you"
+        },
+        { "id": "c-ignoring-everyone", "text": "ignoring everyone" }
+      ],
+      "answer": "c-treating-people-the-way-you-would-face-to-face",
+      "hint": "There is a real person behind every screen.",
+      "explanation": "Treat people online the way you would face to face.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l28.a02",
+      "type": "multiple_choice",
+      "prompt": { "text": "Before you post a comment, ask yourself..." },
+      "choices": [
+        {
+          "id": "c-is-it-kind-true-and-helpful",
+          "text": "\"Is it kind, true and helpful?\""
+        },
+        {
+          "id": "c-will-it-get-the-most-likes",
+          "text": "\"Will it get the most likes?\""
+        },
+        { "id": "c-is-it-really-long", "text": "\"Is it really long?\"" }
+      ],
+      "answer": "c-is-it-kind-true-and-helpful",
+      "hint": "Think about the person reading it.",
+      "explanation": "A good comment is kind, true and helpful.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l28.a03",
+      "type": "multiple_choice",
+      "prompt": { "text": "What is screen balance?" },
+      "choices": [
+        {
+          "id": "c-mixing-screen-time-with-other-activities",
+          "text": "mixing screen time with other activities"
+        },
+        { "id": "c-using-screens-all-day", "text": "using screens all day" },
+        { "id": "c-never-using-screens", "text": "never using screens" }
+      ],
+      "answer": "c-mixing-screen-time-with-other-activities",
+      "hint": "Balance means a bit of everything.",
+      "explanation": "Screen balance means mixing screens with playing, reading and being with others.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l28.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Someone sends you an unkind message. What should you do?"
+      },
+      "choices": [
+        {
+          "id": "c-don-t-reply-keep-it-and-tell-a-grown-up",
+          "text": "don't reply, keep it and tell a grown-up"
+        },
+        {
+          "id": "c-send-an-unkind-message-back",
+          "text": "send an unkind message back"
+        },
+        { "id": "c-share-it-with-everyone", "text": "share it with everyone" }
+      ],
+      "answer": "c-don-t-reply-keep-it-and-tell-a-grown-up",
+      "hint": "Replying can make it worse.",
+      "explanation": "Do not reply. Keep the message and show a grown-up you trust.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l28.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": { "text": "Kind online or unkind online?" },
+      "targets": [
+        { "id": "kind", "text": "Kind" },
+        { "id": "unkind", "text": "Unkind" }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "a friendly comment on a drawing",
+          "target": "kind"
+        },
+        {
+          "id": "i2",
+          "text": "asking before posting a photo of a friend",
+          "target": "kind"
+        },
+        { "id": "i3", "text": "including others in a game", "target": "kind" },
+        {
+          "id": "i4",
+          "text": "sharing an embarrassing photo",
+          "target": "unkind"
+        },
+        {
+          "id": "i5",
+          "text": "leaving someone out of a group chat on purpose",
+          "target": "unkind"
+        },
+        { "id": "i6", "text": "posting rude comments", "target": "unkind" }
+      ],
+      "hint": "Would you like it done to you?",
+      "explanation": "Friendly comments, asking first and including others are kind. The others hurt people.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l28.a06",
+      "type": "multiple_choice",
+      "prompt": { "text": "Why can messages be misunderstood online?" },
+      "choices": [
+        {
+          "id": "c-people-cannot-see-your-face-or-hear-your-voice",
+          "text": "People cannot see your face or hear your voice."
+        },
+        {
+          "id": "c-computers-change-the-words",
+          "text": "Computers change the words."
+        },
+        {
+          "id": "c-messages-are-always-clear",
+          "text": "Messages are always clear."
+        }
+      ],
+      "answer": "c-people-cannot-see-your-face-or-hear-your-voice",
+      "hint": "A joke can sound different in writing.",
+      "explanation": "Without faces and voices, words can be taken the wrong way.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l28.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Eli has played a game for two hours. What is a good choice?"
+      },
+      "choices": [
+        {
+          "id": "c-take-a-break-and-do-something-active",
+          "text": "take a break and do something active"
+        },
+        {
+          "id": "c-play-for-two-more-hours",
+          "text": "play for two more hours"
+        },
+        {
+          "id": "c-skip-dinner-to-keep-playing",
+          "text": "skip dinner to keep playing"
+        }
+      ],
+      "answer": "c-take-a-break-and-do-something-active",
+      "hint": "Think balance.",
+      "explanation": "A break to move around keeps screen time in balance.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l28.a08",
+      "type": "matching",
+      "prompt": { "text": "Match each screen habit to how it helps." },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": { "text": "screens off before bed" },
+          "right": { "text": "helps you sleep" }
+        },
+        {
+          "id": "p2",
+          "left": { "text": "taking breaks" },
+          "right": { "text": "rests your eyes" }
+        },
+        {
+          "id": "p3",
+          "left": { "text": "playing outside" },
+          "right": { "text": "keeps your body active" }
+        },
+        {
+          "id": "p4",
+          "left": { "text": "agreed screen times" },
+          "right": { "text": "helps everyone know the limits" }
+        }
+      ],
+      "hint": "Each habit helps your body or your day.",
+      "explanation": "Screens off helps sleep, breaks rest your eyes, outdoor play keeps you active and agreed times set clear limits.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l28.a09",
+      "type": "multiple_choice",
+      "prompt": { "text": "Things you post online..." },
+      "choices": [
+        {
+          "id": "c-can-stay-there-for-a-long-time",
+          "text": "can stay there for a long time"
+        },
+        {
+          "id": "c-disappear-after-one-day",
+          "text": "disappear after one day"
+        },
+        {
+          "id": "c-can-never-be-seen-by-others",
+          "text": "can never be seen by others"
+        }
+      ],
+      "answer": "c-can-stay-there-for-a-long-time",
+      "hint": "Others can save or share them.",
+      "explanation": "Posts can be saved and shared, so they can last a long time.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l28.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Asking before you post a photo of a friend shows r___.",
+        "speech": "Asking before you post a photo of a friend shows... what? It starts with r."
+      },
+      "answer": "respect",
+      "maxLength": 9,
+      "hint": "R-e-s-p-e-c-t.",
+      "explanation": "Asking first shows respect for your friend.",
+      "skillTags": ["life.kind-online"],
+      "difficulty": 3
+    }
+  ]
+}
