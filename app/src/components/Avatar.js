@@ -5,9 +5,10 @@ import { colors, radius } from '../theme';
 
 /**
  * The player's character: their avatar on a colored circle (GDD §9). `size` is the circle's
- * diameter; `selected` rings it, for the avatar picker in Settings.
+ * diameter; `selected` rings it, for the avatar picker in Settings. `ringColor` draws a ring around
+ * the circle (not around the square it sits in), such as white to stand out on the map.
  */
-export default function Avatar({ avatarId, size = 88, selected = false, style }) {
+export default function Avatar({ avatarId, size = 88, selected = false, ringColor, style }) {
   const avatar = getAvatar(avatarId);
   const fontSize = Math.round(size * 0.55);
 
@@ -24,7 +25,7 @@ export default function Avatar({ avatarId, size = 88, selected = false, style })
             width: size,
             height: size,
             backgroundColor: avatar.bg,
-            borderColor: selected ? colors.primary : 'transparent',
+            borderColor: selected ? colors.primary : (ringColor ?? 'transparent'),
             borderWidth: Math.max(3, Math.round(size * 0.06)),
           },
         ]}

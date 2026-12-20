@@ -271,7 +271,7 @@ function Marker({ point, avatarId }) {
 
   return (
     <Animated.View style={[styles.marker, style]} pointerEvents="none">
-      <Avatar avatarId={avatarId} size={52} style={styles.markerAvatar} />
+      <Avatar avatarId={avatarId} size={52} ringColor={colors.surface} />
       <View style={styles.markerTip} />
     </Animated.View>
   );
@@ -387,10 +387,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 10,
     elevation: 10,
-  },
-  markerAvatar: {
-    borderWidth: 3,
-    borderColor: colors.surface,
   },
   markerTip: {
     width: 0,

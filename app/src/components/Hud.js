@@ -19,7 +19,7 @@ export default function Hud() {
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
-      <Avatar avatarId={avatarId} size={44} style={styles.avatar} />
+      <Avatar avatarId={avatarId} size={44} />
       <View style={styles.player}>
         <Text variant="bodyStrong" numberOfLines={1}>
           {name}
@@ -49,9 +49,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
-  },
-  avatar: {
-    borderWidth: 2,
   },
   player: {
     flex: 1,
