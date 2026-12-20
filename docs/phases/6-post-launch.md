@@ -17,6 +17,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.5a | [Grades 5–6 for Numeria and Letterwood](6.5a-grades-5-6-math-english.md) | 1–2 weeks | A third path of 10 grade 5–6 lessons in each world, with the existing activity types (word problems and multi-step questions in the prompt). New quests and a Master badge per world. | 6.4b |
 | 6.5b | [Grades 5–6 for Sproutspire and Atlas Isles](6.5b-grades-5-6-science-geography.md) | 1–2 weeks | The same for Science and Geography & History. | 6.5a |
 | 6.5c | [Grades 5–6 for Hearthvale](6.5c-grades-5-6-life-skills.md) | 1 week | The same for Life Skills. | 6.5b |
+| 6.6 | [On-screen Back button](6.6-back-button.md) | 1 day | A ← button in the top bar of the map, Quests, Trophies and Settings, for tablets and phones without a Back button. | 6.5c |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

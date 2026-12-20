@@ -85,6 +85,8 @@ flowchart TD
     G1 --> G11[G11 Settings]
 ```
 
+**Back button (Phase 6.6):** G2, G7, G10 and G11 show a round ← at the left of the HUD. It goes back one screen (`router.back()`), or to G1 when there is no screen to go back to. G1 has none, and G3–G6 have no HUD (G3 has its own **Back**, G4 its exit button). The phone's own Back button and swipe work as before.
+
 ### 3.3 Expo Router layout
 
 Routes live in `app/src/app/` (Expo Router's `src/` layout); other app code sits next to it in `app/src/`.

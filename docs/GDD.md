@@ -359,6 +359,7 @@ Locked badges show as silhouettes with a hint about how to earn them, and a prog
 - Read-aloud on every prompt and choice.
 - Never rely on color alone (correct/wrong also uses icons and sound).
 - Large tap targets and forgiving drag areas.
+- A way out on every screen, for tablets and phones without a Back button: a round ← at the left of the top bar on the world map, Quests, Trophies and Settings (Phase 6.6). It goes back one screen, or to Choose a world when there is nothing to go back to. Lessons keep their own **Back** and **✕**.
 - No time pressure anywhere.
 - Supports the system text size within the layout's limits.
 
@@ -394,6 +395,7 @@ These are rules for every phase, not features.
 | 12 | Grades 3–4 | A second path per world, as map tabs, both open from the start; the last tab is remembered. Numeria and Letterwood first (6.3a), Sproutspire and Atlas Isles next (6.3b, topics confirmed 2026-12-19). 3 new quests and a Champion badge per world; the old quests and Hero badges stay with grades 1–2. Read-aloud unchanged | 2026-12-19 |
 | 13 | Life Skills World | *Hearthvale* with *Clover* the badger; 10 grade 1–2 topics, gentle and worldwide (no currency, emergency numbers or scares; nothing about bodies or the child's own life); a hero badge; grades 3–4 in 6.4b | 2026-12-19 |
 | 14 | Grades 5–6 | A third path per world in three parts (6.5a Numeria and Letterwood, 6.5b Sproutspire and Atlas Isles, 6.5c Hearthvale) with the existing activity types; a Legend badge per world | 2026-12-19 |
+| 15 | Back button | A round ← in the top bar of every screen but Choose a world and the lessons, for tablets and phones without a Back button; no Home button | 2026-12-20 |
 
 ## Appendix A: Full vision (post-MVP)
 

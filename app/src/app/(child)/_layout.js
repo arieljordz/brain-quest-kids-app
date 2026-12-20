@@ -2,12 +2,13 @@ import { Stack } from 'expo-router';
 import { Hud } from '../../components';
 import { colors } from '../../theme';
 
-// The game: every screen shows the HUD, except during a lesson (focus on learning).
+// The game: every screen shows the HUD, except during a lesson (focus on learning). Every screen
+// but Worlds, the home screen, gets a ← in it (Phase 6.6).
 export default function GameLayout() {
   return (
     <Stack
       screenOptions={{
-        header: () => <Hud />,
+        header: ({ route }) => <Hud showBack={route.name !== 'worlds'} />,
         animation: 'slide_from_right',
         contentStyle: { backgroundColor: colors.background },
       }}
