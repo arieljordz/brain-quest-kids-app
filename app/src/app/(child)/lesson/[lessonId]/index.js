@@ -38,9 +38,9 @@ export default function LessonIntro() {
 
   return (
     <Screen scroll contentStyle={styles.content}>
-      <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.hero}>
+      <Animated.View entering={ZoomIn.duration(220)} style={styles.hero}>
         <View style={[styles.guide, { backgroundColor: color }]}>
-          <Guide id={guide?.id} size={112} bob />
+          <Guide id={guide?.id} size={112} />
         </View>
         <Text variant="title" align="center">
           {lesson.title}
