@@ -50,7 +50,7 @@ The app works out rewards with the game-rule functions in **`shared/`**, a small
 | Who | How they get in | Can do |
 |---|---|---|
 | **Player** | Opens the app: no sign-up or log-in | Play, view quests and trophies, change their name, avatar, music and sounds in Settings |
-| **Owner** | Password-protected `/dashboard` web page on the API (Phase 6.0b) | See anonymous statistics across all phones |
+| **Owner** | Password-protected `/dashboard` web page on the API (Phase 6.0b) | See anonymous statistics across all phones; change, publish and roll back questions (Phase 6.7b) |
 
 There is one player per phone. There are no parent accounts, child profiles or parental gate (GDD decision 10).
 
@@ -185,6 +185,18 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 
 Release 1 holds every lesson; each later release only the lessons it changed. A lesson's published version is the one in the newest release that has it, so the history is never rewritten and a roll back is a new release. `format` is the question format (`shared/content.js`, 1 for now). Nothing here is about players.
 
+### 5.5 `contentdrafts` (one per lesson changed in the question editor, Phase 6.7b)
+
+| Field | Type | Notes |
+|---|---|---|
+| lessonId | String | Unique |
+| worldId | String | |
+| base | Number | The release the lesson was taken from, to warn when it was published again since |
+| lesson | Object | The whole lesson as it would be published |
+| updatedAt | Date | |
+
+Phones never see drafts. Publishing turns every draft into one release (§5.4) and deletes them; a draft is only saved if it passes the content checks.
+
 Unlocks are **not stored** anywhere: node N is unlocked if node N−1 has at least 1 star (GDD §7).
 
 The collections of the account era (`parents`, `refreshtokens`, `childprofiles`, `playerstats`, `inventories`, `attempts`, `learningprogresses`, `questprogresses`, `achievements`) are no longer used. They were deleted from Atlas on 2026-12-19.
@@ -237,6 +249,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | GET | `/stats` | Group numbers for the game (§7.4) | 6.0b |
 | GET | `/content?format=&since=` | Lessons changed since the phone's release (§7.6) | 6.7a |
 | GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected (§7.5) | 6.0b |
+| GET, POST | `/dashboard/questions/…` (outside `/api/v1`) | The owner's question editor, password-protected (§7.7) | 6.7b |
 
 ### 7.3 `POST /installs/:installId/lesson-results`
 
@@ -286,7 +299,15 @@ Server rules:
 - The server reads releases from Atlas into memory and checks for a newer one at most every 30 seconds, so a publish reaches phones within about half a minute.
 - The app asks when it opens and when it comes back to the front 10 minutes or more after the last check, never waits for the answer, and plays what it has. It checks each lesson (a lesson it knows, a format it understands, a title, goal and 1–15 activities with the fields every screen needs) and keeps its own version of any it can't use. A lesson being played keeps the version it started with. Saved lessons older than the app's built-in release are dropped.
 - **Results:** a lesson result is accepted if its activities match the lesson in any published release or in `content/`, so a phone with an older version still counts. The dashboard shows each lesson's newest title and question text, and the release with its totals.
-- **Publishing** (until the editor in 6.7b): `npm run content` in `api/`, run by the owner with the database connection in `api/.env`: `status`, `publish` (runs the content checks, then publishes the lessons that differ from Atlas), `rollback <release>` and `pull` (writes the published lessons into `content/`). Publish, roll back and pull also write `content/release.json`.
+- **Publishing:** from the question editor (§7.7), or `npm run content` in `api/`, run by the owner with the database connection in `api/.env`: `status`, `publish` (runs the content checks, then publishes the lessons that differ from Atlas; refuses while Atlas is ahead of `content/`, so it never undoes the editor's changes), `rollback <release>` and `pull` (writes the published lessons into `content/`). Publish, roll back and pull also write `content/release.json`.
+
+### 7.7 Question editor (owner, Phase 6.7b)
+
+- Pages under `/dashboard/questions`: the worlds and their lessons; a lesson (title, goal, its questions as the child sees them); a question's form; **Review and publish**; **History**. Plain HTML forms, no JavaScript, like the dashboard.
+- **Edit** a question for a fix: it keeps its ID. **Replace** it with a new one of any type: it gets the lesson's next unused ID (`aNN`), so results of the old and new question are never mixed. A lesson keeps its number of questions. Title and goal are editable; nothing else about a lesson.
+- Every save runs the same checks as `npm run validate-content` (the schemas, the cross-file rules and each world's avoided words in `content/global/word-rules.json`) on all lessons with the change in place, and refuses to save while any fail. **Preview** shows the question without saving. Publishing checks everything again, sends all drafts as one release and deletes them. **History** lists every release; rolling back adds a release with the earlier lessons.
+- **Security:** the dashboard password (§7.5) and its limit on wrong passwords. Because the browser sends that password with any request to the site, every form post must also come from the site itself (`Origin` and `Sec-Fetch-Site`) and carry a form token derived from the password; anything else gets 403. Forms are limited to 64 KB and 300 fields; only the fields a form has are read. Pages answer `Cache-Control: no-store`, `X-Robots-Tag: noindex` and `Referrer-Policy: same-origin`. Without `DASHBOARD_PASSWORD` the editor doesn't exist (404).
+- **Copy in the repo:** the editor changes Atlas only. Before building the app, `npm run content -- pull` brings the published lessons into `content/`.
 
 ---
 
@@ -294,7 +315,7 @@ Server rules:
 
 - No accounts, passwords or tokens anywhere.
 - The API only stores what passes the checks in §7.3, so fake uploads can't add impossible scores or unknown lessons, and can't count one install twice for a crystal.
-- The owner's dashboard password lives in the server's environment (Render), never in code, and is rate-limited (§7.5).
+- The owner's dashboard password lives in the server's environment (Render), never in code, and is rate-limited (§7.5). The question editor uses it too, and its forms only work from the dashboard's own pages (§7.7).
 - HTTPS only. MongoDB Atlas with encryption at rest and IP access lists. `helmet`, CORS limited to known origins, secrets in env vars.
 
 ---
@@ -360,6 +381,7 @@ For now the staging server is the only server (decision Q7).
 | Q6 | Tablets | Phones only, portrait, for the MVP; tablet layouts optimized from Phase 4.5 | 2026-12-17 |
 | Q7 | Accounts and data | No parents, accounts or profiles. Progress lives on the phone in SQLite. Anonymous play results (random install ID, never the name or avatar) go to our API and MongoDB Atlas, because a phone can't reach Atlas safely without our API (the Atlas Data API was retired in 2025). Players see group numbers only. Data is deleted after 12 months without play. Old account data is deleted after 6.0a is live, with the owner's confirmation | 2026-12-19 |
 | Q8 | Questions without a new app build | The lessons move to MongoDB Atlas as a history of releases, served by `GET /content`; phones download changed lessons, keep them for offline play and fall back to those built in. The app never connects to Atlas. Published by script until the editor in Phase 6.7b | 2026-12-21 |
+| Q9 | Changing questions without the repo | A question editor in the owner's dashboard (drafts, the full content checks, preview, publish, history, roll back), plain HTML forms behind the dashboard password. Edit keeps a question's ID; Replace gives a new one. Hearthvale's avoided words are checked for that world only | 2026-12-21 |
 
 ## 12. Traceability
 

@@ -298,9 +298,9 @@ Every skill tag a lesson or activity uses needs a name here: for the owner's sta
 
 Put files in the `assets/` folder next to the file that uses them (`packs/<world>/assets/` or `global/assets/`) and refer to them as `assets/<name>.png`. The checker reports any file that's missing. Accepted: `png`, `jpg`, `webp`, `svg` (images), `mp3`, `m4a`, `wav` (sounds), `json` (Lottie animations).
 
-## Publishing changes (Phase 6.7a)
+## Publishing changes (Phases 6.7a–6.7b)
 
-The lessons' master copy is in MongoDB Atlas, and phones download changed lessons without a new app build. After changing lesson files here, publish them from `api/` (it needs the database connection in `api/.env`):
+The lessons' master copy is in MongoDB Atlas, and phones download changed lessons without a new app build. The easiest way to change a question is the **question editor** in the owner's dashboard (`/dashboard/questions`, see `api/README.md`). After changing lesson files here instead, publish them from `api/` (it needs the database connection in `api/.env`):
 
 ```
 cd api
@@ -308,9 +308,13 @@ npm run content -- publish --dry-run     # what would change
 npm run content -- publish --note "Fix the hint in numeria.l03"
 ```
 
-Publishing runs `npm run validate-content` first and stops on any error. Only lessons that differ from Atlas go out, as one new release. Commit the lesson files and `content/release.json` afterwards, so the next app build starts from that release. `npm run content -- status` shows the last releases, and `npm run content -- rollback <release>` brings every lesson back to how it was then.
+Publishing runs `npm run validate-content` first and stops on any error. It also stops if Atlas is ahead of `content/` (edits made in the editor): run `npm run content -- pull` first, which brings them into `content/`. Pull before every app build too. Only lessons that differ from Atlas go out, as one new release. Commit the lesson files and `content/release.json` afterwards, so the next app build starts from that release. `npm run content -- status` shows the last releases, and `npm run content -- rollback <release>` brings every lesson back to how it was then.
 
 Only lessons can change this way: their questions, title and goal. A question's ID stays the same for a fix (a typo, clearer wording, a better hint); a really different question gets a new ID, so the dashboard's numbers stay clean. Worlds, maps, quests, badges and skill names still need a new app build.
+
+### Words a world avoids
+
+`global/word-rules.json` lists words and phrases a world's lessons must not use, checked in every text a child sees or hears (whole words, any capitals). Hearthvale keeps to gentle topics: no strangers, emergencies, secrets, money, body talk, or questions about the child's own home and family. The checker, the publish script and the editor all refuse a lesson that uses one.
 
 ## Before you finish
 

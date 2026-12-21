@@ -144,13 +144,14 @@ function table(head, rows) {
 /** The question release phones get (Phase 6.7a). */
 function questionsPanel(c) {
   if (!c?.release) {
-    return '<p class="note">No release in the database yet: phones play the questions built into the app.</p>';
+    return '<p class="note">No release in the database yet: phones play the questions built into the app.</p><p><a href="/dashboard/questions">Edit questions</a></p>';
   }
   const when = c.publishedAt
     ? `, published ${c.publishedAt.slice(0, 16).replace('T', ' ')} UTC`
     : '';
   return `<p>${esc(`Release ${num(c.release)}${when}: ${num(c.worlds)} worlds, ${num(c.lessons)} lessons, ${num(c.questions)} questions.`)}</p>
-<p class="note">Phones get a new release the next time the game opens. Releases are published with the content scripts (api/README.md).</p>`;
+<p class="note">Phones get a new release the next time the game opens.</p>
+<p><a href="/dashboard/questions">Edit questions</a></p>`;
 }
 
 function renderDashboard(d) {
@@ -267,4 +268,4 @@ ${worlds}
 </html>`;
 }
 
-module.exports = { renderDashboard, perDayChart, esc };
+module.exports = { renderDashboard, perDayChart, esc, STYLE };

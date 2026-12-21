@@ -63,6 +63,7 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 | Method | Path                                         | Purpose                                                                                                                                                                                                                                                         |
 | ------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/health`                                    | `200 {"status":"ok","db":"connected"}`, or `503` with `"degraded"` when the database is unreachable                                                                                                                                                             |
+| GET    | `/dashboard/questions`                       | The question editor: change, check, preview, publish and roll back questions, behind the same password (below) |
 | GET    | `/dashboard`                                 | The owner's dashboard: one HTML page, behind the browser's password box (below)                                                                                                                                                                                 |
 | GET    | `/api/v1/stats`                              | Group numbers: `{ minimum: 10, worlds: { numeria: 312 }, lessons: { "numeria.l01": 298 }, updatedAt }`. Only counts of 10 or more installs are sent; worked out at most every 10 minutes                                                                        |
 | GET    | `/api/v1/content?format=1&since=<release>`   | The lessons changed after the phone's release: `{ release, lessons }`. Only the format and release are accepted (SRS §7.6) |
@@ -87,6 +88,17 @@ The lessons live in the `contentreleases` collection: release 1 holds every less
 - `npm run content -- pull`: writes the published lessons into `content/` (only files that differ).
 
 Publish, roll back and pull write `content/release.json` and rebuild the app's pack index, so an app built afterwards starts from that release. Commit those files.
+
+## The question editor (Phase 6.7b)
+
+Open **Edit questions** on the dashboard, or `/dashboard/questions`. It uses the dashboard's password and works on a computer or tablet.
+
+1. Pick a world and a lesson. Each question is shown as the child sees it, with its right answer.
+2. **Edit (a fix)** for a typo, clearer words or a better hint: the question keeps its number. **Replace with a new question** (any type) for a really different one: it gets a new number, so the dashboard counts it apart. The lesson's title and goal are at the top.
+3. **Preview** shows the question; **Save draft** runs every content check (also Hearthvale's avoided words) and refuses to save until they pass. Phones never see drafts. **Discard** puts back what phones have.
+4. **Review and publish** lists every draft and sends them all to phones as one release. **History** lists every release, and **Roll back** brings every lesson back to an earlier one, as a new release.
+
+The editor changes Atlas only. Before building the app, run `npm run content -- pull` so `content/` has the published questions, and commit them. `npm run content -- publish` refuses to run until you have, so it never undoes the editor's changes.
 
 ## The owner's dashboard
 
@@ -116,7 +128,7 @@ api/
     controllers/      Request handlers
     services/         Business logic (lesson results, group numbers, dashboard numbers, clean-up)
     models/           Mongoose models (Install, LessonResult, Total)
-    views/            The dashboard page
+    views/            The dashboard and question editor pages
     validators/       zod request schemas
     middleware/       Errors, 404, validation, rate limiting, request IDs/logging
     utils/            ApiError, logger

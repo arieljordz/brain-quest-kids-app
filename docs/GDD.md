@@ -397,6 +397,7 @@ These are rules for every phase, not features.
 | 14 | Grades 5–6 | A third path per world in three parts (6.5a Numeria and Letterwood, 6.5b Sproutspire and Atlas Isles, 6.5c Hearthvale) with the existing activity types; a Legend badge per world | 2026-12-19 |
 | 15 | Back button | A round ← in the top bar of every screen but Choose a world and the lessons, for tablets and phones without a Back button; no Home button | 2026-12-20 |
 | 16 | Changing questions | Questions and each lesson's title and goal can change at any time without a new app build: they live in MongoDB Atlas and phones download the changes (Phase 6.7a), with an editor in the owner's dashboard next (6.7b). 10 questions per lesson; a fix keeps a question's ID, a different question gets a new one. Stars and progress stay as they are | 2026-12-21 |
+| 17 | Question editor | The owner changes questions, titles and goals from the dashboard on a computer or tablet, previews them, and publishes or rolls back without the repo (Phase 6.7b). Hearthvale's gentle-words list is a checked file (`content/global/word-rules.json`) | 2026-12-21 |
 
 ## Appendix A: Full vision (post-MVP)
 

@@ -226,3 +226,39 @@ test('a badge for an unknown path is reported', () => {
   });
   assertError(result, { file: 'achievements.json', where: 'rule.pathId', message: 'no path "grades-9-10"' });
 });
+
+// ---------- avoided words (Phase 6.7b) ----------
+
+const HEARTHVALE_L01 = 'packs/hearthvale/lessons/hearthvale.l01.json';
+
+test('a word Hearthvale avoids is reported, in any text a child sees or hears', () => {
+  const result = validateBroken(({ readJson, writeJson }) => {
+    const lesson = readJson(HEARTHVALE_L01);
+    lesson.title = 'Your home';
+    lesson.activities[0].hint = 'Ask a Stranger.';
+    lesson.activities[1].prompt.speech = 'Count the coins';
+    writeJson(HEARTHVALE_L01, lesson);
+  });
+  assertError(result, { file: 'hearthvale.l01.json', where: 'title', message: '"your home"' });
+  assertError(result, { file: 'hearthvale.l01.json', where: 'hint', message: '"stranger"' });
+  assertError(result, { file: 'hearthvale.l01.json', where: 'prompt.speech', message: '"coins"' });
+});
+
+test('avoided words match whole words only, and only in their world', () => {
+  const result = validateBroken(({ readJson, writeJson }) => {
+    const lesson = readJson(HEARTHVALE_L01);
+    lesson.activities[0].hint = 'Fatima has a died-in-the-wool habit? No: diesel, dieting.'; // not "fat", "die"
+    writeJson(HEARTHVALE_L01, lesson);
+    const numeria = readJson(NUMERIA_L01);
+    numeria.activities[0].hint = 'Count the coins.'; // Numeria may talk about coins
+    writeJson(NUMERIA_L01, numeria);
+  });
+  assert.deepEqual(result.errors, []);
+});
+
+test('a broken word list is reported', () => {
+  const result = validateBroken(({ writeJson }) => {
+    writeJson('global/word-rules.json', { worlds: { hearthvale: ['ok', ''] } });
+  });
+  assertError(result, { file: 'word-rules.json', where: 'worlds.hearthvale', message: 'list of words' });
+});

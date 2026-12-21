@@ -13,6 +13,7 @@ const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const { getHealth } = require('./controllers/healthController');
 const { createApiRouter } = require('./routes');
+const { createEditorRouter } = require('./routes/editor');
 
 function createApp(config) {
   const app = express();
@@ -39,6 +40,11 @@ function createApp(config) {
     dashboardAuth(config.dashboardPassword),
     dashboardController.dashboard,
   );
+
+  // The question editor (Phase 6.7b), only when the dashboard has a password.
+  if (config.dashboardPassword) {
+    app.use('/dashboard/questions', createEditorRouter({ config }));
+  }
 
   app.use(
     '/api/v1',

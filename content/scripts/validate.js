@@ -2,7 +2,7 @@
 /**
  * Validates every content file in content/ against the JSON Schemas in content/schema/,
  * then runs cross-file checks the schemas can't express (IDs match files, answers exist,
- * lessons are listed on their world map, asset files exist...).
+ * lessons are listed on their world map, asset files exist, a world's avoided words...).
  *
  * Usage:  npm run validate-content            (validates ./content)
  *         node content/scripts/validate.js <contentDir>
@@ -13,7 +13,6 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const Ajv2020 = require('ajv/dist/2020');
 
 const SCHEMA_FILES = [
   'common.schema.json',
@@ -37,7 +36,14 @@ const ACTIVITY_TYPE_NAMES = {
 const MIN_ACTIVITIES = 8;
 const MAX_ACTIVITIES = 12;
 
-function validateContent(contentDir) {
+// Compiled schemas, kept between calls (the question editor checks drafts often, Phase 6.7b).
+const compiled = new Map();
+
+/**
+ * Checks a content folder. `Ajv` lets a caller pass its own copy of ajv/dist/2020: the API on
+ * Render installs only its own packages, not the repository root's (Phase 6.7b).
+ */
+function validateContent(contentDir, { Ajv } = {}) {
   const root = path.resolve(contentDir);
   const errors = [];
   const warnings = [];
@@ -50,12 +56,19 @@ function validateContent(contentDir) {
   // ---------- schemas ----------
   // strictRequired/strictTypes are off because fields are declared inside oneOf/allOf branches,
   // which those two checks don't follow. Other strict checks (unknown keywords etc.) stay on.
-  const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, strict: true, strictRequired: false, strictTypes: false });
-  for (const name of SCHEMA_FILES) {
-    ajv.addSchema(JSON.parse(fs.readFileSync(path.join(root, 'schema', name), 'utf8')));
+  const schemaKey = SCHEMA_FILES.map((name) => fs.readFileSync(path.join(root, 'schema', name), 'utf8')).join('\n');
+  if (!compiled.has(schemaKey)) {
+    const Ajv2020 = Ajv ?? require('ajv/dist/2020');
+    const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, strict: true, strictRequired: false, strictTypes: false });
+    for (const name of SCHEMA_FILES) {
+      ajv.addSchema(JSON.parse(fs.readFileSync(path.join(root, 'schema', name), 'utf8')));
+    }
+    const made = {};
+    for (const name of SCHEMA_FILES) made[name.replace('.schema.json', '')] = ajv.getSchema(SCHEMA_BASE + name);
+    compiled.clear();
+    compiled.set(schemaKey, made);
   }
-  const validators = {};
-  for (const name of SCHEMA_FILES) validators[name.replace('.schema.json', '')] = ajv.getSchema(SCHEMA_BASE + name);
+  const validators = compiled.get(schemaKey);
 
   function readJson(file) {
     if (!fs.existsSync(file)) {
@@ -139,6 +152,20 @@ function validateContent(contentDir) {
       checkAsset(globalDir, a.icon, achievementsFile, `${where} icon`);
     });
     stats.achievements = achievements.length;
+  }
+
+  // Words a world's lessons must not use (Phase 6.7b; Hearthvale's gentle rules).
+  const wordRulesFile = path.join(globalDir, 'word-rules.json');
+  const wordRules = new Map();
+  if (fs.existsSync(wordRulesFile)) {
+    const rules = readJson(wordRulesFile);
+    for (const [worldId, words] of Object.entries(rules?.worlds ?? {})) {
+      if (!Array.isArray(words) || !words.every((w) => typeof w === 'string' && w.trim())) {
+        error(wordRulesFile, `worlds.${worldId}`, 'must be a list of words');
+        continue;
+      }
+      wordRules.set(worldId, words.map((w) => ({ word: w, re: new RegExp(`(^|[^a-z0-9])${escapeRegExp(w)}($|[^a-z0-9])`, 'i') })));
+    }
   }
 
   // ---------- world packs ----------
@@ -252,8 +279,22 @@ function validateContent(contentDir) {
       warn(file, 'activities', `has ${n} activities; the GDD asks for ${MIN_ACTIVITIES}-${MAX_ACTIVITIES}`);
     }
 
+    const avoided = wordRules.get(worldId);
+    if (avoided) {
+      for (const [where, text] of [['title', lesson.title], ['goal', lesson.goal]]) {
+        for (const { word, re } of avoided) if (re.test(text)) error(file, where, `uses "${word}", which ${worldId} avoids (global/word-rules.json)`);
+      }
+    }
+
     lesson.activities.forEach((a, i) => {
       stats.activities++;
+      if (avoided) {
+        for (const { field, text } of wordsOf(a)) {
+          for (const { word, re } of avoided) {
+            if (re.test(text)) error(file, `activity ${a.id} ${field}`, `uses "${word}", which ${worldId} avoids (global/word-rules.json)`);
+          }
+        }
+      }
       const where = `activity ${a.id}`;
       claimId(a.id, file, where);
       if (!a.id.startsWith(`${lesson.id}.`)) error(file, `${where} id`, `must start with "${lesson.id}."`);
@@ -333,6 +374,30 @@ function validateContent(contentDir) {
 }
 
 // ---------- helpers ----------
+
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, (c) => `\\${c}`);
+
+// Fields that hold IDs or settings, not words a child reads or hears.
+const NOT_WORDS = new Set(['id', 'type', 'mode', 'target', 'skillTags', 'image', 'input']);
+
+/** Every text in an activity a child sees or hears, with where it is. */
+function wordsOf(activity) {
+  const out = [];
+  const walk = (value, field) => {
+    if (typeof value === 'string') out.push({ field, text: value });
+    else if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${field}[${i}]`));
+    else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) {
+        if (NOT_WORDS.has(k)) continue;
+        // A multiple-choice answer is a choice ID; a typed answer is a word.
+        if (k === 'answer' && activity.type === 'multiple_choice') continue;
+        walk(v, field ? `${field}.${k}` : k);
+      }
+    }
+  };
+  walk(activity, '');
+  return out;
+}
 
 /** Turns Ajv errors into short messages, merging "needs text or image" style anyOf noise. */
 function formatAjvErrors(ajvErrors) {

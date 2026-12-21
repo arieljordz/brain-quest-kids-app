@@ -14,20 +14,22 @@
  *   npm run content -- pull                   writes the published lessons into content/
  *
  * After publish, rollback and pull, content/ matches Atlas and content/release.json holds the
- * release number, so an app built from it starts from that release. Nothing secret is printed.
+ * release number, so an app built from it starts from that release. Publish refuses to run when
+ * Atlas is ahead of content/ (e.g. after edits in the dashboard's question editor, Phase 6.7b),
+ * so it never undoes them: pull first. Nothing secret is printed.
  */
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadConfig } = require('../src/config');
 const { connectDb, disconnectDb } = require('../src/config/db');
-const ContentRelease = require('../src/models/ContentRelease');
 const { allLessonIds } = require('../../shared/paths');
+const { latestVersion, publishedLessons, sameLesson } = require('../../shared/content');
 const {
-  changedEntries,
-  latestVersion,
-  publishedLessons,
-  sameLesson,
-} = require('../../shared/content');
+  loadReleases,
+  describeChange: describeLessonChange,
+  publishLessons,
+  rollbackTo,
+} = require('../src/services/releaseService');
 
 const ROOT = path.join(__dirname, '..', '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
@@ -65,23 +67,11 @@ function writeReleaseFile(release) {
   fs.writeFileSync(OUTPUT, buildIndex());
 }
 
-const loadReleases = () => ContentRelease.find().sort({ version: 1 }).lean();
-
 /** "numeria.l03: title, a05, a11 (new)" for the summary. */
-function describeChange(entry, before) {
-  if (!before) return `${entry.lessonId} (new)`;
-  const was = new Map(before.activities.map((a) => [a.id, a]));
-  const parts = [];
-  if (entry.lesson.title !== before.title) parts.push('title');
-  if (entry.lesson.goal !== before.goal) parts.push('goal');
-  for (const a of entry.lesson.activities) {
-    if (!was.has(a.id)) parts.push(`${a.id.split('.').pop()} (new)`);
-    else if (!sameLesson(was.get(a.id), a)) parts.push(a.id.split('.').pop());
-  }
-  const now = new Set(entry.lesson.activities.map((a) => a.id));
-  for (const id of was.keys()) if (!now.has(id)) parts.push(`${id.split('.').pop()} (removed)`);
-  return `${entry.lessonId}: ${parts.join(', ') || 'other fields'}`;
-}
+const describeChange = (entry, before) =>
+  describeLessonChange(entry.lessonId, entry.lesson, before);
+
+const repoRelease = () => (fs.existsSync(RELEASE_FILE) ? readJson(RELEASE_FILE).release : 0);
 
 function printChanges(entries, published) {
   for (const e of entries.slice(0, 40)) {
@@ -116,23 +106,26 @@ async function status() {
 
 async function publish({ dryRun, note }) {
   checkContent();
-  const releases = await loadReleases();
-  const published = publishedLessons(releases);
-  const entries = changedEntries(published, repoLessons());
-  if (!entries.length) {
-    console.log(
-      `Nothing to publish: Atlas already matches content/ (release ${latestVersion(releases)}).`,
+  const latest = latestVersion(await loadReleases());
+  if (latest > repoRelease()) {
+    throw new Error(
+      `Atlas has release ${latest}, newer than content/ (release ${repoRelease()}), maybe from the ` +
+        'question editor. Run `npm run content -- pull` first, so publishing does not undo it.',
     );
+  }
+  const { version, entries, published, current } = await publishLessons(repoLessons(), {
+    note: note ?? '',
+    dryRun,
+  });
+  if (!version) {
+    console.log(`Nothing to publish: Atlas already matches content/ (release ${current}).`);
     return;
   }
-  const version = latestVersion(releases) + 1;
-  const source = releases.length ? 'publish' : 'import';
   console.log(
-    `${dryRun ? 'Would publish' : 'Publishing'} release ${version} (${nLessons(entries.length)}):`,
+    `${dryRun ? 'Would publish release' : 'Release'} ${version} (${nLessons(entries.length)}):`,
   );
-  if (source === 'publish') printChanges(entries, published);
+  if (current > 0) printChanges(entries, published);
   if (dryRun) return;
-  await ContentRelease.create({ version, source, note: note ?? '', lessons: entries });
   writeReleaseFile(version);
   console.log(`✔ Release ${version} published. Phones get it the next time the game opens.`);
 }
@@ -158,29 +151,13 @@ async function pull({ quiet = false } = {}) {
 }
 
 async function rollback({ target, note }) {
-  const releases = await loadReleases();
-  const current = latestVersion(releases);
-  if (!releases.some((r) => r.version === target))
-    throw new Error(`There is no release ${target}.`);
-  if (target === current) throw new Error(`Release ${target} is already the newest.`);
-  const published = publishedLessons(releases);
-  const wanted = new Map(
-    [...publishedLessons(releases, { upTo: target })].map(([id, e]) => [id, e.lesson]),
-  );
-  const entries = changedEntries(published, wanted);
-  if (!entries.length) {
+  const { version, entries, published } = await rollbackTo(target, { note });
+  if (!version) {
     console.log(`Nothing to roll back: the lessons already match release ${target}.`);
     return;
   }
-  const version = current + 1;
   console.log(`Release ${version} brings ${nLessons(entries.length)} back to release ${target}:`);
   printChanges(entries, published);
-  await ContentRelease.create({
-    version,
-    source: 'rollback',
-    note: note ?? `Back to release ${target}`,
-    lessons: entries,
-  });
   console.log(`✔ Release ${version} published.`);
   await pull({ quiet: true });
 }

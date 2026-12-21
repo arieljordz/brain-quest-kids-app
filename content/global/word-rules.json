@@ -1,0 +1,13 @@
+{
+  "description": "Words and phrases a world's lessons must not use (checked by npm run validate-content, the publish script and the question editor). Hearthvale keeps to gentle topics: no frightening subjects, emergency numbers, secrets, currency, body talk, or questions about the child's own life (GDD §4, Phases 6.4–6.5c).",
+  "worlds": {
+    "hearthvale": [
+      "stranger", "strangers", "abuse", "kidnap", "die", "dies", "death", "dead", "kill", "blood",
+      "police", "emergency", "911", "999", "112", "000", "phone number", "secret",
+      "dollar", "dollars", "euro", "euros", "peso", "pesos", "pound", "pounds", "coin", "coins", "cents",
+      "your home", "your house", "your family", "your mom", "your dad", "your name", "your address", "your school",
+      "diet", "fat", "weight", "scary", "danger zone", "burn down",
+      "calorie", "calories", "skinny", "chubby"
+    ]
+  }
+}
