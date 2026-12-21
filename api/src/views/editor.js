@@ -4,18 +4,11 @@
  * like the dashboard. Every value is escaped. Every form posts to the same site and carries the
  * form token (`_t`).
  */
-const fs = require('node:fs');
-const path = require('node:path');
 const { esc, STYLE } = require('./dashboard');
 const { KINDS, ROWS, kindOf } = require('../services/editorForms');
-const { CONTENT_DIR } = require('../config/content');
+const { skillName } = require('../config/content');
 
-const SKILL_NAMES = new Map(
-  JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'global', 'skills.json'), 'utf8')).map((s) => [
-    s.tag,
-    s.name,
-  ]),
-);
+const SKILL_NAMES = { get: (tag) => skillName(tag) };
 
 const BASE = '/dashboard/questions';
 const lessonUrl = (lessonId) => `${BASE}/lesson/${encodeURIComponent(lessonId)}`;
@@ -404,7 +397,7 @@ ${tokenField(token)}
 function historyPage({ release, releases }, { token, confirm, flash }) {
   const rows = releases
     .map((r) => {
-      const lessons = r.lessons.length > 6 ? `${r.lessons.length} lessons` : r.lessons.join(', ');
+      const lessons = r.lessons.length > 6 ? `${r.lessons.length} items` : r.lessons.join(', ');
       const action =
         r.version === release
           ? '<span class="badge ok">on phones</span>'
@@ -423,7 +416,7 @@ function historyPage({ release, releases }, { token, confirm, flash }) {
 <p class="note">Every release ever published, newest first. Rolling back adds a new release; it never deletes one.</p>
 ${flash ? message(flash) : ''}
 ${confirmBox}
-<div class="panel"><table><thead><tr><th class="n">Release</th><th>When</th><th>How</th><th>Note</th><th>Lessons changed</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="6">No releases yet.</td></tr>'}</tbody></table></div>`,
+<div class="panel"><table><thead><tr><th class="n">Release</th><th>When</th><th>How</th><th>Note</th><th>What changed</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="6">No releases yet.</td></tr>'}</tbody></table></div>`,
   );
 }
 

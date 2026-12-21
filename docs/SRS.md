@@ -36,7 +36,7 @@ flowchart LR
 
 | Data | Source of truth | Why |
 |---|---|---|
-| Learning content: lessons and questions | **MongoDB Atlas** (`contentreleases`, Phase 6.7a); `content/` holds the same lessons as the copy built into the app | Questions can change without a new app build |
+| Learning content: lessons, worlds, quests, badges, skills, avatars | **MongoDB Atlas** (`contentreleases`, Phases 6.7a–6.7c), the only copy anyone edits; every app build downloads it from the API and builds it in, and git keeps only the schemas, checker, `manifest.json`, word rules and a test sample | Content can change without a new app build |
 | Learning content: worlds, maps, quests, badges, skill names | `content/` in the repo | Versioned with the code |
 | The player's name, avatar, XP, stars, quests, badges, settings | **The phone** | One player per phone, no accounts; play must never wait for a server |
 | Play statistics across all phones | **Server** (a copy, anonymous) | The owner's dashboard and the group numbers (6.0b) |
@@ -111,7 +111,7 @@ app/src/app/
 
 ## 4. Content identifiers
 
-Content lives in the app bundle, so the database stores **string IDs** that point into the packs. IDs never change once released.
+Play results store **string IDs** that point into the content (lessons, quests, badges). IDs never change once released.
 
 | Thing | ID format | Example |
 |---|---|---|
@@ -173,7 +173,7 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 
 **Retention (Phase 6.0b):** an install not played for 12 months is deleted with its results, once at server start and then daily. In the same transaction its counts are added to `totals`, so group numbers and the dashboard's totals never drop. Nothing in `totals` belongs to one install.
 
-### 5.4 `contentreleases` (one per published release of questions, Phase 6.7a)
+### 5.4 `contentreleases` (one per published release of content, Phases 6.7a–6.7c)
 
 | Field | Type | Notes |
 |---|---|---|
@@ -181,9 +181,10 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 | source | String | `import` (the first load), `publish` (changed lessons) or `rollback` (back to an earlier release) |
 | note | String | Optional, up to 200 characters |
 | lessons | Array | `{ lessonId, worldId, format, lesson }` for each lesson the release changed; `lesson` is the lesson exactly as in `content/` |
+| documents | Array | `{ key, format, data }` for each other file the release changed (Phase 6.7c): `achievements`, `skills`, `avatars`, `world:<worldId>`, `quests:<worldId>`; `data` is the file's JSON |
 | createdAt | Date | When it was published |
 
-Release 1 holds every lesson; each later release only the lessons it changed. A lesson's published version is the one in the newest release that has it, so the history is never rewritten and a roll back is a new release. `format` is the question format (`shared/content.js`, 1 for now). Nothing here is about players.
+Release 1 holds every lesson; each later release only what it changed (release 5 added the worlds, quests, badges, skills and avatars). A lesson's or document's published version is the one in the newest release that has it, so the history is never rewritten and a roll back is a new release. `format` is the content format (`shared/content.js`): lessons are format 1, documents format 2. Nothing here is about players.
 
 ### 5.5 `contentdrafts` (one per lesson changed in the question editor, Phase 6.7b)
 
@@ -214,9 +215,9 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | `bq.results` | Results waiting to be uploaded | 6.0a |
 | `bq.settings` | Music and sound switches; the map tab last open per world | 4.5, 6.3a |
 | `bq.stats` | The last group numbers from the server, and when they were fetched | 6.0b |
-| `bq.content` | Lessons downloaded from the server since the release built into the app, that release number, and when the server was last asked | 6.7a |
+| `bq.content` | Lessons, worlds, quest lists and badges downloaded from the server since the release built into the app, that release number, and when the server was last asked | 6.7a, 6.7c |
 | (memory) | The lesson being played; the break-nudge timer | 2.3, 4.5 |
-| (app bundle) | Content packs, read-only, and the release they match (`content/release.json`) | 2.1, 6.7a |
+| (app bundle) | Content packs, read-only, downloaded from the API when the app is built, and the release they match (`content/release.json`) | 2.1, 6.7a, 6.7c |
 
 **First launch of 6.0a:** data saved by earlier versions (in AsyncStorage) is cleared once, so everyone starts fresh.
 
@@ -247,7 +248,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | GET | `/` | API name and version | 1.1 |
 | POST | `/installs/:installId/lesson-results` | Store a finished lesson (below) | 6.0a |
 | GET | `/stats` | Group numbers for the game (§7.4) | 6.0b |
-| GET | `/content?format=&since=` | Lessons changed since the phone's release (§7.6) | 6.7a |
+| GET | `/content?format=&since=` | Content changed since the phone's release (§7.6) | 6.7a, 6.7c |
 | GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected (§7.5) | 6.0b |
 | GET, POST | `/dashboard/questions/…` (outside `/api/v1`) | The owner's question editor, password-protected (§7.7) | 6.7b |
 
@@ -292,12 +293,13 @@ Server rules:
 
 ---
 
-### 7.6 `GET /content` (questions, Phase 6.7a)
+### 7.6 `GET /content` (content, Phases 6.7a–6.7c)
 
-- Query: `format` (the question format the app understands, 1 for now) and `since` (the release the phone has). Nothing else is accepted: no install ID, nothing about the child.
-- Answer: `{ release, lessons }`: the newest release number and every lesson changed after `since`, in the newest version whose format is at most `format`. A phone ahead of the server (the history was reset) gets every lesson. With nothing published: `{ release: 0, lessons: [] }`.
+- Query: `format` (the content format the app understands: 1 for apps before 6.7c, 2 since) and `since` (the release the phone has). Nothing else is accepted: no install ID, nothing about the child.
+- Answer: `{ release, lessons }` for format 1, `{ release, lessons, documents }` for format 2: the newest release number, every lesson changed after `since` in the newest version whose format is at most `format`, and (format 2) every document changed after `since`, as an object from key to data. A phone ahead of the server (the history was reset) gets everything. With nothing published: `{ release: 0, lessons: [] }` (and `documents: {}`).
+- **Builds:** `content/scripts/fetch.js` asks for `format=2&since=0` from the API the app is built for and writes everything into `content/` (never from Atlas directly: no database password on a build machine). Expo's build servers run it before every build and stop the build if it fails; `npm start` keeps the last download when the API can't be reached.
 - The server reads releases from Atlas into memory and checks for a newer one at most every 30 seconds, so a publish reaches phones within about half a minute.
-- The app asks when it opens and when it comes back to the front 10 minutes or more after the last check, never waits for the answer, and plays what it has. It checks each lesson (a lesson it knows, a format it understands, a title, goal and 1–15 activities with the fields every screen needs) and keeps its own version of any it can't use. A lesson being played keeps the version it started with. Saved lessons older than the app's built-in release are dropped.
+- The app asks when it opens and when it comes back to the front 10 minutes or more after the last check, never waits for the answer, and plays what it has. It checks each lesson (a lesson it knows, a format it understands, a title, goal and 1–15 activities with the fields every screen needs) and keeps its own version of any it can't use. A world must keep its lessons and paths in order (text, colors and map spots may change); quests and badges must keep their IDs (text, goals, rules and XP may change). Skill names and avatars are not used by the app. A lesson being played keeps the version it started with. Saved content older than the app's built-in release is dropped.
 - **Results:** a lesson result is accepted if its activities match the lesson in any published release or in `content/`, so a phone with an older version still counts. The dashboard shows each lesson's newest title and question text, and the release with its totals.
 - **Publishing:** from the question editor (§7.7), or `npm run content` in `api/`, run by the owner with the database connection in `api/.env`: `status`, `publish` (runs the content checks, then publishes the lessons that differ from Atlas; refuses while Atlas is ahead of `content/`, so it never undoes the editor's changes), `rollback <release>` and `pull` (writes the published lessons into `content/`). Publish, roll back and pull also write `content/release.json`.
 
@@ -382,6 +384,7 @@ For now the staging server is the only server (decision Q7).
 | Q7 | Accounts and data | No parents, accounts or profiles. Progress lives on the phone in SQLite. Anonymous play results (random install ID, never the name or avatar) go to our API and MongoDB Atlas, because a phone can't reach Atlas safely without our API (the Atlas Data API was retired in 2025). Players see group numbers only. Data is deleted after 12 months without play. Old account data is deleted after 6.0a is live, with the owner's confirmation | 2026-12-19 |
 | Q8 | Questions without a new app build | The lessons move to MongoDB Atlas as a history of releases, served by `GET /content`; phones download changed lessons, keep them for offline play and fall back to those built in. The app never connects to Atlas. Published by script until the editor in Phase 6.7b | 2026-12-21 |
 | Q9 | Changing questions without the repo | A question editor in the owner's dashboard (drafts, the full content checks, preview, publish, history, roll back), plain HTML forms behind the dashboard password. Edit keeps a question's ID; Replace gives a new one. Hearthvale's avoided words are checked for that world only | 2026-12-21 |
+| Q10 | All content in Atlas | Lessons, worlds, quests, badges, skills and avatars live only in Atlas, in one release history; the JSON leaves git (the schemas, checker, manifest, word rules and a test sample stay). Builds download the content from the API and a fresh install plays offline. Quests and badges keep their IDs; new worlds, guides and avatars still need an app build. Older apps get lessons only | 2026-12-21 |
 
 ## 12. Traceability
 

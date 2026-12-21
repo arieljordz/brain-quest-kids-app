@@ -27,7 +27,7 @@ import {
 const lesson = (id) =>
   JSON.parse(
     readFileSync(
-      new URL(`../../content/packs/${id.split('.')[0]}/lessons/${id}.json`, import.meta.url),
+      new URL(`../../content/sample/packs/${id.split('.')[0]}/lessons/${id}.json`, import.meta.url),
     ),
   );
 const numeria = lesson('numeria.l01');
@@ -250,7 +250,10 @@ test('the reveal message says the answer, not the placeholder that hid it', () =
 
 test('Letterwood: reading choices never read the answer aloud', () => {
   const world = JSON.parse(
-    readFileSync(new URL('../../content/packs/letterwood/world.json', import.meta.url), 'utf8'),
+    readFileSync(
+      new URL('../../content/sample/packs/letterwood/world.json', import.meta.url),
+      'utf8',
+    ),
   );
   for (const { id } of world.lessons) {
     for (const a of lesson(id).activities) {

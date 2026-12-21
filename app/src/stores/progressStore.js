@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { badgeWorlds, lessonIdsByPath } from '../../../shared/paths.js';
-import { ACHIEVEMENTS } from '../achievements';
+import { listAchievements } from '../achievements';
 import { getLesson, getQuests, getWorld, listWorlds } from '../content';
 import { EMPTY_PROGRESS, applyLessonRun, bestStarsOf } from '../lesson/progress';
 import { questsInPlay } from '../quests/logic';
@@ -71,7 +71,7 @@ function worldOf(lessonId) {
 /** What the badges are checked against (lesson/progress.js applyLessonRun). */
 function badgeRules() {
   return {
-    achievements: ACHIEVEMENTS,
+    achievements: listAchievements(),
     worlds: badgeWorlds(listWorlds()),
   };
 }

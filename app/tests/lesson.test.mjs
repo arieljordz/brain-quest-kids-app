@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { attemptOf, lessonResults, progressOf, recordAttempt } from '../src/lesson/logic.js';
 
 const lesson = JSON.parse(
-  readFileSync(new URL('../../content/packs/numeria/lessons/numeria.l01.json', import.meta.url)),
+  readFileSync(
+    new URL('../../content/sample/packs/numeria/lessons/numeria.l01.json', import.meta.url),
+  ),
 );
 const ids = lesson.activities.map((a) => a.id);
 const start = { index: 0, attempts: [], activityStartedAt: 1000, finished: false };

@@ -15,7 +15,7 @@ const Install = require('../models/Install');
 const LessonResult = require('../models/LessonResult');
 const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
-const { ACHIEVEMENT_IDS, getLesson, getWorld, questWorldOf } = require('../config/content');
+const { getLesson, getWorld, isAchievement, questWorldOf } = require('../config/content');
 const contentService = require('./contentService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -71,7 +71,7 @@ function storedActivities(activities) {
 
 /** Only quests and badges that exist in the content are kept. */
 const knownQuests = (ids) => [...new Set(ids)].filter((id) => questWorldOf(id));
-const knownBadges = (ids) => [...new Set(ids)].filter((id) => ACHIEVEMENT_IDS.has(id));
+const knownBadges = (ids) => [...new Set(ids)].filter((id) => isAchievement(id));
 
 /**
  * Stores a finished lesson for an install. Returns `{ saved }`: false when the same result

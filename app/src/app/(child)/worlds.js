@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button, Card, Screen, Text } from '../../components';
 import { worldPaths } from '../../../../shared/paths.js';
-import { listWorlds } from '../../content';
+import { listWorlds, useContentUpdates } from '../../content';
 import { nodeStates, worldSummary } from '../../map/rules';
 import { COMING_SOON } from '../../quests/logic';
 import { useBestStars } from '../../stores/progressStore';
@@ -17,6 +17,7 @@ const sumOf = (list, key) => list.reduce((total, item) => total + item[key], 0);
 // G1 World select, the first screen: every world in the content, with the player's stars and lit
 // crystals. Every world is open from the start (GDD §7).
 export default function Worlds() {
+  useContentUpdates(); // newer text from the server shows as soon as it downloads
   const router = useRouter();
   const bestStars = useBestStars();
   const worldCounts = useStatsStore((s) => s.worlds);

@@ -1,0 +1,114 @@
+{
+  "id": "numeria",
+  "version": "0.4.0",
+  "name": "Numeria",
+  "subject": "math",
+  "description": "Glowing crystal caves and a number forest where the trees grow in counted rows.",
+  "grades": [
+    1,
+    2
+  ],
+  "guide": {
+    "id": "professor-hoot",
+    "name": "Professor Hoot",
+    "description": "A clever owl who loves patterns and puzzles."
+  },
+  "theme": {
+    "primaryColor": "#2BB3A3",
+    "secondaryColor": "#7B4FD6"
+  },
+  "lessons": [
+    {
+      "id": "numeria.l01",
+      "x": 0.22,
+      "y": 0.95
+    },
+    {
+      "id": "numeria.l02",
+      "x": 0.55,
+      "y": 0.86
+    },
+    {
+      "id": "numeria.l03",
+      "x": 0.82,
+      "y": 0.76
+    },
+    {
+      "id": "numeria.l04",
+      "x": 0.55,
+      "y": 0.66
+    },
+    {
+      "id": "numeria.l05",
+      "x": 0.22,
+      "y": 0.56
+    },
+    {
+      "id": "numeria.l06",
+      "x": 0.45,
+      "y": 0.46
+    },
+    {
+      "id": "numeria.l07",
+      "x": 0.8,
+      "y": 0.36
+    },
+    {
+      "id": "numeria.l08",
+      "x": 0.55,
+      "y": 0.26
+    },
+    {
+      "id": "numeria.l09",
+      "x": 0.22,
+      "y": 0.16
+    },
+    {
+      "id": "numeria.l10",
+      "x": 0.5,
+      "y": 0.05
+    }
+  ],
+  "paths": [
+    {
+      "id": "grades-3-4",
+      "name": "Grades 3–4",
+      "grades": [
+        3,
+        4
+      ],
+      "lessons": [
+        {
+          "id": "numeria.l11",
+          "x": 0.78,
+          "y": 0.95
+        },
+        {
+          "id": "numeria.l12",
+          "x": 0.45,
+          "y": 0.86
+        }
+      ]
+    },
+    {
+      "id": "grades-5-6",
+      "name": "Grades 5–6",
+      "grades": [
+        5,
+        6
+      ],
+      "lessons": [
+        {
+          "id": "numeria.l21",
+          "x": 0.22,
+          "y": 0.95
+        },
+        {
+          "id": "numeria.l22",
+          "x": 0.55,
+          "y": 0.86
+        }
+      ]
+    }
+  ]
+}

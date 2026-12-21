@@ -1,0 +1,294 @@
+{
+  "id": "numeria.l12",
+  "worldId": "numeria",
+  "title": "Adding and Taking Away to 1,000",
+  "goal": "My star counter only goes up to 1,000. Help me add and take away big numbers!",
+  "grade": 3,
+  "skillTags": [
+    "math.add-subtract-1000",
+    "math.word-problems"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "numeria.l12.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "245 + 132 = ?",
+        "speech": "What is 245 plus 132?"
+      },
+      "choices": [
+        {
+          "id": "c-377",
+          "text": "377"
+        },
+        {
+          "id": "c-367",
+          "text": "367"
+        },
+        {
+          "id": "c-387",
+          "text": "387"
+        }
+      ],
+      "answer": "c-377",
+      "hint": "Add the ones, then the tens, then the hundreds.",
+      "explanation": "245 + 132 = 377.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l12.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "586 − 243 = ?",
+        "speech": "What is 586 minus 243?"
+      },
+      "choices": [
+        {
+          "id": "c-343",
+          "text": "343"
+        },
+        {
+          "id": "c-353",
+          "text": "353"
+        },
+        {
+          "id": "c-333",
+          "text": "333"
+        }
+      ],
+      "answer": "c-343",
+      "hint": "Take away the ones, then the tens, then the hundreds.",
+      "explanation": "586 − 243 = 343.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l12.a03",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each sum to its answer."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "300 + 400",
+            "speech": "300 plus 400"
+          },
+          "right": {
+            "text": "700"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "250 + 250",
+            "speech": "250 plus 250"
+          },
+          "right": {
+            "text": "500"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "900 − 100",
+            "speech": "900 minus 100"
+          },
+          "right": {
+            "text": "800"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "1000 − 400",
+            "speech": "1000 minus 400"
+          },
+          "right": {
+            "text": "600"
+          }
+        }
+      ],
+      "hint": "Think of the hundreds: 3 hundreds plus 4 hundreds is 7 hundreds.",
+      "explanation": "300 + 400 = 700, 250 + 250 = 500, 900 − 100 = 800 and 1,000 − 400 = 600.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l12.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "358 + 127 = ?",
+        "speech": "What is 358 plus 127?"
+      },
+      "choices": [
+        {
+          "id": "c-485",
+          "text": "485"
+        },
+        {
+          "id": "c-475",
+          "text": "475"
+        },
+        {
+          "id": "c-495",
+          "text": "495"
+        }
+      ],
+      "answer": "c-485",
+      "hint": "8 + 7 = 15. Write the 5 and carry the 1 ten.",
+      "explanation": "358 + 127 = 485. The 15 ones become 1 ten and 5 ones.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l12.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "462 − 138 = ?",
+        "speech": "What is 462 minus 138?"
+      },
+      "choices": [
+        {
+          "id": "c-324",
+          "text": "324"
+        },
+        {
+          "id": "c-336",
+          "text": "336"
+        },
+        {
+          "id": "c-334",
+          "text": "334"
+        }
+      ],
+      "answer": "c-324",
+      "hint": "You can't take 8 from 2, so trade 1 ten for 10 ones.",
+      "explanation": "462 − 138 = 324.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l12.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "476 + 248 = ?",
+        "speech": "What is 476 plus 248?"
+      },
+      "answer": "724",
+      "maxLength": 5,
+      "hint": "6 + 8 = 14 and 7 + 4 + 1 = 12. Carry twice!",
+      "explanation": "476 + 248 = 724.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l12.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the best estimate for 398 + 205?",
+        "speech": "Which is the best estimate for 398 plus 205?"
+      },
+      "choices": [
+        {
+          "id": "c-600",
+          "text": "600"
+        },
+        {
+          "id": "c-500",
+          "text": "500"
+        },
+        {
+          "id": "c-700",
+          "text": "700"
+        }
+      ],
+      "answer": "c-600",
+      "hint": "398 is close to 400, and 205 is close to 200.",
+      "explanation": "398 is about 400 and 205 is about 200, so the sum is about 600.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l12.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "503 − 267 = ?",
+        "speech": "What is 503 minus 267?"
+      },
+      "answer": "236",
+      "maxLength": 5,
+      "hint": "There are no tens in 503, so trade a hundred first.",
+      "explanation": "503 − 267 = 236. Check: 236 + 267 = 503.",
+      "skillTags": [
+        "math.add-subtract-1000"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l12.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Professor Hoot counted 325 stars on Monday and 289 stars on Tuesday. How many stars is that in all?"
+      },
+      "choices": [
+        {
+          "id": "c-614",
+          "text": "614"
+        },
+        {
+          "id": "c-604",
+          "text": "604"
+        },
+        {
+          "id": "c-514",
+          "text": "514"
+        }
+      ],
+      "answer": "c-614",
+      "hint": "\"In all\" means add.",
+      "explanation": "325 + 289 = 614 stars.",
+      "skillTags": [
+        "math.add-subtract-1000",
+        "math.word-problems"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l12.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "A cave has 850 crystals. 375 of them are glowing. How many crystals are NOT glowing?"
+      },
+      "answer": "475",
+      "maxLength": 5,
+      "hint": "Take the glowing ones away from all of them.",
+      "explanation": "850 − 375 = 475 crystals are not glowing.",
+      "skillTags": [
+        "math.add-subtract-1000",
+        "math.word-problems"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

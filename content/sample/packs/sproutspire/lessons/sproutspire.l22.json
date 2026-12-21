@@ -1,0 +1,348 @@
+{
+  "id": "sproutspire.l22",
+  "worldId": "sproutspire",
+  "title": "Body Systems",
+  "goal": "Your organs work in teams called systems. Let us meet them!",
+  "grade": 5,
+  "skillTags": [
+    "science.body-systems"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "sproutspire.l22.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which system breaks food down so your body can use it?"
+      },
+      "choices": [
+        {
+          "id": "c-the-digestive-system",
+          "text": "the digestive system"
+        },
+        {
+          "id": "c-the-skeletal-system",
+          "text": "the skeletal system"
+        },
+        {
+          "id": "c-the-nervous-system",
+          "text": "the nervous system"
+        }
+      ],
+      "answer": "c-the-digestive-system",
+      "hint": "It starts in your mouth.",
+      "explanation": "The digestive system breaks down food.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l22.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which system brings air into your body?"
+      },
+      "choices": [
+        {
+          "id": "c-the-respiratory-system",
+          "text": "the respiratory system"
+        },
+        {
+          "id": "c-the-digestive-system",
+          "text": "the digestive system"
+        },
+        {
+          "id": "c-the-skeletal-system",
+          "text": "the skeletal system"
+        }
+      ],
+      "answer": "c-the-respiratory-system",
+      "hint": "It includes your lungs.",
+      "explanation": "The respiratory system brings air into your lungs.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l22.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which gas do your lungs take from the air?"
+      },
+      "choices": [
+        {
+          "id": "c-oxygen",
+          "text": "oxygen"
+        },
+        {
+          "id": "c-carbon-dioxide",
+          "text": "carbon dioxide"
+        },
+        {
+          "id": "c-helium",
+          "text": "helium"
+        }
+      ],
+      "answer": "c-oxygen",
+      "hint": "Every cell in your body needs it.",
+      "explanation": "Your lungs take oxygen from the air.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "sproutspire.l22.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which gas do you breathe out as waste?"
+      },
+      "choices": [
+        {
+          "id": "c-carbon-dioxide",
+          "text": "carbon dioxide"
+        },
+        {
+          "id": "c-oxygen",
+          "text": "oxygen"
+        },
+        {
+          "id": "c-helium",
+          "text": "helium"
+        }
+      ],
+      "answer": "c-carbon-dioxide",
+      "hint": "Plants take it in.",
+      "explanation": "You breathe out carbon dioxide.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l22.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which blood vessels carry blood away from the heart?"
+      },
+      "choices": [
+        {
+          "id": "c-arteries",
+          "text": "arteries"
+        },
+        {
+          "id": "c-veins",
+          "text": "veins"
+        },
+        {
+          "id": "c-nerves",
+          "text": "nerves"
+        }
+      ],
+      "answer": "c-arteries",
+      "hint": "Veins bring blood back.",
+      "explanation": "Arteries carry blood away from the heart, and veins bring it back.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l22.a06",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the path of food in order."
+      },
+      "items": [
+        {
+          "id": "i1-mouth",
+          "text": "mouth"
+        },
+        {
+          "id": "i2-esophagus",
+          "text": "esophagus"
+        },
+        {
+          "id": "i3-stomach",
+          "text": "stomach"
+        },
+        {
+          "id": "i4-small-intestine",
+          "text": "small intestine"
+        },
+        {
+          "id": "i5-large-intestine",
+          "text": "large intestine"
+        }
+      ],
+      "hint": "The esophagus is the tube from your mouth to your stomach.",
+      "explanation": "Mouth, esophagus, stomach, small intestine, then large intestine.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l22.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each part to its job."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "red blood cells"
+          },
+          "right": {
+            "text": "carry oxygen"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "white blood cells"
+          },
+          "right": {
+            "text": "fight germs"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "veins"
+          },
+          "right": {
+            "text": "bring blood back to the heart"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "diaphragm"
+          },
+          "right": {
+            "text": "helps you breathe in and out"
+          }
+        }
+      ],
+      "hint": "The diaphragm is a muscle under your lungs.",
+      "explanation": "Red blood cells carry oxygen, white blood cells fight germs, veins bring blood back and the diaphragm helps you breathe.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "sproutspire.l22.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where does most food get soaked into your blood?"
+      },
+      "choices": [
+        {
+          "id": "c-the-small-intestine",
+          "text": "the small intestine"
+        },
+        {
+          "id": "c-the-mouth",
+          "text": "the mouth"
+        },
+        {
+          "id": "c-the-lungs",
+          "text": "the lungs"
+        }
+      ],
+      "answer": "c-the-small-intestine",
+      "hint": "It is a long, coiled tube after the stomach.",
+      "explanation": "Most food passes into the blood in the small intestine.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l22.a09",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Which system is it part of?"
+      },
+      "targets": [
+        {
+          "id": "dig",
+          "text": "Digestive"
+        },
+        {
+          "id": "resp",
+          "text": "Respiratory"
+        },
+        {
+          "id": "circ",
+          "text": "Circulatory"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "stomach",
+          "target": "dig"
+        },
+        {
+          "id": "i2",
+          "text": "small intestine",
+          "target": "dig"
+        },
+        {
+          "id": "i3",
+          "text": "lungs",
+          "target": "resp"
+        },
+        {
+          "id": "i4",
+          "text": "windpipe",
+          "target": "resp"
+        },
+        {
+          "id": "i5",
+          "text": "heart",
+          "target": "circ"
+        },
+        {
+          "id": "i6",
+          "text": "blood vessels",
+          "target": "circ"
+        }
+      ],
+      "hint": "The circulatory system moves blood around.",
+      "explanation": "Stomach and intestine digest food, lungs and windpipe move air, and the heart and blood vessels move blood.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "sproutspire.l22.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Air goes down your windpipe into your l___.",
+        "speech": "Air goes down your windpipe into your... what? It starts with l."
+      },
+      "answer": "lungs",
+      "accept": [
+        "lung"
+      ],
+      "maxLength": 7,
+      "hint": "You have two of them in your chest.",
+      "explanation": "Air goes down the windpipe into the lungs.",
+      "skillTags": [
+        "science.body-systems"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

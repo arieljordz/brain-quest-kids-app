@@ -31,11 +31,13 @@ The game works without the API: it keeps all progress on the phone. To run the A
 cd api; npm install; npm run dev
 ```
 
-Check the content packs:
+The game content lives in MongoDB Atlas (Phase 6.7c); git keeps only its schemas, checker and a test sample. Download it from the API in `app/.env` and check it:
 
 ```powershell
-npm install; npm run validate-content
+npm install; npm run content:fetch; npm run validate-content
 ```
+
+`npm start` in `app/` downloads it too, and every Expo build downloads it before building.
 
 ## How development works
 

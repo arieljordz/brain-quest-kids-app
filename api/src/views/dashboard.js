@@ -141,15 +141,15 @@ function table(head, rows) {
   return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
-/** The question release phones get (Phase 6.7a). */
+/** The content release phones get (Phases 6.7a–6.7c). */
 function questionsPanel(c) {
   if (!c?.release) {
-    return '<p class="note">No release in the database yet: phones play the questions built into the app.</p><p><a href="/dashboard/questions">Edit questions</a></p>';
+    return '<p class="note">No release in the database yet: phones play the content built into the app.</p><p><a href="/dashboard/questions">Edit questions</a></p>';
   }
   const when = c.publishedAt
     ? `, published ${c.publishedAt.slice(0, 16).replace('T', ' ')} UTC`
     : '';
-  return `<p>${esc(`Release ${num(c.release)}${when}: ${num(c.worlds)} worlds, ${num(c.lessons)} lessons, ${num(c.questions)} questions.`)}</p>
+  return `<p>${esc(`Release ${num(c.release)}${when}: ${num(c.worlds)} worlds, ${num(c.lessons)} lessons, ${num(c.questions)} questions, ${num(c.quests)} quests, ${num(c.badges)} badges.`)}</p>
 <p class="note">Phones get a new release the next time the game opens.</p>
 <p><a href="/dashboard/questions">Edit questions</a></p>`;
 }
@@ -255,7 +255,7 @@ ${worlds}
   )}</div></div>
 </div>
 
-<h2>Questions</h2>
+<h2>Content</h2>
 <div class="panel">${questionsPanel(d.content)}</div>
 
 <h2>App versions</h2>

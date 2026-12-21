@@ -5,8 +5,10 @@
  */
 const ContentRelease = require('../models/ContentRelease');
 const {
+  changedDocuments,
   changedEntries,
   latestVersion,
+  publishedDocuments,
   publishedLessons,
   sameLesson,
 } = require('../../../shared/content');
@@ -44,27 +46,39 @@ async function saveRelease(doc) {
 }
 
 /**
- * Publishes the lessons in `wanted` (lessonId → lesson) that differ from the published ones.
- * Returns `{ version, entries, published }`; version is null when nothing changed.
+ * Publishes what differs from the published content: `wanted` is `{ lessons, documents }`
+ * (lessonId → lesson, key → data; either may be left out). Returns `{ version, entries,
+ * documents, published, publishedDocuments, current }`; version is null when nothing changed.
  */
-async function publishLessons(wanted, { note = '', dryRun = false } = {}) {
+async function publishContent(wanted, { note = '', dryRun = false } = {}) {
   const releases = await loadReleases();
   const published = publishedLessons(releases);
-  const entries = changedEntries(published, wanted);
-  const version = latestVersion(releases) + 1;
-  if (!entries.length) return { version: null, entries, published, current: version - 1 };
+  const docsNow = publishedDocuments(releases);
+  const entries = changedEntries(published, wanted.lessons ?? new Map());
+  const documents = changedDocuments(docsNow, wanted.documents ?? new Map());
+  const current = latestVersion(releases);
+  const result = { entries, documents, published, publishedDocuments: docsNow, current };
+  if (!entries.length && !documents.length) return { ...result, version: null };
+  const version = current + 1;
   if (!dryRun) {
     await saveRelease({
       version,
       source: releases.length ? 'publish' : 'import',
       note: String(note).slice(0, 200),
       lessons: entries,
+      documents,
     });
   }
-  return { version, entries, published, current: version - 1 };
+  return { ...result, version };
 }
 
-/** A new release that brings every lesson back to how it was in release `target`. */
+/** Publishes changed lessons (lessonId → lesson), as publishContent. */
+const publishLessons = (lessons, options) => publishContent({ lessons }, options);
+
+/**
+ * A new release that brings every lesson and document back to how it was in release `target`.
+ * Something published only after `target` stays as it is (nothing is ever deleted).
+ */
 async function rollbackTo(target, { note } = {}) {
   const releases = await loadReleases();
   const current = latestVersion(releases);
@@ -72,19 +86,27 @@ async function rollbackTo(target, { note } = {}) {
     throw new Error(`There is no release ${target}.`);
   if (target === current) throw new Error(`Release ${target} is already the newest.`);
   const published = publishedLessons(releases);
-  const wanted = new Map(
-    [...publishedLessons(releases, { upTo: target })].map(([id, e]) => [id, e.lesson]),
+  const docsNow = publishedDocuments(releases);
+  const toMap = (m, field) => new Map([...m].map(([id, e]) => [id, e[field]]));
+  const entries = changedEntries(
+    published,
+    toMap(publishedLessons(releases, { upTo: target }), 'lesson'),
   );
-  const entries = changedEntries(published, wanted);
-  if (!entries.length) return { version: null, entries, published };
+  const documents = changedDocuments(
+    docsNow,
+    toMap(publishedDocuments(releases, { upTo: target }), 'data'),
+  );
+  const result = { entries, documents, published, publishedDocuments: docsNow };
+  if (!entries.length && !documents.length) return { ...result, version: null };
   const version = current + 1;
   await saveRelease({
     version,
     source: 'rollback',
     note: String(note ?? `Back to release ${target}`).slice(0, 200),
     lessons: entries,
+    documents,
   });
-  return { version, entries, published };
+  return { ...result, version };
 }
 
-module.exports = { loadReleases, describeChange, publishLessons, rollbackTo };
+module.exports = { loadReleases, describeChange, publishContent, publishLessons, rollbackTo };

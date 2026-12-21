@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { EMPTY_PROGRESS, applyLessonRun } from '../src/lesson/progress.js';
 
 const ACHIEVEMENTS = JSON.parse(
-  readFileSync(new URL('../../content/global/achievements.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../content/sample/global/achievements.json', import.meta.url), 'utf8'),
 );
 const game = {
   achievements: ACHIEVEMENTS,

@@ -3,7 +3,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   CONTENT_FORMAT,
+  DOCUMENT_FORMAT,
   formatOf,
+  publishedDocuments,
+  changedDocuments,
   publishedLessons,
   latestVersion,
   updateFor,
@@ -27,8 +30,9 @@ const releases = [
   { version: 3, lessons: [entry(lesson('w.l01', 'One, pools', ['a01'], { format: 2 }))] },
 ];
 
-test('formatOf defaults to 1 and the code understands format 1', () => {
-  assert.equal(CONTENT_FORMAT, 1);
+test('formatOf defaults to 1 and the code understands format 2 (documents)', () => {
+  assert.equal(CONTENT_FORMAT, 2);
+  assert.equal(DOCUMENT_FORMAT, 2);
   assert.equal(formatOf({}), 1);
   assert.equal(formatOf({ format: 2 }), 2);
   assert.equal(formatOf({ format: 'x' }), 1);
@@ -58,6 +62,11 @@ test('updateFor sends only lessons changed since the phone’s release', () => {
     ['Two, fixed'],
   );
   assert.deepEqual(updateFor(releases, { since: 3, format: 1 }), { release: 3, lessons: [] });
+  assert.deepEqual(updateFor(releases, { since: 3, format: 2 }), {
+    release: 3,
+    lessons: [],
+    documents: {},
+  });
   // A newer format reaches phones that understand it.
   assert.deepEqual(
     updateFor(releases, { since: 2, format: 2 }).lessons.map((l) => l.title),
@@ -67,7 +76,8 @@ test('updateFor sends only lessons changed since the phone’s release', () => {
   assert.equal(updateFor(releases, { since: 0, format: 1 }).lessons.length, 2);
   // A phone ahead of the server gets every lesson.
   assert.equal(updateFor(releases, { since: 9, format: 1 }).lessons.length, 2);
-  assert.deepEqual(updateFor([], { since: 0 }), { release: 0, lessons: [] });
+  assert.deepEqual(updateFor([], { since: 0, format: 1 }), { release: 0, lessons: [] });
+  assert.deepEqual(updateFor([], { since: 0 }), { release: 0, lessons: [], documents: {} });
 });
 
 test('activityListsByLesson remembers every activity list a lesson has had', () => {
@@ -95,4 +105,55 @@ test('changedEntries lists only lessons that differ', () => {
   );
   // Against nothing published, every lesson is new.
   assert.equal(changedEntries(new Map(), wanted).length, 2);
+});
+
+// Phase 6.7c: worlds, quests, badges, skills and avatars ride in the same releases.
+const docReleases = [
+  {
+    version: 1,
+    lessons: [],
+    documents: [
+      { key: 'achievements', format: 2, data: [{ id: 'ach.a', name: 'A' }] },
+      { key: 'world:w', format: 2, data: { id: 'w', name: 'W' } },
+    ],
+  },
+  {
+    version: 2,
+    lessons: [],
+    documents: [{ key: 'world:w', format: 2, data: { id: 'w', name: 'W2' } }],
+  },
+  { version: 3, lessons: [{ lessonId: 'w.l01', format: 1, lesson: lesson('w.l01', 'One') }] },
+];
+
+test('publishedDocuments keeps the newest version of each document', () => {
+  const docs = publishedDocuments(docReleases);
+  assert.equal(docs.get('world:w').data.name, 'W2');
+  assert.equal(docs.get('world:w').version, 2);
+  assert.equal(docs.get('achievements').version, 1);
+  assert.equal(publishedDocuments(docReleases, { upTo: 1 }).get('world:w').data.name, 'W');
+});
+
+test('updateFor sends documents only to phones that understand them', () => {
+  assert.deepEqual(updateFor(docReleases, { since: 1, format: 2 }).documents, {
+    'world:w': { id: 'w', name: 'W2' },
+  });
+  assert.deepEqual(Object.keys(updateFor(docReleases, { since: 0, format: 2 }).documents), [
+    'achievements',
+    'world:w',
+  ]);
+  assert.equal(updateFor(docReleases, { since: 2, format: 2 }).lessons.length, 1);
+  assert.equal('documents' in updateFor(docReleases, { since: 0, format: 1 }), false);
+});
+
+test('changedDocuments lists only documents that differ', () => {
+  const published = publishedDocuments(docReleases);
+  const wanted = new Map([
+    ['world:w', { name: 'W2', id: 'w' }],
+    ['achievements', [{ id: 'ach.a', name: 'A, renamed' }]],
+    ['skills', [{ tag: 't', name: 'T' }]],
+  ]);
+  assert.deepEqual(
+    changedDocuments(published, wanted).map((d) => d.key),
+    ['achievements', 'skills'],
+  );
 });

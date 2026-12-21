@@ -1,0 +1,338 @@
+{
+  "id": "atlas-isles.l21",
+  "worldId": "atlas-isles",
+  "title": "Latitude and Longitude",
+  "goal": "Two numbers can find any place on Earth. Let us learn the global grid!",
+  "grade": 5,
+  "skillTags": [
+    "geography.latitude-longitude"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "atlas-isles.l21.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Lines of latitude run..."
+      },
+      "choices": [
+        {
+          "id": "c-east-and-west-around-the-globe",
+          "text": "east and west, around the globe"
+        },
+        {
+          "id": "c-north-and-south-from-pole-to-pole",
+          "text": "north and south, from pole to pole"
+        },
+        {
+          "id": "c-only-around-the-north-pole",
+          "text": "only around the North Pole"
+        }
+      ],
+      "answer": "c-east-and-west-around-the-globe",
+      "hint": "They are like the rungs of a ladder.",
+      "explanation": "Lines of latitude circle the globe from east to west.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l21.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The line of latitude at 0° is the...",
+        "speech": "The line of latitude at 0 degrees is the..."
+      },
+      "choices": [
+        {
+          "id": "c-equator",
+          "text": "Equator"
+        },
+        {
+          "id": "c-prime-meridian",
+          "text": "Prime Meridian"
+        },
+        {
+          "id": "c-north-pole",
+          "text": "North Pole"
+        }
+      ],
+      "answer": "c-equator",
+      "hint": "It runs around the middle of the Earth.",
+      "explanation": "The Equator is at 0 degrees latitude.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "atlas-isles.l21.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The line of longitude at 0° is the...",
+        "speech": "The line of longitude at 0 degrees is the..."
+      },
+      "choices": [
+        {
+          "id": "c-prime-meridian",
+          "text": "Prime Meridian"
+        },
+        {
+          "id": "c-equator",
+          "text": "Equator"
+        },
+        {
+          "id": "c-arctic-circle",
+          "text": "Arctic Circle"
+        }
+      ],
+      "answer": "c-prime-meridian",
+      "hint": "\"Prime\" means first.",
+      "explanation": "The Prime Meridian is at 0 degrees longitude. It runs through Greenwich, in London.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l21.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "All lines of longitude meet at..."
+      },
+      "choices": [
+        {
+          "id": "c-the-north-and-south-poles",
+          "text": "the North and South Poles"
+        },
+        {
+          "id": "c-the-equator",
+          "text": "the Equator"
+        },
+        {
+          "id": "c-the-middle-of-the-ocean",
+          "text": "the middle of the ocean"
+        }
+      ],
+      "answer": "c-the-north-and-south-poles",
+      "hint": "They run from pole to pole.",
+      "explanation": "Lines of longitude meet at the two poles.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l21.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The North Pole is at latitude..."
+      },
+      "choices": [
+        {
+          "id": "c-90-n",
+          "text": "90° N",
+          "speech": "90 degrees north"
+        },
+        {
+          "id": "c-0",
+          "text": "0°",
+          "speech": "0 degrees"
+        },
+        {
+          "id": "c-45-n",
+          "text": "45° N",
+          "speech": "45 degrees north"
+        }
+      ],
+      "answer": "c-90-n",
+      "hint": "It is as far north as you can go.",
+      "explanation": "The North Pole is at 90 degrees north.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l21.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A place at 10° S is...",
+        "speech": "A place at 10 degrees south is..."
+      },
+      "choices": [
+        {
+          "id": "c-south-of-the-equator",
+          "text": "south of the Equator"
+        },
+        {
+          "id": "c-north-of-the-equator",
+          "text": "north of the Equator"
+        },
+        {
+          "id": "c-on-the-prime-meridian",
+          "text": "on the Prime Meridian"
+        }
+      ],
+      "answer": "c-south-of-the-equator",
+      "hint": "S stands for south.",
+      "explanation": "10 degrees south is a little south of the Equator.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l21.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to what it means."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "latitude"
+          },
+          "right": {
+            "text": "how far north or south"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "longitude"
+          },
+          "right": {
+            "text": "how far east or west"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "Equator"
+          },
+          "right": {
+            "text": "splits the Earth into north and south halves"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "Prime Meridian"
+          },
+          "right": {
+            "text": "runs through Greenwich, in London"
+          }
+        }
+      ],
+      "hint": "Latitude lines are flat, like a ladder’s rungs.",
+      "explanation": "Latitude tells north or south, longitude east or west. The Equator splits north from south, and the Prime Meridian runs through Greenwich.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "atlas-isles.l21.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "North or south of the Equator?"
+      },
+      "targets": [
+        {
+          "id": "n",
+          "text": "Northern Hemisphere"
+        },
+        {
+          "id": "s",
+          "text": "Southern Hemisphere"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Canada",
+          "target": "n"
+        },
+        {
+          "id": "i2",
+          "text": "Egypt",
+          "target": "n"
+        },
+        {
+          "id": "i3",
+          "text": "Japan",
+          "target": "n"
+        },
+        {
+          "id": "i4",
+          "text": "Argentina",
+          "target": "s"
+        },
+        {
+          "id": "i5",
+          "text": "South Africa",
+          "target": "s"
+        },
+        {
+          "id": "i6",
+          "text": "New Zealand",
+          "target": "s"
+        }
+      ],
+      "hint": "Picture a globe. Which countries sit below the middle line?",
+      "explanation": "Canada, Egypt and Japan are north of the Equator. Argentina, South Africa and New Zealand are south of it.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l21.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In \"51° N, 0° W\", which part is the latitude?",
+        "speech": "In 51 degrees north, 0 degrees west, which part is the latitude?"
+      },
+      "choices": [
+        {
+          "id": "c-51-n",
+          "text": "51° N",
+          "speech": "51 degrees north"
+        },
+        {
+          "id": "c-0-w",
+          "text": "0° W",
+          "speech": "0 degrees west"
+        }
+      ],
+      "answer": "c-51-n",
+      "hint": "Latitude tells north or south.",
+      "explanation": "51 degrees north is the latitude. Latitude is usually written first.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "atlas-isles.l21.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Lines that run from pole to pole are lines of l___.",
+        "speech": "Lines that run from pole to pole are lines of... what? It starts with l."
+      },
+      "answer": "longitude",
+      "maxLength": 11,
+      "hint": "Lines of longitude are long: they go all the way from pole to pole.",
+      "explanation": "Lines of longitude run from the North Pole to the South Pole.",
+      "skillTags": [
+        "geography.latitude-longitude"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

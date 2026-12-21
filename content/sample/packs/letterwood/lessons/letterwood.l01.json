@@ -1,0 +1,339 @@
+{
+  "id": "letterwood.l01",
+  "worldId": "letterwood",
+  "title": "Letter Friends",
+  "goal": "The letters of Letterwood are asleep. Let's wake them up by finding them!",
+  "grade": 1,
+  "skillTags": [
+    "english.letter-recognition",
+    "english.upper-lower-case",
+    "english.alphabet-order"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "letterwood.l01.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is the letter B?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "A",
+          "speech": "this letter"
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "speech": "this letter"
+        },
+        {
+          "id": "d",
+          "text": "D",
+          "speech": "this letter"
+        }
+      ],
+      "answer": "b",
+      "hint": "B has a straight line and two bumps.",
+      "explanation": "This is B. It has a straight line and two bumps.",
+      "skillTags": [
+        "english.letter-recognition"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l01.a02",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each big letter to its small letter."
+      },
+      "pairs": [
+        {
+          "id": "a",
+          "left": {
+            "text": "A"
+          },
+          "right": {
+            "text": "a"
+          }
+        },
+        {
+          "id": "m",
+          "left": {
+            "text": "M"
+          },
+          "right": {
+            "text": "m"
+          }
+        },
+        {
+          "id": "t",
+          "left": {
+            "text": "T"
+          },
+          "right": {
+            "text": "t"
+          }
+        }
+      ],
+      "hint": "Say each letter's name out loud. Big and small letters share a name.",
+      "explanation": "A goes with a, M goes with m, and T goes with t.",
+      "skillTags": [
+        "english.letter-recognition",
+        "english.upper-lower-case"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l01.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a small d?"
+      },
+      "choices": [
+        {
+          "id": "b",
+          "text": "b",
+          "speech": "this letter"
+        },
+        {
+          "id": "d",
+          "text": "d",
+          "speech": "this letter"
+        },
+        {
+          "id": "p",
+          "text": "p",
+          "speech": "this letter"
+        }
+      ],
+      "answer": "d",
+      "hint": "A small d has its circle first, then a tall line.",
+      "explanation": "This is d: the circle comes first, then the tall line.",
+      "skillTags": [
+        "english.letter-recognition"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l01.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Put the big letters in one basket and the small letters in the other."
+      },
+      "targets": [
+        {
+          "id": "upper",
+          "text": "Big letters"
+        },
+        {
+          "id": "lower",
+          "text": "Small letters"
+        }
+      ],
+      "items": [
+        {
+          "id": "big-a",
+          "text": "A",
+          "target": "upper"
+        },
+        {
+          "id": "small-g",
+          "text": "g",
+          "target": "lower"
+        },
+        {
+          "id": "big-r",
+          "text": "R",
+          "target": "upper"
+        },
+        {
+          "id": "small-e",
+          "text": "e",
+          "target": "lower"
+        },
+        {
+          "id": "big-k",
+          "text": "K",
+          "target": "upper"
+        },
+        {
+          "id": "small-s",
+          "text": "s",
+          "target": "lower"
+        }
+      ],
+      "hint": "Big letters are tall. Small letters are shorter.",
+      "explanation": "A, R and K are big letters. g, e and s are small letters.",
+      "skillTags": [
+        "english.upper-lower-case"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l01.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the letters in ABC order."
+      },
+      "items": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C"
+        },
+        {
+          "id": "d",
+          "text": "D"
+        }
+      ],
+      "hint": "Sing the alphabet song: A, B, C...",
+      "explanation": "The alphabet starts A, B, C, D.",
+      "skillTags": [
+        "english.alphabet-order"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l01.a06",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Type the letter that comes after A."
+      },
+      "answer": "B",
+      "maxLength": 1,
+      "hint": "A, ... what's next in the alphabet song?",
+      "explanation": "After A comes B.",
+      "skillTags": [
+        "english.alphabet-order"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l01.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which letter comes first in the alphabet?"
+      },
+      "choices": [
+        {
+          "id": "c",
+          "text": "C",
+          "speech": "C"
+        },
+        {
+          "id": "a",
+          "text": "A",
+          "speech": "A"
+        },
+        {
+          "id": "f",
+          "text": "F",
+          "speech": "F"
+        }
+      ],
+      "answer": "a",
+      "hint": "The alphabet song starts with this letter.",
+      "explanation": "A is the first letter of the alphabet.",
+      "skillTags": [
+        "english.alphabet-order"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l01.a08",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Listen, then type the letter you hear.",
+        "speech": "Type the letter M."
+      },
+      "answer": "M",
+      "maxLength": 1,
+      "hint": "M has two mountains next to each other.",
+      "explanation": "The letter was M.",
+      "skillTags": [
+        "english.letter-recognition"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l01.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the letters in ABC order."
+      },
+      "items": [
+        {
+          "id": "i1-p",
+          "text": "P"
+        },
+        {
+          "id": "i2-q",
+          "text": "Q"
+        },
+        {
+          "id": "i3-r",
+          "text": "R"
+        },
+        {
+          "id": "i4-s",
+          "text": "S"
+        },
+        {
+          "id": "i5-t",
+          "text": "T"
+        }
+      ],
+      "hint": "Sing the alphabet song from L, M, N, O, ...",
+      "explanation": "P, Q, R, S, T: that is ABC order.",
+      "skillTags": [
+        "english.alphabet-order"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l01.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which letter comes just before H?"
+      },
+      "choices": [
+        {
+          "id": "c-the-letter-g",
+          "text": "G",
+          "speech": "the letter G"
+        },
+        {
+          "id": "c-the-letter-i",
+          "text": "I",
+          "speech": "the letter I"
+        },
+        {
+          "id": "c-the-letter-f",
+          "text": "F",
+          "speech": "the letter F"
+        }
+      ],
+      "answer": "c-the-letter-g",
+      "hint": "Say the alphabet: E, F, G, ...",
+      "explanation": "G comes just before H: F, G, H.",
+      "skillTags": [
+        "english.alphabet-order"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

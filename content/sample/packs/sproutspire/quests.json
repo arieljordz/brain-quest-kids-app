@@ -1,0 +1,131 @@
+[
+  {
+    "id": "sproutspire.q1",
+    "worldId": "sproutspire",
+    "title": "Wake the Greenhouse",
+    "story": "Achoo! The Fog of Forgetting got into my greenhouse and the plants are sleepy. Finish three lessons to wake them!",
+    "completeText": "Look, new sprouts! The greenhouse is growing again. Thank you, Quester!",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q2",
+    "worldId": "sproutspire",
+    "title": "Bramble's Lab Notes",
+    "story": "A good scientist checks carefully. Can you earn three stars on three lessons for my lab notebook?",
+    "completeText": "Three perfect pages of notes! You think like a real scientist.",
+    "goal": {
+      "type": "perfect_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q3",
+    "worldId": "sproutspire",
+    "title": "Keeper of Sproutspire",
+    "story": "The whole tower is waiting. Light every crystal in Sproutspire!",
+    "completeText": "Sproutspire is glowing from root to tip! You are the Keeper of Sproutspire.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q4",
+    "worldId": "sproutspire",
+    "pathId": "grades-3-4",
+    "title": "The Secret Lab",
+    "story": "Behind my greenhouse is a lab full of big experiments! Finish three lessons on the Grades 3–4 path to open it.",
+    "completeText": "The lab is open! Let the big experiments begin.",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q5",
+    "worldId": "sproutspire",
+    "pathId": "grades-3-4",
+    "title": "Bramble's Star Chart",
+    "story": "I am charting the planets from the top of my tower. Can you earn fifteen stars on the Grades 3–4 path to fill in my chart?",
+    "completeText": "Fifteen stars! My star chart is complete.",
+    "goal": {
+      "type": "earn_stars",
+      "count": 15
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q6",
+    "worldId": "sproutspire",
+    "pathId": "grades-3-4",
+    "title": "Champion of Sproutspire",
+    "story": "Only a champion can light every crystal on the Grades 3–4 path. Will you take the challenge?",
+    "completeText": "Every crystal on the path is shining! You are the Champion of Sproutspire.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q7",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "The Giant Microscope",
+    "story": "At the top of my tower is a giant microscope. Finish three lessons on the Grades 5–6 path to power it up!",
+    "completeText": "It is on! Now we can see the tiniest cells.",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q8",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "Bramble's Big Discovery",
+    "story": "I am close to a big discovery! Earn fifteen stars on the Grades 5–6 path to help me finish my experiments.",
+    "completeText": "Fifteen stars! My discovery is complete.",
+    "goal": {
+      "type": "earn_stars",
+      "count": 15
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "sproutspire.q9",
+    "worldId": "sproutspire",
+    "pathId": "grades-5-6",
+    "title": "Legend of Sproutspire",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the hardest experiments of all?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Sproutspire.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  }
+]

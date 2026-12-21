@@ -1,54 +1,47 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Question releases in MongoDB Atlas (Phase 6.7a). Run from api/ (it uses MONGODB_URI in api/.env):
+ * The content in MongoDB Atlas (Phases 6.7a–6.7c). Run from api/ (it uses MONGODB_URI in api/.env):
  *
  *   npm run content -- status                 what phones get now, and the last releases
+ *   npm run content -- pull                   writes everything published into content/
  *   npm run content -- publish [--dry-run] [--note "..."]
- *                                             checks content/, then publishes the lessons that
- *                                             differ from Atlas as a new release (the first one
- *                                             holds every lesson)
+ *                                             checks content/, then publishes what differs from
+ *                                             Atlas as a new release
  *   npm run content -- rollback <release> [--note "..."]
- *                                             a new release that brings every lesson back to how it
+ *                                             a new release that brings everything back to how it
  *                                             was in <release>, then pulls it into content/
- *   npm run content -- pull                   writes the published lessons into content/
  *
- * After publish, rollback and pull, content/ matches Atlas and content/release.json holds the
- * release number, so an app built from it starts from that release. Publish refuses to run when
- * Atlas is ahead of content/ (e.g. after edits in the dashboard's question editor, Phase 6.7b),
- * so it never undoes them: pull first. Nothing secret is printed.
+ * The content is lessons, worlds, quests, badges, skill names and avatars. Its files in content/
+ * are a working copy that git ignores: pull, edit, publish. Publish refuses while Atlas is ahead
+ * of content/ (e.g. after the dashboard's question editor), so it never undoes changes: pull first.
+ * Publish, roll back and pull write content/release.json and the app's pack index. Nothing secret
+ * is printed.
  */
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadConfig } = require('../src/config');
 const { connectDb, disconnectDb } = require('../src/config/db');
-const { allLessonIds } = require('../../shared/paths');
-const { latestVersion, publishedLessons, sameLesson } = require('../../shared/content');
+const { CONTENT_DIR } = require('../src/config/content');
+const { latestVersion, publishedDocuments, publishedLessons } = require('../../shared/content');
+const {
+  readContentSet,
+  writeContentSet,
+  writeReleaseFile: writeRelease,
+} = require('../../content/scripts/contentSet');
 const {
   loadReleases,
   describeChange: describeLessonChange,
-  publishLessons,
+  publishContent,
   rollbackTo,
 } = require('../src/services/releaseService');
 
-const ROOT = path.join(__dirname, '..', '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
 const RELEASE_FILE = path.join(CONTENT_DIR, 'release.json');
 
-const nLessons = (n) => `${n} lesson${n === 1 ? '' : 's'}`;
-const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
-const lessonFile = (lessonId) =>
-  path.join(CONTENT_DIR, 'packs', lessonId.split('.')[0], 'lessons', `${lessonId}.json`);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-/** Every lesson in content/ (each world's paths), lessonId → lesson. */
-function repoLessons() {
-  const lessons = new Map();
-  for (const worldId of readJson(path.join(CONTENT_DIR, 'manifest.json')).worlds) {
-    const world = readJson(path.join(CONTENT_DIR, 'packs', worldId, 'world.json'));
-    for (const id of allLessonIds(world)) lessons.set(id, readJson(lessonFile(id)));
-  }
-  return lessons;
-}
+/** Every lesson in the content folder, lessonId → lesson. */
+const repoLessons = () => readContentSet(CONTENT_DIR).lessons;
 
 /** Runs the content checks (npm run validate-content); stops on any error. */
 function checkContent() {
@@ -58,49 +51,69 @@ function checkContent() {
     for (const e of errors.slice(0, 20)) console.error(`  ✖ ${e.file} ${e.where}: ${e.message}`);
     throw new Error(`content/ has ${errors.length} error(s). Fix them before publishing.`);
   }
-  console.log(`✔ content/ is valid: ${stats.lessons} lessons, ${stats.activities} questions.`);
+  console.log(
+    `✔ content/ is valid: ${stats.worlds} worlds, ${stats.lessons} lessons, ` +
+      `${stats.activities} questions, ${stats.quests} quests, ${stats.achievements} badges.`,
+  );
 }
 
 function writeReleaseFile(release) {
-  fs.writeFileSync(RELEASE_FILE, `${JSON.stringify({ release }, null, 2)}\n`);
+  writeRelease(CONTENT_DIR, release);
   const { buildIndex, OUTPUT } = require('../../content/scripts/build-index');
   fs.writeFileSync(OUTPUT, buildIndex());
 }
+
+const repoRelease = () =>
+  fs.existsSync(RELEASE_FILE) ? JSON.parse(fs.readFileSync(RELEASE_FILE, 'utf8')).release : 0;
 
 /** "numeria.l03: title, a05, a11 (new)" for the summary. */
 const describeChange = (entry, before) =>
   describeLessonChange(entry.lessonId, entry.lesson, before);
 
-const repoRelease = () => (fs.existsSync(RELEASE_FILE) ? readJson(RELEASE_FILE).release : 0);
-
-function printChanges(entries, published) {
-  for (const e of entries.slice(0, 40)) {
-    console.log(`  • ${describeChange(e, published.get(e.lessonId)?.lesson)}`);
-  }
-  if (entries.length > 40) console.log(`  … and ${entries.length - 40} more`);
+function printChanges({ entries, documents, published, publishedDocuments: docsNow }) {
+  const lines = [
+    ...documents.map((d) => `${d.key}${docsNow.has(d.key) ? '' : ' (new)'}`),
+    ...entries.map((e) => describeChange(e, published.get(e.lessonId)?.lesson)),
+  ];
+  for (const line of lines.slice(0, 40)) console.log(`  • ${line}`);
+  if (lines.length > 40) console.log(`  … and ${lines.length - 40} more`);
 }
+
+/** Totals of the content, for status. */
+function totals(lessons, documents) {
+  const worlds = [...documents.keys()].filter((k) => k.startsWith('world:')).length;
+  const quests = [...documents]
+    .filter(([k]) => k.startsWith('quests:'))
+    .reduce((n, [, list]) => n + list.length, 0);
+  const questions = [...lessons.values()].reduce((n, l) => n + l.activities.length, 0);
+  return (
+    `${plural(worlds, 'world')}, ${plural(lessons.size, 'lesson')}, ` +
+    `${plural(questions, 'question')}, ${plural(quests, 'quest')}, ` +
+    `${plural(documents.get('achievements')?.length ?? 0, 'badge')}, ` +
+    `${plural(documents.get('skills')?.length ?? 0, 'skill')}, ` +
+    `${plural(documents.get('avatars')?.length ?? 0, 'avatar')}`
+  );
+}
+
+const asData = (map, field) => new Map([...map].map(([k, e]) => [k, e[field]]));
 
 async function status() {
   const releases = await loadReleases();
   if (!releases.length) {
-    console.log('No release in Atlas yet: phones play the questions built into the app.');
-    console.log('Run `npm run content -- publish` to load content/ as release 1.');
+    console.log('No release in Atlas yet. Run `npm run content -- publish` to load content/.');
     return;
   }
-  const lessons = publishedLessons(releases);
-  const worlds = new Set([...lessons.values()].map((l) => l.worldId));
-  const questions = [...lessons.values()].reduce((n, l) => n + l.lesson.activities.length, 0);
-  console.log(
-    `Release ${latestVersion(releases)}: ${worlds.size} worlds, ${lessons.size} lessons, ${questions} questions.`,
-  );
-  console.log(`content/release.json: ${readJson(RELEASE_FILE).release}`);
+  const lessons = asData(publishedLessons(releases), 'lesson');
+  const documents = asData(publishedDocuments(releases), 'data');
+  console.log(`Release ${latestVersion(releases)}: ${totals(lessons, documents)}.`);
+  console.log(`content/release.json: ${repoRelease()}`);
   console.log('\nLast releases:');
   for (const r of releases.slice(-10).reverse()) {
     const when = new Date(r.createdAt).toISOString().slice(0, 16).replace('T', ' ');
     const note = r.note ? ` · ${r.note}` : '';
-    console.log(
-      `  ${r.version} · ${when} UTC · ${r.source} · ${nLessons(r.lessons.length)}${note}`,
-    );
+    const docs = r.documents?.length ? ` + ${plural(r.documents.length, 'other file')}` : '';
+    const lessonCount = plural(r.lessons.length, 'lesson');
+    console.log(`  ${r.version} · ${when} UTC · ${r.source} · ${lessonCount}${docs}${note}`);
   }
 }
 
@@ -113,52 +126,45 @@ async function publish({ dryRun, note }) {
         'question editor. Run `npm run content -- pull` first, so publishing does not undo it.',
     );
   }
-  const { version, entries, published, current } = await publishLessons(repoLessons(), {
-    note: note ?? '',
-    dryRun,
-  });
-  if (!version) {
-    console.log(`Nothing to publish: Atlas already matches content/ (release ${current}).`);
+  const { lessons, documents } = readContentSet(CONTENT_DIR);
+  const result = await publishContent({ lessons, documents }, { note: note ?? '', dryRun });
+  if (!result.version) {
+    console.log(`Nothing to publish: Atlas already matches content/ (release ${result.current}).`);
     return;
   }
-  console.log(
-    `${dryRun ? 'Would publish release' : 'Release'} ${version} (${nLessons(entries.length)}):`,
-  );
-  if (current > 0) printChanges(entries, published);
+  const count = result.entries.length + result.documents.length;
+  const label = dryRun ? 'Would publish release' : 'Release';
+  console.log(`${label} ${result.version} (${plural(count, 'file')}):`);
+  printChanges(result);
   if (dryRun) return;
-  writeReleaseFile(version);
-  console.log(`✔ Release ${version} published. Phones get it the next time the game opens.`);
+  writeReleaseFile(result.version);
+  console.log(`✔ Release ${result.version} published. Phones get it the next time the game opens.`);
 }
 
 async function pull({ quiet = false } = {}) {
   const releases = await loadReleases();
   if (!releases.length) throw new Error('No release in Atlas to pull.');
-  const repo = repoLessons();
-  let written = 0;
-  for (const [lessonId, { lesson }] of publishedLessons(releases)) {
-    if (!repo.has(lessonId)) {
-      console.warn(`  ! ${lessonId} is not on any world map in content/; skipped.`);
-      continue;
-    }
-    if (sameLesson(repo.get(lessonId), lesson)) continue;
-    fs.writeFileSync(lessonFile(lessonId), `${JSON.stringify(lesson, null, 2)}\n`);
-    if (!quiet) console.log(`  • ${lessonId}`);
-    written += 1;
-  }
+  const lessons = asData(publishedLessons(releases), 'lesson');
+  const documents = asData(publishedDocuments(releases), 'data');
+  const written = writeContentSet(CONTENT_DIR, { lessons, documents });
+  if (!quiet) for (const file of written.slice(0, 40)) console.log(`  • ${file}`);
   const version = latestVersion(releases);
   writeReleaseFile(version);
-  console.log(`✔ content/ matches release ${version} (${written} lesson files written).`);
+  console.log(`✔ content/ matches release ${version} (${plural(written.length, 'file')} written).`);
 }
 
 async function rollback({ target, note }) {
-  const { version, entries, published } = await rollbackTo(target, { note });
-  if (!version) {
-    console.log(`Nothing to roll back: the lessons already match release ${target}.`);
+  const result = await rollbackTo(target, { note });
+  if (!result.version) {
+    console.log(`Nothing to roll back: everything already matches release ${target}.`);
     return;
   }
-  console.log(`Release ${version} brings ${nLessons(entries.length)} back to release ${target}:`);
-  printChanges(entries, published);
-  console.log(`✔ Release ${version} published.`);
+  const count = result.entries.length + result.documents.length;
+  console.log(
+    `Release ${result.version} brings ${plural(count, 'file')} back to release ${target}:`,
+  );
+  printChanges(result);
+  console.log(`✔ Release ${result.version} published.`);
   await pull({ quiet: true });
 }
 
@@ -175,7 +181,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const commands = { status, publish, pull, rollback };
   if (!commands[opts.command] || (opts.command === 'rollback' && !opts.target)) {
-    console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(3, 17).join('\n'));
+    console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(3, 15).join('\n'));
     process.exitCode = 1;
     return;
   }
@@ -195,4 +201,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { repoLessons, describeChange, parseArgs };
+module.exports = { repoLessons, describeChange, parseArgs, totals };

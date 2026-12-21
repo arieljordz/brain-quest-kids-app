@@ -1,0 +1,344 @@
+{
+  "id": "numeria.l08",
+  "worldId": "numeria",
+  "title": "Shape Hunt",
+  "goal": "Crystals come in every shape. Let's find circles, squares and triangles!",
+  "grade": 1,
+  "skillTags": [
+    "math.shapes-2d",
+    "math.shape-attributes"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "numeria.l08.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a circle?"
+      },
+      "choices": [
+        {
+          "id": "ccircle",
+          "text": "🔵",
+          "speech": "this shape"
+        },
+        {
+          "id": "ctriangle",
+          "text": "🔺",
+          "speech": "this shape"
+        },
+        {
+          "id": "csquare",
+          "text": "🟦",
+          "speech": "this shape"
+        }
+      ],
+      "answer": "ccircle",
+      "hint": "A circle is round all the way around, like a ball.",
+      "explanation": "The round one is a circle.",
+      "skillTags": [
+        "math.shapes-2d"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l08.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which one is a triangle?"
+      },
+      "choices": [
+        {
+          "id": "ctriangle",
+          "text": "🔺",
+          "speech": "this shape"
+        },
+        {
+          "id": "csquare",
+          "text": "🟩",
+          "speech": "this shape"
+        },
+        {
+          "id": "ccircle",
+          "text": "🟠",
+          "speech": "this shape"
+        }
+      ],
+      "answer": "ctriangle",
+      "hint": "A triangle has 3 straight sides.",
+      "explanation": "The shape with 3 sides and 3 corners is a triangle.",
+      "skillTags": [
+        "math.shapes-2d"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l08.a03",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each shape to its name."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "🔺",
+            "speech": "this shape"
+          },
+          "right": {
+            "text": "Triangle"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "🟦",
+            "speech": "this shape"
+          },
+          "right": {
+            "text": "Square"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "🔵",
+            "speech": "this shape"
+          },
+          "right": {
+            "text": "Circle"
+          }
+        }
+      ],
+      "hint": "Count the sides. Round shapes have no sides at all.",
+      "explanation": "The triangle has 3 sides, the square has 4 equal sides, and the circle is round.",
+      "skillTags": [
+        "math.shapes-2d"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l08.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How many sides does a triangle have?"
+      },
+      "stimulus": {
+        "text": "🔺",
+        "speech": "A triangle."
+      },
+      "choices": [
+        {
+          "id": "c3",
+          "text": "3"
+        },
+        {
+          "id": "c4",
+          "text": "4"
+        },
+        {
+          "id": "c5",
+          "text": "5"
+        }
+      ],
+      "answer": "c3",
+      "hint": "Trace each straight side with your finger and count.",
+      "explanation": "A triangle has 3 sides. \"Tri\" means three.",
+      "skillTags": [
+        "math.shape-attributes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l08.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it round, or does it have corners? Sort the shapes."
+      },
+      "targets": [
+        {
+          "id": "round",
+          "text": "Round"
+        },
+        {
+          "id": "corners",
+          "text": "Has corners"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "🔵",
+          "speech": "this shape",
+          "target": "round"
+        },
+        {
+          "id": "i2",
+          "text": "🔺",
+          "speech": "this shape",
+          "target": "corners"
+        },
+        {
+          "id": "i3",
+          "text": "🟠",
+          "speech": "this shape",
+          "target": "round"
+        },
+        {
+          "id": "i4",
+          "text": "🟦",
+          "speech": "this shape",
+          "target": "corners"
+        },
+        {
+          "id": "i5",
+          "text": "⚪",
+          "speech": "this shape",
+          "target": "round"
+        },
+        {
+          "id": "i6",
+          "text": "▬",
+          "speech": "this shape",
+          "target": "corners"
+        }
+      ],
+      "hint": "A corner is a pointy part where two sides meet.",
+      "explanation": "Circles are round. Triangles, squares and rectangles have corners.",
+      "skillTags": [
+        "math.shape-attributes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l08.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "How many corners does a square have?"
+      },
+      "stimulus": {
+        "text": "🟦",
+        "speech": "A square."
+      },
+      "answer": "4",
+      "maxLength": 2,
+      "hint": "Touch each pointy corner as you count.",
+      "explanation": "A square has 4 corners and 4 sides.",
+      "skillTags": [
+        "math.shape-attributes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l08.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which shape has 4 sides: 2 long sides and 2 short sides?"
+      },
+      "choices": [
+        {
+          "id": "crectangle",
+          "text": "▬",
+          "speech": "this shape"
+        },
+        {
+          "id": "csquare",
+          "text": "🟦",
+          "speech": "this shape"
+        },
+        {
+          "id": "ctriangle",
+          "text": "🔺",
+          "speech": "this shape"
+        }
+      ],
+      "answer": "crectangle",
+      "hint": "A square has 4 sides that are all the same. Look for one that is longer than it is tall.",
+      "explanation": "A rectangle has 4 sides: 2 long and 2 short.",
+      "skillTags": [
+        "math.shapes-2d",
+        "math.shape-attributes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l08.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "I have 4 sides, and they are all the same length. What am I?"
+      },
+      "choices": [
+        {
+          "id": "csquare",
+          "text": "Square"
+        },
+        {
+          "id": "crectangle",
+          "text": "Rectangle"
+        },
+        {
+          "id": "ctriangle",
+          "text": "Triangle"
+        }
+      ],
+      "answer": "csquare",
+      "hint": "A triangle has only 3 sides. Which 4-sided shape has all sides the same?",
+      "explanation": "A square has 4 sides that are all the same length.",
+      "skillTags": [
+        "math.shapes-2d",
+        "math.shape-attributes"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l08.a09",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "How many sides do 2 triangles have in all?"
+      },
+      "stimulus": {
+        "text": "🔺 🔺",
+        "speech": "Two triangles."
+      },
+      "answer": "6",
+      "maxLength": 2,
+      "hint": "Each triangle has 3 sides. Add them together.",
+      "explanation": "3 + 3 = 6 sides.",
+      "skillTags": [
+        "math.shape-attributes"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l08.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A shape has 6 sides. What is it called?"
+      },
+      "choices": [
+        {
+          "id": "chexagon",
+          "text": "Hexagon"
+        },
+        {
+          "id": "cpentagon",
+          "text": "Pentagon"
+        },
+        {
+          "id": "coctagon",
+          "text": "Octagon"
+        }
+      ],
+      "answer": "chexagon",
+      "hint": "A honeycomb cell has 6 sides. Its name starts with \"hex\".",
+      "explanation": "A hexagon has 6 sides. A pentagon has 5 and an octagon has 8.",
+      "skillTags": [
+        "math.shapes-2d"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

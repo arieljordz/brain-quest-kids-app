@@ -1,0 +1,370 @@
+{
+  "id": "letterwood.l12",
+  "worldId": "letterwood",
+  "title": "Same and Opposite",
+  "goal": "Some words are twins and some are opposites. Let us sort them out!",
+  "grade": 3,
+  "skillTags": [
+    "english.synonyms-antonyms",
+    "english.spelling"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l12.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word means the same as \"big\"?"
+      },
+      "choices": [
+        {
+          "id": "c-large",
+          "text": "large"
+        },
+        {
+          "id": "c-small",
+          "text": "small"
+        },
+        {
+          "id": "c-short",
+          "text": "short"
+        }
+      ],
+      "answer": "c-large",
+      "hint": "An elephant is big. It is also ...",
+      "explanation": "Big and large mean the same. They are synonyms.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l12.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is the opposite of \"hot\"?"
+      },
+      "choices": [
+        {
+          "id": "c-cold",
+          "text": "cold"
+        },
+        {
+          "id": "c-warm",
+          "text": "warm"
+        },
+        {
+          "id": "c-sunny",
+          "text": "sunny"
+        }
+      ],
+      "answer": "c-cold",
+      "hint": "Think of ice.",
+      "explanation": "Hot and cold are opposites. They are antonyms.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l12.a03",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to a word that means the same."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "happy"
+          },
+          "right": {
+            "text": "glad"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "fast"
+          },
+          "right": {
+            "text": "quick"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "little"
+          },
+          "right": {
+            "text": "small"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "begin"
+          },
+          "right": {
+            "text": "start"
+          }
+        }
+      ],
+      "hint": "Words that mean the same are synonyms.",
+      "explanation": "Happy and glad, fast and quick, little and small, begin and start mean the same.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l12.a04",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each word to its opposite."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "old"
+          },
+          "right": {
+            "text": "new"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "loud"
+          },
+          "right": {
+            "text": "quiet"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "empty"
+          },
+          "right": {
+            "text": "full"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "early"
+          },
+          "right": {
+            "text": "late"
+          }
+        }
+      ],
+      "hint": "Opposites are antonyms.",
+      "explanation": "Old and new, loud and quiet, empty and full, early and late are opposites.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l12.a05",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Do the two words mean the same or the opposite?"
+      },
+      "targets": [
+        {
+          "id": "same",
+          "text": "Same"
+        },
+        {
+          "id": "opposite",
+          "text": "Opposite"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "big · large",
+          "speech": "big and large",
+          "target": "same"
+        },
+        {
+          "id": "i2",
+          "text": "shut · close",
+          "speech": "shut and close",
+          "target": "same"
+        },
+        {
+          "id": "i3",
+          "text": "smart · clever",
+          "speech": "smart and clever",
+          "target": "same"
+        },
+        {
+          "id": "i4",
+          "text": "wet · dry",
+          "speech": "wet and dry",
+          "target": "opposite"
+        },
+        {
+          "id": "i5",
+          "text": "win · lose",
+          "speech": "win and lose",
+          "target": "opposite"
+        },
+        {
+          "id": "i6",
+          "text": "push · pull",
+          "speech": "push and pull",
+          "target": "opposite"
+        }
+      ],
+      "hint": "Can you swap one word for the other in a sentence?",
+      "explanation": "Big and large, shut and close, smart and clever mean the same. Wet and dry, win and lose, push and pull are opposites.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l12.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is a synonym for \"shout\"?"
+      },
+      "choices": [
+        {
+          "id": "c-yell",
+          "text": "yell"
+        },
+        {
+          "id": "c-whisper",
+          "text": "whisper"
+        },
+        {
+          "id": "c-sing",
+          "text": "sing"
+        }
+      ],
+      "answer": "c-yell",
+      "hint": "A synonym means the same thing.",
+      "explanation": "Shout and yell mean the same.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l12.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is an antonym of \"brave\"?"
+      },
+      "choices": [
+        {
+          "id": "c-afraid",
+          "text": "afraid"
+        },
+        {
+          "id": "c-bold",
+          "text": "bold"
+        },
+        {
+          "id": "c-strong",
+          "text": "strong"
+        }
+      ],
+      "answer": "c-afraid",
+      "hint": "An antonym means the opposite.",
+      "explanation": "Brave and afraid are opposites.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l12.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "The rabbit was very quick. Which word could take the place of \"quick\"?"
+      },
+      "choices": [
+        {
+          "id": "c-fast",
+          "text": "fast"
+        },
+        {
+          "id": "c-slow",
+          "text": "slow"
+        },
+        {
+          "id": "c-sleepy",
+          "text": "sleepy"
+        }
+      ],
+      "answer": "c-fast",
+      "hint": "Find the word that means the same.",
+      "explanation": "Quick and fast mean the same, so: The rabbit was very fast.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l12.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which pair of words are opposites?"
+      },
+      "choices": [
+        {
+          "id": "c-above-below",
+          "text": "above · below",
+          "speech": "above and below"
+        },
+        {
+          "id": "c-jump-leap",
+          "text": "jump · leap",
+          "speech": "jump and leap"
+        },
+        {
+          "id": "c-tiny-small",
+          "text": "tiny · small",
+          "speech": "tiny and small"
+        }
+      ],
+      "answer": "c-above-below",
+      "hint": "Opposites mean very different things.",
+      "explanation": "Above and below are opposites. Jump and leap, tiny and small mean the same.",
+      "skillTags": [
+        "english.synonyms-antonyms"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l12.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Write the opposite of \"open\"."
+      },
+      "answer": "closed",
+      "accept": [
+        "shut",
+        "close"
+      ],
+      "maxLength": 8,
+      "hint": "What do you do to a door when you leave?",
+      "explanation": "The opposite of open is closed (or shut).",
+      "skillTags": [
+        "english.synonyms-antonyms",
+        "english.spelling"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

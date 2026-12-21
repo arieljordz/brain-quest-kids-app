@@ -8,7 +8,7 @@ const Install = require('../models/Install');
 const LessonResult = require('../models/LessonResult');
 const Total = require('../models/Total');
 const { crystalCounts } = require('./statsService');
-const { ACHIEVEMENTS, listWorlds } = require('../config/content');
+const { listAchievements, listWorlds } = require('../config/content');
 const contentService = require('./contentService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -193,7 +193,11 @@ async function getDashboard(now = Date.now()) {
     perDay,
     worlds,
     hardest,
-    badges: ACHIEVEMENTS.map((b) => ({ id: b.id, name: b.name, installs: badges.get(b.id) ?? 0 })),
+    badges: listAchievements().map((b) => ({
+      id: b.id,
+      name: b.name,
+      installs: badges.get(b.id) ?? 0,
+    })),
     versions: versions.map((v) => ({ version: v._id, installs: v.installs, active30: v.active30 })),
     // The questions phones get (Phase 6.7a).
     content: contentService.summary(),

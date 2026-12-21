@@ -1,0 +1,337 @@
+{
+  "id": "hearthvale.l12",
+  "worldId": "hearthvale",
+  "title": "Handling Worry and Frustration",
+  "goal": "Worries and tricky tasks happen to everyone. Let us learn how to handle them!",
+  "grade": 3,
+  "skillTags": [
+    "life.handling-feelings"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "hearthvale.l12.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is frustration?"
+      },
+      "choices": [
+        {
+          "id": "c-feeling-upset-when-something-is-hard-or-not-working",
+          "text": "feeling upset when something is hard or not working"
+        },
+        {
+          "id": "c-feeling-very-sleepy",
+          "text": "feeling very sleepy"
+        },
+        {
+          "id": "c-feeling-full-after-lunch",
+          "text": "feeling full after lunch"
+        }
+      ],
+      "answer": "c-feeling-upset-when-something-is-hard-or-not-working",
+      "hint": "Like when a zip will not close.",
+      "explanation": "Frustration is feeling upset when something is hard or not working.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l12.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is a helpful thing to do when you feel worried?"
+      },
+      "choices": [
+        {
+          "id": "c-talk-to-someone-you-trust",
+          "text": "talk to someone you trust"
+        },
+        {
+          "id": "c-keep-it-all-inside",
+          "text": "keep it all inside"
+        },
+        {
+          "id": "c-stay-up-all-night",
+          "text": "stay up all night"
+        }
+      ],
+      "answer": "c-talk-to-someone-you-trust",
+      "hint": "Sharing a worry makes it lighter.",
+      "explanation": "Talking to someone you trust helps with worries.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l12.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "\"Butterflies in your tummy\" are often a sign of..."
+      },
+      "choices": [
+        {
+          "id": "c-feeling-nervous",
+          "text": "feeling nervous"
+        },
+        {
+          "id": "c-being-hungry-for-butterflies",
+          "text": "being hungry for butterflies"
+        },
+        {
+          "id": "c-having-a-cold",
+          "text": "having a cold"
+        }
+      ],
+      "answer": "c-feeling-nervous",
+      "hint": "It is a fluttery feeling before something big.",
+      "explanation": "A fluttery tummy is often a sign of feeling nervous.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l12.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it a helpful thought or an unhelpful thought?"
+      },
+      "targets": [
+        {
+          "id": "helpful",
+          "text": "Helpful"
+        },
+        {
+          "id": "unhelpful",
+          "text": "Unhelpful"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "\"I can try again.\"",
+          "target": "helpful"
+        },
+        {
+          "id": "i2",
+          "text": "\"Mistakes help me learn.\"",
+          "target": "helpful"
+        },
+        {
+          "id": "i3",
+          "text": "\"I can ask for help.\"",
+          "target": "helpful"
+        },
+        {
+          "id": "i4",
+          "text": "\"I am bad at everything.\"",
+          "target": "unhelpful"
+        },
+        {
+          "id": "i5",
+          "text": "\"I will never get it.\"",
+          "target": "unhelpful"
+        },
+        {
+          "id": "i6",
+          "text": "\"Everyone is better than me.\"",
+          "target": "unhelpful"
+        }
+      ],
+      "hint": "Helpful thoughts keep you going.",
+      "explanation": "Trying again, learning from mistakes and asking for help are helpful thoughts. The others make you feel worse.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l12.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Your puzzle is really hard, and you feel like giving up. What could you tell yourself?"
+      },
+      "choices": [
+        {
+          "id": "c-i-can-t-do-it-yet-but-i-can-keep-trying",
+          "text": "\"I can't do it yet, but I can keep trying.\""
+        },
+        {
+          "id": "c-i-quit-forever",
+          "text": "\"I quit forever.\""
+        },
+        {
+          "id": "c-nobody-could-ever-do-this",
+          "text": "\"Nobody could ever do this.\""
+        }
+      ],
+      "answer": "c-i-can-t-do-it-yet-but-i-can-keep-trying",
+      "hint": "The word \"yet\" is powerful.",
+      "explanation": "\"Not yet\" reminds you that you can get better with practice.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l12.a06",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the steps of a calm plan in order."
+      },
+      "items": [
+        {
+          "id": "i1-notice-the-feeling",
+          "text": "Notice the feeling."
+        },
+        {
+          "id": "i2-breathe-slowly",
+          "text": "Breathe slowly."
+        },
+        {
+          "id": "i3-think-of-a-choice",
+          "text": "Think of a choice."
+        },
+        {
+          "id": "i4-try-it-out",
+          "text": "Try it out."
+        }
+      ],
+      "hint": "First, notice how you feel.",
+      "explanation": "Notice the feeling, breathe slowly, think of a choice, then try it out.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l12.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Mistakes are..."
+      },
+      "choices": [
+        {
+          "id": "c-a-normal-part-of-learning",
+          "text": "a normal part of learning"
+        },
+        {
+          "id": "c-something-to-hide",
+          "text": "something to hide"
+        },
+        {
+          "id": "c-only-made-by-babies",
+          "text": "only made by babies"
+        }
+      ],
+      "answer": "c-a-normal-part-of-learning",
+      "hint": "Everyone makes them, even grown-ups.",
+      "explanation": "Mistakes are a normal part of learning.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l12.a08",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each trick to when it helps most."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "take a short break"
+          },
+          "right": {
+            "text": "when you are stuck and frustrated"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "make a plan"
+          },
+          "right": {
+            "text": "when a big task feels like too much"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "talk it over"
+          },
+          "right": {
+            "text": "when a worry will not go away"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "move your body"
+          },
+          "right": {
+            "text": "when you have lots of restless energy"
+          }
+        }
+      ],
+      "hint": "A plan helps with big tasks.",
+      "explanation": "Take a break when stuck, make a plan for big tasks, talk over worries and move when you are restless.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l12.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why does breaking a big job into small steps help?"
+      },
+      "choices": [
+        {
+          "id": "c-each-small-step-feels-easier-to-do",
+          "text": "Each small step feels easier to do."
+        },
+        {
+          "id": "c-it-makes-the-job-bigger",
+          "text": "It makes the job bigger."
+        },
+        {
+          "id": "c-it-makes-the-job-vanish",
+          "text": "It makes the job vanish."
+        }
+      ],
+      "answer": "c-each-small-step-feels-easier-to-do",
+      "hint": "Think of climbing stairs one step at a time.",
+      "explanation": "Small steps feel easier, so a big job feels less worrying.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l12.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Believing you can get better with practice is a growth m___.",
+        "speech": "Believing you can get better with practice is a growth... what? It starts with m."
+      },
+      "answer": "mindset",
+      "maxLength": 9,
+      "hint": "M-i-n-d-s-e-t.",
+      "explanation": "Believing you can grow with practice is a growth mindset.",
+      "skillTags": [
+        "life.handling-feelings"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "id": "hearthvale.l02",
+  "worldId": "hearthvale",
+  "title": "Calm-Down Tricks",
+  "goal": "When a big feeling comes, we can help our bodies feel calm again. Let us try some tricks!",
+  "grade": 1,
+  "skillTags": [
+    "life.calm-down",
+    "life.feelings"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l02.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You feel very angry. Which is a good way to calm down?"
+      },
+      "choices": [
+        {
+          "id": "c-take-slow-deep-breaths",
+          "text": "take slow, deep breaths"
+        },
+        {
+          "id": "c-shout-at-a-friend",
+          "text": "shout at a friend"
+        },
+        {
+          "id": "c-throw-your-toys",
+          "text": "throw your toys"
+        }
+      ],
+      "answer": "c-take-slow-deep-breaths",
+      "hint": "Breathe in slowly, then out slowly.",
+      "explanation": "Slow, deep breaths help your body calm down.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l02.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Smell the flower, then blow out the candle! What are you doing?"
+      },
+      "choices": [
+        {
+          "id": "c-breathing-slowly",
+          "text": "breathing slowly"
+        },
+        {
+          "id": "c-running-fast",
+          "text": "running fast"
+        },
+        {
+          "id": "c-singing-loudly",
+          "text": "singing loudly"
+        }
+      ],
+      "answer": "c-breathing-slowly",
+      "hint": "Smell in through your nose, blow out through your mouth.",
+      "explanation": "Pretending to smell a flower and blow out a candle helps you breathe slowly.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l02.a03",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Does it help you calm down?"
+      },
+      "targets": [
+        {
+          "id": "helps",
+          "text": "Helps"
+        },
+        {
+          "id": "not",
+          "text": "Does not help"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "deep breaths",
+          "target": "helps"
+        },
+        {
+          "id": "i2",
+          "text": "counting to ten",
+          "target": "helps"
+        },
+        {
+          "id": "i3",
+          "text": "a hug",
+          "target": "helps"
+        },
+        {
+          "id": "i4",
+          "text": "hitting",
+          "target": "not"
+        },
+        {
+          "id": "i5",
+          "text": "shouting at someone",
+          "target": "not"
+        },
+        {
+          "id": "i6",
+          "text": "kicking the door",
+          "target": "not"
+        }
+      ],
+      "hint": "Calm tricks are gentle and slow.",
+      "explanation": "Deep breaths, counting and a hug help. Hitting, shouting and kicking do not.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l02.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Why does counting slowly to ten help?"
+      },
+      "choices": [
+        {
+          "id": "c-it-gives-you-time-to-calm-down",
+          "text": "It gives you time to calm down."
+        },
+        {
+          "id": "c-it-makes-you-hungry",
+          "text": "It makes you hungry."
+        },
+        {
+          "id": "c-it-makes-the-problem-bigger",
+          "text": "It makes the problem bigger."
+        }
+      ],
+      "answer": "c-it-gives-you-time-to-calm-down",
+      "hint": "Counting slowly takes a little while.",
+      "explanation": "Counting slowly gives your body time to calm down before you act.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l02.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the calm-down steps in order."
+      },
+      "items": [
+        {
+          "id": "i1-stop",
+          "text": "Stop."
+        },
+        {
+          "id": "i2-take-a-deep-breath",
+          "text": "Take a deep breath."
+        },
+        {
+          "id": "i3-say-how-you-feel",
+          "text": "Say how you feel."
+        },
+        {
+          "id": "i4-find-a-way-to-fix-it",
+          "text": "Find a way to fix it."
+        }
+      ],
+      "hint": "First you stop what you are doing.",
+      "explanation": "Stop, breathe, say how you feel, then find a way to fix it.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l02.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Your tower fell down and you feel cross. What could you say?"
+      },
+      "choices": [
+        {
+          "id": "c-i-feel-cross-can-you-help-me",
+          "text": "\"I feel cross. Can you help me?\""
+        },
+        {
+          "id": "c-i-will-never-play-again",
+          "text": "\"I will never play again!\""
+        },
+        {
+          "id": "c-it-is-all-your-fault",
+          "text": "\"It is all your fault!\""
+        }
+      ],
+      "answer": "c-i-feel-cross-can-you-help-me",
+      "hint": "Say the feeling, then ask for help.",
+      "explanation": "Saying how you feel and asking for help is a calm way to handle it.",
+      "skillTags": [
+        "life.calm-down",
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l02.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Where is a good place to calm down?"
+      },
+      "choices": [
+        {
+          "id": "c-a-quiet-cozy-corner",
+          "text": "a quiet, cozy corner"
+        },
+        {
+          "id": "c-a-busy-noisy-room",
+          "text": "a busy, noisy room"
+        },
+        {
+          "id": "c-on-top-of-a-table",
+          "text": "on top of a table"
+        }
+      ],
+      "answer": "c-a-quiet-cozy-corner",
+      "hint": "Somewhere peaceful and safe.",
+      "explanation": "A quiet, cozy spot helps your body relax.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l02.a08",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each calm-down trick to what you do."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "breathing"
+          },
+          "right": {
+            "text": "breathe in and out slowly"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "counting"
+          },
+          "right": {
+            "text": "count slowly to ten"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "stretching"
+          },
+          "right": {
+            "text": "reach up high, then relax"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "talking"
+          },
+          "right": {
+            "text": "tell someone how you feel"
+          }
+        }
+      ],
+      "hint": "Stretching uses your arms and legs.",
+      "explanation": "Breathe slowly, count to ten, stretch up high, or talk to someone.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l02.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "After you calm down, what can you do about the problem?"
+      },
+      "choices": [
+        {
+          "id": "c-talk-about-it-and-find-a-fix",
+          "text": "Talk about it and find a fix."
+        },
+        {
+          "id": "c-hide-all-day",
+          "text": "Hide all day."
+        },
+        {
+          "id": "c-pretend-it-never-happened",
+          "text": "Pretend it never happened."
+        }
+      ],
+      "answer": "c-talk-about-it-and-find-a-fix",
+      "hint": "A calm mind is good at solving problems.",
+      "explanation": "Once you are calm, you can talk about the problem and fix it.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l02.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When you feel upset, take a deep b___.",
+        "speech": "When you feel upset, take a deep... what? It starts with b."
+      },
+      "answer": "breath",
+      "accept": [
+        "breathe",
+        "breaths"
+      ],
+      "maxLength": 9,
+      "hint": "B-r-e-a-t-h.",
+      "explanation": "Take a deep breath to calm down.",
+      "skillTags": [
+        "life.calm-down"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

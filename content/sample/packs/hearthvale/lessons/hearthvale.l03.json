@@ -1,0 +1,342 @@
+{
+  "id": "hearthvale.l03",
+  "worldId": "hearthvale",
+  "title": "Being a Good Friend",
+  "goal": "Good friends share, take turns and use kind words. Let us practice being a good friend!",
+  "grade": 1,
+  "skillTags": [
+    "life.friendship",
+    "life.calm-down"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l03.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which words are kind?"
+      },
+      "choices": [
+        {
+          "id": "c-well-done",
+          "text": "\"Well done!\""
+        },
+        {
+          "id": "c-go-away",
+          "text": "\"Go away!\""
+        },
+        {
+          "id": "c-you-are-too-slow",
+          "text": "\"You are too slow.\""
+        }
+      ],
+      "answer": "c-well-done",
+      "hint": "Kind words make people feel good.",
+      "explanation": "\"Well done!\" is kind. It makes someone feel good.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l03.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Your friend wants a turn on the swing. What can you do?"
+      },
+      "choices": [
+        {
+          "id": "c-take-turns",
+          "text": "take turns"
+        },
+        {
+          "id": "c-never-get-off",
+          "text": "never get off"
+        },
+        {
+          "id": "c-push-them-away",
+          "text": "push them away"
+        }
+      ],
+      "answer": "c-take-turns",
+      "hint": "You go, then they go.",
+      "explanation": "Taking turns means everyone gets to play.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l03.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You have two crayons and your friend has none. What can you do?"
+      },
+      "choices": [
+        {
+          "id": "c-share-a-crayon",
+          "text": "share a crayon"
+        },
+        {
+          "id": "c-hide-both-crayons",
+          "text": "hide both crayons"
+        },
+        {
+          "id": "c-laugh-at-them",
+          "text": "laugh at them"
+        }
+      ],
+      "answer": "c-share-a-crayon",
+      "hint": "Then you can both draw.",
+      "explanation": "Sharing a crayon means you can both draw together.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l03.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it kind or unkind?"
+      },
+      "targets": [
+        {
+          "id": "kind",
+          "text": "Kind"
+        },
+        {
+          "id": "unkind",
+          "text": "Unkind"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "sharing toys",
+          "target": "kind"
+        },
+        {
+          "id": "i2",
+          "text": "saying thank you",
+          "target": "kind"
+        },
+        {
+          "id": "i3",
+          "text": "helping someone up",
+          "target": "kind"
+        },
+        {
+          "id": "i4",
+          "text": "grabbing toys",
+          "target": "unkind"
+        },
+        {
+          "id": "i5",
+          "text": "calling names",
+          "target": "unkind"
+        },
+        {
+          "id": "i6",
+          "text": "leaving someone out",
+          "target": "unkind"
+        }
+      ],
+      "hint": "Kind things make others feel good.",
+      "explanation": "Sharing, saying thank you and helping are kind. Grabbing, calling names and leaving someone out are unkind.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l03.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Someone is sitting alone at playtime. What could you do?"
+      },
+      "choices": [
+        {
+          "id": "c-ask-them-to-play",
+          "text": "ask them to play"
+        },
+        {
+          "id": "c-pretend-not-to-see-them",
+          "text": "pretend not to see them"
+        },
+        {
+          "id": "c-tell-them-to-go-away",
+          "text": "tell them to go away"
+        }
+      ],
+      "answer": "c-ask-them-to-play",
+      "hint": "How would you feel if you were alone?",
+      "explanation": "Asking someone to play helps them feel welcome.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l03.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "You bumped into a friend by mistake. What do you say?"
+      },
+      "choices": [
+        {
+          "id": "c-sorry-are-you-ok",
+          "text": "\"Sorry, are you OK?\""
+        },
+        {
+          "id": "c-get-out-of-my-way",
+          "text": "\"Get out of my way!\""
+        },
+        {
+          "id": "c-nothing-at-all",
+          "text": "nothing at all"
+        }
+      ],
+      "answer": "c-sorry-are-you-ok",
+      "hint": "Show that you care.",
+      "explanation": "Saying sorry and checking they are OK shows you care.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l03.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match what happens to the kind thing to say."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "someone gives you a gift"
+          },
+          "right": {
+            "text": "\"Thank you!\""
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "you bump into someone"
+          },
+          "right": {
+            "text": "\"Sorry!\""
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "you want a turn"
+          },
+          "right": {
+            "text": "\"Can I have a turn, please?\""
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "a friend wins a game"
+          },
+          "right": {
+            "text": "\"Well played!\""
+          }
+        }
+      ],
+      "hint": "When someone wins, you can cheer for them.",
+      "explanation": "Say thank you for a gift, sorry for a bump, please for a turn and well played to a winner.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l03.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Two friends had an argument. Put the steps to fix it in order."
+      },
+      "items": [
+        {
+          "id": "i1-calm-down",
+          "text": "Calm down."
+        },
+        {
+          "id": "i2-listen-to-each-other",
+          "text": "Listen to each other."
+        },
+        {
+          "id": "i3-say-sorry",
+          "text": "Say sorry."
+        },
+        {
+          "id": "i4-play-together-again",
+          "text": "Play together again."
+        }
+      ],
+      "hint": "First, calm down.",
+      "explanation": "Calm down, listen to each other, say sorry, then play together again.",
+      "skillTags": [
+        "life.friendship",
+        "life.calm-down"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l03.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does a good listener do?"
+      },
+      "choices": [
+        {
+          "id": "c-looks-at-the-person-and-waits-for-a-turn-to-talk",
+          "text": "looks at the person and waits for a turn to talk"
+        },
+        {
+          "id": "c-talks-over-them",
+          "text": "talks over them"
+        },
+        {
+          "id": "c-walks-away",
+          "text": "walks away"
+        }
+      ],
+      "answer": "c-looks-at-the-person-and-waits-for-a-turn-to-talk",
+      "hint": "Listening means paying attention.",
+      "explanation": "A good listener looks at the person and waits for their turn to talk.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l03.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Giving some of what you have to a friend is s___.",
+        "speech": "Giving some of what you have to a friend is... what? It starts with s."
+      },
+      "answer": "sharing",
+      "accept": [
+        "share"
+      ],
+      "maxLength": 9,
+      "hint": "S-h-a-r-i-n-g.",
+      "explanation": "Giving some of what you have is sharing.",
+      "skillTags": [
+        "life.friendship"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

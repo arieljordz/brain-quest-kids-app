@@ -27,7 +27,7 @@ The same page is the **activity playground**: it lists every activity in the con
 
 ### Content
 
-The app bundles the JSON packs from `../content/` (Metro watches that folder, see `metro.config.js`). `src/content/packs.generated.js` lists the files; regenerate it from the repository root with `npm run content:index`. After changing `metro.config.js`, restart with `npx expo start -c`.
+The app bundles the JSON packs from `../content/` (Metro watches that folder, see `metro.config.js`), listed in `src/content/packs.generated.js`. Since Phase 6.7c those files are a download from the API in `.env` (`EXPO_PUBLIC_API_URL`), which git ignores: `npm start`, `npm run android`, `ios` and `web` download first and keep the last download if the API can't be reached; Expo's build servers download before every build (`eas-build-post-install`) and stop the build if that fails. On a fresh copy of the repo, run `npm run content:fetch` from the root once. Lessons, worlds, quests and badges published later reach phones by themselves (`src/content/updates.js`). After changing `metro.config.js`, restart with `npx expo start -c`.
 
 ## Scripts
 

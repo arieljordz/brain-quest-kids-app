@@ -11,7 +11,7 @@ const {
 } = require('../achievements');
 
 const ALL = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '../../content/global/achievements.json'), 'utf8'),
+  fs.readFileSync(path.join(__dirname, '../../content/sample/global/achievements.json'), 'utf8'),
 );
 const ids = (list) => list.map((a) => a.id);
 const worlds = [

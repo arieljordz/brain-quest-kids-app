@@ -144,7 +144,10 @@ describe('results and the dashboard with published releases', () => {
       { version: 2, source: 'publish', lessons: [entry(l01v2)] },
     ]);
     const d = await getDashboard();
-    expect(d.content).toMatchObject({ release: 2, worlds: 1, lessons: 2, questions: 20 });
+    // The whole content counts: published lessons, the rest from the content folder (the sample).
+    expect(d.content).toMatchObject({ release: 2, worlds: 5, lessons: 49, questions: 490 });
+    expect(d.content.quests).toBe(45);
+    expect(d.content.badges).toBe(25);
     const numeria = d.worlds.find((w) => w.id === 'numeria');
     expect(numeria.lessons[0].title).toBe('Counting to 20, fixed');
   });
@@ -152,6 +155,6 @@ describe('results and the dashboard with published releases', () => {
   it('says when nothing is published', async () => {
     await contentService.ensureFresh({ force: true });
     const d = await getDashboard();
-    expect(d.content).toMatchObject({ release: 0, lessons: 0 });
+    expect(d.content).toMatchObject({ release: 0, lessons: 49 });
   });
 });

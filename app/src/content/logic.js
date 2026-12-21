@@ -1,7 +1,8 @@
-// Pure rules for lessons downloaded from the server (Phase 6.7a): no React Native imports, so they
-// run in plain Node tests. The download and the saved copy live in content/updates.js.
+// Pure rules for content downloaded from the server (Phases 6.7a–6.7c): no React Native imports,
+// so they run in plain Node tests. The download and the saved copy live in content/updates.js.
 
 import { CONTENT_FORMAT, formatOf } from '../../../shared/content.js';
+import { worldPaths } from '../../../shared/paths.js';
 
 export { CONTENT_FORMAT };
 
@@ -46,32 +47,113 @@ export function cleanLesson(lesson, bundled) {
   return lesson;
 }
 
+const isWhole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+const idsOf = (list) => list.map((x) => x?.id);
+const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
+const isSpot = (n) => typeof n === 'number' && n >= 0 && n <= 1;
+const COLOR = /^#[0-9a-fA-F]{6}$/;
+
 /**
- * The saved lessons after a download: `{ release, lessons }`, or null if the answer isn't usable.
- * Lessons that fail `cleanLesson` are skipped (the phone keeps the version it has). An answer
- * from a server behind the phone (its history was reset) holds every lesson, so it replaces the
- * saved ones.
+ * A downloaded world if the phone can use it, else null (Phase 6.7c). Its text, colors and map
+ * spots may change; its paths and lessons may not (a new lesson needs a new app build), so they
+ * must match the built-in world, in the same order.
  */
-export function applyUpdate(saved, answer, bundledLesson) {
-  if (!isObject(answer) || !Number.isInteger(answer.release) || answer.release < 0) return null;
-  if (!Array.isArray(answer.lessons)) return null;
-  const lessons = answer.release < saved.release ? {} : { ...saved.lessons };
-  for (const lesson of answer.lessons) {
-    const clean = cleanLesson(lesson, bundledLesson(lesson?.id));
-    if (clean) lessons[clean.id] = clean;
+export function cleanWorld(world, bundled) {
+  if (!isObject(world) || !bundled || world.id !== bundled.id) return null;
+  if (!isText(world.name, 60)) return null;
+  if (world.description !== undefined && !isText(world.description, 300)) return null;
+  if (!isObject(world.guide) || !isText(world.guide.name, 40)) return null;
+  if (!isObject(world.theme)) return null;
+  if (!COLOR.test(world.theme.primaryColor) || !COLOR.test(world.theme.secondaryColor)) return null;
+  const paths = worldPaths(world);
+  const builtIn = worldPaths(bundled);
+  if (!sameIds(idsOf(paths), idsOf(builtIn))) return null;
+  for (let i = 0; i < paths.length; i += 1) {
+    const { lessons } = paths[i];
+    if (!Array.isArray(lessons) || !sameIds(idsOf(lessons), idsOf(builtIn[i].lessons))) {
+      return null;
+    }
+    if (!lessons.every((l) => isSpot(l.x) && isSpot(l.y))) return null;
   }
-  return { release: answer.release, lessons };
+  return world;
+}
+
+/** Downloaded quests if usable: the same quests as built in (text, goals and XP may change). */
+export function cleanQuests(quests, bundled) {
+  if (!Array.isArray(quests) || !Array.isArray(bundled)) return null;
+  if (!sameIds(idsOf(quests), idsOf(bundled))) return null;
+  const ok = quests.every(
+    (q) =>
+      isObject(q) &&
+      isText(q.title, 80) &&
+      isObject(q.goal) &&
+      isText(q.goal.type, 40) &&
+      (q.goal.count === undefined || isWhole(q.goal.count, 1, 100)) &&
+      (q.rewards === undefined || (isObject(q.rewards) && isWhole(q.rewards.xp ?? 0, 0, 1000))),
+  );
+  return ok ? quests : null;
+}
+
+/** Downloaded badges if usable: the same badges as built in (text and rules may change). */
+export function cleanAchievements(list, bundled) {
+  if (!Array.isArray(list) || !Array.isArray(bundled)) return null;
+  if (!sameIds(idsOf(list), idsOf(bundled))) return null;
+  const ok = list.every(
+    (a) => isObject(a) && isText(a.name, 60) && isObject(a.rule) && isText(a.rule.type, 40),
+  );
+  return ok ? list : null;
 }
 
 /**
- * The saved lessons when the app starts: a newer app build has its own, newer lessons built in,
- * so lessons saved from an older release are dropped.
+ * A downloaded document (key → data) if the phone can use it, else null. Only what the app shows
+ * is kept: worlds, quests and badges (skill names and avatars are for the server and the editor).
+ */
+export function cleanDocument(key, data, bundled) {
+  if (typeof key !== 'string') return null;
+  if (key.startsWith('world:')) return cleanWorld(data, bundled);
+  if (key.startsWith('quests:')) return cleanQuests(data, bundled);
+  if (key === 'achievements') return cleanAchievements(data, bundled);
+  return null;
+}
+
+/**
+ * The saved content after a download: `{ release, lessons, documents }`, or null if the answer
+ * isn't usable. Anything that fails its check is skipped (the phone keeps the version it has). An
+ * answer from a server behind the phone (its history was reset) holds everything, so it replaces
+ * what is saved. `bundled` is `{ lesson(id), document(key) }`: the built-in versions.
+ */
+export function applyUpdate(saved, answer, bundled) {
+  if (!isObject(answer) || !Number.isInteger(answer.release) || answer.release < 0) return null;
+  if (!Array.isArray(answer.lessons)) return null;
+  const reset = answer.release < saved.release;
+  const lessons = reset ? {} : { ...saved.lessons };
+  const documents = reset ? {} : { ...(saved.documents ?? {}) };
+  for (const lesson of answer.lessons) {
+    const clean = cleanLesson(lesson, bundled.lesson(lesson?.id));
+    if (clean) lessons[clean.id] = clean;
+  }
+  if (isObject(answer.documents)) {
+    for (const [key, data] of Object.entries(answer.documents)) {
+      const clean = cleanDocument(key, data, bundled.document(key));
+      if (clean) documents[key] = clean;
+    }
+  }
+  return { release: answer.release, lessons, documents };
+}
+
+/**
+ * The saved content when the app starts: a newer app build has its own, newer content built in,
+ * so what was saved from an older release is dropped.
  */
 export function startingState(saved, bundledRelease) {
   if (!saved || !Number.isInteger(saved.release) || saved.release < bundledRelease) {
-    return { release: bundledRelease, lessons: {} };
+    return { release: bundledRelease, lessons: {}, documents: {} };
   }
-  return { release: saved.release, lessons: isObject(saved.lessons) ? saved.lessons : {} };
+  return {
+    release: saved.release,
+    lessons: isObject(saved.lessons) ? saved.lessons : {},
+    documents: isObject(saved.documents) ? saved.documents : {},
+  };
 }
 
 /** How long after the last check coming back to the app checks again. */

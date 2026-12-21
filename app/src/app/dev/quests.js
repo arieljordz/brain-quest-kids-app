@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, Stack } from 'expo-router';
 import { Button, Card, Screen, Text } from '../../components';
-import { ACHIEVEMENTS } from '../../achievements';
+import { listAchievements } from '../../achievements';
 import { applyLessonRun } from '../../lesson/progress';
 import QuestCard from '../../quests/QuestCard';
 import QuestComplete from '../../quests/QuestComplete';
@@ -67,7 +67,7 @@ export default function DevQuests() {
   const finish = (lessonId, attempts) => {
     const world = { lessonIds: WORLD.lessons.map((l) => l.id), quests: QUESTS };
     const result = applyLessonRun(progress, lessonId, attempts, world, Date.now(), {
-      achievements: ACHIEVEMENTS,
+      achievements: listAchievements(),
       worlds: [{ id: WORLD.id, lessonIds: world.lessonIds }],
     });
     setProgress(result.progress);

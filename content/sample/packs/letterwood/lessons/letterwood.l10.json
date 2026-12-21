@@ -1,0 +1,297 @@
+{
+  "id": "letterwood.l10",
+  "worldId": "letterwood",
+  "title": "Spelling Spells",
+  "goal": "Scribble's quill writes magic words. Spell them right to light the last crystal!",
+  "grade": 2,
+  "skillTags": [
+    "english.spelling",
+    "english.cvc-words"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l10.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the right spelling?",
+        "speech": "Which is the right spelling of fish?"
+      },
+      "stimulus": {
+        "text": "🐟",
+        "speech": "fish"
+      },
+      "choices": [
+        {
+          "id": "c-fish",
+          "text": "fish",
+          "speech": "this word"
+        },
+        {
+          "id": "c-fesh",
+          "text": "fesh",
+          "speech": "this word"
+        },
+        {
+          "id": "c-fich",
+          "text": "fich",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-fish",
+      "hint": "Fish ends with sh, like shh.",
+      "explanation": "F-i-s-h spells fish.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l10.a02",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Spell the word for this picture.",
+        "speech": "Spell the word hat."
+      },
+      "stimulus": {
+        "text": "🎩",
+        "speech": "hat"
+      },
+      "answer": "hat",
+      "maxLength": 5,
+      "hint": "Say hat slowly: h-a-t.",
+      "explanation": "H-a-t spells hat.",
+      "skillTags": [
+        "english.spelling",
+        "english.cvc-words"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l10.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the right spelling?",
+        "speech": "Which is the right spelling of frog?"
+      },
+      "stimulus": {
+        "text": "🐸",
+        "speech": "frog"
+      },
+      "choices": [
+        {
+          "id": "c-frog",
+          "text": "frog",
+          "speech": "this word"
+        },
+        {
+          "id": "c-frogg",
+          "text": "frogg",
+          "speech": "this word"
+        },
+        {
+          "id": "c-frug",
+          "text": "frug",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-frog",
+      "hint": "Say frog slowly: f-r-o-g. Four sounds, four letters.",
+      "explanation": "F-r-o-g spells frog.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l10.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the letters in order to spell ship."
+      },
+      "stimulus": {
+        "text": "🚢",
+        "speech": "ship"
+      },
+      "items": [
+        {
+          "id": "i1-s",
+          "text": "s"
+        },
+        {
+          "id": "i2-h",
+          "text": "h"
+        },
+        {
+          "id": "i3-i",
+          "text": "i"
+        },
+        {
+          "id": "i4-p",
+          "text": "p"
+        }
+      ],
+      "hint": "Ship starts with sh.",
+      "explanation": "S, h, i, p spells ship.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l10.a05",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Spell the word for this picture.",
+        "speech": "Spell the word bed."
+      },
+      "stimulus": {
+        "text": "🛏️",
+        "speech": "bed"
+      },
+      "answer": "bed",
+      "maxLength": 5,
+      "hint": "Say bed slowly: b-e-d.",
+      "explanation": "B-e-d spells bed.",
+      "skillTags": [
+        "english.spelling",
+        "english.cvc-words"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l10.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which letters start the word for this picture? __ip",
+        "speech": "Which two letters start the word ship?"
+      },
+      "stimulus": {
+        "text": "🚢",
+        "speech": "ship"
+      },
+      "choices": [
+        {
+          "id": "c-sh",
+          "text": "sh",
+          "speech": "these letters"
+        },
+        {
+          "id": "c-ch",
+          "text": "ch",
+          "speech": "these letters"
+        },
+        {
+          "id": "c-th",
+          "text": "th",
+          "speech": "these letters"
+        }
+      ],
+      "answer": "c-sh",
+      "hint": "Ship starts with the shh sound, like when you ask for quiet.",
+      "explanation": "S and h together make the sh sound: ship.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l10.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is spelled right?",
+        "speech": "Which is the right spelling of tree?"
+      },
+      "stimulus": {
+        "text": "🌳",
+        "speech": "tree"
+      },
+      "choices": [
+        {
+          "id": "c-tree",
+          "text": "tree",
+          "speech": "this word"
+        },
+        {
+          "id": "c-tre",
+          "text": "tre",
+          "speech": "this word"
+        },
+        {
+          "id": "c-trea",
+          "text": "trea",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-tree",
+      "hint": "Tree ends with two e letters.",
+      "explanation": "T-r-e-e spells tree.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l10.a08",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Spell the word for this picture.",
+        "speech": "Spell the word milk."
+      },
+      "stimulus": {
+        "text": "🥛",
+        "speech": "milk"
+      },
+      "answer": "milk",
+      "maxLength": 6,
+      "hint": "Say milk slowly: m-i-l-k.",
+      "explanation": "M-i-l-k spells milk.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l10.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Spell the word for this picture.",
+        "speech": "Spell the word duck."
+      },
+      "stimulus": {
+        "text": "🦆",
+        "speech": "duck"
+      },
+      "answer": "duck",
+      "maxLength": 6,
+      "hint": "Duck ends with two letters that make one k sound: c and k.",
+      "explanation": "D-u-c-k spells duck.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l10.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Listen, then spell the word.",
+        "speech": "Spell the word jump."
+      },
+      "answer": "jump",
+      "maxLength": 6,
+      "hint": "Say jump slowly: j-u-m-p.",
+      "explanation": "J-u-m-p spells jump.",
+      "skillTags": [
+        "english.spelling"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

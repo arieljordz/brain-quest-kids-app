@@ -52,7 +52,7 @@ The API listens on all network interfaces, so a phone on the same Wi-Fi can reac
 | `npm test`       | Run all tests against an in-memory MongoDB |
 | `npm run lint`   | ESLint                                     |
 | `npm run format` | Format with Prettier                       |
-| `npm run content -- <command>` | Question releases in Atlas: `status`, `publish [--dry-run] [--note "..."]`, `rollback <release>`, `pull` (below) |
+| `npm run content -- <command>` | Content releases in Atlas: `status`, `publish [--dry-run] [--note "..."]`, `rollback <release>`, `pull` (below) |
 
 ### Test database
 
@@ -78,16 +78,16 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 
 **Clean-up:** an install not played for 12 months is deleted with its lesson results, when the server starts and then daily. Its counts go into the `totals` collection first, so group numbers and the dashboard never drop.
 
-## Question releases (Phase 6.7a)
+## Content releases (Phases 6.7a–6.7c)
 
-The lessons live in the `contentreleases` collection: release 1 holds every lesson, and each later release only the lessons it changed. The server loads them into memory and looks for a newer release at most every 30 seconds; with no release, it uses the lessons in `content/`.
+All game content lives in the `contentreleases` collection: lessons, worlds, quest lists, badges, skill names and avatars. Each release holds only what it changed (release 1 held every lesson, release 5 the rest). The server loads them into memory before it starts and looks for a newer release at most every 30 seconds. Anything not published yet comes from the content folder (`CONTENT_DIR`, or the repo's `content/`), which on Render holds only `manifest.json` (the world order). Tests use `content/sample/`.
 
 - `npm run content -- status`: the release phones get, its totals and the last 10 releases.
-- `npm run content -- publish`: runs the content checks, then publishes the lessons in `content/` that differ from Atlas as a new release. `--dry-run` only lists them; `--note` adds a note.
-- `npm run content -- rollback <release>`: a new release that brings every lesson back to how it was in `<release>`, then pulls it into `content/`.
-- `npm run content -- pull`: writes the published lessons into `content/` (only files that differ).
+- `npm run content -- pull`: writes everything published into `content/` (only files that differ). Do this before you edit.
+- `npm run content -- publish`: runs the content checks, then publishes whatever in `content/` differs from Atlas as a new release. `--dry-run` only lists it; `--note` adds a note.
+- `npm run content -- rollback <release>`: a new release that brings everything back to how it was in `<release>`, then pulls it into `content/`.
 
-Publish, roll back and pull write `content/release.json` and rebuild the app's pack index, so an app built afterwards starts from that release. Commit those files.
+Publish, roll back and pull write `content/release.json` and rebuild the app's pack index. Nothing to commit: git ignores the content files. Quests and badges keep their IDs (edit them; don't add or remove), and a world keeps its lessons: phones refuse a download that changes those, since that needs a new app build.
 
 ## The question editor (Phase 6.7b)
 
@@ -98,7 +98,7 @@ Open **Edit questions** on the dashboard, or `/dashboard/questions`. It uses the
 3. **Preview** shows the question; **Save draft** runs every content check (also Hearthvale's avoided words) and refuses to save until they pass. Phones never see drafts. **Discard** puts back what phones have.
 4. **Review and publish** lists every draft and sends them all to phones as one release. **History** lists every release, and **Roll back** brings every lesson back to an earlier one, as a new release.
 
-The editor changes Atlas only. Before building the app, run `npm run content -- pull` so `content/` has the published questions, and commit them. `npm run content -- publish` refuses to run until you have, so it never undoes the editor's changes.
+The editor changes Atlas only. App builds download the published content, so there is nothing to copy back. Before editing files in `content/`, run `npm run content -- pull`: `npm run content -- publish` refuses to run until you have, so it never undoes the editor's changes.
 
 ## The owner's dashboard
 

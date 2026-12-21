@@ -1,0 +1,352 @@
+{
+  "id": "letterwood.l08",
+  "worldId": "letterwood",
+  "title": "Things and Actions",
+  "goal": "Nouns are things and verbs are actions. Help Scribble sort them out!",
+  "grade": 2,
+  "skillTags": [
+    "english.nouns",
+    "english.verbs"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "letterwood.l08.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is a noun? A noun is a person, animal, place or thing."
+      },
+      "choices": [
+        {
+          "id": "c-dog",
+          "text": "dog"
+        },
+        {
+          "id": "c-run",
+          "text": "run"
+        },
+        {
+          "id": "c-jump",
+          "text": "jump"
+        }
+      ],
+      "answer": "c-dog",
+      "hint": "Which word is an animal?",
+      "explanation": "Dog is a noun. It is an animal.",
+      "skillTags": [
+        "english.nouns"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l08.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word is a verb? A verb is an action, something you do."
+      },
+      "choices": [
+        {
+          "id": "c-jump",
+          "text": "jump"
+        },
+        {
+          "id": "c-cat",
+          "text": "cat"
+        },
+        {
+          "id": "c-tree",
+          "text": "tree"
+        }
+      ],
+      "answer": "c-jump",
+      "hint": "Which one can you do?",
+      "explanation": "Jump is a verb. It is something you do.",
+      "skillTags": [
+        "english.verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l08.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which verb goes with this picture?"
+      },
+      "stimulus": {
+        "text": "🏊",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-swim",
+          "text": "swim"
+        },
+        {
+          "id": "c-sleep",
+          "text": "sleep"
+        },
+        {
+          "id": "c-read",
+          "text": "read"
+        }
+      ],
+      "answer": "c-swim",
+      "hint": "Look at the water.",
+      "explanation": "The picture shows someone who can swim.",
+      "skillTags": [
+        "english.verbs"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l08.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Sort the words: noun or verb?"
+      },
+      "targets": [
+        {
+          "id": "noun",
+          "text": "Noun (thing)"
+        },
+        {
+          "id": "verb",
+          "text": "Verb (action)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "ball",
+          "target": "noun"
+        },
+        {
+          "id": "i2",
+          "text": "swim",
+          "target": "verb"
+        },
+        {
+          "id": "i3",
+          "text": "girl",
+          "target": "noun"
+        },
+        {
+          "id": "i4",
+          "text": "sing",
+          "target": "verb"
+        },
+        {
+          "id": "i5",
+          "text": "school",
+          "target": "noun"
+        },
+        {
+          "id": "i6",
+          "text": "eat",
+          "target": "verb"
+        }
+      ],
+      "hint": "Can you do it? Then it is a verb.",
+      "explanation": "Ball, girl and school are nouns. Swim, sing and eat are verbs.",
+      "skillTags": [
+        "english.nouns",
+        "english.verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l08.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Find the verb: The frog jumps.",
+        "speech": "Find the verb in this sentence. The frog jumps."
+      },
+      "choices": [
+        {
+          "id": "c-the",
+          "text": "The"
+        },
+        {
+          "id": "c-frog",
+          "text": "frog"
+        },
+        {
+          "id": "c-jumps",
+          "text": "jumps"
+        }
+      ],
+      "answer": "c-jumps",
+      "hint": "What does the frog do?",
+      "explanation": "Jumps is the verb. It tells what the frog does.",
+      "skillTags": [
+        "english.verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l08.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Find the noun: A bird sings loudly.",
+        "speech": "Find the noun in this sentence. A bird sings loudly."
+      },
+      "choices": [
+        {
+          "id": "c-bird",
+          "text": "bird"
+        },
+        {
+          "id": "c-sings",
+          "text": "sings"
+        },
+        {
+          "id": "c-loudly",
+          "text": "loudly"
+        }
+      ],
+      "answer": "c-bird",
+      "hint": "Which word is an animal?",
+      "explanation": "Bird is the noun. Sings is the verb.",
+      "skillTags": [
+        "english.nouns"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l08.a07",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each animal to what it does."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "dog"
+          },
+          "right": {
+            "text": "barks"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "bird"
+          },
+          "right": {
+            "text": "flies"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "fish"
+          },
+          "right": {
+            "text": "swims"
+          }
+        }
+      ],
+      "hint": "Think about each animal. What can it do?",
+      "explanation": "A dog barks, a bird flies and a fish swims.",
+      "skillTags": [
+        "english.nouns",
+        "english.verbs"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l08.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Nouns can be people, animals or places. Sort them!"
+      },
+      "targets": [
+        {
+          "id": "person",
+          "text": "Person"
+        },
+        {
+          "id": "animal",
+          "text": "Animal"
+        },
+        {
+          "id": "place",
+          "text": "Place"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "teacher",
+          "target": "person"
+        },
+        {
+          "id": "i2",
+          "text": "cat",
+          "target": "animal"
+        },
+        {
+          "id": "i3",
+          "text": "park",
+          "target": "place"
+        },
+        {
+          "id": "i4",
+          "text": "baby",
+          "target": "person"
+        },
+        {
+          "id": "i5",
+          "text": "horse",
+          "target": "animal"
+        },
+        {
+          "id": "i6",
+          "text": "school",
+          "target": "place"
+        }
+      ],
+      "hint": "Is it someone, an animal, or somewhere you can go?",
+      "explanation": "Teacher and baby are people. Cat and horse are animals. Park and school are places.",
+      "skillTags": [
+        "english.nouns"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l08.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Type the verb in this sentence: Sam can kick the ball."
+      },
+      "answer": "kick",
+      "maxLength": 6,
+      "hint": "What can Sam do to the ball?",
+      "explanation": "Kick is the verb. It is what Sam does.",
+      "skillTags": [
+        "english.verbs"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l08.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Type the noun in this sentence: The cake is sweet."
+      },
+      "answer": "cake",
+      "maxLength": 6,
+      "hint": "Which word is a thing you can eat?",
+      "explanation": "Cake is the noun. It is a thing.",
+      "skillTags": [
+        "english.nouns"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

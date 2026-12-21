@@ -1,19 +1,26 @@
-// Content loader: the JSON packs in content/, bundled with the app (MVP, SRS §6).
-// Files are listed in packs.generated.js, which `npm run content:index` writes. Lessons changed
-// on the server since this build come from content/updates.js (Phase 6.7a).
+// Content loader (SRS §6). The app is built with the content of one release, downloaded from the
+// API before the build (Phase 6.7c) and listed in packs.generated.js. Lessons, worlds, quests and
+// badges changed on the server since then come from content/updates.js (Phases 6.7a–6.7c).
 import { allLessonIds } from '../../../shared/paths.js';
-import { assets, lessons, manifest, quests, worlds } from './packs.generated';
+import { achievements, assets, lessons, manifest, quests, worlds } from './packs.generated';
 import { useContentStore } from './updates';
 
 export { manifest };
 
+const downloaded = (key) => useContentStore.getState().documents?.[key];
+
 /** Worlds in world-select order. */
 export function listWorlds() {
-  return manifest.worlds.map((id) => worlds[id]).filter(Boolean);
+  return manifest.worlds.map(getWorld).filter(Boolean);
 }
 
 export function getWorld(worldId) {
-  return worlds[worldId] ?? null;
+  return downloaded(`world:${worldId}`) ?? worlds[worldId] ?? null;
+}
+
+/** Every badge, in trophy-room order (GDD §11). */
+export function listAchievements() {
+  return downloaded('achievements') ?? achievements;
 }
 
 /** The newest version of a lesson the phone has: downloaded, or built in. */
@@ -21,8 +28,11 @@ export function getLesson(lessonId) {
   return useContentStore.getState().lessons[lessonId] ?? lessons[lessonId] ?? null;
 }
 
-/** Re-renders when downloaded lessons change, for screens that list lessons. */
-export const useLessonUpdates = () => useContentStore((s) => s.lessons);
+/**
+ * Re-renders when downloaded content changes, for screens that show worlds, lessons, quests or
+ * badges. Returns the release the phone has, which changes with every update.
+ */
+export const useContentUpdates = () => useContentStore((s) => s.release);
 
 // The lesson being played keeps the version it started with, even if a newer one downloads
 // meanwhile (Phase 6.7a): its activities, results and rewards must match.
@@ -39,7 +49,7 @@ export function getPlayedLesson(lessonId) {
 }
 
 export function getQuests(worldId) {
-  return quests[worldId] ?? [];
+  return downloaded(`quests:${worldId}`) ?? quests[worldId] ?? [];
 }
 
 /** "numeria.l01.a03" → "numeria.l01" */
@@ -60,7 +70,7 @@ export function getActivity(activityId) {
 /** Every activity in every lesson, in pack order. Used by the dev playground. */
 export function listActivities() {
   return manifest.worlds.flatMap((worldId) =>
-    allLessonIds(worlds[worldId]).flatMap((id) => lessons[id]?.activities ?? []),
+    allLessonIds(getWorld(worldId)).flatMap((id) => getLesson(id)?.activities ?? []),
   );
 }
 

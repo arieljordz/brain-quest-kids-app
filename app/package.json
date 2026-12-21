@@ -28,10 +28,15 @@
     "zustand": "^5.1.0"
   },
   "scripts": {
+    "prestart": "node ../content/scripts/fetch.js --soft",
     "start": "expo start",
+    "preandroid": "node ../content/scripts/fetch.js --soft",
     "android": "expo run:android",
+    "preios": "node ../content/scripts/fetch.js --soft",
     "ios": "expo run:ios",
+    "preweb": "node ../content/scripts/fetch.js --soft",
     "web": "expo start --web",
+    "eas-build-post-install": "node ../content/scripts/fetch.js",
     "lint": "expo lint",
     "format": "prettier --write \"src/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.js\"",

@@ -6,14 +6,33 @@
  * back is a release too). A lesson's published version is the one in the newest release that has
  * it. Plain functions, used by the API (to serve and check lessons) and its scripts.
  *
- * A release: `{ version, lessons: [{ lessonId, worldId, format, lesson }] }`.
+ * Since Phase 6.7c releases also hold the rest of the content as "documents": each world, each
+ * world's quests, and the badge, skill and avatar lists, keyed "world:<id>", "quests:<worldId>",
+ * "achievements", "skills" and "avatars". A document's published version works like a lesson's.
+ *
+ * A release: `{ version, lessons: [{ lessonId, worldId, format, lesson }],
+ *   documents: [{ key, format, data }] }`.
  */
 
 /**
- * The question format this code understands. A later phase that changes how lessons are written
- * (e.g. question pools) raises it, and phones on an older app keep getting lessons they can show.
+ * The content format this code understands. Format 1 is lessons only (Phase 6.7a); format 2 adds
+ * the documents (6.7c). Phones send theirs and get only what they can use, so an older app keeps
+ * getting lessons and never a world or quest list it can't read. A later change to how lessons
+ * are written (e.g. question pools) raises it again.
  */
-const CONTENT_FORMAT = 1;
+const CONTENT_FORMAT = 2;
+
+/** The format documents were added in. */
+const DOCUMENT_FORMAT = 2;
+
+/** The key of every document kind, and what it holds. */
+const DOCUMENT_KEYS = {
+  achievements: 'achievements',
+  skills: 'skills',
+  avatars: 'avatars',
+  world: (worldId) => `world:${worldId}`,
+  quests: (worldId) => `quests:${worldId}`,
+};
 
 /** A lesson's format: `lesson.format`, or 1 for lessons written before formats existed. */
 const formatOf = (lesson) =>
@@ -40,13 +59,28 @@ function publishedLessons(releases, { format = Infinity, upTo = Infinity } = {})
   return lessons;
 }
 
+/**
+ * The published documents: key → `{ data, format, version }`, like publishedLessons.
+ */
+function publishedDocuments(releases, { format = Infinity, upTo = Infinity } = {}) {
+  const documents = new Map();
+  for (const release of sortReleases(releases)) {
+    if (release.version > upTo) break;
+    for (const entry of release.documents ?? []) {
+      if (entry.format > format) continue;
+      documents.set(entry.key, { data: entry.data, format: entry.format, version: release.version });
+    }
+  }
+  return documents;
+}
+
 /** The newest release number, or 0 when there is none. */
 const latestVersion = (releases) => releases.reduce((max, r) => Math.max(max, r.version), 0);
 
 /**
  * What a phone needs to catch up: `{ release, lessons }`, with the lessons changed after release
- * `since` in a format the phone understands. A phone ahead of the server (the history was reset)
- * gets every lesson.
+ * `since` in a format the phone understands, and for format 2 and up `documents` too: an object,
+ * key → data. A phone ahead of the server (the history was reset) gets everything.
  */
 function updateFor(releases, { since = 0, format = CONTENT_FORMAT } = {}) {
   const release = latestVersion(releases);
@@ -57,7 +91,11 @@ function updateFor(releases, { since = 0, format = CONTENT_FORMAT } = {}) {
     if (entry.version > from) lessons.push(entry.lesson);
   }
   lessons.sort((a, b) => a.id.localeCompare(b.id));
-  return { release, lessons };
+  if (format < DOCUMENT_FORMAT) return { release, lessons };
+  const documents = {};
+  const docs = [...publishedDocuments(releases, { format })].sort(([a], [b]) => a.localeCompare(b));
+  for (const [key, entry] of docs) if (entry.version > from) documents[key] = entry.data;
+  return { release, lessons, documents };
 }
 
 /**
@@ -105,12 +143,27 @@ function changedEntries(published, wanted) {
   return entries.sort((a, b) => a.lessonId.localeCompare(b.lessonId));
 }
 
+/** The documents in `wanted` (key → data) that differ from the published ones, as entries. */
+function changedDocuments(published, wanted) {
+  const entries = [];
+  for (const [key, data] of wanted) {
+    const now = published.get(key);
+    if (now && sameLesson(now.data, data)) continue;
+    entries.push({ key, format: DOCUMENT_FORMAT, data });
+  }
+  return entries.sort((a, b) => a.key.localeCompare(b.key));
+}
+
 const sortReleases = (releases) => [...releases].sort((a, b) => a.version - b.version);
 
 module.exports = {
   CONTENT_FORMAT,
+  DOCUMENT_FORMAT,
+  DOCUMENT_KEYS,
   formatOf,
   publishedLessons,
+  publishedDocuments,
+  changedDocuments,
   latestVersion,
   updateFor,
   activityListsByLesson,

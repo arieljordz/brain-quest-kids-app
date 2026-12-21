@@ -1,108 +1,115 @@
 'use strict';
 /**
- * Read-only game content the API needs, loaded once from the repo's content/ folder: the worlds,
- * lessons and quests results are re-checked against, the badges, and the names the owner's
- * dashboard shows (SRS §7).
+ * The game content the API uses (SRS §7): the worlds, lessons and quests results are re-checked
+ * against, the badges, and the names the owner's dashboard shows.
+ *
+ * Since Phase 6.7c the content lives in MongoDB Atlas: services/contentService loads the releases
+ * and hands the result to `useContentSet`. Until something is published (a new database, tests)
+ * it comes from the content folder: CONTENT_DIR, or the repo's content/ (git ignores the downloaded
+ * files in it). The world order always comes from that folder's manifest.json.
  */
-const fs = require('node:fs');
 const path = require('node:path');
 const { allLessonIds } = require('../../../shared/paths');
+const { readContentSet } = require('../../../content/scripts/contentSet');
 
-const CONTENT_DIR = path.join(__dirname, '..', '..', '..', 'content');
-const PACKS_DIR = path.join(CONTENT_DIR, 'packs');
-
-const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
-
-/** Every badge, in content order (content/global/achievements.json, GDD §11). */
-const ACHIEVEMENTS = readJson(CONTENT_DIR, 'global', 'achievements.json').map((a) => ({
-  id: a.id,
-  name: a.name,
-}));
-const ACHIEVEMENT_IDS = new Set(ACHIEVEMENTS.map((a) => a.id));
-
-/** World IDs in the order the game lists them (content/manifest.json). */
-const WORLD_ORDER = readJson(CONTENT_DIR, 'manifest.json').worlds;
+const CONTENT_DIR = process.env.CONTENT_DIR
+  ? path.resolve(process.env.CONTENT_DIR)
+  : path.join(__dirname, '..', '..', '..', 'content');
 
 /**
  * Worlds whose lessons aren't open to players yet, so the server takes no results for them.
- * Matches COMING_SOON in app/src/quests/logic.js. Letterwood opened in 4.1. Read on every check, so
- * tests can close a world for a moment.
+ * Matches COMING_SOON in app/src/quests/logic.js. Read on every check, so tests can close a world
+ * for a moment.
  */
 const WORLDS_NOT_OPEN = new Set();
 
 /**
- * Loads every pack: worlds by id, lessons by id and each activity's prompt (for the owner's
- * dashboard). Exported for tests.
+ * What the API looks things up in, from a content set (`{ manifest, lessons, documents }`, see
+ * content/scripts/contentSet.js). Exported for tests.
  */
-function loadPacks(packsDir = PACKS_DIR) {
+function buildCatalog({ manifest, lessons: lessonSet, documents }) {
+  const order = manifest?.worlds ?? [];
   const worlds = new Map();
   const lessons = new Map();
   const prompts = new Map();
-  for (const dir of fs.readdirSync(packsDir, { withFileTypes: true })) {
-    if (!dir.isDirectory()) continue;
-    const world = readJson(packsDir, dir.name, 'world.json');
-    const questsFile = path.join(packsDir, dir.name, 'quests.json');
-    const quests = fs.existsSync(questsFile) ? readJson(questsFile) : [];
-    worlds.set(world.id, {
-      id: world.id,
+  const questWorlds = new Map();
+  const worldIds = [...documents.keys()]
+    .filter((k) => k.startsWith('world:'))
+    .map((k) => k.slice('world:'.length));
+  for (const worldId of worldIds) {
+    const world = documents.get(`world:${worldId}`);
+    const quests = documents.get(`quests:${worldId}`) ?? [];
+    worlds.set(worldId, {
+      id: worldId,
       name: world.name,
       version: world.version,
-      // Every path's lessons (grades 3–4 came as a second path in 6.3a).
       lessonIds: allLessonIds(world),
       quests,
       get open() {
         return !WORLDS_NOT_OPEN.has(this.id);
       },
     });
+    for (const q of quests) questWorlds.set(q.id, worldId);
     for (const id of allLessonIds(world)) {
-      const lesson = readJson(packsDir, dir.name, 'lessons', `${id}.json`);
+      const lesson = lessonSet.get(id);
+      if (!lesson) continue;
       lessons.set(id, {
         id,
-        worldId: world.id,
+        worldId,
         title: lesson.title,
         activityIds: lesson.activities.map((a) => a.id),
       });
       for (const a of lesson.activities) prompts.set(a.id, a.prompt?.text ?? '');
     }
   }
-  return { worlds, lessons, prompts };
+  const rank = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
+  const achievements = (documents.get('achievements') ?? []).map((a) => ({
+    id: a.id,
+    name: a.name,
+  }));
+  return {
+    worlds,
+    lessons,
+    prompts,
+    questWorlds,
+    achievements,
+    achievementIds: new Set(achievements.map((a) => a.id)),
+    skillNames: new Map((documents.get('skills') ?? []).map((s) => [s.tag, s.name])),
+    worldOrder: [...worlds.values()]
+      .sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id))
+      .map((w) => w.id),
+  };
 }
 
-const packs = loadPacks();
+/** The content folder as it is on disk (read once): what is used before anything is published. */
+const diskSet = readContentSet(CONTENT_DIR);
 
-/** `{ id, worldId, activityIds }` or undefined. */
-const getLesson = (id) => packs.lessons.get(id);
+let catalog = buildCatalog(diskSet);
 
-/** `{ id, name, version, lessonIds, quests, open }` or undefined. */
-const getWorld = (id) => packs.worlds.get(id);
-
-/** Every world, in the game's order (worlds missing from the manifest last). */
-const listWorlds = () =>
-  [...packs.worlds.values()].sort(
-    (a, b) => rank(WORLD_ORDER, a.id) - rank(WORLD_ORDER, b.id) || a.id.localeCompare(b.id),
-  );
-const rank = (list, id) => (list.includes(id) ? list.indexOf(id) : list.length);
-
-/** An activity's prompt text, or '' if unknown. */
-const activityPrompt = (id) => packs.prompts.get(id) ?? '';
-
-/** Quest ID → its world's ID, for every quest in every pack. */
-const questWorlds = new Map(
-  [...packs.worlds.values()].flatMap((w) => w.quests.map((q) => [q.id, w.id])),
-);
-
-/** The world a quest belongs to, or undefined for a quest that doesn't exist. */
-const questWorldOf = (id) => questWorlds.get(id);
+/** Called by contentService with the published content. */
+function useContentSet(set) {
+  catalog = buildCatalog(set);
+}
 
 module.exports = {
   CONTENT_DIR,
-  ACHIEVEMENTS,
-  ACHIEVEMENT_IDS,
   WORLDS_NOT_OPEN,
-  loadPacks,
-  getLesson,
-  getWorld,
-  listWorlds,
-  activityPrompt,
-  questWorldOf,
+  diskSet,
+  buildCatalog,
+  useContentSet,
+  /** `{ id, worldId, title, activityIds }` or undefined. */
+  getLesson: (id) => catalog.lessons.get(id),
+  /** `{ id, name, version, lessonIds, quests, open }` or undefined. */
+  getWorld: (id) => catalog.worlds.get(id),
+  /** Every world, in the game's order (worlds missing from the manifest last). */
+  listWorlds: () => catalog.worldOrder.map((id) => catalog.worlds.get(id)),
+  /** An activity's prompt text, or '' if unknown. */
+  activityPrompt: (id) => catalog.prompts.get(id) ?? '',
+  /** The world a quest belongs to, or undefined for a quest that doesn't exist. */
+  questWorldOf: (id) => catalog.questWorlds.get(id),
+  /** Every badge `{ id, name }`, in content order (GDD §11). */
+  listAchievements: () => catalog.achievements,
+  isAchievement: (id) => catalog.achievementIds.has(id),
+  /** A skill tag's name for people, or the tag itself. */
+  skillName: (tag) => catalog.skillNames.get(tag) ?? tag,
 };

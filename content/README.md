@@ -1,18 +1,18 @@
 # BrainQuest Kids content guide
 
-Everything a child plays (worlds, lessons, activities, quests, badges and avatars) lives in this folder as JSON files. You don't need to write code to add or change content: edit the JSON, then run the checker.
+Everything a child plays (worlds, lessons, activities, quests, badges and avatars) is JSON. Since Phase 6.7c its master copy is in MongoDB Atlas; the files in this folder are a working copy that git ignores. Git keeps only `manifest.json`, `schema/`, `scripts/`, `global/word-rules.json` and `sample/` (a small copy for the automated tests). You don't need to write code to change content: download it, edit the JSON, check it and publish it, from `api/` (it needs the database connection in `api/.env`):
 
 ```powershell
-npm run validate-content
+cd api
+npm run content -- pull
+# edit the files in content/
+cd ..; npm run validate-content
+cd api; npm run content -- publish --note "What changed"
 ```
 
-After **adding, renaming or removing** a lesson file, a world or an asset, also run this, so the app bundles the new file list (`app/src/content/packs.generated.js`):
+Nothing to commit. To change only a question, a lesson's title or its goal, the **question editor** in the owner's dashboard is easier (see `api/README.md`). To get the content without the database (for example on a new computer), `npm run content:fetch` downloads it from the API in `app/.env`.
 
-```powershell
-npm run content:index
-```
-
-The checker reports an error if you forget. Editing the inside of an existing file needs only the checker.
+After **adding, renaming or removing** a lesson file, a world or an asset, also run `npm run content:index`, so the app bundles the new file list (`app/src/content/packs.generated.js`). The checker reports an error if you forget. Adding lessons or worlds needs a new app build.
 
 The checker lists every problem with the file, the activity and what's wrong, for example:
 
@@ -30,7 +30,8 @@ The checker lists every problem with the file, the activity and what's wrong, fo
 
 ```
 content/
-  manifest.json              Which worlds to load, in world-select order
+  manifest.json              Which worlds to load, in world-select order (in git)
+  sample/                    A small copy of the content for the tests (in git)
   global/
     achievements.json        All badges
     avatars.json             Starter avatars
@@ -298,9 +299,9 @@ Every skill tag a lesson or activity uses needs a name here: for the owner's sta
 
 Put files in the `assets/` folder next to the file that uses them (`packs/<world>/assets/` or `global/assets/`) and refer to them as `assets/<name>.png`. The checker reports any file that's missing. Accepted: `png`, `jpg`, `webp`, `svg` (images), `mp3`, `m4a`, `wav` (sounds), `json` (Lottie animations).
 
-## Publishing changes (Phases 6.7a–6.7b)
+## Publishing changes (Phases 6.7a–6.7c)
 
-The lessons' master copy is in MongoDB Atlas, and phones download changed lessons without a new app build. The easiest way to change a question is the **question editor** in the owner's dashboard (`/dashboard/questions`, see `api/README.md`). After changing lesson files here instead, publish them from `api/` (it needs the database connection in `api/.env`):
+The master copy of everything here is in MongoDB Atlas, and phones download changes without a new app build. The easiest way to change a question is the **question editor** in the owner's dashboard (`/dashboard/questions`, see `api/README.md`). After changing files here instead, publish them from `api/` (it needs the database connection in `api/.env`):
 
 ```
 cd api
@@ -308,9 +309,16 @@ npm run content -- publish --dry-run     # what would change
 npm run content -- publish --note "Fix the hint in numeria.l03"
 ```
 
-Publishing runs `npm run validate-content` first and stops on any error. It also stops if Atlas is ahead of `content/` (edits made in the editor): run `npm run content -- pull` first, which brings them into `content/`. Pull before every app build too. Only lessons that differ from Atlas go out, as one new release. Commit the lesson files and `content/release.json` afterwards, so the next app build starts from that release. `npm run content -- status` shows the last releases, and `npm run content -- rollback <release>` brings every lesson back to how it was then.
+Publishing runs `npm run validate-content` first and stops on any error. It also stops if Atlas is ahead of `content/` (edits made in the editor): run `npm run content -- pull` first, which brings them into `content/`. Only what differs from Atlas goes out, as one new release. Nothing to commit: app builds download the content from the API. `npm run content -- status` shows the last releases, and `npm run content -- rollback <release>` brings everything back to how it was then.
 
-Only lessons can change this way: their questions, title and goal. A question's ID stays the same for a fix (a typo, clearer wording, a better hint); a really different question gets a new ID, so the dashboard's numbers stay clean. Worlds, maps, quests, badges and skill names still need a new app build.
+What can change this way (Phase 6.7c):
+
+- **Lessons:** their questions, title and goal. A question's ID stays the same for a fix (a typo, clearer wording, a better hint); a really different question gets a new ID, so the dashboard's numbers stay clean. Keep 10 questions per lesson.
+- **Worlds:** name, description, guide text, colors and where each lesson sits on the map. Not which lessons or paths a world has.
+- **Quests and badges:** their text, goals, rules and XP. Keep their IDs and don't add or remove any, so what a child has earned stays earned.
+- **Skill names and avatars:** names any time. A new avatar, guide or world needs its art in a new app build.
+
+Phones check every download and keep their own copy of anything that breaks these rules.
 
 ### Words a world avoids
 
@@ -323,4 +331,4 @@ Only lessons can change this way: their questions, title and goal. A question's 
 - [ ] Reading each activity aloud doesn't give away the answer
 - [ ] Hints help without giving the answer
 - [ ] The world's `version` is bumped
-- [ ] Changed lessons are published (`cd api && npm run content -- publish`)
+- [ ] Changes are published (`cd api && npm run content -- publish`)

@@ -30,3 +30,13 @@ Thumbs.db
 
 # Test coverage
 coverage/
+
+# Game content: the master copy is in MongoDB Atlas (Phase 6.7c). These files are a download
+# (npm run content:fetch, or npm run content -- pull in api/). In git: content/manifest.json,
+# content/schema/, content/scripts/, content/global/word-rules.json and the test copy content/sample/.
+/content/packs/
+/content/global/achievements.json
+/content/global/skills.json
+/content/global/avatars.json
+/content/release.json
+/app/src/content/packs.generated.js

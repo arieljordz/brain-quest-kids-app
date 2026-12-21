@@ -3,7 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Button, Card, ProgressBar, Text } from '../components';
-import { getQuests } from '../content';
+import { getQuests, useContentUpdates } from '../content';
 import { useBestStars, useProgress, useProgressStore } from '../stores/progressStore';
 import strings from '../strings';
 import { Guide } from '../art/Characters';
@@ -21,6 +21,7 @@ const AUTO_OPEN_MS = 600;
  * it on their own. A "!" marks a quest not heard yet.
  */
 export default function QuestGiver({ world, pathId, color }) {
+  useContentUpdates(); // newer text from the server shows as soon as it downloads
   const router = useRouter();
   const progress = useProgress();
   const bestStars = useBestStars();

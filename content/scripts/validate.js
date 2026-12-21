@@ -56,12 +56,16 @@ function validateContent(contentDir, { Ajv } = {}) {
   // ---------- schemas ----------
   // strictRequired/strictTypes are off because fields are declared inside oneOf/allOf branches,
   // which those two checks don't follow. Other strict checks (unknown keywords etc.) stay on.
-  const schemaKey = SCHEMA_FILES.map((name) => fs.readFileSync(path.join(root, 'schema', name), 'utf8')).join('\n');
+  // The schemas and word rules are code, kept in the repo's content/ (Phase 6.7c): a folder without
+  // its own (a downloaded or throwaway copy, the test sample) uses those.
+  const REPO_DIR = path.join(__dirname, '..');
+  const schemaDir = fs.existsSync(path.join(root, 'schema')) ? path.join(root, 'schema') : path.join(REPO_DIR, 'schema');
+  const schemaKey = SCHEMA_FILES.map((name) => fs.readFileSync(path.join(schemaDir, name), 'utf8')).join('\n');
   if (!compiled.has(schemaKey)) {
     const Ajv2020 = Ajv ?? require('ajv/dist/2020');
     const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, strict: true, strictRequired: false, strictTypes: false });
     for (const name of SCHEMA_FILES) {
-      ajv.addSchema(JSON.parse(fs.readFileSync(path.join(root, 'schema', name), 'utf8')));
+      ajv.addSchema(JSON.parse(fs.readFileSync(path.join(schemaDir, name), 'utf8')));
     }
     const made = {};
     for (const name of SCHEMA_FILES) made[name.replace('.schema.json', '')] = ajv.getSchema(SCHEMA_BASE + name);
@@ -155,7 +159,9 @@ function validateContent(contentDir, { Ajv } = {}) {
   }
 
   // Words a world's lessons must not use (Phase 6.7b; Hearthvale's gentle rules).
-  const wordRulesFile = path.join(globalDir, 'word-rules.json');
+  const wordRulesFile = fs.existsSync(path.join(globalDir, 'word-rules.json'))
+    ? path.join(globalDir, 'word-rules.json')
+    : path.join(REPO_DIR, 'global', 'word-rules.json');
   const wordRules = new Map();
   if (fs.existsSync(wordRulesFile)) {
     const rules = readJson(wordRulesFile);
@@ -508,7 +514,7 @@ if (require.main === module) {
     if (!isIndexCurrent()) {
       result.errors.push({
         file: 'app/src/content/packs.generated.js',
-        message: 'is out of date with content/. Run `npm run content:index` and commit the result.',
+        message: 'is out of date with content/. Run `npm run content:index`.',
       });
     }
   }

@@ -1,0 +1,305 @@
+{
+  "id": "numeria.l03",
+  "worldId": "numeria",
+  "title": "More or Less?",
+  "goal": "Which pile of crystals is bigger? Let's compare numbers!",
+  "grade": 1,
+  "skillTags": [
+    "math.compare-numbers",
+    "math.tens-ones"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l03.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which group has more strawberries?"
+      },
+      "choices": [
+        {
+          "id": "cfive",
+          "text": "🍓 🍓 🍓 🍓 🍓",
+          "speech": "this group"
+        },
+        {
+          "id": "cthree",
+          "text": "🍓 🍓 🍓",
+          "speech": "this group"
+        }
+      ],
+      "answer": "cfive",
+      "hint": "Count each group. The bigger number has more.",
+      "explanation": "5 strawberries is more than 3 strawberries.",
+      "skillTags": [
+        "math.compare-numbers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l03.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which number is bigger?"
+      },
+      "choices": [
+        {
+          "id": "c7",
+          "text": "7"
+        },
+        {
+          "id": "c4",
+          "text": "4"
+        }
+      ],
+      "answer": "c7",
+      "hint": "Which number do you say later when you count?",
+      "explanation": "7 is bigger than 4. When we count, 7 comes after 4.",
+      "skillTags": [
+        "math.compare-numbers"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l03.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which number is smaller?"
+      },
+      "choices": [
+        {
+          "id": "c12",
+          "text": "12"
+        },
+        {
+          "id": "c21",
+          "text": "21"
+        }
+      ],
+      "answer": "c12",
+      "hint": "Look at the tens. 12 has 1 ten and 21 has 2 tens.",
+      "explanation": "12 is smaller than 21: 1 ten is less than 2 tens.",
+      "skillTags": [
+        "math.compare-numbers",
+        "math.tens-ones"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l03.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Put numbers bigger than 10 in one basket and smaller than 10 in the other."
+      },
+      "targets": [
+        {
+          "id": "bigger",
+          "text": "Bigger than 10"
+        },
+        {
+          "id": "smaller",
+          "text": "Smaller than 10"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "3",
+          "target": "smaller"
+        },
+        {
+          "id": "i2",
+          "text": "15",
+          "target": "bigger"
+        },
+        {
+          "id": "i3",
+          "text": "8",
+          "target": "smaller"
+        },
+        {
+          "id": "i4",
+          "text": "19",
+          "target": "bigger"
+        },
+        {
+          "id": "i5",
+          "text": "1",
+          "target": "smaller"
+        },
+        {
+          "id": "i6",
+          "text": "12",
+          "target": "bigger"
+        }
+      ],
+      "hint": "Numbers with two digits, like 15, are bigger than 10.",
+      "explanation": "15, 19 and 12 are bigger than 10. 3, 8 and 1 are smaller.",
+      "skillTags": [
+        "math.compare-numbers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l03.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is the biggest number?"
+      },
+      "choices": [
+        {
+          "id": "c38",
+          "text": "38"
+        },
+        {
+          "id": "c83",
+          "text": "83"
+        },
+        {
+          "id": "c58",
+          "text": "58"
+        }
+      ],
+      "answer": "c83",
+      "hint": "Compare the tens first: 3 tens, 8 tens or 5 tens?",
+      "explanation": "83 has 8 tens, more than 38 or 58.",
+      "skillTags": [
+        "math.compare-numbers",
+        "math.tens-ones"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l03.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number is 1 more than 46?"
+      },
+      "answer": "47",
+      "maxLength": 2,
+      "hint": "One more means the next number when you count.",
+      "explanation": "1 more than 46 is 47.",
+      "skillTags": [
+        "math.compare-numbers"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l03.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What number is 10 more than 25?"
+      },
+      "choices": [
+        {
+          "id": "c35",
+          "text": "35"
+        },
+        {
+          "id": "c26",
+          "text": "26"
+        },
+        {
+          "id": "c15",
+          "text": "15"
+        }
+      ],
+      "answer": "c35",
+      "hint": "10 more adds one ten. The ones stay the same.",
+      "explanation": "25 has 2 tens. One more ten makes 3 tens: 35.",
+      "skillTags": [
+        "math.compare-numbers",
+        "math.tens-ones"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l03.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the numbers in order, biggest first."
+      },
+      "items": [
+        {
+          "id": "i1-88",
+          "text": "88"
+        },
+        {
+          "id": "i2-61",
+          "text": "61"
+        },
+        {
+          "id": "i3-46",
+          "text": "46"
+        },
+        {
+          "id": "i4-19",
+          "text": "19"
+        },
+        {
+          "id": "i5-7",
+          "text": "7"
+        }
+      ],
+      "hint": "Find the number with the most tens to start.",
+      "explanation": "88, 61, 46, 19, 7: from the most tens to the fewest.",
+      "skillTags": [
+        "math.compare-numbers",
+        "math.tens-ones"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l03.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sign makes this true?  34 ? 43",
+        "speech": "Which sign goes between 34 and 43?"
+      },
+      "choices": [
+        {
+          "id": "cx",
+          "text": "<",
+          "speech": "is less than"
+        },
+        {
+          "id": "cxx",
+          "text": ">",
+          "speech": "is greater than"
+        },
+        {
+          "id": "cxxx",
+          "text": "=",
+          "speech": "is equal to"
+        }
+      ],
+      "answer": "cx",
+      "hint": "Is 34 smaller or bigger than 43? The open side of the sign faces the bigger number.",
+      "explanation": "34 < 43: 34 is less than 43, because 3 tens is less than 4 tens.",
+      "skillTags": [
+        "math.compare-numbers"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l03.a10",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number is 10 less than 60?"
+      },
+      "answer": "50",
+      "maxLength": 2,
+      "hint": "10 less takes away one ten.",
+      "explanation": "60 is 6 tens. One ten less is 5 tens: 50.",
+      "skillTags": [
+        "math.compare-numbers",
+        "math.tens-ones"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

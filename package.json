@@ -7,9 +7,10 @@
   },
   "scripts": {
     "validate-content": "node content/scripts/validate.js",
-    "test:content": "node --test content/scripts/validate.test.js",
+    "test:content": "node --test content/scripts/validate.test.js content/scripts/fetch.test.js",
     "content:index": "node content/scripts/build-index.js",
-    "test:shared": "node --test \"shared/tests/**/*.test.js\""
+    "test:shared": "node --test \"shared/tests/**/*.test.js\"",
+    "content:fetch": "node content/scripts/fetch.js"
   },
   "devDependencies": {
     "ajv": "^8.20.0"

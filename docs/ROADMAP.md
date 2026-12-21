@@ -83,6 +83,8 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.6 On-screen Back button](phases/6.6-back-button.md)
 - [x] ✅ [6.7a Questions from Atlas](phases/6.7a-questions-from-atlas.md)
 - [x] ✅ [6.7b Question editor](phases/6.7b-question-editor.md)
+- [x] ✅ [6.7c All content in Atlas](phases/6.7c-all-content-in-atlas.md)
+- [ ] ⬜ 6.7d Editor pages for worlds, quests and badges
 
 ---
 

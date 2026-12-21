@@ -1,0 +1,311 @@
+{
+  "id": "numeria.l11",
+  "worldId": "numeria",
+  "title": "Place Value to 10,000",
+  "goal": "Hoo! My crystal caves hold thousands of gems. Let us count the really big numbers!",
+  "grade": 3,
+  "skillTags": [
+    "math.place-value-10000",
+    "math.word-problems"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l11.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "In 4,582, what is the value of the 5?"
+      },
+      "choices": [
+        {
+          "id": "c-500",
+          "text": "500"
+        },
+        {
+          "id": "c-50",
+          "text": "50"
+        },
+        {
+          "id": "c-5-000",
+          "text": "5,000"
+        }
+      ],
+      "answer": "c-500",
+      "hint": "The 5 is in the hundreds place.",
+      "explanation": "In 4,582 the 5 means 5 hundreds, which is 500.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l11.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which number is four thousand, two hundred six?"
+      },
+      "choices": [
+        {
+          "id": "c-4-206",
+          "text": "4,206"
+        },
+        {
+          "id": "c-4-260",
+          "text": "4,260"
+        },
+        {
+          "id": "c-426",
+          "text": "426"
+        }
+      ],
+      "answer": "c-4-206",
+      "hint": "Four thousands, two hundreds, no tens and six ones.",
+      "explanation": "Four thousand, two hundred six is 4,206. The 0 holds the tens place.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l11.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which digit is in the thousands place in 7,315?"
+      },
+      "choices": [
+        {
+          "id": "c-7",
+          "text": "7"
+        },
+        {
+          "id": "c-3",
+          "text": "3"
+        },
+        {
+          "id": "c-5",
+          "text": "5"
+        }
+      ],
+      "answer": "c-7",
+      "hint": "The thousands place is the fourth digit from the right.",
+      "explanation": "In 7,315 the 7 is in the thousands place.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l11.a04",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each number to what it means."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "3,000"
+          },
+          "right": {
+            "text": "3 thousands"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "300"
+          },
+          "right": {
+            "text": "3 hundreds"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "30"
+          },
+          "right": {
+            "text": "3 tens"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "3"
+          },
+          "right": {
+            "text": "3 ones"
+          }
+        }
+      ],
+      "hint": "Count the zeros after the 3.",
+      "explanation": "3,000 is 3 thousands, 300 is 3 hundreds, 30 is 3 tens and 3 is 3 ones.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l11.a05",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the numbers in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "i1-1-089",
+          "text": "1,089"
+        },
+        {
+          "id": "i2-1-890",
+          "text": "1,890"
+        },
+        {
+          "id": "i3-8-019",
+          "text": "8,019"
+        },
+        {
+          "id": "i4-9-108",
+          "text": "9,108"
+        }
+      ],
+      "hint": "Look at the thousands digit first.",
+      "explanation": "1,089 and 1,890 both have 1 thousand, and 1,089 has fewer hundreds. Then 8,019, then 9,108.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l11.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which number is 6,000 + 400 + 70 + 2?",
+        "speech": "Which number is 6,000 plus 400 plus 70 plus 2?"
+      },
+      "choices": [
+        {
+          "id": "c-6-472",
+          "text": "6,472"
+        },
+        {
+          "id": "c-6-742",
+          "text": "6,742"
+        },
+        {
+          "id": "c-647",
+          "text": "647"
+        }
+      ],
+      "answer": "c-6-472",
+      "hint": "Put 6 in the thousands, 4 in the hundreds, 7 in the tens and 2 in the ones.",
+      "explanation": "6,000 + 400 + 70 + 2 = 6,472.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l11.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 10 more than 2,995?"
+      },
+      "choices": [
+        {
+          "id": "c-3-005",
+          "text": "3,005"
+        },
+        {
+          "id": "c-2-996",
+          "text": "2,996"
+        },
+        {
+          "id": "c-3-095",
+          "text": "3,095"
+        }
+      ],
+      "answer": "c-3-005",
+      "hint": "Count on by ten: 2,995 ... 3,005.",
+      "explanation": "10 more than 2,995 is 3,005.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l11.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "Write the number: 5 thousands, 0 hundreds, 3 tens and 8 ones."
+      },
+      "answer": "5038",
+      "maxLength": 6,
+      "hint": "Write the digits in order: thousands, hundreds, tens, ones.",
+      "explanation": "5 thousands, 0 hundreds, 3 tens and 8 ones is 5,038.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l11.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is 100 less than 4,050?"
+      },
+      "choices": [
+        {
+          "id": "c-3-950",
+          "text": "3,950"
+        },
+        {
+          "id": "c-4-040",
+          "text": "4,040"
+        },
+        {
+          "id": "c-3-050",
+          "text": "3,050"
+        }
+      ],
+      "answer": "c-3-950",
+      "hint": "Take one away from the hundreds. 40 hundreds and 5 tens, minus 1 hundred.",
+      "explanation": "100 less than 4,050 is 3,950.",
+      "skillTags": [
+        "math.place-value-10000"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l11.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A library has 2,406 books. Which digit is in the hundreds place?"
+      },
+      "choices": [
+        {
+          "id": "c-4",
+          "text": "4"
+        },
+        {
+          "id": "c-2",
+          "text": "2"
+        },
+        {
+          "id": "c-6",
+          "text": "6"
+        }
+      ],
+      "answer": "c-4",
+      "hint": "The hundreds place is the third digit from the right.",
+      "explanation": "In 2,406 the 4 is in the hundreds place: 4 hundreds.",
+      "skillTags": [
+        "math.place-value-10000",
+        "math.word-problems"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

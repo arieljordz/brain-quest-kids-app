@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Card, Screen, Text } from '../../components';
-import { getQuests, listWorlds } from '../../content';
+import { getQuests, listWorlds, useContentUpdates } from '../../content';
 import QuestCard from '../../quests/QuestCard';
 import { COMING_SOON, questStatus } from '../../quests/logic';
 import { useBestStars, useProgress } from '../../stores/progressStore';
@@ -12,6 +12,7 @@ const t = strings.quests;
 
 // G7 Quest log: each open world's quests, the ones to do first, then the completed ones.
 export default function Quests() {
+  useContentUpdates(); // newer text from the server shows as soon as it downloads
   const progress = useProgress();
   const bestStars = useBestStars();
   const worlds = listWorlds().filter((w) => !COMING_SOON.has(w.id));

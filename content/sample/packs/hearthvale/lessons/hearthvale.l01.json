@@ -1,0 +1,361 @@
+{
+  "id": "hearthvale.l01",
+  "worldId": "hearthvale",
+  "title": "Naming Feelings",
+  "goal": "Everyone has feelings, and every feeling is OK to have. Let us learn their names!",
+  "grade": 1,
+  "skillTags": [
+    "life.feelings"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "hearthvale.l01.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How does this face feel?"
+      },
+      "stimulus": {
+        "text": "😀",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-happy",
+          "text": "happy"
+        },
+        {
+          "id": "c-sad",
+          "text": "sad"
+        },
+        {
+          "id": "c-angry",
+          "text": "angry"
+        }
+      ],
+      "answer": "c-happy",
+      "hint": "Look at the big smile.",
+      "explanation": "A big smile shows a happy feeling.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l01.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "And how does this face feel?",
+        "speech": "And how does this face feel? Look at the tear."
+      },
+      "stimulus": {
+        "text": "😢",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-sad",
+          "text": "sad"
+        },
+        {
+          "id": "c-happy",
+          "text": "happy"
+        },
+        {
+          "id": "c-surprised",
+          "text": "surprised"
+        }
+      ],
+      "answer": "c-sad",
+      "hint": "There is a tear on its cheek.",
+      "explanation": "A tear and a frown show a sad feeling.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l01.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "This face has a frown and cross eyebrows. How does it feel?"
+      },
+      "stimulus": {
+        "text": "😠",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-angry",
+          "text": "angry"
+        },
+        {
+          "id": "c-sleepy",
+          "text": "sleepy"
+        },
+        {
+          "id": "c-happy",
+          "text": "happy"
+        }
+      ],
+      "answer": "c-angry",
+      "hint": "Cross eyebrows often mean someone is cross.",
+      "explanation": "A frown and cross eyebrows show an angry feeling.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l01.a04",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "This face has wide eyes and an open mouth, like it heard a loud bang. How does it feel?"
+      },
+      "stimulus": {
+        "text": "😨",
+        "speech": "Take a look."
+      },
+      "choices": [
+        {
+          "id": "c-scared",
+          "text": "scared"
+        },
+        {
+          "id": "c-proud",
+          "text": "proud"
+        },
+        {
+          "id": "c-bored",
+          "text": "bored"
+        }
+      ],
+      "answer": "c-scared",
+      "hint": "A loud bang can make us jump.",
+      "explanation": "Wide eyes and a worried mouth can show a scared feeling.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l01.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each face to its feeling."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "😀",
+            "speech": "smiling face"
+          },
+          "right": {
+            "text": "happy"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "😢",
+            "speech": "face with a tear"
+          },
+          "right": {
+            "text": "sad"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "😠",
+            "speech": "face with cross eyebrows"
+          },
+          "right": {
+            "text": "angry"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "😮",
+            "speech": "face with an open mouth"
+          },
+          "right": {
+            "text": "surprised"
+          }
+        }
+      ],
+      "hint": "Look at the mouth and the eyes.",
+      "explanation": "A smile is happy, a tear is sad, cross eyebrows are angry and an open mouth is surprised.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l01.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Mia's ice cream fell on the ground. How might Mia feel?"
+      },
+      "choices": [
+        {
+          "id": "c-sad",
+          "text": "sad"
+        },
+        {
+          "id": "c-excited",
+          "text": "excited"
+        },
+        {
+          "id": "c-proud",
+          "text": "proud"
+        }
+      ],
+      "answer": "c-sad",
+      "hint": "She was looking forward to eating it.",
+      "explanation": "Losing something you wanted can make you feel sad.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l01.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Leo is going to a party today! How might Leo feel?"
+      },
+      "choices": [
+        {
+          "id": "c-excited",
+          "text": "excited"
+        },
+        {
+          "id": "c-bored",
+          "text": "bored"
+        },
+        {
+          "id": "c-angry",
+          "text": "angry"
+        }
+      ],
+      "answer": "c-excited",
+      "hint": "Parties are fun to look forward to.",
+      "explanation": "Looking forward to something fun can make you feel excited.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l01.a08",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Is it a feeling that is nice to feel, or hard to feel?"
+      },
+      "targets": [
+        {
+          "id": "nice",
+          "text": "Nice to feel"
+        },
+        {
+          "id": "hard",
+          "text": "Hard to feel"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "happy",
+          "target": "nice"
+        },
+        {
+          "id": "i2",
+          "text": "proud",
+          "target": "nice"
+        },
+        {
+          "id": "i3",
+          "text": "calm",
+          "target": "nice"
+        },
+        {
+          "id": "i4",
+          "text": "sad",
+          "target": "hard"
+        },
+        {
+          "id": "i5",
+          "text": "angry",
+          "target": "hard"
+        },
+        {
+          "id": "i6",
+          "text": "worried",
+          "target": "hard"
+        }
+      ],
+      "hint": "Hard feelings are still OK. They just feel heavy.",
+      "explanation": "Happy, proud and calm are nice to feel. Sad, angry and worried are hard to feel, and they are OK too.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l01.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Is it OK to feel angry sometimes?"
+      },
+      "choices": [
+        {
+          "id": "c-yes-all-feelings-are-ok",
+          "text": "Yes, all feelings are OK."
+        },
+        {
+          "id": "c-no-never",
+          "text": "No, never."
+        }
+      ],
+      "answer": "c-yes-all-feelings-are-ok",
+      "hint": "Everyone feels angry sometimes.",
+      "explanation": "All feelings are OK. What matters is what we do with them.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l01.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Sam feels sad. What is a good thing for Sam to do?"
+      },
+      "choices": [
+        {
+          "id": "c-talk-to-someone-about-it",
+          "text": "Talk to someone about it."
+        },
+        {
+          "id": "c-break-a-toy",
+          "text": "Break a toy."
+        },
+        {
+          "id": "c-shout-at-a-friend",
+          "text": "Shout at a friend."
+        }
+      ],
+      "answer": "c-talk-to-someone-about-it",
+      "hint": "Sharing a feeling can make it lighter.",
+      "explanation": "Talking to someone you trust can help a sad feeling.",
+      "skillTags": [
+        "life.feelings"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

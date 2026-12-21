@@ -7,11 +7,14 @@ const { loadConfig } = require('./config');
 const { connectDb, disconnectDb } = require('./config/db');
 const { createApp } = require('./app');
 const { startCleanupSchedule } = require('./services/cleanupService');
+const contentService = require('./services/contentService');
 const logger = require('./utils/logger');
 
 async function main() {
   const config = loadConfig();
   await connectDb(config.mongodbUri);
+  // The content lives in Atlas (Phase 6.7c): load it before taking requests.
+  await contentService.ensureFresh({ force: true });
 
   // The 12-month clean-up runs now and daily (Phase 6.0b).
   const stopCleanup = startCleanupSchedule();

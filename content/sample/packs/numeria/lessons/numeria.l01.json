@@ -1,0 +1,307 @@
+{
+  "id": "numeria.l01",
+  "worldId": "numeria",
+  "title": "Counting to 20",
+  "goal": "Let's count all the way to twenty and light up the first crystal!",
+  "grade": 1,
+  "skillTags": [
+    "math.counting-20",
+    "math.number-order",
+    "math.number-names"
+  ],
+  "estimatedMinutes": 7,
+  "activities": [
+    {
+      "id": "numeria.l01.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "How many apples are there?"
+      },
+      "stimulus": {
+        "text": "🍎 🍎 🍎 🍎 🍎",
+        "speech": "Count the apples."
+      },
+      "choices": [
+        {
+          "id": "c4",
+          "text": "4"
+        },
+        {
+          "id": "c5",
+          "text": "5"
+        },
+        {
+          "id": "c6",
+          "text": "6"
+        }
+      ],
+      "answer": "c5",
+      "hint": "Touch each apple as you count it: one, two, three...",
+      "explanation": "There are 5 apples: 1, 2, 3, 4, 5.",
+      "skillTags": [
+        "math.counting-20"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l01.a02",
+      "type": "drag_drop",
+      "mode": "count",
+      "prompt": {
+        "text": "Put 7 stars in the basket."
+      },
+      "item": {
+        "text": "⭐",
+        "speech": "star"
+      },
+      "target": {
+        "text": "🧺",
+        "speech": "basket"
+      },
+      "answer": 7,
+      "max": 10,
+      "hint": "Count out loud each time you drop a star.",
+      "explanation": "7 stars: 1, 2, 3, 4, 5, 6, 7.",
+      "skillTags": [
+        "math.counting-20"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l01.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What number comes after 9?"
+      },
+      "choices": [
+        {
+          "id": "c8",
+          "text": "8"
+        },
+        {
+          "id": "c10",
+          "text": "10"
+        },
+        {
+          "id": "c11",
+          "text": "11"
+        }
+      ],
+      "answer": "c10",
+      "hint": "Count up: 7, 8, 9, ...",
+      "explanation": "After 9 comes 10.",
+      "skillTags": [
+        "math.counting-20",
+        "math.number-order"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l01.a04",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the numbers in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "n1",
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "text": "4"
+        }
+      ],
+      "hint": "Which number do you say first when you count?",
+      "explanation": "We count 1, 2, 3, 4.",
+      "skillTags": [
+        "math.number-order"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "numeria.l01.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each number to the right group of fish."
+      },
+      "pairs": [
+        {
+          "id": "p2",
+          "left": {
+            "text": "2"
+          },
+          "right": {
+            "text": "🐟 🐟",
+            "speech": "two fish"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "4"
+          },
+          "right": {
+            "text": "🐟 🐟 🐟 🐟",
+            "speech": "four fish"
+          }
+        },
+        {
+          "id": "p6",
+          "left": {
+            "text": "6"
+          },
+          "right": {
+            "text": "🐟 🐟 🐟 🐟 🐟 🐟",
+            "speech": "six fish"
+          }
+        }
+      ],
+      "hint": "Count the fish in each group first.",
+      "explanation": "2 goes with 2 fish, 4 with 4 fish, and 6 with 6 fish.",
+      "skillTags": [
+        "math.counting-20"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l01.a06",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "How many ducks are there? Type the number."
+      },
+      "stimulus": {
+        "text": "🦆 🦆 🦆 🦆 🦆 🦆 🦆 🦆 🦆 🦆 🦆 🦆",
+        "speech": "Count the ducks."
+      },
+      "answer": "12",
+      "maxLength": 2,
+      "hint": "Count the first 10 ducks, then keep going: 11, ...",
+      "explanation": "There are 12 ducks.",
+      "skillTags": [
+        "math.counting-20"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l01.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which number is fifteen?"
+      },
+      "choices": [
+        {
+          "id": "c15",
+          "text": "15",
+          "speech": "one five"
+        },
+        {
+          "id": "c50",
+          "text": "50",
+          "speech": "five zero"
+        },
+        {
+          "id": "c51",
+          "text": "51",
+          "speech": "five one"
+        }
+      ],
+      "answer": "c15",
+      "hint": "Fifteen is ten and five more. It starts with a 1.",
+      "explanation": "Fifteen is written 15: one ten and five ones.",
+      "skillTags": [
+        "math.counting-20",
+        "math.number-names"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "numeria.l01.a08",
+      "type": "typing",
+      "input": "number",
+      "prompt": {
+        "text": "What number comes just before 20?"
+      },
+      "answer": "19",
+      "maxLength": 2,
+      "hint": "Count backwards from 20 by one.",
+      "explanation": "Just before 20 comes 19.",
+      "skillTags": [
+        "math.counting-20",
+        "math.number-order"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l01.a09",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the numbers in order, smallest first."
+      },
+      "items": [
+        {
+          "id": "i1-16",
+          "text": "16"
+        },
+        {
+          "id": "i2-17",
+          "text": "17"
+        },
+        {
+          "id": "i3-18",
+          "text": "18"
+        },
+        {
+          "id": "i4-19",
+          "text": "19"
+        },
+        {
+          "id": "i5-20",
+          "text": "20"
+        }
+      ],
+      "hint": "Start with the number that is closest to 10.",
+      "explanation": "We count 16, 17, 18, 19, 20.",
+      "skillTags": [
+        "math.number-order",
+        "math.counting-20"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "numeria.l01.a10",
+      "type": "drag_drop",
+      "mode": "count",
+      "prompt": {
+        "text": "Put 13 shells in the basket."
+      },
+      "item": {
+        "text": "🐚",
+        "speech": "shell"
+      },
+      "target": {
+        "text": "🧺",
+        "speech": "basket"
+      },
+      "answer": 13,
+      "max": 16,
+      "hint": "Count out loud each time you drop a shell. After 10 comes 11, 12, ...",
+      "explanation": "13 shells: ten, then 11, 12, 13.",
+      "skillTags": [
+        "math.counting-20"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "id": "letterwood.l04",
+  "worldId": "letterwood",
+  "title": "Sight Words 1",
+  "goal": "Some words pop up everywhere. Let us learn to spot them in a blink!",
+  "grade": 1,
+  "skillTags": [
+    "english.sight-words-1",
+    "english.sentences"
+  ],
+  "estimatedMinutes": 6,
+  "activities": [
+    {
+      "id": "letterwood.l04.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Listen, then find the word.",
+        "speech": "Find the word the."
+      },
+      "choices": [
+        {
+          "id": "c-the",
+          "text": "the",
+          "speech": "this word"
+        },
+        {
+          "id": "c-they",
+          "text": "they",
+          "speech": "this word"
+        },
+        {
+          "id": "c-then",
+          "text": "then",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-the",
+      "hint": "The word has just three letters: t, h, e.",
+      "explanation": "T-h-e spells the.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l04.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Listen, then find the word.",
+        "speech": "Find the word and."
+      },
+      "choices": [
+        {
+          "id": "c-and",
+          "text": "and",
+          "speech": "this word"
+        },
+        {
+          "id": "c-an",
+          "text": "an",
+          "speech": "this word"
+        },
+        {
+          "id": "c-end",
+          "text": "end",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-and",
+      "hint": "And starts with a and ends with d.",
+      "explanation": "A-n-d spells and.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l04.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Listen, then find the word.",
+        "speech": "Find the word see."
+      },
+      "choices": [
+        {
+          "id": "c-see",
+          "text": "see",
+          "speech": "this word"
+        },
+        {
+          "id": "c-she",
+          "text": "she",
+          "speech": "this word"
+        },
+        {
+          "id": "c-sat",
+          "text": "sat",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-see",
+      "hint": "See has two e letters at the end.",
+      "explanation": "S-e-e spells see.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l04.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Put every \"the\" in one basket and every \"and\" in the other.",
+        "speech": "Put every word the in one basket, and every word and in the other."
+      },
+      "targets": [
+        {
+          "id": "the",
+          "text": "the"
+        },
+        {
+          "id": "and",
+          "text": "and"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "the",
+          "speech": "this word",
+          "target": "the"
+        },
+        {
+          "id": "i2",
+          "text": "and",
+          "speech": "this word",
+          "target": "and"
+        },
+        {
+          "id": "i3",
+          "text": "the",
+          "speech": "this word",
+          "target": "the"
+        },
+        {
+          "id": "i4",
+          "text": "and",
+          "speech": "this word",
+          "target": "and"
+        },
+        {
+          "id": "i5",
+          "text": "the",
+          "speech": "this word",
+          "target": "the"
+        },
+        {
+          "id": "i6",
+          "text": "and",
+          "speech": "this word",
+          "target": "and"
+        }
+      ],
+      "hint": "The starts with t. And starts with a.",
+      "explanation": "Three of each: the, the, the and and, and, and.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l04.a05",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Listen, then type the word.",
+        "speech": "Type the word is."
+      },
+      "answer": "is",
+      "maxLength": 4,
+      "hint": "It has two letters: i and s.",
+      "explanation": "I-s spells is.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l04.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word fits? I ___ a cat.",
+        "speech": "Which word fits? I, blank, a cat."
+      },
+      "choices": [
+        {
+          "id": "c-see",
+          "text": "see",
+          "speech": "this word"
+        },
+        {
+          "id": "c-the",
+          "text": "the",
+          "speech": "this word"
+        },
+        {
+          "id": "c-and",
+          "text": "and",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-see",
+      "hint": "Try each word in the sentence. Which one makes sense?",
+      "explanation": "I see a cat.",
+      "skillTags": [
+        "english.sight-words-1",
+        "english.sentences"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l04.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Listen, then find the word.",
+        "speech": "Find the word my."
+      },
+      "choices": [
+        {
+          "id": "c-my",
+          "text": "my",
+          "speech": "this word"
+        },
+        {
+          "id": "c-me",
+          "text": "me",
+          "speech": "this word"
+        },
+        {
+          "id": "c-may",
+          "text": "may",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-my",
+      "hint": "My has two letters, and the last one is y.",
+      "explanation": "M-y spells my.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l04.a08",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the words in order to make a sentence."
+      },
+      "items": [
+        {
+          "id": "i1-i",
+          "text": "I"
+        },
+        {
+          "id": "i2-see",
+          "text": "see"
+        },
+        {
+          "id": "i3-my",
+          "text": "my"
+        },
+        {
+          "id": "i4-cat",
+          "text": "cat"
+        }
+      ],
+      "hint": "A sentence often starts with I. Read it out loud to check.",
+      "explanation": "I see my cat.",
+      "skillTags": [
+        "english.sight-words-1",
+        "english.sentences"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l04.a09",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "Listen, then type the word.",
+        "speech": "Type the word can."
+      },
+      "answer": "can",
+      "maxLength": 5,
+      "hint": "Say can slowly: c-a-n.",
+      "explanation": "C-a-n spells can.",
+      "skillTags": [
+        "english.sight-words-1"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l04.a10",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which word fits? We ___ to the park.",
+        "speech": "Which word fits? We, blank, to the park."
+      },
+      "choices": [
+        {
+          "id": "c-go",
+          "text": "go",
+          "speech": "this word"
+        },
+        {
+          "id": "c-the",
+          "text": "the",
+          "speech": "this word"
+        },
+        {
+          "id": "c-is",
+          "text": "is",
+          "speech": "this word"
+        }
+      ],
+      "answer": "c-go",
+      "hint": "Which word tells what we do?",
+      "explanation": "We go to the park.",
+      "skillTags": [
+        "english.sight-words-1",
+        "english.sentences"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

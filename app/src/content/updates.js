@@ -3,13 +3,19 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { apiRequest } from '../api/client';
 import { storage } from '../stores/storage';
-import { contentRelease, lessons as bundledLessons } from './packs.generated';
+import {
+  achievements as bundledAchievements,
+  contentRelease,
+  lessons as bundledLessons,
+  quests as bundledQuests,
+  worlds as bundledWorlds,
+} from './packs.generated';
 import { CONTENT_FORMAT, applyUpdate, isDue, startingState } from './logic';
 
 /**
- * Lessons downloaded from the server (Phase 6.7a, SRS §6), saved on the phone so they work offline.
- * The app has the lessons of `contentRelease` built in; this holds the lessons changed since, as
- * the server published them. The game never waits for a download: it asks when it opens and when
+ * Content downloaded from the server (Phases 6.7a–6.7c, SRS §6), saved on the phone so it works
+ * offline. The app has the content of `contentRelease` built in; this holds the lessons, worlds,
+ * quests and badges changed since, as the server published them. The game never waits for a download: it asks when it opens and when
  * it comes back after a while, and plays what it has. Only the format and release numbers are
  * sent, nothing about the player.
  */
@@ -18,6 +24,7 @@ export const useContentStore = create(
     (set) => ({
       release: contentRelease,
       lessons: {}, // lessonId → lesson, newer than the built-in one
+      documents: {}, // "world:<id>", "quests:<id>", "achievements" → newer than built in
       checkedAt: 0,
       save: (next) => set({ ...next, checkedAt: Date.now() }),
       checked: () => set({ checkedAt: Date.now() }),
@@ -26,8 +33,13 @@ export const useContentStore = create(
       name: 'bq.content',
       version: 1,
       storage,
-      partialize: ({ release, lessons, checkedAt }) => ({ release, lessons, checkedAt }),
-      // Lessons saved before this app build's own release are older than the built-in ones.
+      partialize: ({ release, lessons, documents, checkedAt }) => ({
+        release,
+        lessons,
+        documents,
+        checkedAt,
+      }),
+      // Content saved before this app build's own release is older than the built-in content.
       merge: (saved, current) => ({
         ...current,
         ...startingState(saved, contentRelease),
@@ -39,7 +51,16 @@ export const useContentStore = create(
 
 let fetching = false;
 
-/** Asks the server for lessons changed since the phone's release. Never throws. */
+/** The built-in version of a document. */
+function bundledDocument(key) {
+  const [kind, id] = String(key).split(':');
+  if (kind === 'world') return bundledWorlds[id] ?? null;
+  if (kind === 'quests') return bundledQuests[id] ?? null;
+  if (kind === 'achievements') return bundledAchievements;
+  return null;
+}
+
+/** Asks the server for content changed since the phone's release. Never throws. */
 export async function refreshContent({ force = false } = {}) {
   const store = useContentStore.getState();
   if (fetching || !useContentStore.persist.hasHydrated()) return;
@@ -48,7 +69,10 @@ export async function refreshContent({ force = false } = {}) {
   try {
     const since = Math.max(store.release, contentRelease);
     const answer = await apiRequest(`/content?format=${CONTENT_FORMAT}&since=${since}`);
-    const next = applyUpdate(store, answer, (id) => bundledLessons[id] ?? null);
+    const next = applyUpdate(store, answer, {
+      lesson: (id) => bundledLessons[id] ?? null,
+      document: bundledDocument,
+    });
     if (next) store.save(next);
     else store.checked();
   } catch {

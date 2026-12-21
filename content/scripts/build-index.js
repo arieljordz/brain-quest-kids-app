@@ -5,7 +5,8 @@
 //   npm run content:index          rewrite the file
 //   npm run validate-content       also reports an error if the file is out of date
 //
-// The file is generated: edit content/, never the file itself.
+// The file is generated: edit content/, never the file itself. Since Phase 6.7c the content files
+// are a download from the API (npm run content:fetch), so git ignores them and this file.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -43,7 +44,15 @@ function buildIndex(contentDir = CONTENT_DIR) {
     `export const manifest = require('${rel(path.join(contentDir, 'manifest.json'))}');`,
     '',
   ];
-  // The question release these files match (Phase 6.7a): phones download only newer lessons.
+  // The badges (Phase 6.7c: phones can download newer ones too).
+  const achievementsFile = path.join(contentDir, 'global', 'achievements.json');
+  lines.push(
+    fs.existsSync(achievementsFile)
+      ? `export const achievements = require('${rel(achievementsFile)}');`
+      : 'export const achievements = [];',
+    '',
+  );
+  // The release these files match (Phase 6.7a): phones download only newer content.
   const releaseFile = path.join(contentDir, 'release.json');
   if (fs.existsSync(releaseFile)) {
     lines.push(`export const contentRelease = require('${rel(releaseFile)}').release;`, '');
@@ -57,6 +66,7 @@ function buildIndex(contentDir = CONTENT_DIR) {
   const assets = [];
   for (const worldId of manifest.worlds) {
     const packDir = path.join(contentDir, 'packs', worldId);
+    if (!fs.existsSync(path.join(packDir, 'world.json'))) continue;
     worlds.push(`  ${JSON.stringify(worldId)}: require('${rel(path.join(packDir, 'world.json'))}'),`);
     const questsFile = path.join(packDir, 'quests.json');
     if (fs.existsSync(questsFile)) {

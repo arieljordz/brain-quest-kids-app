@@ -1,0 +1,333 @@
+{
+  "id": "letterwood.l22",
+  "worldId": "letterwood",
+  "title": "Figurative Language",
+  "goal": "Writers paint pictures with words. Let us explore similes, metaphors and idioms!",
+  "grade": 5,
+  "skillTags": [
+    "english.figurative-language"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "letterwood.l22.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is a simile?"
+      },
+      "choices": [
+        {
+          "id": "c-as-quick-as-a-fox",
+          "text": "as quick as a fox"
+        },
+        {
+          "id": "c-the-fox-ran",
+          "text": "the fox ran"
+        },
+        {
+          "id": "c-a-red-fox",
+          "text": "a red fox"
+        }
+      ],
+      "answer": "c-as-quick-as-a-fox",
+      "hint": "A simile compares using \"like\" or \"as\".",
+      "explanation": "\"As quick as a fox\" compares someone to a fox using \"as\".",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l22.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A simile compares two things using..."
+      },
+      "choices": [
+        {
+          "id": "c-like-or-as",
+          "text": "\"like\" or \"as\""
+        },
+        {
+          "id": "c-and-or-but",
+          "text": "\"and\" or \"but\""
+        },
+        {
+          "id": "c-big-or-small",
+          "text": "\"big\" or \"small\""
+        }
+      ],
+      "answer": "c-like-or-as",
+      "hint": "Swims like a fish. As tall as a tree.",
+      "explanation": "Similes use \"like\" or \"as\".",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l22.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "\"The classroom was a zoo.\" This is a..."
+      },
+      "choices": [
+        {
+          "id": "c-metaphor",
+          "text": "metaphor"
+        },
+        {
+          "id": "c-simile",
+          "text": "simile"
+        },
+        {
+          "id": "c-question",
+          "text": "question"
+        }
+      ],
+      "answer": "c-metaphor",
+      "hint": "It says the class WAS a zoo, without \"like\" or \"as\".",
+      "explanation": "A metaphor says one thing is another: the noisy class was a zoo.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "letterwood.l22.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Simile or metaphor?"
+      },
+      "targets": [
+        {
+          "id": "simile",
+          "text": "Simile"
+        },
+        {
+          "id": "metaphor",
+          "text": "Metaphor"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "as brave as a lion",
+          "target": "simile"
+        },
+        {
+          "id": "i2",
+          "text": "she swims like a fish",
+          "target": "simile"
+        },
+        {
+          "id": "i3",
+          "text": "as light as a feather",
+          "target": "simile"
+        },
+        {
+          "id": "i4",
+          "text": "time is a thief",
+          "target": "metaphor"
+        },
+        {
+          "id": "i5",
+          "text": "the stars were diamonds",
+          "target": "metaphor"
+        },
+        {
+          "id": "i6",
+          "text": "his heart is gold",
+          "target": "metaphor"
+        }
+      ],
+      "hint": "Look for \"like\" or \"as\".",
+      "explanation": "The ones with \"like\" or \"as\" are similes. The others are metaphors.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l22.a05",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"it's raining cats and dogs\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-it-is-raining-very-hard",
+          "text": "It is raining very hard."
+        },
+        {
+          "id": "c-animals-are-falling-from-the-sky",
+          "text": "Animals are falling from the sky."
+        },
+        {
+          "id": "c-it-is-raining-a-little",
+          "text": "It is raining a little."
+        }
+      ],
+      "answer": "c-it-is-raining-very-hard",
+      "hint": "It is an idiom: it does not mean what the words say.",
+      "explanation": "The idiom means it is raining very hard.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l22.a06",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each idiom to its meaning."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "a piece of cake"
+          },
+          "right": {
+            "text": "very easy"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "break the ice"
+          },
+          "right": {
+            "text": "start a friendly talk"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "under the weather"
+          },
+          "right": {
+            "text": "feeling unwell"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "hit the books"
+          },
+          "right": {
+            "text": "study hard"
+          }
+        }
+      ],
+      "hint": "Something that is \"a piece of cake\" is easy to do.",
+      "explanation": "A piece of cake is very easy, break the ice is start a friendly talk, under the weather is feeling unwell and hit the books is study hard.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l22.a07",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "\"The wind whispered through the trees.\" Giving the wind a human action is called..."
+      },
+      "choices": [
+        {
+          "id": "c-personification",
+          "text": "personification"
+        },
+        {
+          "id": "c-rhyme",
+          "text": "rhyme"
+        },
+        {
+          "id": "c-a-question",
+          "text": "a question"
+        }
+      ],
+      "answer": "c-personification",
+      "hint": "Only people can really whisper.",
+      "explanation": "Personification gives human actions to things that are not human.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "letterwood.l22.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What does \"my backpack weighs a ton\" mean?"
+      },
+      "choices": [
+        {
+          "id": "c-my-backpack-is-very-heavy",
+          "text": "My backpack is very heavy."
+        },
+        {
+          "id": "c-my-backpack-weighs-1-000-kg",
+          "text": "My backpack weighs 1,000 kg."
+        },
+        {
+          "id": "c-my-backpack-is-empty",
+          "text": "My backpack is empty."
+        }
+      ],
+      "answer": "c-my-backpack-is-very-heavy",
+      "hint": "It is an exaggeration.",
+      "explanation": "It is a big exaggeration that means the backpack is very heavy.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l22.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which sentence is a metaphor?"
+      },
+      "choices": [
+        {
+          "id": "c-the-snow-was-a-white-blanket",
+          "text": "The snow was a white blanket."
+        },
+        {
+          "id": "c-the-snow-was-like-a-white-blanket",
+          "text": "The snow was like a white blanket."
+        },
+        {
+          "id": "c-the-snow-was-cold",
+          "text": "The snow was cold."
+        }
+      ],
+      "answer": "c-the-snow-was-a-white-blanket",
+      "hint": "A metaphor has no \"like\" or \"as\".",
+      "explanation": "\"The snow was a white blanket\" says the snow IS a blanket, so it is a metaphor.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "letterwood.l22.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "A comparison using \"like\" or \"as\" is a s___.",
+        "speech": "A comparison using \"like\" or \"as\" is a... what? It starts with s."
+      },
+      "answer": "simile",
+      "maxLength": 8,
+      "hint": "S-i-m-i-l-e.",
+      "explanation": "A comparison with \"like\" or \"as\" is a simile.",
+      "skillTags": [
+        "english.figurative-language"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

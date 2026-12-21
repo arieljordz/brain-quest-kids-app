@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { badgeWorlds } from '../../../../shared/paths.js';
 import { Card, ProgressBar, Screen, Text } from '../../components';
-import { ACHIEVEMENTS, achievementFacts, achievementProgress } from '../../achievements';
-import { listWorlds } from '../../content';
+import { achievementFacts, achievementProgress, listAchievements } from '../../achievements';
+import { listWorlds, useContentUpdates } from '../../content';
 import { bestStarsOf, levelProgress } from '../../lesson/progress';
 import { useProgress } from '../../stores/progressStore';
 import strings from '../../strings';
@@ -14,6 +14,7 @@ const t = strings.trophies;
 // G10 Trophy room: unlocked badges in color, then the locked ones as silhouettes with how to earn
 // them and how close the player is (GDD §11).
 export default function Trophies() {
+  useContentUpdates(); // newer badge text shows as soon as it downloads
   const progress = useProgress();
   const worlds = badgeWorlds(listWorlds());
   const facts = achievementFacts({
@@ -23,6 +24,7 @@ export default function Trophies() {
     daysPlayed: progress.daysPlayed,
     retrySuccesses: progress.retrySuccesses,
   });
+  const ACHIEVEMENTS = listAchievements();
   const unlocked = ACHIEVEMENTS.filter((a) => progress.achievements?.[a.id]);
   const locked = ACHIEVEMENTS.filter((a) => !progress.achievements?.[a.id]);
 

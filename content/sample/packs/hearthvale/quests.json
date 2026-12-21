@@ -1,0 +1,131 @@
+[
+  {
+    "id": "hearthvale.q1",
+    "worldId": "hearthvale",
+    "title": "Light the Lanterns",
+    "story": "Hello, Quester! The Fog of Forgetting drifted into Hearthvale and the cottage lanterns went out. Finish three lessons to light them again!",
+    "completeText": "The lanterns are glowing! The whole village feels warm again. Thank you, Quester!",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q2",
+    "worldId": "hearthvale",
+    "title": "Clover's Kindness Jar",
+    "story": "Every kind deed puts a star in my kindness jar. Can you get three stars on three lessons to fill it up?",
+    "completeText": "My kindness jar is full and sparkling! You have a big, kind heart.",
+    "goal": {
+      "type": "perfect_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q3",
+    "worldId": "hearthvale",
+    "title": "Keeper of Hearthvale",
+    "story": "The whole village is waiting. Light every crystal in Hearthvale!",
+    "completeText": "Every cottage is cozy and bright! You are the Keeper of Hearthvale.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q4",
+    "worldId": "hearthvale",
+    "pathId": "grades-3-4",
+    "title": "The Lantern Festival",
+    "story": "The village is getting ready for the Lantern Festival! Finish three lessons on the Grades 3–4 path to help me hang the lanterns.",
+    "completeText": "The lanterns are up and glowing! The festival can begin.",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q5",
+    "worldId": "hearthvale",
+    "pathId": "grades-3-4",
+    "title": "Clover's Recipe Book",
+    "story": "I am writing a recipe book for the whole village. Can you earn fifteen stars on the Grades 3–4 path to fill its pages?",
+    "completeText": "Fifteen stars! My recipe book is full of good things.",
+    "goal": {
+      "type": "earn_stars",
+      "count": 15
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q6",
+    "worldId": "hearthvale",
+    "pathId": "grades-3-4",
+    "title": "Champion of Hearthvale",
+    "story": "Only a champion can light every crystal on the Grades 3–4 path. Will you take the challenge?",
+    "completeText": "Every crystal on the path is shining! You are the Champion of Hearthvale.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q7",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "The Harvest Fair",
+    "story": "The Harvest Fair is coming to the village! Finish three lessons on the Grades 5–6 path to help me set up the stalls.",
+    "completeText": "The stalls are ready! Let the Harvest Fair begin.",
+    "goal": {
+      "type": "complete_lessons",
+      "count": 3
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q8",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "Clover's Village Garden",
+    "story": "I am planting a garden for the whole village. Earn fifteen stars on the Grades 5–6 path to help it bloom!",
+    "completeText": "Fifteen stars! The village garden is in full bloom.",
+    "goal": {
+      "type": "earn_stars",
+      "count": 15
+    },
+    "rewards": {
+      "xp": 50
+    }
+  },
+  {
+    "id": "hearthvale.q9",
+    "worldId": "hearthvale",
+    "pathId": "grades-5-6",
+    "title": "Legend of Hearthvale",
+    "story": "Only a legend can light every crystal on the Grades 5–6 path. Are you ready for the biggest challenge in Hearthvale?",
+    "completeText": "Every crystal on the path is shining! You are a Legend of Hearthvale.",
+    "goal": {
+      "type": "complete_world"
+    },
+    "rewards": {
+      "xp": 50
+    }
+  }
+]

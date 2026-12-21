@@ -11,10 +11,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { validateContent } = require('./validate');
 
-const CONTENT_DIR = path.join(__dirname, '..');
+// The committed test copy of the content (Phase 6.7c): the real content is a download.
+const CONTENT_DIR = path.join(__dirname, '..', 'sample');
 const NUMERIA_L01 = 'packs/numeria/lessons/numeria.l01.json';
 
-/** Copies content/ (minus scripts) to a temp dir, lets `mutate` change it, returns validation result. */
+/** Copies the test sample to a temp dir, lets `mutate` change it, returns validation result. */
 function validateBroken(mutate) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bq-content-'));
   const dir = path.join(tmp, 'content');
@@ -47,7 +48,7 @@ function assertError(result, { file, where, message }) {
   assert.ok(hit, `expected an error in ${file} ${where || ''} containing "${message}", got:\n${JSON.stringify(result.errors, null, 2)}`);
 }
 
-test('the real content has no errors', () => {
+test('the test sample has no errors', () => {
   const result = validateContent(CONTENT_DIR);
   assert.deepEqual(result.errors, []);
   assert.ok(result.stats.lessons >= 2);

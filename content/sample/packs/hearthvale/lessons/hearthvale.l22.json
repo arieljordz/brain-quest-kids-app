@@ -1,0 +1,337 @@
+{
+  "id": "hearthvale.l22",
+  "worldId": "hearthvale",
+  "title": "Handling Stress and Change",
+  "goal": "Big changes and busy days can feel like a lot. Let us learn ways to cope!",
+  "grade": 5,
+  "skillTags": [
+    "life.stress-change"
+  ],
+  "estimatedMinutes": 8,
+  "activities": [
+    {
+      "id": "hearthvale.l22.a01",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "What is stress?"
+      },
+      "choices": [
+        {
+          "id": "c-the-tense-feeling-when-something-feels-like-too-much",
+          "text": "the tense feeling when something feels like too much"
+        },
+        {
+          "id": "c-a-kind-of-food",
+          "text": "a kind of food"
+        },
+        {
+          "id": "c-a-type-of-game",
+          "text": "a type of game"
+        }
+      ],
+      "answer": "c-the-tense-feeling-when-something-feels-like-too-much",
+      "hint": "You might feel it before a big test.",
+      "explanation": "Stress is the tense feeling when things feel like too much.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l22.a02",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which is a big change that some children go through?"
+      },
+      "choices": [
+        {
+          "id": "c-moving-to-a-new-school",
+          "text": "moving to a new school"
+        },
+        {
+          "id": "c-eating-breakfast",
+          "text": "eating breakfast"
+        },
+        {
+          "id": "c-brushing-their-teeth",
+          "text": "brushing their teeth"
+        }
+      ],
+      "answer": "c-moving-to-a-new-school",
+      "hint": "Which one is new and different?",
+      "explanation": "Moving to a new school is a big change.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "hearthvale.l22.a03",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "A little stress before a test can..."
+      },
+      "choices": [
+        {
+          "id": "c-help-you-focus",
+          "text": "help you focus"
+        },
+        {
+          "id": "c-make-you-invisible",
+          "text": "make you invisible"
+        },
+        {
+          "id": "c-never-happen",
+          "text": "never happen"
+        }
+      ],
+      "answer": "c-help-you-focus",
+      "hint": "A little bit can keep you alert.",
+      "explanation": "A little stress can help you focus. Too much is when it is good to get help.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l22.a04",
+      "type": "drag_drop",
+      "mode": "sort",
+      "prompt": {
+        "text": "Helpful or unhelpful way to handle stress?"
+      },
+      "targets": [
+        {
+          "id": "help",
+          "text": "Helpful"
+        },
+        {
+          "id": "unhelp",
+          "text": "Unhelpful"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "talking to someone you trust",
+          "target": "help"
+        },
+        {
+          "id": "i2",
+          "text": "taking slow, deep breaths",
+          "target": "help"
+        },
+        {
+          "id": "i3",
+          "text": "going for a walk",
+          "target": "help"
+        },
+        {
+          "id": "i4",
+          "text": "keeping it all inside",
+          "target": "unhelp"
+        },
+        {
+          "id": "i5",
+          "text": "staying up late worrying",
+          "target": "unhelp"
+        },
+        {
+          "id": "i6",
+          "text": "snapping at friends",
+          "target": "unhelp"
+        }
+      ],
+      "hint": "Helpful ways calm you down.",
+      "explanation": "Talking, breathing and walking help. Bottling it up, losing sleep and snapping do not.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l22.a05",
+      "type": "matching",
+      "prompt": {
+        "text": "Match each body sign to what it can mean."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": {
+            "text": "tight shoulders"
+          },
+          "right": {
+            "text": "feeling tense"
+          }
+        },
+        {
+          "id": "p2",
+          "left": {
+            "text": "butterflies in your tummy"
+          },
+          "right": {
+            "text": "feeling nervous"
+          }
+        },
+        {
+          "id": "p3",
+          "left": {
+            "text": "trouble falling asleep"
+          },
+          "right": {
+            "text": "worrying about something"
+          }
+        },
+        {
+          "id": "p4",
+          "left": {
+            "text": "big yawns"
+          },
+          "right": {
+            "text": "feeling tired"
+          }
+        }
+      ],
+      "hint": "Your body gives clues about how you feel.",
+      "explanation": "Tight shoulders can mean tense, butterflies nervous, trouble sleeping worried and yawns tired.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l22.a06",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Leo is moving to a new town. What could help him with the change?"
+      },
+      "choices": [
+        {
+          "id": "c-visiting-the-new-school-and-asking-questions",
+          "text": "visiting the new school and asking questions"
+        },
+        {
+          "id": "c-pretending-it-is-not-happening",
+          "text": "pretending it is not happening"
+        },
+        {
+          "id": "c-refusing-to-pack",
+          "text": "refusing to pack"
+        }
+      ],
+      "answer": "c-visiting-the-new-school-and-asking-questions",
+      "hint": "Knowing more can make a change feel smaller.",
+      "explanation": "Visiting and asking questions helps a change feel less unknown.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l22.a07",
+      "type": "drag_drop",
+      "mode": "order",
+      "prompt": {
+        "text": "Put the box breathing steps in order."
+      },
+      "items": [
+        {
+          "id": "i1-breathe-in-for-4",
+          "text": "breathe in for 4"
+        },
+        {
+          "id": "i2-hold-for-4",
+          "text": "hold for 4"
+        },
+        {
+          "id": "i3-breathe-out-for-4",
+          "text": "breathe out for 4"
+        },
+        {
+          "id": "i4-hold-again-for-4",
+          "text": "hold again for 4"
+        }
+      ],
+      "hint": "It starts with breathing in.",
+      "explanation": "Breathe in for 4, hold for 4, breathe out for 4 and hold again for 4, like the four sides of a box.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "hearthvale.l22.a08",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Breaking a big worry into small steps helps because..."
+      },
+      "choices": [
+        {
+          "id": "c-each-small-step-feels-easier-to-manage",
+          "text": "each small step feels easier to manage"
+        },
+        {
+          "id": "c-the-worry-gets-bigger",
+          "text": "the worry gets bigger"
+        },
+        {
+          "id": "c-you-can-skip-all-the-steps",
+          "text": "you can skip all the steps"
+        }
+      ],
+      "answer": "c-each-small-step-feels-easier-to-manage",
+      "hint": "How do you eat a big sandwich? One bite at a time.",
+      "explanation": "Small steps are easier to manage than one big worry.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l22.a09",
+      "type": "multiple_choice",
+      "prompt": {
+        "text": "Which thought is helpful when things change?"
+      },
+      "choices": [
+        {
+          "id": "c-change-is-hard-but-i-can-handle-it-step-by-step",
+          "text": "\"Change is hard, but I can handle it step by step.\""
+        },
+        {
+          "id": "c-nothing-will-ever-be-ok",
+          "text": "\"Nothing will ever be OK.\""
+        },
+        {
+          "id": "c-i-must-face-this-all-alone",
+          "text": "\"I must face this all alone.\""
+        }
+      ],
+      "answer": "c-change-is-hard-but-i-can-handle-it-step-by-step",
+      "hint": "Look for the calm, hopeful thought.",
+      "explanation": "It is OK that change is hard, and you can take it step by step.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "hearthvale.l22.a10",
+      "type": "typing",
+      "input": "text",
+      "prompt": {
+        "text": "When you feel stressed, talk to a grown-up you t___.",
+        "speech": "When you feel stressed, talk to a grown-up you... what? It starts with t."
+      },
+      "answer": "trust",
+      "maxLength": 7,
+      "hint": "Someone you can count on.",
+      "explanation": "Talking to a grown-up you trust can help with stress.",
+      "skillTags": [
+        "life.stress-change"
+      ],
+      "difficulty": 3
+    }
+  ]
+}
