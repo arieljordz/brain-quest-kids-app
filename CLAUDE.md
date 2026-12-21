@@ -18,8 +18,8 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 | Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, Reanimated |
 | Players | One player per phone, no accounts or log-in. The name and avatar stay on the phone |
 | Local storage | expo-sqlite (key-value store under the Zustand stores): the phone keeps all progress and the game works offline |
-| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results (Phase 6.0a), serves group numbers and the owner's password-protected dashboard (Phase 6.0b) |
-| Content | Versioned JSON content packs in `content/`, bundled with the app |
+| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results (Phase 6.0a), serves group numbers and the owner's password-protected dashboard (Phase 6.0b), and serves the questions (Phase 6.7a) |
+| Content | Versioned JSON content packs in `content/`. Since Phase 6.7a the lessons' master copy is in MongoDB Atlas, published as releases with `npm run content` in `api/`; phones download changed lessons, and `content/` is the copy built into the app |
 
 ## Repository layout
 
@@ -35,6 +35,6 @@ docs/       Roadmap, phase specs, GDD, SRS
 
 - **Child safety first:** no ads, third-party analytics or tracking. The app sends only anonymous play results (a random install ID, lessons, stars, level, quests, badges, app version) to our own API, never the player's name or avatar.
 - Plain JavaScript (no TypeScript) unless the user decides otherwise.
-- Content is data, not code: lessons and activities live in `content/` and must validate against `content/schema/`.
+- Content is data, not code: lessons and activities live in `content/` and must validate against `content/schema/`. After changing lessons, publish them (`cd api && npm run content -- publish`) so Atlas and `content/` stay the same; see `api/README.md`.
 - Keep secrets in `.env` files, which are git-ignored. Commit `.env.example` instead.
 - In `app/`, add packages with `npx expo install <package>` so versions match the Expo SDK (SDK 58). Expo changes between SDKs: check the versioned docs at docs.expo.dev rather than relying on memory.

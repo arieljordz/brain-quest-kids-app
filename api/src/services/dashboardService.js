@@ -8,7 +8,8 @@ const Install = require('../models/Install');
 const LessonResult = require('../models/LessonResult');
 const Total = require('../models/Total');
 const { crystalCounts } = require('./statsService');
-const { ACHIEVEMENTS, activityPrompt, listWorlds, getLesson } = require('../config/content');
+const { ACHIEVEMENTS, listWorlds } = require('../config/content');
+const contentService = require('./contentService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CHART_DAYS = 30;
@@ -90,8 +91,8 @@ async function hardestActivities() {
     const lessonId = r._id.split('.').slice(0, 2).join('.');
     return {
       activityId: r._id,
-      lessonTitle: getLesson(lessonId)?.title ?? lessonId,
-      prompt: activityPrompt(r._id),
+      lessonTitle: contentService.lessonTitle(lessonId) ?? lessonId,
+      prompt: contentService.activityPrompt(r._id),
       answered: r.answered,
       accuracy: r.accuracy,
       revealedShare: r.revealed / r.answered,
@@ -115,6 +116,7 @@ async function holders(field, prefix) {
 
 /** Everything the dashboard shows. */
 async function getDashboard(now = Date.now()) {
+  await contentService.ensureFresh();
   const since = (days) => ({ lastPlayedAt: { $gte: new Date(now - days * DAY_MS) } });
   const [
     liveInstalls,
@@ -159,7 +161,7 @@ async function getDashboard(now = Date.now()) {
       const r = perLesson.get(id);
       return {
         id,
-        title: getLesson(id)?.title ?? id,
+        title: contentService.lessonTitle(id) ?? id,
         players: c.installs,
         finishes: c.completions,
         averageStars: ratio(c.stars, c.installs),
@@ -193,6 +195,8 @@ async function getDashboard(now = Date.now()) {
     hardest,
     badges: ACHIEVEMENTS.map((b) => ({ id: b.id, name: b.name, installs: badges.get(b.id) ?? 0 })),
     versions: versions.map((v) => ({ version: v._id, installs: v.installs, active30: v.active30 })),
+    // The questions phones get (Phase 6.7a).
+    content: contentService.summary(),
   };
 }
 

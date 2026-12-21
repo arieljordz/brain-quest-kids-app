@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams, usePreventRemove, useRouter } from 'exp
 import ActivityPlayer from '../../../../activities/ActivityPlayer';
 import { stopSpeaking } from '../../../../activities/ReadAloud';
 import { Button, Card, ProgressBar, Screen, Text } from '../../../../components';
-import { getLesson, worldIdOf } from '../../../../content';
+import { getPlayedLesson, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { progressOf } from '../../../../lesson/logic';
 import { useLessonStore } from '../../../../stores/lessonStore';
@@ -25,7 +25,7 @@ export default function LessonPlay() {
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
-  const lesson = getLesson(lessonId);
+  const lesson = getPlayedLesson(lessonId);
   const playing = Boolean(lesson) && store.lessonId === lesson.id;
 
   // Back button, back gesture or anything else that would close the lesson asks first.

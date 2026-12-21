@@ -1,7 +1,9 @@
 // Content loader: the JSON packs in content/, bundled with the app (MVP, SRS §6).
-// Files are listed in packs.generated.js, which `npm run content:index` writes.
+// Files are listed in packs.generated.js, which `npm run content:index` writes. Lessons changed
+// on the server since this build come from content/updates.js (Phase 6.7a).
 import { allLessonIds } from '../../../shared/paths.js';
 import { assets, lessons, manifest, quests, worlds } from './packs.generated';
+import { useContentStore } from './updates';
 
 export { manifest };
 
@@ -14,8 +16,26 @@ export function getWorld(worldId) {
   return worlds[worldId] ?? null;
 }
 
+/** The newest version of a lesson the phone has: downloaded, or built in. */
 export function getLesson(lessonId) {
-  return lessons[lessonId] ?? null;
+  return useContentStore.getState().lessons[lessonId] ?? lessons[lessonId] ?? null;
+}
+
+/** Re-renders when downloaded lessons change, for screens that list lessons. */
+export const useLessonUpdates = () => useContentStore((s) => s.lessons);
+
+// The lesson being played keeps the version it started with, even if a newer one downloads
+// meanwhile (Phase 6.7a): its activities, results and rewards must match.
+let played = null;
+
+/** Called when a run starts (lessonStore.start) and is thrown away. */
+export function pinLesson(lessonId) {
+  played = lessonId ? { id: lessonId, lesson: getLesson(lessonId) } : null;
+}
+
+/** The lesson as the current run started it: for the play, results and rewards screens. */
+export function getPlayedLesson(lessonId) {
+  return played?.id === lessonId && played.lesson ? played.lesson : getLesson(lessonId);
 }
 
 export function getQuests(worldId) {

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { getLesson } from '../content';
+import { getPlayedLesson, pinLesson } from '../content';
 import { recordAttempt } from '../lesson/logic';
 import { notePlay } from '../lesson/breakNudge';
 
@@ -24,17 +24,21 @@ export const useLessonStore = create((set) => ({
   start: (lessonId) => {
     const now = Date.now();
     notePlay(now);
+    pinLesson(lessonId); // a lesson update can't change the run (Phase 6.7a)
     set({ ...EMPTY, lessonId, startedAt: now, activityStartedAt: now });
   },
 
   // The activity player's result for the current activity.
   record: (result) =>
     set((s) => {
-      const lesson = getLesson(s.lessonId);
+      const lesson = getPlayedLesson(s.lessonId);
       return lesson ? recordAttempt(s, lesson, result, Date.now()) : s;
     }),
 
   setOutcome: (outcome) => set({ outcome }),
 
-  discard: () => set(EMPTY),
+  discard: () => {
+    pinLesson(null);
+    set(EMPTY);
+  },
 }));

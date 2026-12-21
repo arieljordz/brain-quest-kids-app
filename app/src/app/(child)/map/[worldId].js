@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FIRST_PATH, worldPaths } from '../../../../../shared/paths.js';
 import { useWorldMusic } from '../../../audio';
 import { Button, Text } from '../../../components';
-import { getLesson, getWorld } from '../../../content';
+import { getLesson, getWorld, useLessonUpdates } from '../../../content';
 import PathTabs from '../../../map/PathTabs';
 import WorldMap from '../../../map/WorldMap';
 import QuestGiver from '../../../quests/QuestGiver';
@@ -25,6 +25,7 @@ export default function WorldMapScreen() {
   const avatarId = usePlayerStore((s) => s.avatarId);
   const bestStars = useBestStars();
   const world = getWorld(worldId);
+  const lessonUpdates = useLessonUpdates();
   const paths = useMemo(() => worldPaths(world), [world]);
   const savedPath = useSettingsStore((s) => s.mapPaths?.[worldId]);
   const setMapPath = useSettingsStore((s) => s.setMapPath);
@@ -39,7 +40,8 @@ export default function WorldMapScreen() {
         y,
         title: getLesson(id)?.title ?? id,
       })),
-    [path],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- titles change with downloads
+    [path, lessonUpdates],
   );
 
   if (!world) return <Redirect href="/worlds" />;

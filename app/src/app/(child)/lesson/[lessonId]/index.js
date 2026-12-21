@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import ReadAloud from '../../../../activities/ReadAloud';
 import { Button, Card, Screen, Text } from '../../../../components';
-import { getLesson, getWorld, worldIdOf } from '../../../../content';
+import { getLesson, getWorld, useLessonUpdates, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { useLessonStore } from '../../../../stores/lessonStore';
 import { useLessonPlayers } from '../../../../stats';
@@ -22,6 +22,7 @@ export default function LessonIntro() {
   const router = useRouter();
   const start = useLessonStore((s) => s.start);
   const players = useLessonPlayers(lessonId);
+  useLessonUpdates(); // shows a newer title and goal as soon as they download
 
   const lesson = getLesson(lessonId);
   if (!lesson) return <LessonNotFound />;

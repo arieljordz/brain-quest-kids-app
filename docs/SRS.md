@@ -36,7 +36,8 @@ flowchart LR
 
 | Data | Source of truth | Why |
 |---|---|---|
-| Learning content | `content/` in the repo | Versioned with the code |
+| Learning content: lessons and questions | **MongoDB Atlas** (`contentreleases`, Phase 6.7a); `content/` holds the same lessons as the copy built into the app | Questions can change without a new app build |
+| Learning content: worlds, maps, quests, badges, skill names | `content/` in the repo | Versioned with the code |
 | The player's name, avatar, XP, stars, quests, badges, settings | **The phone** | One player per phone, no accounts; play must never wait for a server |
 | Play statistics across all phones | **Server** (a copy, anonymous) | The owner's dashboard and the group numbers (6.0b) |
 
@@ -172,6 +173,18 @@ Anonymous play results only. Nothing in the database says who plays: no name, av
 
 **Retention (Phase 6.0b):** an install not played for 12 months is deleted with its results, once at server start and then daily. In the same transaction its counts are added to `totals`, so group numbers and the dashboard's totals never drop. Nothing in `totals` belongs to one install.
 
+### 5.4 `contentreleases` (one per published release of questions, Phase 6.7a)
+
+| Field | Type | Notes |
+|---|---|---|
+| version | Number | Unique, 1, 2, 3… |
+| source | String | `import` (the first load), `publish` (changed lessons) or `rollback` (back to an earlier release) |
+| note | String | Optional, up to 200 characters |
+| lessons | Array | `{ lessonId, worldId, format, lesson }` for each lesson the release changed; `lesson` is the lesson exactly as in `content/` |
+| createdAt | Date | When it was published |
+
+Release 1 holds every lesson; each later release only the lessons it changed. A lesson's published version is the one in the newest release that has it, so the history is never rewritten and a roll back is a new release. `format` is the question format (`shared/content.js`, 1 for now). Nothing here is about players.
+
 Unlocks are **not stored** anywhere: node N is unlocked if node N−1 has at least 1 star (GDD §7).
 
 The collections of the account era (`parents`, `refreshtokens`, `childprofiles`, `playerstats`, `inventories`, `attempts`, `learningprogresses`, `questprogresses`, `achievements`) are no longer used. They were deleted from Atlas on 2026-12-19.
@@ -189,8 +202,9 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | `bq.results` | Results waiting to be uploaded | 6.0a |
 | `bq.settings` | Music and sound switches; the map tab last open per world | 4.5, 6.3a |
 | `bq.stats` | The last group numbers from the server, and when they were fetched | 6.0b |
+| `bq.content` | Lessons downloaded from the server since the release built into the app, that release number, and when the server was last asked | 6.7a |
 | (memory) | The lesson being played; the break-nudge timer | 2.3, 4.5 |
-| (app bundle) | Content packs, read-only | 2.1 |
+| (app bundle) | Content packs, read-only, and the release they match (`content/release.json`) | 2.1, 6.7a |
 
 **First launch of 6.0a:** data saved by earlier versions (in AsyncStorage) is cleared once, so everyone starts fresh.
 
@@ -221,6 +235,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | GET | `/` | API name and version | 1.1 |
 | POST | `/installs/:installId/lesson-results` | Store a finished lesson (below) | 6.0a |
 | GET | `/stats` | Group numbers for the game (§7.4) | 6.0b |
+| GET | `/content?format=&since=` | Lessons changed since the phone's release (§7.6) | 6.7a |
 | GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected (§7.5) | 6.0b |
 
 ### 7.3 `POST /installs/:installId/lesson-results`
@@ -261,6 +276,17 @@ Server rules:
 - One HTML page made by the server, no JavaScript: totals (installs, active in 7 and 30 days, lessons finished, crystals lit), lessons finished per day for 30 days (by the phone's `localDate`), each world and lesson (players, finishes, average best stars, first-try accuracy, average minutes), the 10 hardest activities (lowest first-try accuracy, at least 5 answers), quests and badges per install count, app versions.
 - **Sign-in:** HTTP Basic (the browser's password box) over HTTPS; any user name, the password is `DASHBOARD_PASSWORD` (at least 12 characters) in the server's environment, compared as SHA-256 hashes in constant time. Without it set, `/dashboard` is 404. Wrong passwords: 10 per 15 min per network, then 429. Answers `Cache-Control: no-store` and `X-Robots-Tag: noindex`.
 - Shows counts and averages over installs only, never an install ID or anything about one install.
+
+---
+
+### 7.6 `GET /content` (questions, Phase 6.7a)
+
+- Query: `format` (the question format the app understands, 1 for now) and `since` (the release the phone has). Nothing else is accepted: no install ID, nothing about the child.
+- Answer: `{ release, lessons }`: the newest release number and every lesson changed after `since`, in the newest version whose format is at most `format`. A phone ahead of the server (the history was reset) gets every lesson. With nothing published: `{ release: 0, lessons: [] }`.
+- The server reads releases from Atlas into memory and checks for a newer one at most every 30 seconds, so a publish reaches phones within about half a minute.
+- The app asks when it opens and when it comes back to the front 10 minutes or more after the last check, never waits for the answer, and plays what it has. It checks each lesson (a lesson it knows, a format it understands, a title, goal and 1–15 activities with the fields every screen needs) and keeps its own version of any it can't use. A lesson being played keeps the version it started with. Saved lessons older than the app's built-in release are dropped.
+- **Results:** a lesson result is accepted if its activities match the lesson in any published release or in `content/`, so a phone with an older version still counts. The dashboard shows each lesson's newest title and question text, and the release with its totals.
+- **Publishing** (until the editor in 6.7b): `npm run content` in `api/`, run by the owner with the database connection in `api/.env`: `status`, `publish` (runs the content checks, then publishes the lessons that differ from Atlas), `rollback <release>` and `pull` (writes the published lessons into `content/`). Publish, roll back and pull also write `content/release.json`.
 
 ---
 
@@ -333,6 +359,7 @@ For now the staging server is the only server (decision Q7).
 | Q5 | Max children per parent | ~~5~~ No longer applies: one player per phone (Q7) | 2026-12-17 |
 | Q6 | Tablets | Phones only, portrait, for the MVP; tablet layouts optimized from Phase 4.5 | 2026-12-17 |
 | Q7 | Accounts and data | No parents, accounts or profiles. Progress lives on the phone in SQLite. Anonymous play results (random install ID, never the name or avatar) go to our API and MongoDB Atlas, because a phone can't reach Atlas safely without our API (the Atlas Data API was retired in 2025). Players see group numbers only. Data is deleted after 12 months without play. Old account data is deleted after 6.0a is live, with the owner's confirmation | 2026-12-19 |
+| Q8 | Questions without a new app build | The lessons move to MongoDB Atlas as a history of releases, served by `GET /content`; phones download changed lessons, keep them for offline play and fall back to those built in. The app never connects to Atlas. Published by script until the editor in Phase 6.7b | 2026-12-21 |
 
 ## 12. Traceability
 

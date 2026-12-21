@@ -10,6 +10,7 @@ import { usePlayerStore } from '../stores/playerStore';
 import { useProgressStore } from '../stores/progressStore';
 import { clearOldDataOnce } from '../stores/storage';
 import { startResultSync } from '../sync';
+import { startContentRefresh, useContentStore } from '../content/updates';
 import { startStatsRefresh } from '../stats';
 import { colors } from '../theme';
 
@@ -40,6 +41,8 @@ export default function RootLayout() {
   // Keep sending finished lessons the server hasn't got yet (anonymous, for statistics).
   useEffect(() => (ready ? startResultSync() : undefined), [ready]);
   useEffect(() => (ready ? startStatsRefresh() : undefined), [ready]);
+  // Lessons changed on the server since this build (Phase 6.7a): quietly, never waited for.
+  useEffect(() => (ready ? startContentRefresh() : undefined), [ready]);
 
   if (!ready) return null;
 
@@ -67,7 +70,7 @@ export default function RootLayout() {
 }
 
 /** The stores the first screen needs read from the phone before it shows. */
-const STARTUP_STORES = [usePlayerStore, useProgressStore];
+const STARTUP_STORES = [usePlayerStore, useProgressStore, useContentStore];
 const allHydrated = () => STARTUP_STORES.every((s) => s.persist.hasHydrated());
 
 /** True once the player and their progress have been read from the phone. */

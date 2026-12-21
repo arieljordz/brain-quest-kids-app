@@ -43,6 +43,13 @@ function buildIndex(contentDir = CONTENT_DIR) {
     `export const manifest = require('${rel(path.join(contentDir, 'manifest.json'))}');`,
     '',
   ];
+  // The question release these files match (Phase 6.7a): phones download only newer lessons.
+  const releaseFile = path.join(contentDir, 'release.json');
+  if (fs.existsSync(releaseFile)) {
+    lines.push(`export const contentRelease = require('${rel(releaseFile)}').release;`, '');
+  } else {
+    lines.push('export const contentRelease = 0;', '');
+  }
 
   const worlds = [];
   const lessons = [];

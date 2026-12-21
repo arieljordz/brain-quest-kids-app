@@ -5,7 +5,7 @@ import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import Celebration from '../../../../activities/Celebration';
 import ReadAloud from '../../../../activities/ReadAloud';
 import { Button, Card, Screen, Text } from '../../../../components';
-import { getLesson, getWorld, worldIdOf } from '../../../../content';
+import { getPlayedLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import { takeNudge } from '../../../../lesson/breakNudge';
 import { lessonResults } from '../../../../lesson/logic';
@@ -38,7 +38,7 @@ export default function LessonResults() {
   // After about 20 minutes of play, Pip suggests a break (decided once, when the screen opens).
   const [nudge] = useState(() => finished && playedId === lessonId && takeNudge());
 
-  const lesson = getLesson(lessonId);
+  const lesson = getPlayedLesson(lessonId);
   if (!lesson) return <LessonNotFound />;
   // Nothing finished to show (an app restart, a link): go back to the map.
   if (!finished || playedId !== lesson.id) return <Redirect href={`/map/${lesson.worldId}`} />;

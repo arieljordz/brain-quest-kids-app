@@ -12,8 +12,9 @@
     "dev": "node --watch src/server.js",
     "test": "jest",
     "lint": "eslint .",
-    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
-    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\""
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.js\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.js\"",
+    "content": "node scripts/content.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

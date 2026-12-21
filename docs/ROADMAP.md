@@ -81,6 +81,8 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.5b Grades 5–6 for Sproutspire and Atlas Isles](phases/6.5b-grades-5-6-science-geography.md)
 - [x] ✅ [6.5c Grades 5–6 for Hearthvale](phases/6.5c-grades-5-6-life-skills.md)
 - [x] ✅ [6.6 On-screen Back button](phases/6.6-back-button.md)
+- [x] ✅ [6.7a Questions from Atlas](phases/6.7a-questions-from-atlas.md)
+- [ ] ⬜ 6.7b Question editor in the dashboard
 
 ---
 

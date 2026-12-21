@@ -52,6 +52,7 @@ The API listens on all network interfaces, so a phone on the same Wi-Fi can reac
 | `npm test`       | Run all tests against an in-memory MongoDB |
 | `npm run lint`   | ESLint                                     |
 | `npm run format` | Format with Prettier                       |
+| `npm run content -- <command>` | Question releases in Atlas: `status`, `publish [--dry-run] [--note "..."]`, `rollback <release>`, `pull` (below) |
 
 ### Test database
 
@@ -64,6 +65,7 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 | GET    | `/health`                                    | `200 {"status":"ok","db":"connected"}`, or `503` with `"degraded"` when the database is unreachable                                                                                                                                                             |
 | GET    | `/dashboard`                                 | The owner's dashboard: one HTML page, behind the browser's password box (below)                                                                                                                                                                                 |
 | GET    | `/api/v1/stats`                              | Group numbers: `{ minimum: 10, worlds: { numeria: 312 }, lessons: { "numeria.l01": 298 }, updatedAt }`. Only counts of 10 or more installs are sent; worked out at most every 10 minutes                                                                        |
+| GET    | `/api/v1/content?format=1&since=<release>`   | The lessons changed after the phone's release: `{ release, lessons }`. Only the format and release are accepted (SRS §7.6) |
 | GET    | `/api/v1`                                    | API name and version                                                                                                                                                                                                                                            |
 | POST   | `/api/v1/installs/:installId/lesson-results` | A finished lesson `{ clientResultId, lessonId, contentVersion, appVersion, startedAt, finishedAt, localDate, activities, level, quests, badges }` → `201 { saved: true }`; the same `clientResultId` sent again changes nothing and gets `200 { saved: false }` |
 
@@ -74,6 +76,17 @@ The tests start a temporary MongoDB **8.0.40**, pinned in `package.json` (`confi
 **Rate limits:** 300 requests per 15 minutes per network (IP) on `/api/v1`, and 60 lesson results per 15 minutes per install.
 
 **Clean-up:** an install not played for 12 months is deleted with its lesson results, when the server starts and then daily. Its counts go into the `totals` collection first, so group numbers and the dashboard never drop.
+
+## Question releases (Phase 6.7a)
+
+The lessons live in the `contentreleases` collection: release 1 holds every lesson, and each later release only the lessons it changed. The server loads them into memory and looks for a newer release at most every 30 seconds; with no release, it uses the lessons in `content/`.
+
+- `npm run content -- status`: the release phones get, its totals and the last 10 releases.
+- `npm run content -- publish`: runs the content checks, then publishes the lessons in `content/` that differ from Atlas as a new release. `--dry-run` only lists them; `--note` adds a note.
+- `npm run content -- rollback <release>`: a new release that brings every lesson back to how it was in `<release>`, then pulls it into `content/`.
+- `npm run content -- pull`: writes the published lessons into `content/` (only files that differ).
+
+Publish, roll back and pull write `content/release.json` and rebuild the app's pack index, so an app built afterwards starts from that release. Commit those files.
 
 ## The owner's dashboard
 

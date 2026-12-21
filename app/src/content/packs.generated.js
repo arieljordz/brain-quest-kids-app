@@ -3,6 +3,8 @@
 
 export const manifest = require('../../../content/manifest.json');
 
+export const contentRelease = require('../../../content/release.json').release;
+
 export const worlds = {
   "numeria": require('../../../content/packs/numeria/world.json'),
   "letterwood": require('../../../content/packs/letterwood/world.json'),

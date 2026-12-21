@@ -18,6 +18,8 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.5b | [Grades 5–6 for Sproutspire and Atlas Isles](6.5b-grades-5-6-science-geography.md) | 1–2 weeks | The same for Science and Geography & History. | 6.5a |
 | 6.5c | [Grades 5–6 for Hearthvale](6.5c-grades-5-6-life-skills.md) | 1 week | The same for Life Skills. | 6.5b |
 | 6.6 | [On-screen Back button](6.6-back-button.md) | 1 day | A ← button in the top bar of the map, Quests, Trophies and Settings, for tablets and phones without a Back button. | 6.5c |
+| 6.7a | [Questions from Atlas](6.7a-questions-from-atlas.md) | 1–2 weeks | The questions move to MongoDB Atlas and reach phones through the API without a new app build; phones keep them for offline play. Scripts publish and roll back. | 6.6 |
+| 6.7b | Question editor | 1–2 weeks | An editor in the owner's dashboard: forms for every question type, checks, drafts, preview, publish and history with roll back. | 6.7a |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

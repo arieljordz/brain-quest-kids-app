@@ -4,7 +4,8 @@
  * itself; it sends each finished lesson here so the owner can see how the game is played (6.0b).
  * The server never needs to answer for play to go on.
  *
- * A result is re-checked against the lesson as it is in the content, and the stars are worked out
+ * A result is re-checked against the lesson as it is in the content or any published release of
+ * it (Phase 6.7a: a phone may still have an older version), and the stars are worked out
  * here with the shared rules, so only real lessons and possible scores are stored. Each install
  * counts once per lesson ("crystal"), however often it is replayed.
  */
@@ -15,6 +16,7 @@ const LessonResult = require('../models/LessonResult');
 const ApiError = require('../utils/ApiError');
 const logger = require('../utils/logger');
 const { ACHIEVEMENT_IDS, getLesson, getWorld, questWorldOf } = require('../config/content');
+const contentService = require('./contentService');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Results from offline play are taken up to this old. */
@@ -34,10 +36,7 @@ function checkResult(body, now) {
   if (!lesson || !world?.open) throw invalid('lessonId', 'unknown lesson');
 
   const sent = body.activities.map((a) => a.activityId);
-  if (
-    sent.length !== lesson.activityIds.length ||
-    sent.some((activityId, i) => activityId !== lesson.activityIds[i])
-  ) {
+  if (!contentService.acceptsActivities(lesson.id, sent)) {
     throw invalid('activities', "the activities don't match this lesson");
   }
   body.activities.forEach((a, i) => {
@@ -82,6 +81,7 @@ async function addLessonResult(installId, body, now = Date.now()) {
   if (await LessonResult.exists({ installId, clientResultId: body.clientResultId })) {
     return { saved: false };
   }
+  await contentService.ensureFresh();
   const checked = checkResult(body, now);
   const session = await mongoose.startSession();
   try {

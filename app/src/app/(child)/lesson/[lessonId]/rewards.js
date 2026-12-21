@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { FadeInDown, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import Celebration from '../../../../activities/Celebration';
 import { Button, Card, Screen, Text, XpBar } from '../../../../components';
-import { getLesson, getWorld, worldIdOf } from '../../../../content';
+import { getPlayedLesson, getWorld, worldIdOf } from '../../../../content';
 import LessonNotFound from '../../../../lesson/LessonNotFound';
 import QuestComplete from '../../../../quests/QuestComplete';
 import BadgeUnlocked from '../../../../trophies/BadgeUnlocked';
@@ -43,7 +43,7 @@ export default function LessonRewards() {
   const [step, setStep] = useState(-1);
   const overlay = overlays[step];
 
-  const lesson = getLesson(lessonId);
+  const lesson = getPlayedLesson(lessonId);
   const ready = Boolean(lesson) && Boolean(outcome) && playedId === lesson?.id;
 
   // After the bar has filled, start the celebrations.
