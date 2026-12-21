@@ -399,6 +399,7 @@ These are rules for every phase, not features.
 | 16 | Changing questions | Questions and each lesson's title and goal can change at any time without a new app build: they live in MongoDB Atlas and phones download the changes (Phase 6.7a), with an editor in the owner's dashboard next (6.7b). 10 questions per lesson; a fix keeps a question's ID, a different question gets a new one. Stars and progress stay as they are | 2026-12-21 |
 | 17 | Question editor | The owner changes questions, titles and goals from the dashboard on a computer or tablet, previews them, and publishes or rolls back without the repo (Phase 6.7b). Hearthvale's gentle-words list is a checked file (`content/global/word-rules.json`) | 2026-12-21 |
 | 18 | All content in Atlas | Worlds, quests, badges, skill names and avatars join the lessons in MongoDB Atlas (Phase 6.7c): their text and numbers can change without a new app build. Quests and badges keep their IDs, so what a child has earned stays earned; a new world, guide or avatar still needs an app build for its art | 2026-12-21 |
+| 19 | Editing worlds, quests and badges | The owner changes a world's name, guide text, colors and path names, each quest's words, goal and XP, each badge's words, emoji and number, and skill names from the dashboard (Phase 6.7d). Quests and badges keep their kind of goal, so earned stays earned; Hearthvale's gentle words cover its world and quest text too | 2026-12-21 |
 
 ## Appendix A: Full vision (post-MVP)
 

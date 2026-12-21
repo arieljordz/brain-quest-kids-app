@@ -196,6 +196,14 @@ function validateContent(contentDir, { Ajv } = {}) {
     checkAsset(packDir, world.guide.image, worldFile, 'guide.image');
     checkAsset(packDir, world.theme.mapBackground, worldFile, 'theme.mapBackground');
     checkAsset(packDir, world.theme.music, worldFile, 'theme.music');
+    // The world's own text keeps to its avoided words too (Phase 6.7d: the editor can change it).
+    avoidWords(worldId, worldFile, [
+      ['name', world.name],
+      ['description', world.description],
+      ['guide.name', world.guide.name],
+      ['guide.description', world.guide.description],
+      ...(world.paths ?? []).map((p, i) => [`paths[${i}] name`, p.name]),
+    ]);
 
     // Paths: "lessons" is the first path, "paths" holds any more (Phase 6.3a).
     const extraPaths = world.paths ?? [];
@@ -250,6 +258,11 @@ function validateContent(contentDir, { Ajv } = {}) {
           claimId(q.id, questsFile, where);
           if (q.worldId !== worldId) error(questsFile, `${where} worldId`, `must be "${worldId}"`);
           if (!q.id.startsWith(`${worldId}.`)) error(questsFile, `${where} id`, `must start with "${worldId}."`);
+          avoidWords(worldId, questsFile, [
+            [`${where} title`, q.title],
+            [`${where} story`, q.story],
+            [`${where} completeText`, q.completeText],
+          ]);
           if (!pathLessons.has(q.pathId)) {
             error(questsFile, `${where} pathId`, `${worldId} has no path "${q.pathId}" in world.json "paths"`);
             return;
@@ -274,6 +287,16 @@ function validateContent(contentDir, { Ajv } = {}) {
   for (const ref of pathRefs) {
     const paths = worldPaths.get(ref.worldId);
     if (paths && !paths.has(ref.pathId)) error(ref.file, ref.where, `${ref.worldId} has no path "${ref.pathId}" in world.json "paths"`);
+  }
+
+  /** Errors for any of `texts` ([where, text]) that uses a word the world avoids. */
+  function avoidWords(worldId, file, texts) {
+    const avoided = wordRules.get(worldId);
+    if (!avoided) return;
+    for (const [where, text] of texts) {
+      if (typeof text !== 'string') continue;
+      for (const { word, re } of avoided) if (re.test(text)) error(file, where, `uses "${word}", which ${worldId} avoids (global/word-rules.json)`);
+    }
   }
 
   function checkLesson(lesson, file, packDir, worldId) {

@@ -1,16 +1,20 @@
 'use strict';
 /**
- * The question editor (Phase 6.7b): drafts of changed lessons, the checks, publishing and the
- * release history. Drafts live in Atlas (models/ContentDraft) and phones never see them;
+ * The content editor (Phases 6.7b, 6.7d): drafts of changed lessons, worlds, quest lists, badges
+ * and skill names, the checks, publishing and the release history. Drafts live in Atlas
+ * (models/ContentDraft for lessons, models/DocumentDraft for the rest) and phones never see them;
  * publishing turns all drafts into one release. Lessons and questions keep their place: a lesson
  * always has the same number of questions, and a replaced question gets a new ID.
  */
 const ContentDraft = require('../models/ContentDraft');
+const DocumentDraft = require('../models/DocumentDraft');
 const content = require('../config/content');
 const { worldPaths } = require('../../../shared/paths');
 const { latestVersion, sameLesson } = require('../../../shared/content');
-const { loadReleases, describeChange, publishLessons, rollbackTo } = require('./releaseService');
+const { documentFile } = require('../../../content/scripts/contentSet');
+const { loadReleases, describeChange, publishContent, rollbackTo } = require('./releaseService');
 const { checkContent } = require('./contentCheck');
+const { describeDocumentChange, isEditableKey } = require('./editorDocuments');
 const contentService = require('./contentService');
 
 /** True for a lesson on a world map (the only lessons the editor knows). */
@@ -33,11 +37,30 @@ async function currentLessons() {
   return { releases, lessons, release: version, set };
 }
 
-/** Checks everything as it would be published with these lessons. */
-const checkLessons = (set, lessons) => checkContent({ ...set, lessons });
+/** True for a world, quest list, badge list or skill list the editor has a page for. */
+const knownDocument = (key) =>
+  isEditableKey(key) && contentService.snapshot().set.documents.has(key);
 
 const loadDrafts = async () =>
   new Map((await ContentDraft.find().lean()).map((d) => [d.lessonId, d]));
+const loadDocumentDrafts = async () =>
+  new Map((await DocumentDraft.find().lean()).map((d) => [d.key, d]));
+
+/** Everything as it would be published: the published set, every draft on top. */
+async function draftSet(set, lessons, lessonDrafts) {
+  const docDrafts = await loadDocumentDrafts();
+  const documents = new Map(set.documents);
+  for (const [key, d] of docDrafts) if (documents.has(key)) documents.set(key, d.data);
+  return { set: { ...set, lessons: withDrafts(lessons, lessonDrafts), documents }, docDrafts };
+}
+
+/** Checks everything as it would be published with these lessons (and the document drafts). */
+async function checkLessons(set, lessons) {
+  const docDrafts = await loadDocumentDrafts();
+  const documents = new Map(set.documents);
+  for (const [key, d] of docDrafts) if (documents.has(key)) documents.set(key, d.data);
+  return checkContent({ ...set, lessons, documents });
+}
 
 /** Every lesson as phones would get it after publishing: the published ones, drafts on top. */
 function withDrafts(lessons, drafts) {
@@ -48,13 +71,20 @@ function withDrafts(lessons, drafts) {
 
 /** Worlds, their paths and lessons, for the editor's first page. */
 async function overview() {
-  const [{ lessons, release }, drafts] = await Promise.all([currentLessons(), loadDrafts()]);
+  const [{ lessons, release }, drafts, docDrafts] = await Promise.all([
+    currentLessons(),
+    loadDrafts(),
+    loadDocumentDrafts(),
+  ]);
   const { set } = contentService.snapshot();
   const worlds = content.listWorlds().map((w) => {
     const world = set.documents.get(`world:${w.id}`);
     return {
       id: w.id,
       name: w.name,
+      worldDraft: docDrafts.has(`world:${w.id}`),
+      quests: w.quests.length,
+      questsDraft: docDrafts.has(`quests:${w.id}`),
       paths: worldPaths(world).map((p) => ({
         name: p.name,
         lessons: p.lessons.map(({ id }) => ({
@@ -65,7 +95,16 @@ async function overview() {
       })),
     };
   });
-  return { release, worlds, drafts: drafts.size };
+  return {
+    release,
+    worlds,
+    drafts: drafts.size + docDrafts.size,
+    badges: { count: content.listAchievements().length, draft: docDrafts.has('achievements') },
+    skills: {
+      count: set.documents.get('skills')?.length ?? 0,
+      draft: docDrafts.has('skills'),
+    },
+  };
 }
 
 /** A lesson as the editor shows it: the draft if there is one, and what is published. */
@@ -118,7 +157,7 @@ async function checkWith(lessonId, lesson) {
   const [{ lessons, set }, drafts] = await Promise.all([currentLessons(), loadDrafts()]);
   const all = withDrafts(lessons, drafts);
   all.set(lessonId, lesson);
-  const { errors, warnings } = checkLessons(set, all);
+  const { errors, warnings } = await checkLessons(set, all);
   const mine = (p) => p.lessonId === lessonId;
   return { errors: errors.filter(mine), warnings: warnings.filter(mine) };
 }
@@ -165,9 +204,21 @@ const discardDraft = (lessonId) => ContentDraft.deleteOne({ lessonId });
 /** Every draft with what it changes, and the checks over everything as it would be published. */
 async function review() {
   const [{ lessons, release, set }, drafts] = await Promise.all([currentLessons(), loadDrafts()]);
-  const { errors, warnings } = drafts.size
-    ? checkLessons(set, withDrafts(lessons, drafts))
-    : { errors: [], warnings: [] };
+  const docDrafts = await loadDocumentDrafts();
+  const { errors, warnings } =
+    drafts.size || docDrafts.size
+      ? await checkLessons(set, withDrafts(lessons, drafts))
+      : { errors: [], warnings: [] };
+  const { versions } = contentService.snapshot();
+  const documentRows = [...docDrafts.values()]
+    .sort((a, b) => a.key.localeCompare(b.key))
+    .map((d) => ({
+      key: d.key,
+      title: documentTitle(d.key),
+      change: describeDocumentChange(d.key, d.data, set.documents.get(d.key)),
+      stale: d.base < (versions.get(d.key) ?? 0),
+      updatedAt: d.updatedAt,
+    }));
   const list = [...drafts.values()]
     .sort((a, b) => a.lessonId.localeCompare(b.lessonId))
     .map((d) => {
@@ -180,7 +231,7 @@ async function review() {
         updatedAt: d.updatedAt,
       };
     });
-  return { release, drafts: list, errors, warnings };
+  return { release, drafts: [...documentRows, ...list], errors, warnings };
 }
 
 /**
@@ -189,16 +240,90 @@ async function review() {
  */
 async function publishDrafts(note) {
   const [{ lessons, set }, drafts] = await Promise.all([currentLessons(), loadDrafts()]);
-  if (!drafts.size)
+  const { set: wanted, docDrafts } = await draftSet(set, lessons, drafts);
+  if (!drafts.size && !docDrafts.size)
     return { errors: [{ lessonId: null, where: '', message: 'There are no drafts to publish.' }] };
-  const { errors } = checkLessons(set, withDrafts(lessons, drafts));
+  const { errors } = checkContent(wanted);
   if (errors.length) return { errors };
-  const wanted = new Map([...drafts].map(([id, d]) => [id, d.lesson]));
-  const { version, entries } = await publishLessons(wanted, { note });
-  await ContentDraft.deleteMany({ lessonId: { $in: [...drafts.keys()] } });
+  const result = await publishContent(
+    {
+      lessons: new Map([...drafts].map(([id, d]) => [id, d.lesson])),
+      documents: new Map([...docDrafts].map(([key, d]) => [key, d.data])),
+    },
+    { note },
+  );
+  await Promise.all([
+    ContentDraft.deleteMany({ lessonId: { $in: [...drafts.keys()] } }),
+    DocumentDraft.deleteMany({ key: { $in: [...docDrafts.keys()] } }),
+  ]);
   await contentService.ensureFresh({ force: true });
-  return { version, lessons: entries.map((e) => e.lessonId) };
+  return {
+    version: result.version,
+    lessons: [...result.entries.map((e) => e.lessonId), ...result.documents.map((d) => d.key)],
+  };
 }
+
+// ---------- worlds, quest lists, badges and skill names (Phase 6.7d) ----------
+
+/** The page title of a document. */
+function documentTitle(key) {
+  const [kind, worldId] = key.split(':');
+  const world = worldId ? (content.getWorld(worldId)?.name ?? worldId) : '';
+  return { world: world, quests: `${world} quests`, achievements: 'Badges', skills: 'Skill names' }[
+    kind
+  ];
+}
+
+/** A document as the editor shows it: the draft if there is one, and what is published. */
+async function documentView(key) {
+  await contentService.ensureFresh({ force: true });
+  const { version, set, versions } = contentService.snapshot();
+  const draft = await DocumentDraft.findOne({ key }).lean();
+  const publishedIn = versions.get(key) ?? 0;
+  return {
+    key,
+    title: documentTitle(key),
+    release: version,
+    published: set.documents.get(key),
+    data: draft?.data ?? set.documents.get(key),
+    draft: !!draft,
+    stale: !!draft && draft.base < publishedIn,
+  };
+}
+
+/** The checks over everything with `key` replaced by `data`; problems in that document's file. */
+async function checkDocumentWith(key, data) {
+  const [{ lessons, set }, drafts] = await Promise.all([currentLessons(), loadDrafts()]);
+  const { set: wanted } = await draftSet(set, lessons, drafts);
+  wanted.documents.set(key, data);
+  const { errors, warnings } = checkContent(wanted);
+  const file = documentFile(key).split('\\').join('/');
+  const mine = (p) => p.file === file;
+  return { errors: errors.filter(mine), warnings: warnings.filter(mine) };
+}
+
+/**
+ * Changes a document and checks it; if it passes (and not `dryRun`), saves it as a draft, or
+ * deletes the draft when it is back to what is published. `change(data)` returns the new data;
+ * `refuse()`, called after `change`, can stop the save (the form found problems). Returns
+ * `{ data, errors, warnings, saved }`.
+ */
+async function saveDocumentDraft(key, change, { dryRun = false, refuse = () => false } = {}) {
+  const view = await documentView(key);
+  const draft = await DocumentDraft.findOne({ key }).lean();
+  const data = change(structuredClone(view.data));
+  const checks = await checkDocumentWith(key, data);
+  if (dryRun || refuse() || checks.errors.length) return { data, ...checks, saved: false };
+  if (sameLesson(data, view.published)) {
+    await DocumentDraft.deleteOne({ key });
+  } else {
+    const base = draft ? draft.base : (contentService.snapshot().versions.get(key) ?? 0);
+    await DocumentDraft.updateOne({ key }, { $set: { data, base } }, { upsert: true });
+  }
+  return { data, ...checks, saved: true };
+}
+
+const discardDocumentDraft = (key) => DocumentDraft.deleteOne({ key });
 
 /** The releases, newest first, with the lessons each changed. */
 async function history() {
@@ -229,6 +354,12 @@ async function rollback(target) {
 
 module.exports = {
   knownLesson,
+  knownDocument,
+  documentTitle,
+  documentView,
+  checkDocumentWith,
+  saveDocumentDraft,
+  discardDocumentDraft,
   checkWith,
   overview,
   lessonView,

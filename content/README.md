@@ -10,7 +10,7 @@ cd ..; npm run validate-content
 cd api; npm run content -- publish --note "What changed"
 ```
 
-Nothing to commit. To change only a question, a lesson's title or its goal, the **question editor** in the owner's dashboard is easier (see `api/README.md`). To get the content without the database (for example on a new computer), `npm run content:fetch` downloads it from the API in `app/.env`.
+Nothing to commit. To change a question, a lesson's title or goal, or the text and numbers of a world, quest, badge or skill name, the **content editor** in the owner's dashboard is easier (see `api/README.md`). To get the content without the database (for example on a new computer), `npm run content:fetch` downloads it from the API in `app/.env`.
 
 After **adding, renaming or removing** a lesson file, a world or an asset, also run `npm run content:index`, so the app bundles the new file list (`app/src/content/packs.generated.js`). The checker reports an error if you forget. Adding lessons or worlds needs a new app build.
 
@@ -301,7 +301,7 @@ Put files in the `assets/` folder next to the file that uses them (`packs/<world
 
 ## Publishing changes (Phases 6.7a–6.7c)
 
-The master copy of everything here is in MongoDB Atlas, and phones download changes without a new app build. The easiest way to change a question is the **question editor** in the owner's dashboard (`/dashboard/questions`, see `api/README.md`). After changing files here instead, publish them from `api/` (it needs the database connection in `api/.env`):
+The master copy of everything here is in MongoDB Atlas, and phones download changes without a new app build. The easiest way to change a question, a world, a quest, a badge or a skill name is the **content editor** in the owner's dashboard (`/dashboard/questions`, see `api/README.md`). After changing files here instead, publish them from `api/` (it needs the database connection in `api/.env`):
 
 ```
 cd api

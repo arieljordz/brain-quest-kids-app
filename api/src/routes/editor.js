@@ -1,6 +1,7 @@
 'use strict';
 /**
- * The question editor under /dashboard/questions (Phase 6.7b), behind the dashboard's password.
+ * The content editor under /dashboard/questions (Phases 6.7b, 6.7d), behind the dashboard's
+ * password: lessons and questions, and the pages for worlds, quests, badges and skill names.
  * The browser sends that password with every request, even one started by another site, so every
  * form post must also come from this site (Origin / Sec-Fetch-Site) and carry the form token, a
  * value derived from the password that other sites cannot read.
@@ -11,6 +12,7 @@ const dashboardAuth = require('../middleware/dashboardAuth');
 const { createRateLimiter } = require('../middleware/rateLimit');
 const editor = require('../services/editorService');
 const forms = require('../services/editorForms');
+const docs = require('../services/editorDocuments');
 const views = require('../views/editor');
 
 const formToken = (password) =>
@@ -57,7 +59,8 @@ function createEditorRouter({ config }) {
         .type('html');
       next();
     },
-    express.urlencoded({ extended: false, limit: '64kb', parameterLimit: 300 }),
+    // The skill names page sends two fields per skill (about 340 for 166 skills).
+    express.urlencoded({ extended: false, limit: '64kb', parameterLimit: 1000 }),
     (req, res, next) => {
       if (req.method !== 'POST') return next();
       if (!fromThisSite(req) || !sameText(first(req.body?._t), token)) {
@@ -200,6 +203,65 @@ function createEditorRouter({ config }) {
     );
   });
 
+  // ---------- worlds, quest lists, badges and skill names (Phase 6.7d) ----------
+
+  /** GET shows the page, POST saves a draft; `keyOf(req)` names the document. */
+  function documentRoutes(route, keyOf) {
+    router.get(route, async (req, res) => {
+      const key = keyOf(req);
+      if (!editor.knownDocument(key)) return notFound(res, 'That page does not exist.');
+      const view = await editor.documentView(key);
+      const checks = view.draft ? await editor.checkDocumentWith(key, view.data) : {};
+      const flash = {
+        saved: 'Saved as a draft.',
+        discarded: 'Draft discarded.',
+      }[String(first(req.query.saved) ?? '')];
+      const values = docs.valuesFromDocument(key, view.data);
+      return html(res, views.documentPage(view, { token, values, flash, ...checks }));
+    });
+
+    router.post(route, async (req, res) => {
+      const key = keyOf(req);
+      if (!editor.knownDocument(key)) return notFound(res, 'That page does not exist.');
+      let problems = [];
+      const result = await editor.saveDocumentDraft(
+        key,
+        (data) => {
+          const made = docs.documentFromBody(key, data, req.body);
+          problems = made.problems;
+          return made.data;
+        },
+        { refuse: () => problems.length > 0 },
+      );
+      if (result.saved) return res.redirect(303, `${views.documentUrl(key)}?saved=saved`);
+      const view = await editor.documentView(key);
+      return html(
+        res,
+        views.documentPage(view, {
+          token,
+          values: docs.valuesFromBody(req.body),
+          problems,
+          errors: problems.length ? [] : result.errors,
+          warnings: result.warnings,
+        }),
+        422,
+      );
+    });
+  }
+
+  documentRoutes('/world/:worldId', (req) => `world:${req.params.worldId}`);
+  documentRoutes('/quests/:worldId', (req) => `quests:${req.params.worldId}`);
+  documentRoutes('/badges', () => 'achievements');
+  documentRoutes('/skills', () => 'skills');
+
+  router.post('/discard-page', async (req, res) => {
+    const key = String(first(req.body.key) ?? '');
+    if (!editor.knownDocument(key)) return notFound(res, 'That page does not exist.');
+    await editor.discardDocumentDraft(key);
+    if (first(req.body.back) === 'review') return res.redirect(303, '/dashboard/questions/review');
+    return res.redirect(303, `${views.documentUrl(key)}?saved=discarded`);
+  });
+
   router.get('/review', async (req, res) => {
     html(res, views.reviewPage(await editor.review(), { token }));
   });
@@ -229,9 +291,9 @@ function createEditorRouter({ config }) {
     );
     let flash;
     if (done && req.query.published) {
-      flash = `Release ${done.version} published (${done.lessons.join(', ')}). Phones get it the next time the game opens. Before your next app build, run npm run content -- pull in api/.`;
+      flash = `Release ${done.version} published (${done.lessons.join(', ')}). Phones get it the next time the game opens.`;
     } else if (done && req.query.rolledback) {
-      flash = `Release ${done.version} published: ${done.note}. Phones get it the next time the game opens. Before your next app build, run npm run content -- pull in api/.`;
+      flash = `Release ${done.version} published: ${done.note}. Phones get it the next time the game opens.`;
     }
     html(res, views.historyPage(history, { token, confirm, flash }));
   });
@@ -245,7 +307,7 @@ function createEditorRouter({ config }) {
       return html(res, views.errorPage('Not rolled back', err.message), 422);
     }
     if (!result.version) {
-      const flash = `Nothing to roll back: the lessons already match release ${target}.`;
+      const flash = `Nothing to roll back: everything already matches release ${target}.`;
       return html(res, views.historyPage(await editor.history(), { token, flash }));
     }
     return res.redirect(303, `/dashboard/questions/history?rolledback=${result.version}`);

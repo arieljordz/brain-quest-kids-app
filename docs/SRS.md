@@ -250,7 +250,7 @@ Everything is kept in SQLite on the phone (`expo-sqlite`'s key-value store, unde
 | GET | `/stats` | Group numbers for the game (§7.4) | 6.0b |
 | GET | `/content?format=&since=` | Content changed since the phone's release (§7.6) | 6.7a, 6.7c |
 | GET | `/dashboard` (outside `/api/v1`) | The owner's statistics page, password-protected (§7.5) | 6.0b |
-| GET, POST | `/dashboard/questions/…` (outside `/api/v1`) | The owner's question editor, password-protected (§7.7) | 6.7b |
+| GET, POST | `/dashboard/questions/…` (outside `/api/v1`) | The owner's content editor, password-protected (§7.7) | 6.7b, 6.7d |
 
 ### 7.3 `POST /installs/:installId/lesson-results`
 
@@ -303,13 +303,14 @@ Server rules:
 - **Results:** a lesson result is accepted if its activities match the lesson in any published release or in `content/`, so a phone with an older version still counts. The dashboard shows each lesson's newest title and question text, and the release with its totals.
 - **Publishing:** from the question editor (§7.7), or `npm run content` in `api/`, run by the owner with the database connection in `api/.env`: `status`, `publish` (runs the content checks, then publishes the lessons that differ from Atlas; refuses while Atlas is ahead of `content/`, so it never undoes the editor's changes), `rollback <release>` and `pull` (writes the published lessons into `content/`). Publish, roll back and pull also write `content/release.json`.
 
-### 7.7 Question editor (owner, Phase 6.7b)
+### 7.7 Content editor (owner, Phases 6.7b, 6.7d)
 
 - Pages under `/dashboard/questions`: the worlds and their lessons; a lesson (title, goal, its questions as the child sees them); a question's form; **Review and publish**; **History**. Plain HTML forms, no JavaScript, like the dashboard.
 - **Edit** a question for a fix: it keeps its ID. **Replace** it with a new one of any type: it gets the lesson's next unused ID (`aNN`), so results of the old and new question are never mixed. A lesson keeps its number of questions. Title and goal are editable; nothing else about a lesson.
 - Every save runs the same checks as `npm run validate-content` (the schemas, the cross-file rules and each world's avoided words in `content/global/word-rules.json`) on all lessons with the change in place, and refuses to save while any fail. **Preview** shows the question without saving. Publishing checks everything again, sends all drafts as one release and deletes them. **History** lists every release; rolling back adds a release with the earlier lessons.
 - **Security:** the dashboard password (§7.5) and its limit on wrong passwords. Because the browser sends that password with any request to the site, every form post must also come from the site itself (`Origin` and `Sec-Fetch-Site`) and carry a form token derived from the password; anything else gets 403. Forms are limited to 64 KB and 300 fields; only the fields a form has are read. Pages answer `Cache-Control: no-store`, `X-Robots-Tag: noindex` and `Referrer-Policy: same-origin`. Without `DASHBOARD_PASSWORD` the editor doesn't exist (404).
-- **Copy in the repo:** the editor changes Atlas only. Before building the app, `npm run content -- pull` brings the published lessons into `content/`.
+- **Worlds, quests, badges, skill names** (Phase 6.7d): a page per world (name, description, guide name and description, two colors, grade path names), per world's quests (title, story, words when done, goal number 1–100, XP 0–1000), for the badges (name, description, hint, emoji, rule number 1–1000) and for the skill names (rename, or add a tag and name; never remove). IDs, goal and rule types, a world's lessons and map spots never change there, so earned quests and badges stay earned and phones accept the download. Their drafts (`documentdrafts`: key, base release, data) are checked, reviewed, published and rolled back with the lesson drafts as one release. A world's avoided words also apply to its world text and quests. Avatars have no page (the app keeps its own list).
+- **Copy in the repo:** the editor changes Atlas only; app builds download the published content (§7.6). Before editing files in `content/`, `npm run content -- pull`.
 
 ---
 
@@ -385,6 +386,7 @@ For now the staging server is the only server (decision Q7).
 | Q8 | Questions without a new app build | The lessons move to MongoDB Atlas as a history of releases, served by `GET /content`; phones download changed lessons, keep them for offline play and fall back to those built in. The app never connects to Atlas. Published by script until the editor in Phase 6.7b | 2026-12-21 |
 | Q9 | Changing questions without the repo | A question editor in the owner's dashboard (drafts, the full content checks, preview, publish, history, roll back), plain HTML forms behind the dashboard password. Edit keeps a question's ID; Replace gives a new one. Hearthvale's avoided words are checked for that world only | 2026-12-21 |
 | Q10 | All content in Atlas | Lessons, worlds, quests, badges, skills and avatars live only in Atlas, in one release history; the JSON leaves git (the schemas, checker, manifest, word rules and a test sample stay). Builds download the content from the API and a fresh install plays offline. Quests and badges keep their IDs; new worlds, guides and avatars still need an app build. Older apps get lessons only | 2026-12-21 |
+| Q11 | Editing worlds, quests and badges | Pages in the owner's content editor for each world, each world's quests, the badges and the skill names: text and numbers only, with the same drafts, checks, publish and roll back as questions. No avatar page and no map spots | 2026-12-21 |
 
 ## 12. Traceability
 

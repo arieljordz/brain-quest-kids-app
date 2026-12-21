@@ -18,8 +18,8 @@ An educational adventure RPG for children aged 6–12 (grades 1–6) on Android 
 | Mobile app | React Native + Expo (JavaScript), Expo Router, Zustand, Reanimated |
 | Players | One player per phone, no accounts or log-in. The name and avatar stay on the phone |
 | Local storage | expo-sqlite (key-value store under the Zustand stores): the phone keeps all progress and the game works offline |
-| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results (Phase 6.0a), serves group numbers and the owner's password-protected dashboard (Phase 6.0b), serves the game content (Phases 6.7a–6.7c) and the owner's question editor (Phase 6.7b) |
-| Content | Lessons, worlds, quests, badges, skills and avatars live in MongoDB Atlas as a history of releases (Phases 6.7a–6.7c), changed in the dashboard's question editor or with `npm run content` in `api/`; phones download changes. `content/` holds the schemas, the checker, `manifest.json`, `word-rules.json` and a test sample in git; its JSON packs are a download git ignores, built into the app |
+| Backend | Node.js + Express, REST, MongoDB Atlas via Mongoose. Receives anonymous play results (Phase 6.0a), serves group numbers and the owner's password-protected dashboard (Phase 6.0b), serves the game content (Phases 6.7a–6.7c) and the owner's content editor (Phases 6.7b, 6.7d) |
+| Content | Lessons, worlds, quests, badges, skills and avatars live in MongoDB Atlas as a history of releases (Phases 6.7a–6.7c), changed in the dashboard's content editor or with `npm run content` in `api/`; phones download changes. `content/` holds the schemas, the checker, `manifest.json`, `word-rules.json` and a test sample in git; its JSON packs are a download git ignores, built into the app |
 
 ## Repository layout
 

@@ -17,8 +17,8 @@ const LESSON_FILE = /\/lessons\/([^/]+)\.json$/;
 
 /**
  * `set`: `{ manifest, lessons, documents }` (content/scripts/contentSet.js), everything as it
- * would be published. Returns `{ errors, warnings }`, each `{ lessonId, where, message }`
- * (lessonId null for problems outside a lesson).
+ * would be published. Returns `{ errors, warnings }`, each `{ lessonId, file, where, message }`
+ * (lessonId null for problems outside a lesson; file relative to the content folder, with "/").
  */
 function checkContent(set) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bq-content-check-'));
@@ -30,6 +30,8 @@ function checkContent(set) {
     const { errors, warnings } = validateContent(dir, { Ajv });
     const tidy = (p) => ({
       lessonId: LESSON_FILE.exec(p.file)?.[1] ?? null,
+      // The checker names files from the folder above the content folder (content/packs/...).
+      file: String(p.file ?? '').replace(/^content\//, ''),
       where: p.where,
       message: p.message,
     });

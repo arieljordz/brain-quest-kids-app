@@ -21,7 +21,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.7a | [Questions from Atlas](6.7a-questions-from-atlas.md) | 1–2 weeks | The questions move to MongoDB Atlas and reach phones through the API without a new app build; phones keep them for offline play. Scripts publish and roll back. | 6.6 |
 | 6.7b | [Question editor](6.7b-question-editor.md) | 1–2 weeks | An editor in the owner's dashboard: forms for every question type, checks, drafts, preview, publish and history with roll back. | 6.7a |
 | 6.7c | [All content in Atlas](6.7c-all-content-in-atlas.md) | 1–2 weeks | Worlds, quests, badges, skills and avatars join the lessons in Atlas; the JSON leaves git and every build downloads the content. | 6.7b |
-| 6.7d | Editor pages for worlds, quests and badges | 1 week | The dashboard editor gets pages for worlds, quests, badges, skills and avatars. | 6.7c |
+| 6.7d | [Editor pages for worlds, quests and badges](6.7d-editor-pages.md) | 1 week | The dashboard editor gets pages for worlds, quests, badges and skill names. | 6.7c |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

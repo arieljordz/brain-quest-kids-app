@@ -1,11 +1,12 @@
 'use strict';
 /**
- * The question editor's pages (Phase 6.7b): plain HTML forms, no JavaScript, no outside files,
- * like the dashboard. Every value is escaped. Every form posts to the same site and carries the
- * form token (`_t`).
+ * The content editor's pages (Phases 6.7b, 6.7d): plain HTML forms, no JavaScript, no outside
+ * files, like the dashboard. Every value is escaped. Every form posts to the same site and carries
+ * the form token (`_t`).
  */
 const { esc, STYLE } = require('./dashboard');
 const { KINDS, ROWS, kindOf } = require('../services/editorForms');
+const docs = require('../services/editorDocuments');
 const { skillName } = require('../config/content');
 
 const SKILL_NAMES = { get: (tag) => skillName(tag) };
@@ -15,6 +16,14 @@ const lessonUrl = (lessonId) => `${BASE}/lesson/${encodeURIComponent(lessonId)}`
 const questionUrl = (lessonId, activityId) =>
   `${lessonUrl(lessonId)}/q/${encodeURIComponent(activityId)}`;
 const shortId = (id) => String(id).split('.').pop();
+
+/** The editor page of a world, quest list, badge list or skill list (Phase 6.7d). */
+function documentUrl(key) {
+  const [kind, worldId] = String(key).split(':');
+  if (kind === 'world') return `${BASE}/world/${encodeURIComponent(worldId)}`;
+  if (kind === 'quests') return `${BASE}/quests/${encodeURIComponent(worldId)}`;
+  return `${BASE}/${kind === 'achievements' ? 'badges' : 'skills'}`;
+}
 const when = (date) =>
   date ? new Date(date).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '';
 
@@ -44,6 +53,12 @@ legend { font-weight: 600; padding: 0 6px; }
 .row { display: grid; grid-template-columns: 28px 1fr 1fr; gap: 8px; align-items: center; }
 .row.three { grid-template-columns: 28px 1fr 1fr 140px; }
 .row.pair { grid-template-columns: 28px 1fr 1fr 1fr 1fr; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.nums { display: flex; flex-wrap: wrap; gap: 0 16px; }
+input[type=color] { width: 72px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+.skill { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 8px; align-items: center; padding: 3px 0; }
+.skill code { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+ul.pages { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .row .n { color: var(--text-secondary); font-size: 13px; text-align: center; }
 .head { font-size: 12px; color: var(--text-secondary); }
 .check { display: inline-flex; gap: 6px; align-items: center; margin: 4px 14px 4px 0; font-size: 14px; color: var(--text-primary); }
@@ -67,7 +82,7 @@ button[disabled] { opacity: 0.5; cursor: not-allowed; }
 .replace { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .replace select { width: auto; }
 @media (max-width: 640px) {
-  .row, .row.three, .row.pair { grid-template-columns: 1fr; }
+  .row, .row.three, .row.pair, .grid2, .skill { grid-template-columns: 1fr; }
   .row .n { text-align: left; }
 }
 `;
@@ -79,12 +94,12 @@ function page(title, body) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${esc(title)} · BrainQuest questions</title>
+<title>${esc(title)} · BrainQuest content</title>
 <style>${STYLE}${EDITOR_STYLE}</style>
 </head>
 <body>
 <main>
-<nav class="top"><a href="/dashboard">← Dashboard</a><a href="${BASE}">Questions</a><a href="${BASE}/review">Review and publish</a><a href="${BASE}/history">History</a></nav>
+<nav class="top"><a href="/dashboard">← Dashboard</a><a href="${BASE}">Content</a><a href="${BASE}/review">Review and publish</a><a href="${BASE}/history">History</a></nav>
 ${body}
 </main>
 </body>
@@ -160,10 +175,14 @@ ${a.explanation ? `<p class="small">Explanation: ${esc(a.explanation)}</p>` : ''
 
 // ---------- pages ----------
 
-function overviewPage({ release, worlds, drafts }) {
+const draftBadge = (on) => (on ? '<span class="badge">draft</span>' : '');
+
+function overviewPage({ release, worlds, drafts, badges, skills }) {
   const list = worlds
     .map((w) => {
-      const hasDraft = w.paths.some((p) => p.lessons.some((l) => l.draft));
+      const hasDraft =
+        w.worldDraft || w.questsDraft || w.paths.some((p) => p.lessons.some((l) => l.draft));
+      const pages = `<ul class="pages"><li><a href="${documentUrl(`world:${w.id}`)}">World: name, guide and colors</a>${draftBadge(w.worldDraft)}</li><li><a href="${documentUrl(`quests:${w.id}`)}">${esc(`Quests (${w.quests})`)}</a>${draftBadge(w.questsDraft)}</li></ul>`;
       const paths = w.paths
         .map(
           (p) =>
@@ -175,15 +194,21 @@ function overviewPage({ release, worlds, drafts }) {
               .join('')}</ul>`,
         )
         .join('');
-      return `<details class="panel"${hasDraft ? ' open' : ''}><summary><strong>${esc(w.name)}</strong></summary>${paths}</details>`;
+      return `<details class="panel"${hasDraft ? ' open' : ''}><summary><strong>${esc(w.name)}</strong></summary>${pages}${paths}</details>`;
     })
     .join('');
   return page(
-    'Questions',
-    `<h1>Questions</h1>
+    'Content',
+    `<h1>Content</h1>
 <p class="note">Phones have release ${esc(release)}. Changes are drafts until you publish them; phones never see drafts.</p>
-${drafts ? `<div class="msg">${esc(`${drafts} lesson${drafts === 1 ? ' has' : 's have'} drafts.`)} <a href="${BASE}/review">Review and publish</a></div>` : ''}
-${list}`,
+${drafts ? `<div class="msg">${esc(`${drafts} draft${drafts === 1 ? '' : 's'} not published yet.`)} <a href="${BASE}/review">Review and publish</a></div>` : ''}
+<h2>Worlds and questions</h2>
+${list}
+<h2>For every world</h2>
+<div class="panel"><ul class="pages">
+<li><a href="${documentUrl('achievements')}">${esc(`Badges (${badges.count})`)}</a>${draftBadge(badges.draft)}</li>
+<li><a href="${documentUrl('skills')}">${esc(`Skill names (${skills.count})`)}</a>${draftBadge(skills.draft)}</li>
+</ul></div>`,
   );
 }
 
@@ -350,12 +375,13 @@ ${kindFields(kind, v)}
 
 function reviewPage({ release, drafts, errors, warnings }, { token, flash }) {
   const rows = drafts
-    .map(
-      (
-        d,
-      ) => `<tr><td><a href="${lessonUrl(d.lessonId)}">${esc(d.title)}</a>${d.stale ? '<span class="badge">published again since</span>' : ''}</td><td>${esc(d.change)}</td><td class="muted">${esc(when(d.updatedAt))}</td>
-<td><form method="post" action="${lessonUrl(d.lessonId)}/discard" class="inline">${tokenField(token)}<input type="hidden" name="back" value="review"><button type="submit" class="danger">Discard</button></form></td></tr>`,
-    )
+    .map((d) => {
+      const url = d.key ? documentUrl(d.key) : lessonUrl(d.lessonId);
+      const discard = d.key
+        ? `<form method="post" action="${BASE}/discard-page" class="inline">${tokenField(token)}<input type="hidden" name="key" value="${esc(d.key)}"><input type="hidden" name="back" value="review"><button type="submit" class="danger">Discard</button></form>`
+        : `<form method="post" action="${lessonUrl(d.lessonId)}/discard" class="inline">${tokenField(token)}<input type="hidden" name="back" value="review"><button type="submit" class="danger">Discard</button></form>`;
+      return `<tr><td><a href="${url}">${esc(d.title)}</a>${d.stale ? '<span class="badge">published again since</span>' : ''}</td><td>${esc(d.change)}</td><td class="muted">${esc(when(d.updatedAt))}</td><td>${discard}</td></tr>`;
+    })
     .join('');
   const blocked = !drafts.length || errors.length > 0;
   return page(
@@ -363,13 +389,13 @@ function reviewPage({ release, drafts, errors, warnings }, { token, flash }) {
     `<h1>Review and publish</h1>
 <p class="note">Phones have release ${esc(release)}. Publishing sends every draft below as release ${esc(release + 1)}; phones get it the next time the game opens.</p>
 ${flash ? message(flash) : ''}
-${drafts.length ? `<div class="panel"><table><thead><tr><th>Lesson</th><th>Changes</th><th>Saved</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p>No drafts. Change a lesson from <a href="' + BASE + '">Questions</a> first.</p>'}
+${drafts.length ? `<div class="panel"><table><thead><tr><th>Page</th><th>Changes</th><th>Saved</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p>No drafts. Change something from <a href="' + BASE + '">Content</a> first.</p>'}
 ${
   errors.length
     ? problemsBox(
         'Fix these before publishing',
         errors.map((e) => ({
-          where: [e.lessonId, e.where].filter(Boolean).join(' '),
+          where: [e.lessonId ?? e.file, e.where].filter(Boolean).join(' '),
           message: e.message,
         })),
       )
@@ -380,7 +406,7 @@ ${
 ${problemsBox(
   'Worth a look (does not block publishing)',
   warnings.map((e) => ({
-    where: [e.lessonId, e.where].filter(Boolean).join(' '),
+    where: [e.lessonId ?? e.file, e.where].filter(Boolean).join(' '),
     message: e.message,
   })),
   '',
@@ -407,7 +433,7 @@ function historyPage({ release, releases }, { token, confirm, flash }) {
     .join('');
   const confirmBox = confirm
     ? `<div class="msg bad"><strong>${esc(`Roll back to release ${confirm}?`)}</strong>
-<p>Every lesson goes back to how it was in release ${esc(confirm)}, as a new release ${esc(release + 1)}. Phones get it the next time the game opens. Nothing is deleted: you can roll forward again from this list. Drafts stay as they are.</p>
+<p>Everything (lessons, worlds, quests, badges, skill names) goes back to how it was in release ${esc(confirm)}, as a new release ${esc(release + 1)}. Phones get it the next time the game opens. Nothing is deleted: you can roll forward again from this list. Drafts stay as they are.</p>
 <form method="post" action="${BASE}/rollback" class="actions">${tokenField(token)}<input type="hidden" name="release" value="${esc(confirm)}"><button type="submit" class="primary">Yes, roll back</button><a href="${BASE}/history">Cancel</a></form></div>`
     : '';
   return page(
@@ -420,14 +446,131 @@ ${confirmBox}
   );
 }
 
+// ---------- worlds, quests, badges and skill names (Phase 6.7d) ----------
+
+/** One form field from its spec (editorDocuments.js). */
+function docField(name, field, given) {
+  const value = given ?? '';
+  const id = `f-${name}`;
+  const label = `<label for="${id}">${esc(field.label)}${field.kind === 'text' ? ` (up to ${field.max} characters)` : ''}${field.kind === 'number' ? ` (${field.min}–${field.max})` : ''}</label>`;
+  if (field.kind === 'color') {
+    return `${label}<input type="color" id="${id}" name="${name}" value="${esc(value)}">`;
+  }
+  if (field.kind === 'number') {
+    return `${label}<input type="number" id="${id}" name="${name}" min="${field.min}" max="${field.max}" required value="${esc(value)}">`;
+  }
+  if (field.max > 60) {
+    return `${label}<textarea id="${id}" name="${name}" maxlength="${field.max}"${field.optional ? '' : ' required'}>${esc(value)}</textarea>`;
+  }
+  return `${label}<input type="text" id="${id}" name="${name}" maxlength="${field.max}"${field.optional ? '' : ' required'} value="${esc(value)}">`;
+}
+
+const GOAL_WORDS = {
+  complete_lessons: 'Finish this many lessons',
+  perfect_lessons: 'Get 3 stars on this many lessons',
+  earn_stars: 'Earn this many stars',
+  complete_world: 'Finish every lesson (no number)',
+};
+const RULE_WORDS = {
+  lessons_completed: 'lessons finished',
+  perfect_lessons: 'lessons with 3 stars',
+  stars_total: 'stars in total',
+  retry_success: 'right answers after two wrong tries',
+  worlds_played: 'worlds played',
+  level_reached: 'level reached',
+  days_played: 'days played',
+  world_completed: 'every lesson of a world or path finished',
+};
+
+function documentFormBody(key, data, v) {
+  const kind = docs.kindOfKey(key);
+  if (kind === 'world') {
+    const fields = docs.worldFields(data);
+    const [colors, rest] = [
+      fields.filter(([, , f]) => f.kind === 'color'),
+      fields.filter(([, , f]) => f.kind !== 'color'),
+    ];
+    return `${rest.map(([n, , f]) => docField(n, f, v[n])).join('')}
+<div class="nums">${colors.map(([n, , f]) => `<div>${docField(n, f, v[n])}</div>`).join('')}</div>
+<p class="small">The first path is named after its grades in the game. Which lessons a world has, and where they sit on the map, stay as they are.</p>`;
+  }
+  if (kind === 'quests' || kind === 'achievements') {
+    const fields = kind === 'quests' ? docs.QUEST_FIELDS : docs.BADGE_FIELDS;
+    return data
+      .map((item, i) => {
+        const own = docs.fieldsOf(fields, item);
+        const texts = own.filter(([, , f]) => f.kind === 'text');
+        const nums = own.filter(([, , f]) => f.kind === 'number');
+        const what =
+          kind === 'quests'
+            ? `${GOAL_WORDS[item.goal.type] ?? item.goal.type}${item.pathId ? ` · path ${item.pathId}` : ' · first path'}`
+            : `Counts ${RULE_WORDS[item.rule.type] ?? item.rule.type}${item.rule.worldId ? `: ${item.rule.worldId}${item.rule.pathId ? ` ${item.rule.pathId}` : ''}` : ''}`;
+        return `<fieldset id="${esc(item.id)}"><legend>${kind === 'achievements' ? `${esc(item.emoji)} ` : ''}${esc(item.id)}</legend>
+<input type="hidden" name="${i}_id" value="${esc(item.id)}">
+<p class="small">${esc(what)}</p>
+<div class="grid2">${texts.map(([n, , f]) => `<div>${docField(`${i}_${n}`, f, v[`${i}_${n}`])}</div>`).join('')}</div>
+<div class="nums">${nums.map(([n, , f]) => `<div>${docField(`${i}_${n}`, f, v[`${i}_${n}`])}</div>`).join('')}</div>
+</fieldset>`;
+      })
+      .join('');
+  }
+  // skills
+  const rows = data
+    .map(
+      (s, i) =>
+        `<div class="skill"><code>${esc(s.tag)}</code><input type="hidden" name="s${i}_tag" value="${esc(s.tag)}"><input type="text" name="s${i}_name" maxlength="40" required aria-label="Name of ${esc(s.tag)}" value="${esc(v[`s${i}_name`] ?? '')}"></div>`,
+    )
+    .join('');
+  let adds = '';
+  for (let j = 0; j < docs.NEW_SKILL_ROWS; j += 1) {
+    adds += `<div class="skill"><input type="text" name="new${j}_tag" maxlength="60" placeholder="e.g. math.fractions-halves" aria-label="New skill ${j + 1} tag" value="${esc(v[`new${j}_tag`] ?? '')}"><input type="text" name="new${j}_name" maxlength="40" placeholder="e.g. Halves and quarters" aria-label="New skill ${j + 1} name" value="${esc(v[`new${j}_name`] ?? '')}"></div>`;
+  }
+  return `<fieldset><legend>Add a skill (optional; empty rows are left out)</legend><p class="small">A tag is a subject, a dot, then words with dashes. Once added, a skill can't be removed.</p>${adds}</fieldset>
+<fieldset><legend>Skills</legend>${rows}</fieldset>`;
+}
+
+const DOCUMENT_NOTES = {
+  world: "The world's name and guide show on the world list, the map and the lesson screens.",
+  quests:
+    'Quests keep their number and kind of goal, so a quest a child has finished stays finished. A bigger goal only changes quests not finished yet.',
+  achievements:
+    'Badges keep their number and kind of rule, so a badge a child has earned stays earned. A bigger number only changes badges not earned yet.',
+  skills:
+    "Skill names show in the owner's statistics and on the question pages; children never see them.",
+};
+
+function documentPage(view, { token, values, problems, errors, warnings, flash }) {
+  const { key } = view;
+  const kind = docs.kindOfKey(key);
+  return page(
+    view.title,
+    `<p class="muted"><a href="${BASE}">← Content</a> · ${esc(key)}</p>
+<h1>${esc(view.title)}${view.draft ? '<span class="badge">draft</span>' : ''}</h1>
+<p class="note">${esc(DOCUMENT_NOTES[kind])}</p>
+${flash ? message(flash) : ''}
+${view.stale ? message('This was published again after you started this draft. Publishing the draft replaces that version; check it first.', 'bad') : ''}
+${problemsBox('Fix these first', problems)}
+${problemsBox('Fix before saving', errors)}
+${problemsBox('Worth a look (does not block saving)', warnings, '')}
+<form method="post" action="${documentUrl(key)}" class="panel">
+${tokenField(token)}
+${documentFormBody(key, view.data, values)}
+<div class="actions"><button type="submit" class="primary">Save draft</button><a href="${BASE}">Cancel</a></div>
+</form>
+${view.draft ? `<form method="post" action="${BASE}/discard-page" class="actions">${tokenField(token)}<input type="hidden" name="key" value="${esc(key)}"><button type="submit" class="danger">Discard this draft</button><span class="muted">Puts back what phones have now.</span></form>` : ''}`,
+  );
+}
+
 function errorPage(title, text) {
   return page(
     title,
-    `<h1>${esc(title)}</h1>${message(text, 'bad')}<p><a href="${BASE}">Back to Questions</a></p>`,
+    `<h1>${esc(title)}</h1>${message(text, 'bad')}<p><a href="${BASE}">Back to Content</a></p>`,
   );
 }
 
 module.exports = {
+  documentPage,
+  documentUrl,
   overviewPage,
   lessonPage,
   questionPage,

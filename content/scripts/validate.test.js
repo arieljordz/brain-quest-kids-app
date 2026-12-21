@@ -263,3 +263,21 @@ test('a broken word list is reported', () => {
   });
   assertError(result, { file: 'word-rules.json', where: 'worlds.hearthvale', message: 'list of words' });
 });
+
+test("a world's text and its quests keep to its avoided words too (Phase 6.7d)", () => {
+  const result = validateBroken(({ readJson, writeJson }) => {
+    const world = readJson('packs/hearthvale/world.json');
+    world.guide.description = 'Clover never talks to a stranger.';
+    writeJson('packs/hearthvale/world.json', world);
+    const quests = readJson('packs/hearthvale/quests.json');
+    quests[0].completeText = 'You found the secret!';
+    writeJson('packs/hearthvale/quests.json', quests);
+    // Another world may use the same words.
+    const numeria = readJson('packs/numeria/quests.json');
+    numeria[0].story = 'A stranger hid a secret number.';
+    writeJson('packs/numeria/quests.json', numeria);
+  });
+  assertError(result, { file: 'hearthvale/world.json', where: 'guide.description', message: '"stranger"' });
+  assertError(result, { file: 'hearthvale/quests.json', where: 'completeText', message: '"secret"' });
+  assert.ok(!result.errors.some((e) => e.file.includes('numeria')), JSON.stringify(result.errors));
+});
