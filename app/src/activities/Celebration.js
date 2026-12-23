@@ -20,7 +20,11 @@ export default function Celebration({ confetti = false }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) return null;
   return (
-    <View pointerEvents="none" style={styles.layer} accessibilityElementsHidden>
+    <View
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, styles.layer]}
+      accessibilityElementsHidden
+    >
       {confetti ? <Confetti /> : null}
       {SPARKS.map((emoji, i) => (
         <Spark key={i} emoji={emoji} angle={(i / SPARKS.length) * Math.PI * 2} delay={i * 25} />
@@ -114,7 +118,6 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   layer: {
-    ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
   },
