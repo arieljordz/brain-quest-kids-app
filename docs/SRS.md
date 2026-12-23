@@ -90,6 +90,8 @@ flowchart TD
 
 **HUD (Phase 6.8):** the status bar icons are light on the screens with the HUD and dark on the others. The star total counts up once, on the first HUD screen shown after new stars are earned.
 
+**World scenery (Phase 6.9a):** G1's card and G2's map draw a world listed in `app/src/scenery/index.js` as a real place; other worlds keep the plain card and map. Scenery is decoration: screen readers skip it and taps pass through it.
+
 ### 3.3 Expo Router layout
 
 Routes live in `app/src/app/` (Expo Router's `src/` layout); other app code sits next to it in `app/src/`.

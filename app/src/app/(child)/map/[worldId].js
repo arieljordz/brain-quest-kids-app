@@ -9,6 +9,8 @@ import { getLesson, getWorld, useContentUpdates } from '../../../content';
 import PathTabs from '../../../map/PathTabs';
 import WorldMap from '../../../map/WorldMap';
 import QuestGiver from '../../../quests/QuestGiver';
+import { sceneryOf } from '../../../scenery';
+import { timeOfPath } from '../../../scenery/logic';
 import { usePlayerStore } from '../../../stores/playerStore';
 import { useBestStars } from '../../../stores/progressStore';
 import { useSettingsStore } from '../../../stores/settingsStore';
@@ -72,6 +74,8 @@ export default function WorldMapScreen() {
         bestStars={bestStars}
         color={theme.primary}
         decor={worldArt[world.id]?.decor}
+        scenery={sceneryOf(world.id)}
+        time={timeOfPath(paths.indexOf(path))}
         avatarId={avatarId}
         onOpen={(lessonId) => router.push(`/lesson/${lessonId}`)}
       />

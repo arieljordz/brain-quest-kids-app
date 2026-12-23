@@ -10,7 +10,10 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { AVAILABLE, COMPLETED, currentNodeIndex, nodeStates } from './rules';
+import CrystalDisc from '../art/CrystalDisc';
 import { Avatar, Text } from '../components';
+import SceneMap from '../scenery/SceneMap';
+import { nameShift } from '../scenery/logic';
 import strings from '../strings';
 import { colors, radius, spacing, touch } from '../theme';
 import { playSound } from '../audio';
@@ -32,8 +35,19 @@ const t = strings.map;
  *
  * - `nodes`: `[{ id, x, y, title }]` in map order.
  * - `bestStars`: lesson id → best stars for the player.
+ * - `scenery`, `time`: the world drawn as a real place (scenery/index.js) and its time of day. A
+ *   world without scenery gets the plain map: `decor` emoji and a dotted path.
  */
-export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId, onOpen }) {
+export default function WorldMap({
+  nodes,
+  bestStars,
+  color,
+  decor = [],
+  scenery,
+  time,
+  avatarId,
+  onOpen,
+}) {
   const [size, setSize] = useState(null);
   const [lockedTap, setLockedTap] = useState(null);
   const scroll = useRef(null);
@@ -87,8 +101,21 @@ export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId
     >
       {size ? (
         <ScrollView ref={scroll} contentContainerStyle={{ height }} showsVerticalScrollIndicator>
-          <Decorations decor={decor} width={size.width} height={height} />
-          <Path points={points} states={states} color={color} />
+          {scenery ? (
+            <SceneMap
+              scenery={scenery}
+              time={time}
+              width={size.width}
+              height={height}
+              points={points}
+              current={current}
+            />
+          ) : (
+            <>
+              <Decorations decor={decor} width={size.width} height={height} />
+              <Path points={points} states={states} color={color} />
+            </>
+          )}
           {nodes.map((node, i) => (
             <Node
               key={node.id}
@@ -97,6 +124,8 @@ export default function WorldMap({ nodes, bestStars, color, decor = [], avatarId
               state={states[i]}
               point={points[i]}
               color={color}
+              raised={Boolean(scenery)}
+              shift={scenery && i === current + 1 ? nameShift(points[i], points[current]) : 0}
               onPress={() =>
                 states[i].state === 'locked'
                   ? setLockedTap(current + 1)
@@ -152,7 +181,8 @@ function Path({ points, states, color }) {
   );
 }
 
-function Node({ index, node, state, point, color, onPress }) {
+/** `raised`: a 3D disc, with its stars and name on solid labels that stand out from scenery. */
+function Node({ index, node, state, point, color, raised, shift, onPress }) {
   const reduceMotion = useReducedMotion();
   const pulse = useSharedValue(1);
   const shake = useSharedValue(0);
@@ -184,7 +214,10 @@ function Node({ index, node, state, point, color, onPress }) {
   ].join(', ');
 
   return (
-    <View style={[styles.nodeWrap, { left: point.left - 70, top: point.top - NODE / 2 }]}>
+    <View
+      style={[styles.nodeWrap, { left: point.left - 70, top: point.top - NODE / 2 }]}
+      pointerEvents="box-none"
+    >
       <Pressable
         onPress={() => {
           playSound(locked ? 'wrong' : 'tap');
@@ -206,14 +239,29 @@ function Node({ index, node, state, point, color, onPress }) {
       >
         <Animated.View
           style={[
-            styles.node,
-            lit && { backgroundColor: color, borderColor: colors.accent },
-            glowing && { backgroundColor: colors.surface, borderColor: color, shadowColor: color },
-            locked && styles.nodeLocked,
+            raised ? styles.nodeRaised : styles.node,
+            !raised && lit && { backgroundColor: color, borderColor: colors.accent },
+            !raised &&
+              glowing && {
+                backgroundColor: colors.surface,
+                borderColor: color,
+                shadowColor: color,
+              },
+            !raised && locked && styles.nodeLocked,
             style,
           ]}
         >
-          <Text style={[styles.nodeIcon, locked && styles.dim]}>{locked ? '🔒' : '💎'}</Text>
+          {raised ? (
+            <View style={styles.disc}>
+              <CrystalDisc
+                look={lit ? 'lit' : glowing ? 'next' : 'locked'}
+                color={color}
+                size={NODE}
+              />
+            </View>
+          ) : (
+            <Text style={[styles.nodeIcon, locked && styles.dim]}>{locked ? '🔒' : '💎'}</Text>
+          )}
           <View style={[styles.number, { backgroundColor: locked ? colors.textMuted : color }]}>
             <Text variant="caption" color="textOnPrimary">
               {index + 1}
@@ -222,7 +270,11 @@ function Node({ index, node, state, point, color, onPress }) {
         </Animated.View>
       </Pressable>
       {lit ? (
-        <Text style={styles.stars} accessibilityElementsHidden importantForAccessibility="no">
+        <Text
+          style={[styles.stars, raised && styles.starsRaised]}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        >
           {[1, 2, 3].map((n) => (
             <Text key={n} style={n > state.stars && styles.starOff}>
               ⭐
@@ -230,7 +282,15 @@ function Node({ index, node, state, point, color, onPress }) {
           ))}
         </Text>
       ) : null}
-      <View style={styles.title}>
+      <View
+        style={[
+          styles.title,
+          raised && styles.titleRaised,
+          raised && lit && styles.titleLit,
+          { left: shift },
+        ]}
+        pointerEvents="none"
+      >
         <Text
           variant="caption"
           align="center"
@@ -340,6 +400,17 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     elevation: 4,
   },
+  nodeRaised: {
+    width: NODE,
+    height: NODE,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disc: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+  },
   nodeLocked: {
     backgroundColor: '#E4E0EC',
     borderColor: '#CFCAD9',
@@ -370,6 +441,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 20,
   },
+  starsRaised: {
+    marginTop: 2,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.sm,
+    overflow: 'hidden',
+    backgroundColor: colors.surface,
+  },
   starOff: {
     opacity: 0.25,
   },
@@ -379,6 +457,13 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: radius.sm,
     backgroundColor: 'rgba(255, 255, 255, 0.85)',
+  },
+  titleRaised: {
+    marginTop: 10, // clear of the disc's thick edge
+    backgroundColor: colors.surface,
+  },
+  titleLit: {
+    marginTop: 2, // under the stars, and short of the next crystal
   },
   marker: {
     position: 'absolute',
