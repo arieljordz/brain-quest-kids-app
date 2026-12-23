@@ -77,8 +77,15 @@ export default function Worlds() {
               <Text variant="title" color="textOnPrimary">
                 {w.name}
               </Text>
-              <Text variant="bodyStrong" color="textOnPrimary">
-                {subject} · {w.guide.name}
+              {/* Without the guide's name, so it stays on one line and all the cards match. */}
+              <Text
+                variant="bodyStrong"
+                color="textOnPrimary"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+              >
+                {subject}
               </Text>
               {soon ? (
                 <View style={styles.badge}>
