@@ -11,20 +11,24 @@ import Animated, {
 import { levelProgress } from '../lesson/progress';
 import strings from '../strings';
 import { colors, radius, spacing } from '../theme';
+import { shade } from '../theme/shade';
+import Raised from './Raised';
 import Text from './Text';
 
 /**
  * Level badge and XP bar. With `fromXp`, the bar fills from there to `toXp`, wrapping round
- * when it passes a level (GDD §5: "XP bar filling"). `compact` is the small HUD version.
+ * when it passes a level (GDD §5: "XP bar filling"). `compact` is the small HUD version:
+ * gold on the violet bar. Both are raised, toy-like pieces (Phase 6.8).
  */
 export default function XpBar({
   fromXp,
   toXp,
   delay = 0,
   duration = 1000,
-  color = colors.primary,
+  color: givenColor,
   compact = false,
 }) {
+  const color = givenColor ?? (compact ? colors.gold : colors.primary);
   const reduceMotion = useReducedMotion();
   const start = levelProgress(fromXp ?? toXp);
   const end = levelProgress(toXp);
@@ -68,13 +72,30 @@ export default function XpBar({
       accessible
       accessibilityLabel={`${strings.rewards.level(end.level)}, ${end.xpIntoLevel} of ${end.xpForNextLevel} XP`}
     >
-      <View style={[styles.badge, compact && styles.badgeCompact, { backgroundColor: color }]}>
-        <Text variant={compact ? 'caption' : 'bodyStrong'} color="textOnPrimary">
+      <Raised
+        color={color}
+        light={compact ? colors.goldLight : shade(color, 0.08)}
+        depth={3}
+        faceStyle={[styles.badge, compact && styles.badgeCompact]}
+      >
+        <Text
+          variant={compact ? 'caption' : 'bodyStrong'}
+          color={compact ? 'text' : 'textOnPrimary'}
+          style={compact && styles.levelCompact}
+        >
           {strings.rewards.level(animate ? shownLevel : end.level)}
         </Text>
-      </View>
+      </Raised>
       <View style={[styles.track, compact && styles.trackCompact]}>
-        <Animated.View style={[styles.fill, { backgroundColor: color }, fillStyle]} />
+        <Animated.View
+          style={[
+            styles.fill,
+            { backgroundColor: color, borderBottomColor: shade(color, -0.2) },
+            fillStyle,
+          ]}
+        >
+          <View style={styles.shine} />
+        </Animated.View>
       </View>
     </View>
   );
@@ -92,24 +113,40 @@ const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
-    borderRadius: radius.pill,
   },
   badgeCompact: {
     paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
+    paddingVertical: 1,
   },
+  levelCompact: {
+    fontWeight: '700',
+  },
+  // A groove: its darker top edge reads as the shadow inside it.
   track: {
     flex: 1,
-    height: 18,
+    height: 20,
     borderRadius: radius.pill,
     backgroundColor: colors.border,
+    borderTopWidth: 2,
+    borderTopColor: shade(colors.border, -0.15),
     overflow: 'hidden',
   },
   trackCompact: {
-    height: 10,
+    height: 16,
+    backgroundColor: colors.hudEdge,
+    borderTopColor: shade(colors.hudEdge, -0.3),
   },
   fill: {
     height: '100%',
     borderRadius: radius.pill,
+    borderBottomWidth: 3,
+    overflow: 'hidden',
+  },
+  shine: {
+    marginTop: 2,
+    marginHorizontal: 5,
+    height: 3,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 255, 255, 0.6)',
   },
 });

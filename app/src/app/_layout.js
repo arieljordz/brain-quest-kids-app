@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import { SplashScreen, Stack } from 'expo-router';
+import { SplashScreen, Stack, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -21,6 +21,9 @@ SplashScreen.preventAutoHideAsync();
 // straight on "Choose a world" for the one player on this phone.
 export default function RootLayout() {
   const ready = useStoresReady();
+  // Light status bar icons over the violet HUD (Phase 6.8): the game's screens, except lessons.
+  const [group, screen] = useSegments();
+  const hasHud = group === '(child)' && screen !== 'lesson';
   useAudioSetup();
 
   // Time away from the app counts toward a break (lesson/breakNudge.js).
@@ -50,7 +53,7 @@ export default function RootLayout() {
     // Gesture Handler must wrap the app for drag-and-drop activities (Phase 2.2).
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="dark" />
+        <StatusBar style={hasHud ? 'light' : 'dark'} />
         <Stack
           screenOptions={{
             headerShown: false,

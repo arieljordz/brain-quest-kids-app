@@ -22,6 +22,9 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.7b | [Question editor](6.7b-question-editor.md) | 1–2 weeks | An editor in the owner's dashboard: forms for every question type, checks, drafts, preview, publish and history with roll back. | 6.7a |
 | 6.7c | [All content in Atlas](6.7c-all-content-in-atlas.md) | 1–2 weeks | Worlds, quests, badges, skills and avatars join the lessons in Atlas; the JSON leaves git and every build downloads the content. | 6.7b |
 | 6.7d | [Editor pages for worlds, quests and badges](6.7d-editor-pages.md) | 1 week | The dashboard editor gets pages for worlds, quests, badges and skill names. | 6.7c |
+| 6.8 | [3D HUD](6.8-3d-hud.md) | 1–2 days | A raised, toy-like violet top bar with a gold level badge, XP bar and star that counts up. | 6.6 |
+| 6.9a | [World scenery and Numeria](6.9a-numeria-scenery.md) | 1 week | A scenery system drawn in code, and Numeria as a real place: its card and three maps. | 6.8 |
+| 6.9b | [Scenery for the other four worlds](6.9b-other-worlds-scenery.md) | 1–2 weeks | The same for Letterwood, Sproutspire, Atlas Isles and Hearthvale. | 6.9a |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

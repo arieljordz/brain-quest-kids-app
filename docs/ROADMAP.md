@@ -85,6 +85,9 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.7b Question editor](phases/6.7b-question-editor.md)
 - [x] ✅ [6.7c All content in Atlas](phases/6.7c-all-content-in-atlas.md)
 - [x] ✅ [6.7d Editor pages for worlds, quests and badges](phases/6.7d-editor-pages.md)
+- [x] ✅ [6.8 3D HUD](phases/6.8-3d-hud.md)
+- [ ] ⬜ [6.9a World scenery and Numeria](phases/6.9a-numeria-scenery.md)
+- [ ] ⬜ [6.9b Scenery for the other four worlds](phases/6.9b-other-worlds-scenery.md)
 
 ---
 

@@ -342,6 +342,8 @@ Locked badges show as silhouettes with a hint about how to earn them, and a prog
 - Large, clear UI with rounded buttons, icons paired with words, and minimal text on screen.
 - **Asset source:** a mix. Licensed asset packs form the base (UI, icons, backgrounds), with AI-generated art filling gaps, all kept in one consistent style. An illustrator may refine the key characters later.
 - **MVP art (Phase 4.5):** the icon, splash, Pip, Professor Hoot, Scribble, clock faces and shapes are simple vector drawings made in code. Avatars, badges and map scenery are emoji until an art pack arrives.
+- **3D look (Phase 6.8):** the HUD is a violet bar with raised, toy-like pieces: solid colors, a thick darker bottom edge and a soft highlight. The level badge, XP fill, star and avatar ring are gold. It is drawn in code, with no 3D engine. Other parts of the game can take the same style later.
+- **World scenery (planned, Phases 6.9a–6.9b):** each world's card and maps become the place described in section 4, drawn in code in the same style.
 
 ### Audio direction
 
@@ -400,6 +402,8 @@ These are rules for every phase, not features.
 | 17 | Question editor | The owner changes questions, titles and goals from the dashboard on a computer or tablet, previews them, and publishes or rolls back without the repo (Phase 6.7b). Hearthvale's gentle-words list is a checked file (`content/global/word-rules.json`) | 2026-12-21 |
 | 18 | All content in Atlas | Worlds, quests, badges, skill names and avatars join the lessons in MongoDB Atlas (Phase 6.7c): their text and numbers can change without a new app build. Quests and badges keep their IDs, so what a child has earned stays earned; a new world, guide or avatar still needs an app build for its art | 2026-12-21 |
 | 19 | Editing worlds, quests and badges | The owner changes a world's name, guide text, colors and path names, each quest's words, goal and XP, each badge's words, emoji and number, and skill names from the dashboard (Phase 6.7d). Quests and badges keep their kind of goal, so earned stays earned; Hearthvale's gentle words cover its world and quest text too | 2026-12-21 |
+| 20 | 3D HUD | A 3D-looking violet top bar with the same information as before, drawn in code; the star counts up when a child returns with new stars (Phase 6.8) | 2026-12-23 |
+| 21 | Worlds as real places | Illustrated scenery drawn in code for each world's card and maps, with morning, sunset and night for the three paths and thin mist over what isn't reached yet. Numeria first (6.9a), the others once its style is approved (6.9b) | 2026-12-23 |
 
 ## Appendix A: Full vision (post-MVP)
 

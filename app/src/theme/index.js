@@ -17,6 +17,12 @@ export const colors = {
   textOnPrimary: '#FFFFFF',
   border: '#ECE6DA',
   overlay: 'rgba(35, 32, 58, 0.5)',
+  hudTop: '#7A5CEB', // the 3D HUD (Phase 6.8): lit from above, white text passes 4.5:1 on all of it
+  hudBottom: '#5F40D0',
+  hudEdge: '#3A2592', // its thick bottom edge, and the wells sunk into it
+  gold: '#FFB703', // raised gold pieces, same as accent
+  goldLight: '#FFD45C',
+  goldEdge: '#B57C00',
 };
 
 // Per-world colors; must match theme.primaryColor/secondaryColor in content/packs/<world>/world.json.

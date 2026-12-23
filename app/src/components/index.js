@@ -2,6 +2,7 @@ export { default as Avatar } from './Avatar';
 export { default as Button } from './Button';
 export { default as Card } from './Card';
 export { default as Hud } from './Hud';
+export { default as Raised } from './Raised';
 export { default as NumberPad } from './NumberPad';
 export { default as ProgressBar } from './ProgressBar';
 export { default as Screen } from './Screen';
