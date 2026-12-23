@@ -113,7 +113,10 @@ const Road = memo(function Road({ points, current, width, height, colors: c }) {
           {stroke('edge', ['openEdge', 'lockedEdge'], ROAD_WIDTH)}
         </G>
         {stroke('top', ['open', 'locked'], ROAD_WIDTH)}
-        {stroke('pebble', ['openPebble', 'lockedPebble'], 7, { strokeDasharray: '3 19' })}
+        {stroke('pebble', ['openPebble', 'lockedPebble'], c.planks ? ROAD_WIDTH - 6 : 7, {
+          strokeDasharray: c.planks ? '3 8' : '3 19',
+          strokeLinecap: c.planks ? 'butt' : 'round',
+        })}
       </Svg>
     );
   });

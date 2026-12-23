@@ -162,6 +162,7 @@ const styles = StyleSheet.create({
   // The text stands on the world's color, so it reads clearly over any scene.
   panel: {
     flexShrink: 1,
+    maxWidth: '72%', // always leaves some of the scene showing
     gap: spacing.xs,
     padding: spacing.md,
     borderRadius: radius.md,

@@ -1,5 +1,6 @@
-import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
+import Svg, { G, Path, Rect } from 'react-native-svg';
 import { rowsOf } from './logic';
+import { SKIES, addSky, collector } from './parts';
 import { Cloud, Crystals, Ridge, SkyLight, Tree } from './shapes';
 
 // Numeria (GDD §4): a number forest where the trees grow in counted rows, below glowing crystal
@@ -7,10 +8,7 @@ import { Cloud, Crystals, Ridge, SkyLight, Tree } from './shapes';
 
 const PALETTES = {
   morning: {
-    sky: ['#8FD8F2', '#B5E8F5', '#DDF6F3'],
-    sun: '#FFD45C',
-    cloud: '#FFFFFF',
-    peakFar: '#A9C4EE',
+    ...SKIES.morning,
     rock: '#9C86DE',
     rockRim: '#C6B6F5',
     rockDark: '#7C63C6',
@@ -26,10 +24,7 @@ const PALETTES = {
     treeLight: '#7FE0D2',
   },
   sunset: {
-    sky: ['#F58A6B', '#FBB27A', '#FFDB9E'],
-    sun: '#FFF0A8',
-    cloud: '#FFE3D1',
-    peakFar: '#D98AA6',
+    ...SKIES.sunset,
     rock: '#A8649F',
     rockRim: '#E39CC0',
     rockDark: '#834A85',
@@ -45,12 +40,7 @@ const PALETTES = {
     treeLight: '#F8B877',
   },
   night: {
-    sky: ['#141A46', '#1F2960', '#33407F'],
-    sun: '#F4F0D8',
-    moon: '#DAD4B4',
-    stars: '#FFF6CF',
-    cloud: '#4A578F',
-    peakFar: '#34437F',
+    ...SKIES.night,
     rock: '#4B4A93',
     rockRim: '#7F7FCB',
     rockDark: '#373674',
@@ -95,56 +85,14 @@ const CLUSTER = { width: 54, height: 46 };
 
 /** Everything drawn on a Numeria map, back to front: `[{ key, top, bottom, el }]`. */
 function draw({ width: w, height: h, points, colors: c }) {
-  const items = [];
-  const add = (key, top, bottom, el) => items.push({ key, top, bottom, el });
+  const { items, add } = collector();
 
   const last = points[points.length - 1];
   const caveTop = h * 0.27;
   const forestTop = h * 0.6;
 
   // The peak and its sky.
-  const skyBottom = last.top + 130;
-  c.sky.forEach((fill, i) => {
-    const y = (skyBottom * i) / 3;
-    add(
-      `sky${i}`,
-      y - 12,
-      skyBottom,
-      <Path
-        d={`M0 ${i ? y : -10}C${w * 0.3} ${y - 12} ${w * 0.7} ${y + 12} ${w} ${y}V${skyBottom}H0z`}
-        fill={fill}
-      />,
-    );
-  });
-  if (c.stars) {
-    add(
-      'stars',
-      0,
-      skyBottom,
-      <G fill={c.stars}>
-        {Array.from({ length: 22 }, (_, i) => (
-          <Circle
-            key={i}
-            cx={((i * 0.618 + 0.07) % 1) * w}
-            cy={((i * i * 0.37 + 0.05) % 1) * (last.top + 20)}
-            r={i % 3 ? 1.3 : 2.2}
-          />
-        ))}
-      </G>,
-    );
-  }
-  add('sun', 0, 160, <SkyLight x={w * 0.82} y={64} r={24} colors={c} />);
-  add('cloud1', 20, 90, <Cloud x={w * 0.2} y={66} color={c.cloud} />);
-  add('cloud2', 70, 150, <Cloud x={w * 0.88} y={136} scale={0.8} color={c.cloud} />);
-  add(
-    'peaksFar',
-    last.top - 60,
-    skyBottom,
-    <Path
-      d={`M0 ${last.top + 10}L${w * 0.16} ${last.top - 48}L${w * 0.36} ${last.top + 40}L${w * 0.66} ${last.top + 30}L${w * 0.86} ${last.top - 30}L${w} ${last.top + 20}V${skyBottom}H0z`}
-      fill={c.peakFar}
-    />,
-  );
+  addSky(add, { width: w, last, bottom: last.top + 130, colors: c });
   const peak = { x: last.left, y: last.top - 26 };
   add(
     'peak',

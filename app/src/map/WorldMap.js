@@ -125,7 +125,9 @@ export default function WorldMap({
               point={points[i]}
               color={color}
               raised={Boolean(scenery)}
-              shift={scenery && i === current + 1 ? nameShift(points[i], points[current]) : 0}
+              shift={
+                scenery && i === current + 1 ? nameShift(points[i], points[current], size.width) : 0
+              }
               onPress={() =>
                 states[i].state === 'locked'
                   ? setLockedTap(current + 1)
