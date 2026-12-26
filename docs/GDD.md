@@ -344,6 +344,7 @@ Locked badges show as silhouettes with a hint about how to earn them, and a prog
 - **MVP art (Phase 4.5):** the icon, splash, Pip, Professor Hoot, Scribble, clock faces and shapes are simple vector drawings made in code. Avatars, badges and map scenery are emoji until an art pack arrives.
 - **3D look (Phase 6.8):** the HUD is a violet bar with raised, toy-like pieces: solid colors, a thick darker bottom edge and a soft highlight. The level badge, XP fill, star and avatar ring are gold. It is drawn in code, with no 3D engine. Other parts of the game can take the same style later.
 - **World scenery (Phases 6.9a–6.9b):** each world's card and maps become the place described in section 4, drawn in code in the same style. Every map is in the morning for grades 1–2, at sunset for 3–4 and at night for 5–6, with thin mist over the part not reached yet. Numeria's path climbs from the number forest through crystal caves to a peak; Letterwood's crosses a river among letter trees to a giant open book; Sproutspire's winds up the trunk to the crown; Atlas Isles' runs over rope bridges from island to island; Hearthvale's goes through the village to the clock tower.
+- **3D maps (trial, Phase 6.10a):** one Numeria map is tried as a real 3D toy diorama. Until it passes, the maps stay as described above.
 
 ### Audio direction
 
@@ -404,6 +405,7 @@ These are rules for every phase, not features.
 | 19 | Editing worlds, quests and badges | The owner changes a world's name, guide text, colors and path names, each quest's words, goal and XP, each badge's words, emoji and number, and skill names from the dashboard (Phase 6.7d). Quests and badges keep their kind of goal, so earned stays earned; Hearthvale's gentle words cover its world and quest text too | 2026-12-21 |
 | 20 | 3D HUD | A 3D-looking violet top bar with the same information as before, drawn in code; the star counts up when a child returns with new stars (Phase 6.8) | 2026-12-23 |
 | 21 | Worlds as real places | Illustrated scenery drawn in code for each world's card and maps, with morning, sunset and night for the three paths and thin mist over what isn't reached yet. Numeria first (6.9a), the others once its style is approved (6.9b) | 2026-12-23 |
+| 22 | Trying real 3D maps | A trial of one Numeria map in real 3D, with flat names, stars and buttons (Phase 6.10a). The maps go 3D only if it is fast enough on two phones and a child prefers it; today's maps would stay as the fallback. Lessons stay flat | 2026-12-26 |
 
 ## Appendix A: Full vision (post-MVP)
 
