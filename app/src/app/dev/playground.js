@@ -37,6 +37,8 @@ export default function Playground() {
       <ActivityPicker />
       <Button title="🗺️ Map test: 24 crystals" href="/dev/map" variant="secondary" size="compact" />
       <Button title="📜 Quest test" href="/dev/quests" variant="secondary" size="compact" />
+      <Button title="🧊 3D test" href="/dev/scene-3d" variant="secondary" size="compact" />
+      <Button title="⛰️ Map trial" href="/dev/map-3d" variant="secondary" size="compact" />
 
       <Text variant="heading">All screens</Text>
       {SCREENS.map(([group, links]) => (

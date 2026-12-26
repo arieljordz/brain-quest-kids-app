@@ -41,6 +41,7 @@ The app bundles the JSON packs from `../content/` (Metro watches that folder, se
 | `npm run format:check` | Check formatting without changing files                                                                       |
 | `npm run sounds`       | Rebuild the sound effects and world music in `assets/sounds/` and `assets/music/` (`scripts/make-sounds.mjs`) |
 | `npm run icons`        | Rebuild the app icon, Android icon layers, splash image and favicon in `assets/` (`scripts/make-icons.mjs`)   |
+| `npm run models`       | Rebuild the 3D map models in `src/scenery3d/` from the KayKit pack (`scripts/make-models.mjs`)                |
 
 Add packages with `npx expo install <package>`, not `npm install`, so versions match the Expo SDK.
 
@@ -78,6 +79,19 @@ others, because the stores never let you change them afterwards.
    ```
    EAS asks to sign in to Apple and sets up the certificates. In App Store Connect → TestFlight, add
    testers by email.
+
+### The 3D map trial (Phase 6.10a)
+
+A separate test app, **BrainQuest Trial** (`com.brainquestkids.app.trial`). It installs next to the
+testers' app, with its own progress, and never sends play results. From `app/`:
+
+```powershell
+npx eas-cli build --profile trial --platform android
+```
+
+The first time, EAS asks to make a signing key for the new app ID: say yes. In the app, open
+**Settings → 🗺️ Map trial**. The `trial` profile sets `EXPO_PUBLIC_MAP_TRIAL=1`, which
+`app.config.js` turns into the other name and ID; every other build uses `app.json` as it is.
 
 Google Play (internal testing, then the store) comes in Phase 5.4, once there's a Google Play
 Console account: build with `--profile production` for an `.aab` and upload it there.

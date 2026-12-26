@@ -12,6 +12,7 @@ import { clearOldDataOnce } from '../stores/storage';
 import { startResultSync } from '../sync';
 import { startContentRefresh, useContentStore } from '../content/updates';
 import { startStatsRefresh } from '../stats';
+import { noteAppShown } from '../scenery3d/readings';
 import { colors } from '../theme';
 
 // Keep the splash screen up until the player's progress has been read from the phone.
@@ -38,7 +39,9 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (ready) SplashScreen.hide();
+    if (!ready) return;
+    SplashScreen.hide();
+    noteAppShown();
   }, [ready]);
 
   // Keep sending finished lessons the server hasn't got yet (anonymous, for statistics).
@@ -66,6 +69,8 @@ export default function RootLayout() {
           <Stack.Screen name="dev/activity/[id]" />
           <Stack.Screen name="dev/map" />
           <Stack.Screen name="dev/quests" />
+          <Stack.Screen name="dev/scene-3d" />
+          <Stack.Screen name="dev/map-3d" />
         </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>

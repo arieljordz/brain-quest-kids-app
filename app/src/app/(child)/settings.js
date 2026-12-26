@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar, Button, Card, Screen, Text, TextField } from '../../components';
+import { MAP_TRIAL } from '../../config';
 import { playSound } from '../../audio';
 import { AVATARS } from '../../avatars';
 import { NAME_MAX, usePlayerStore } from '../../stores/playerStore';
@@ -33,6 +34,9 @@ export default function Settings() {
           if (on) playSound('correct');
         }}
       />
+      {MAP_TRIAL ? (
+        <Button title="🗺️ Map trial" href="/dev/map-3d" variant="secondary" size="compact" />
+      ) : null}
       {__DEV__ ? (
         <Button title="🛠 Dev tools" href="/dev/playground" variant="ghost" size="compact" />
       ) : null}

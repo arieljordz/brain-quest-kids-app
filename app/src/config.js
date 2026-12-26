@@ -7,3 +7,7 @@ export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:4000
 
 // Request timeout for API calls, in milliseconds.
 export const API_TIMEOUT_MS = 15000;
+
+// The map trial's test build (Phase 6.10a, the `trial` profile in eas.json): opens the trial screen
+// from Settings and never sends play results.
+export const MAP_TRIAL = process.env.EXPO_PUBLIC_MAP_TRIAL === '1';

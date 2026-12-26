@@ -110,6 +110,9 @@ const strings = {
     readyToPlay: 'ready to play',
     locked: 'locked',
     lightFirst: (n) => `Light up crystal ${n} first!`,
+    // The 3D map (6.10a), shown only with a screen reader on.
+    mapUp: '▲ Further up the path',
+    mapDown: '▼ Back down the path',
     worldCard: (name, subject) => `Go to ${name}, the ${subject} world`,
     worldStars: (stars, max) => `⭐ ${stars} / ${max}`,
     worldLit: (lit, total) => `${lit} of ${total} crystals lit`,

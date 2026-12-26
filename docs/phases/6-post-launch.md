@@ -25,7 +25,7 @@ Each item becomes a full phase doc (copy `_TEMPLATE.md`) when we start it. Order
 | 6.8 | [3D HUD](6.8-3d-hud.md) | 1–2 days | A raised, toy-like violet top bar with a gold level badge, XP bar and star that counts up. | 6.6 |
 | 6.9a | [World scenery and Numeria](6.9a-numeria-scenery.md) | 1 week | A scenery system drawn in code, and Numeria as a real place: its card and three maps. | 6.8 |
 | 6.9b | [Scenery for the other four worlds](6.9b-other-worlds-scenery.md) | 1–2 weeks | The same for Letterwood, Sproutspire, Atlas Isles and Hearthvale. | 6.9a |
-| 6.10a | [3D map trial](6.10a-3d-map-trial.md) | Not set | One Numeria map in real 3D, in a separate test build, to check speed on two phones and whether a child prefers it. | 6.9b |
+| 6.10a | [3D map trial](6.10a-3d-map-trial.md) | Not set | Closed 2026-12-26, 3D dropped: today's maps stay. One Numeria map in real 3D, in a separate test build, to check speed on two phones and whether a child prefers it. | 6.9b |
 
 Coding World was dropped on 2026-12-19 (Phase 6.2), and the later phases were renumbered.
 

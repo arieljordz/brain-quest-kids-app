@@ -2,6 +2,7 @@ import { AppState } from 'react-native';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { apiRequest } from '../api/client';
+import { MAP_TRIAL } from '../config';
 import { getWorld } from '../content';
 import { usePlayerStore } from '../stores/playerStore';
 import { storage } from '../stores/storage';
@@ -45,6 +46,7 @@ export const useResultQueue = create(
 
 /** Adds a finished lesson run (and the progress after it) to the queue and tries to send it. */
 export function saveLessonResult(lesson, run, progress, finishedAt = Date.now()) {
+  if (MAP_TRIAL) return; // the test build is not play: nothing is kept or sent
   const body = lessonResultBody({
     id: newResultId(),
     lessonId: lesson.id,

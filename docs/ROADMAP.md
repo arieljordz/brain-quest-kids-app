@@ -3,7 +3,7 @@
 Each phase is small (about 2–5 days) and ends with something you can run and test on a phone.
 Tick a box when the phase meets all its acceptance criteria.
 
-**Status key:** ⬜ not started · 🟨 in progress · ✅ done · ⏸ postponed
+**Status key:** ⬜ not started · 🟨 in progress · ✅ done · ⏸ postponed · ⏹ closed without shipping
 
 ## How to run a phase
 
@@ -88,7 +88,7 @@ See [phases/6-post-launch.md](phases/6-post-launch.md). **Next up (2026-12-19), 
 - [x] ✅ [6.8 3D HUD](phases/6.8-3d-hud.md)
 - [x] ✅ [6.9a World scenery and Numeria](phases/6.9a-numeria-scenery.md)
 - [x] ✅ [6.9b Scenery for the other four worlds](phases/6.9b-other-worlds-scenery.md)
-- [ ] [6.10a 3D map trial](phases/6.10a-3d-map-trial.md): one Numeria map; its result decides whether the maps go 3D
+- [ ] ⏹ [6.10a 3D map trial](phases/6.10a-3d-map-trial.md): one Numeria map. 3D was dropped on 2026-12-26: today's maps stay
 
 ---
 
