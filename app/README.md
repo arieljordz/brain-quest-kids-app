@@ -44,6 +44,28 @@ The app bundles the JSON packs from `../content/` (Metro watches that folder, se
 
 Add packages with `npx expo install <package>`, not `npm install`, so versions match the Expo SDK.
 
+## End-to-end tests
+
+[Playwright](https://playwright.dev) plays the web version of the app in Chromium at phone size (`e2e/`): the worlds and maps, a whole lesson with its rewards, leaving a lesson, every activity type, dragging, and the settings. Once per computer, and again after updating Playwright, install its browser:
+
+```powershell
+cd app
+npx playwright install chromium
+```
+
+Then, from `app/`:
+
+| Command                       | What it does                                         |
+| ----------------------------- | ---------------------------------------------------- |
+| `npm run test:e2e`            | Run all the tests                                    |
+| `npm run test:e2e -- --ui`    | Pick tests and watch them step by step               |
+| `npx playwright show-report`  | Open the last report, with traces of the failed ones |
+
+- The tests start the app themselves on port 8099, so `npm run web` can stay open.
+- They need the content files: on a fresh copy of the repo, run `npm run content:fetch` from the root first. Answers are read from those files, so changing a question doesn't break a test.
+- Every request to a server is blocked, so tests never add results to the real statistics. Import `test` from `e2e/helpers/test.js`, not from `@playwright/test`: that is what blocks them.
+- The web version isn't the phone app: SQLite, sound, haptics and native gestures still need testing on a phone.
+
 ## Beta builds (EAS)
 
 Beta builds are made in the cloud with EAS, using your Expo account. They send results to the staging API
